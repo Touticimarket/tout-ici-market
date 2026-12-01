@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import BrandAutocomplete from "../../components/BrandAutocomplete";
+import {loadVehicleCatalogue} from "../../lib/vehicleCatalogue";
 import { supabase } from "../../lib/supabaseClient";
 import {FranceLocation, OrderedPhotos, type Commune} from "./PhotosLocalisation";
 
@@ -37,6 +39,8 @@ export default function DeposerAutoPage() {
   const [modeles, setModeles] = useState<Item[]>([]);
   const [finitions, setFinitions] = useState<Item[]>([]);
   const [motorisations, setMotorisations] = useState<any[]>([]);
+  const brandLoadRef=useRef(0);
+  const modelLoadRef=useRef(0);
   const [options, setOptions] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [immatriculation, setImmatriculation] = useState("");
@@ -84,33 +88,52 @@ export default function DeposerAutoPage() {
   });
 
   useEffect(() => {
-    supabase.from("marques_auto").select("id, nom").order("ordre_affichage").then(({ data }) => {
-      setMarques(data || []);
+    let mounted=true;
+    loadVehicleCatalogue("auto","marque").then(data=>{
+      if(mounted)setMarques(data);
+    }).catch(()=>{
+      if(mounted)setMessage("Impossible de charger les marques depuis la base automobile.");
     });
+    return ()=>{mounted=false;};
   }, []);
 
-  async function choisirMarque(id: string) {
-    const marque = marques.find((m) => m.id === id);
-    setForm({ ...form, marqueId: id, marque: marque?.nom || "", modeleId: "", modele: "", finitionId: "", finition: "", motorisation: "" });
-    const { data } = await supabase.from("modeles_auto").select("id, nom").eq("marque_id", id).order("nom");
-    setModeles(data || []);
-    setFinitions([]);
-    setMotorisations([]);
+  async function choisirMarque(id:string) {
+    const request=++brandLoadRef.current;
+    modelLoadRef.current++;
+    const marque=marques.find(item=>item.id===id);
+    setForm(prev=>({...prev,marqueId:id,marque:marque?.nom||"",modeleId:"",modele:"",finitionId:"",finition:"",motorisation:""}));
+    setModeles([]);setFinitions([]);setMotorisations([]);
+    if(!id)return;
+    try{
+      const data=await loadVehicleCatalogue("auto","modele",id);
+      if(brandLoadRef.current===request)setModeles(data);
+    }catch{
+      if(brandLoadRef.current===request)setMessage("Impossible de charger les modèles de cette marque.");
+    }
   }
 
-  async function choisirModele(id: string) {
-    const modele = modeles.find((m) => m.id === id);
-    setForm({ ...form, modeleId: id, modele: modele?.nom || "", finitionId: "", finition: "", motorisation: "" });
-    const { data } = await supabase.from("finitions_auto").select("id, nom").eq("modele_id", id).order("nom");
-    setFinitions(data || []);
-    setMotorisations([]);
+  async function choisirModele(id:string) {
+    const request=++modelLoadRef.current;
+    const modele=modeles.find(item=>item.id===id);
+    setForm(prev=>({...prev,modeleId:id,modele:modele?.nom||"",finitionId:"",finition:"",motorisation:""}));
+    setFinitions([]);setMotorisations([]);
+    if(!id)return;
+    try{
+      const data=await loadVehicleCatalogue("auto","finition",id);
+      if(modelLoadRef.current===request)setFinitions(data);
+    }catch{
+      if(modelLoadRef.current===request)setMessage("Impossible de charger les finitions de ce modèle.");
+    }
   }
 
-  async function choisirFinition(id: string) {
-    const finition = finitions.find((f) => f.id === id);
-    setForm({ ...form, finitionId: id, finition: finition?.nom || "" });
-    const { data } = await supabase.from("motorisations_auto").select("*").eq("finition_id", id).order("nom");
-    setMotorisations(data || []);
+  async function choisirFinition(id:string) {
+    const finition=finitions.find(item=>item.id===id);
+    setForm(prev=>({...prev,finitionId:id,finition:finition?.nom||"",motorisation:""}));
+    setMotorisations([]);
+    if(!id)return;
+    const {data,error}=await supabase.from("motorisations_auto").select("*").eq("finition_id",id).order("nom");
+    if(error){setMessage("Impossible de charger les motorisations.");return;}
+    setMotorisations(data||[]);
   }
 
   function toggleOption(option: string) {
@@ -362,22 +385,13 @@ export default function DeposerAutoPage() {
         <h3 style={{color:"#0b2c69",margin:"0 0 16px"}}>2. Marque, modèle et caractéristiques</h3>
         <div className="fields">
           <label className="field">Marque *
-            <select value={form.marqueId} onChange={e=>choisirMarque(e.target.value)} required>
-              <option value="">Choisir une marque</option>
-              {marques.map(m=><option key={m.id} value={m.id}>{m.nom}</option>)}
-            </select>
+            <BrandAutocomplete brands={marques} value={form.marqueId} onChange={choisirMarque} label="Marque automobile" allLabel="Toutes les marques" placeholder="Tapez une lettre ou ouvrez la liste"/>
           </label>
           <label className="field">Modèle *
-            <select value={form.modeleId} onChange={e=>choisirModele(e.target.value)} disabled={!form.marqueId} required>
-              <option value="">Choisir un modèle</option>
-              {modeles.map(m=><option key={m.id} value={m.id}>{m.nom}</option>)}
-            </select>
+            <BrandAutocomplete brands={modeles} value={form.modeleId} onChange={choisirModele} label="Modèle automobile" allLabel="Tous les modèles" placeholder={form.marqueId?"Tapez un modèle ou parcourez la liste":"Choisissez d’abord une marque"} disabled={!form.marqueId}/>
           </label>
           <label className="field">Finition
-            <select value={form.finitionId} onChange={e=>choisirFinition(e.target.value)} disabled={!form.modeleId}>
-              <option value="">Toutes les finitions / non précisée</option>
-              {finitions.map(f=><option key={f.id} value={f.id}>{f.nom}</option>)}
-            </select>
+            <BrandAutocomplete brands={finitions} value={form.finitionId} onChange={choisirFinition} label="Finition automobile" allLabel="Toutes les finitions" placeholder={form.modeleId?"Tapez une finition ou parcourez la liste":"Choisissez d’abord un modèle"} disabled={!form.modeleId}/>
           </label>
           <label className="field">Motorisation
             <select value={form.motorisation} onChange={e=>{
