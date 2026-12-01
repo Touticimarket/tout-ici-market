@@ -617,10 +617,11 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Immobilier : un seul bandeau fixe, largeur complète, même gabarit que l'Accueil. */
+      /* Immobilier : bannière validée 2172 × 724, entièrement visible,
+         sans recadrage ni répétition des inscriptions intégrées dans l'image. */
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
-        aspect-ratio:1362 / 294!important;
+        aspect-ratio:3 / 1!important;
         width:100%!important;
         height:auto!important;
         min-height:0!important;
@@ -633,8 +634,8 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:100%!important;
         max-height:none!important;
         aspect-ratio:auto!important;
-        object-fit:cover!important;
-        object-position:center 38%!important;
+        object-fit:contain!important;
+        object-position:center center!important;
         margin:0!important;
       }
       @media(max-width:760px){
