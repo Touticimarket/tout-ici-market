@@ -164,6 +164,42 @@ export default function ImmobilierPage(){
  @media(max-width:1100px){.immo-v2 .search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.immo-v2 .advanced-list{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .result-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .mia-cta{position:static;max-width:none;margin-top:17px}}
  @media(max-width:760px){.immo-v2{padding:0 5px 28px}.immo-v2 .search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .advanced-list{grid-template-columns:1fr}.immo-v2 .immo-hero{min-height:255px}.immo-v2 .immo-hero-inner{padding:45px 10px 60px}.immo-v2 .hero-features{font-size:10px}.immo-v2 .benefits{grid-template-columns:repeat(2,1fr)}}
  @media(max-width:520px){.immo-v2 .search-grid,.immo-v2 .result-cards{grid-template-columns:1fr}.immo-v2 .checklist{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .immo-search{padding:12px;margin-top:-22px}.immo-v2 .immo-brand{font-size:33px}}
+ /* Lisibilité du formulaire Immobilier, PC, tablette et mobile. Bandeau inchangé. */
+ .immo-v2 .immo-search{padding:clamp(18px,1.8vw,28px)}
+ .immo-v2 .search-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.5vw,24px)}
+ .immo-v2 .field{gap:10px}
+ .immo-v2 .field>label,.immo-v2 .field-title{font-size:clamp(14px,1.03vw,17px);line-height:1.35;min-height:23px;gap:8px;text-transform:none}
+ .immo-v2 .field input:not([type="radio"]):not([type="checkbox"]),.immo-v2 .field select{font-size:clamp(16px,1.05vw,18px);min-height:49px;padding:12px 13px}
+ .immo-v2 .checks{gap:12px}
+ .immo-v2 .checks label{font-size:clamp(15px,1vw,17px);gap:10px;line-height:1.35}
+ .immo-v2 .checks input,.immo-v2 .checklist input{width:19px;height:19px;flex-shrink:0}
+ .immo-v2 .field-two{gap:10px}
+ .immo-v2 .number-pills{gap:8px}
+ .immo-v2 .number-pills button{min-width:42px;min-height:42px;font-size:15px}
+ .immo-v2 .search-actions{gap:12px;margin-top:22px}
+ .immo-v2 .search-actions button{font-size:clamp(15px,1.04vw,17px);min-height:49px;padding:13px 22px}
+ .immo-v2 .advanced{margin-top:24px;padding-top:22px}
+ .immo-v2 .advanced-header h2{font-size:clamp(23px,1.8vw,29px);line-height:1.3}
+ .immo-v2 .advanced-header span{font-size:14px!important}
+ .immo-v2 .advanced-list{gap:16px}
+ .immo-v2 .advanced-group{padding:16px}
+ .immo-v2 .advanced-group h3{font-size:17px;line-height:1.35}
+ .immo-v2 .checklist{gap:11px}
+ .immo-v2 .checklist label{font-size:15px;line-height:1.45;gap:9px}
+ @media(max-width:1150px){
+  .immo-v2 .search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ @media(max-width:600px){
+  .immo-v2 .immo-search{padding:17px 14px}
+  .immo-v2 .search-grid{grid-template-columns:1fr;gap:17px}
+  .immo-v2 .field>label,.immo-v2 .field-title{font-size:16px}
+  .immo-v2 .field input:not([type="radio"]):not([type="checkbox"]),.immo-v2 .field select{font-size:16px;min-height:50px}
+  .immo-v2 .checks label{font-size:16px}
+  .immo-v2 .advanced-list{grid-template-columns:1fr}
+  .immo-v2 .advanced-header{align-items:flex-start;flex-wrap:wrap}
+  .immo-v2 .checklist{grid-template-columns:1fr}
+  .immo-v2 .search-actions button{width:100%;justify-content:center}
+ }
  /* Bandeau immobilier : architecture visuelle fidèle à la référence validée. */
  .immo-v2 .immo-hero{position:relative!important;min-height:320px!important;background:linear-gradient(110deg,#bcecff,#fff 46%,#c6efff)!important;isolation:isolate!important}
  .immo-v2 .immo-hero::before,.immo-v2 .immo-hero::after{content:"";position:absolute;top:0;bottom:0;opacity:1;pointer-events:none;z-index:0}
