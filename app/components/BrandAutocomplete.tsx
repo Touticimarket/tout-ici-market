@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useMemo,useRef,useState} from "react";
+import {useEffect,useId,useMemo,useRef,useState,type KeyboardEvent} from "react";
 
 type Option={id:string;nom:string};
 type Props={
@@ -21,6 +21,7 @@ export default function BrandAutocomplete({
  allLabel="Toutes les marques",
  disabled=false
 }:Props){
+ const listId=useId();
  const [query,setQuery]=useState("");
  const [open,setOpen]=useState(false);
  const [editing,setEditing]=useState(false);
@@ -61,7 +62,7 @@ export default function BrandAutocomplete({
    setQuery(brands.find(item=>item.id===value)?.nom??"");
   },160);
  };
- const onInputKeyDown=(event:React.KeyboardEvent<HTMLInputElement>)=>{
+ const onInputKeyDown=(event:KeyboardEvent<HTMLInputElement>)=>{
   if(event.key==="Escape"){setOpen(false);setActive(-1);return;}
   if(event.key==="ArrowDown"||event.key==="ArrowUp"){
    event.preventDefault();setOpen(true);
@@ -82,7 +83,7 @@ export default function BrandAutocomplete({
     aria-label={label}
     aria-expanded={open&&!disabled}
     aria-autocomplete="list"
-    aria-controls={open?"auto-catalogue-options":undefined}
+    aria-controls={open?listId:undefined}
     autoComplete="off"
     disabled={disabled}
     placeholder={placeholder}
@@ -107,6 +108,7 @@ export default function BrandAutocomplete({
   </div>
   {open&&!disabled&&<div
    ref={listRef}
+   id={listId}
    role="listbox"
    aria-label={label+" — options"}
    style={{position:"absolute",top:"calc(100% + 3px)",left:0,right:0,zIndex:50,maxHeight:320,overflowY:"auto",background:"white",border:"1px solid #bdcfe8",borderRadius:9,boxShadow:"0 8px 22px #12345140"}}
