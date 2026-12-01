@@ -239,7 +239,7 @@ return <main className="vehicles-sub">
 @media(max-width:540px){.vehicles-sub .filters{grid-template-columns:1fr}.vehicles-sub .results-bar select{min-width:0;width:100%}}
 
 .vehicles-sub .vehicles-photo-hero{position:relative;padding:0!important;background:#eaf3ff!important;border-radius:14px;overflow:hidden}
-.vehicles-sub .vehicles-photo-hero img{display:block;width:100%;height:auto;aspect-ratio:1448/296;object-fit:cover}
+.vehicles-sub .vehicles-photo-hero img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
 .vehicles-sub .vehicles-hero-back{position:absolute;top:8px;left:13px}
 .vehicles-sub .vehicles-hero-back a{color:#092456!important;background:#fffef1ed;padding:6px 10px;border-radius:8px;font-size:12px}
 .vehicles-sub .vehicles-search-callout{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#075bbb,#062e7b 53%,#071e5c);color:#fff;padding:15px 24px;border-radius:15px;margin:9px 0}
@@ -430,7 +430,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 .vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{height:auto!important;min-height:159px!important}
 @media(max-width:600px){.vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{min-height:146px!important}}
 `}</style>
-<section className="hero vehicles-photo-hero" aria-label="Automobile et véhicules">
+<section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules : sélection de voitures" />
 <div className="vehicles-hero-back"><a href="/automobile">← Toutes les catégories de véhicules</a></div>
 </section>

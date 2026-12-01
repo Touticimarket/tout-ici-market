@@ -30,7 +30,7 @@ export default function AutomobilePage(){
  .auto-home .hero-title{position:absolute;z-index:1;top:19%;left:2.2%;padding:12px 18px;background:linear-gradient(90deg,#071b44dc,#071b4480);border-radius:12px;max-width:39%;color:white}
  .auto-home .hero-title strong{display:block;font-size:clamp(19px,2.5vw,38px);color:#ffda11;font-weight:900;line-height:1.1}
  .auto-home .hero-title span{display:block;font-size:clamp(11px,1.1vw,17px);font-weight:700;margin-top:8px;line-height:1.3}
- .auto-home .hero img{display:block;width:100%;height:auto;aspect-ratio:1448/296;object-fit:cover}
+ .auto-home .hero img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
  .auto-home .main-panel{background:#fff;margin:0 12px 0 0;border:1px solid #deebfb;border-radius:20px;padding:16px 18px 22px;box-shadow:0 3px 14px #17365f0d}
  .auto-home h1{font-size:clamp(22px,2.2vw,29px);margin:0 0 4px;color:#091c47}
  .auto-home .subtitle{color:#51617d;font-size:15px;font-weight:700;margin:0 0 15px}
@@ -162,7 +162,7 @@ export default function AutomobilePage(){
 /* Automobile : rétablissement de la grande photo et du bloc de recherche validés. */
 .auto-home{margin:0!important;padding:0 0 28px!important;background:#fff!important}
 .auto-home .hero{margin:0 0 10px!important;width:100%!important;position:relative!important;border-radius:15px!important;overflow:hidden!important}
-.auto-home .hero img{width:100%!important;height:auto!important;aspect-ratio:1448/296!important;object-fit:cover!important;display:block!important}
+.auto-home .hero img{width:100%!important;height:auto!important;aspect-ratio:3/1!important;object-fit:contain!important;display:block!important}
 .auto-home .auto-search-callout{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px 22px;background:linear-gradient(115deg,#0865c2,#062d78 41%,#061f60);border-radius:16px;color:white;margin-bottom:9px;min-height:94px}
 .auto-home .auto-search-callout-heading{display:flex;align-items:center;gap:12px;min-width:250px;border-right:1px solid #ffffff88;padding-right:20px}
 .auto-home .auto-search-callout-heading>span{font-size:48px;color:#ffcb00;line-height:1}

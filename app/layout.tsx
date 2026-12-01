@@ -598,7 +598,10 @@ export default function RootLayout({children}:{children:ReactNode}){
         width:100%!important;
         height:auto!important;
         min-height:0!important;
-        aspect-ratio:1362 / 294!important;
+        aspect-ratio:3 / 1!important;
+        max-width:1500px!important;
+        margin-left:auto!important;
+        margin-right:auto!important;
         overflow:hidden!important;
         background:#eef5fb!important;
       }
