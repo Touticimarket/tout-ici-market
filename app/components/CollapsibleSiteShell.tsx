@@ -11,7 +11,7 @@ export default function CollapsibleSiteShell({sidebar,children}:{sidebar:ReactNo
  useEffect(()=>{setExpanded(!(/^\/automobile\/[^/]+\/?$/.test(pathname)&&!pathname.startsWith("/automobile/deposer")));},[pathname]);
  // Account dashboard: do not render the site's left category banner or its toggle.
  // Keep the account's own navigation visible inside the dashboard.
- if(pathname==="/compte"||pathname==="/compte/"){
+ if(pathname==="/compte"||pathname==="/compte/"||pathname==="/emploi"||pathname==="/emploi/"){
   return <div className="tim-shell tim-account-shell">
    <style>{`
     html body .tim-shell.tim-account-shell{display:block!important;grid-template-columns:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}

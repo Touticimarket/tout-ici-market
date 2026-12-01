@@ -1,0 +1,56 @@
+/* Page Emploi : bandeau identique en proportions à l'Automobile et à l'Immobilier. */
+.emploi-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#0c2556;max-width:1800px;margin:0 auto;padding:10px 20px 40px;min-width:0}
+.emploi-page *{box-sizing:border-box}
+.emploi-page button,.emploi-page input,.emploi-page select{font-family:inherit}
+.emploi-page button{cursor:pointer}
+.emploi-page .emploi-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+html body .emploi-page .emploi-hero.tim-uniform-banner.tim-uniform-banner{display:block;position:relative;width:100%!important;height:auto!important;aspect-ratio:1362/294!important;min-height:0!important;border-radius:16px;overflow:hidden;background:#082956!important;margin:0!important}
+html body .emploi-page .emploi-hero.tim-uniform-banner.tim-uniform-banner>img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;margin:0!important}
+.emploi-page .emploi-search{position:relative;z-index:2;display:grid;grid-template-columns:1.75fr 1.05fr 1fr auto;align-items:center;gap:12px;width:calc(100% - 34px);margin:-12px auto 23px;padding:13px 15px;border-radius:16px;background:#fff;border:1px solid #e1e9f4;box-shadow:0 6px 20px #0e2d6524}
+.emploi-page .emploi-search-field{display:flex;align-items:center;gap:10px;border:1px solid #b7c8e3;border-radius:24px;padding:0 15px;min-width:0;height:47px;background:#f2f6fc;color:#163777}
+.emploi-page .emploi-search-field>svg{flex:none}
+.emploi-page .emploi-search-field input,.emploi-page .emploi-search-field select{display:block;min-width:0;width:100%;height:100%;background:transparent!important;border:0!important;outline:0!important;color:#16305d;font-size:clamp(13px,1vw,16px)!important}
+.emploi-page .emploi-search-field select{appearance:none;cursor:pointer}
+.emploi-page .emploi-search-field input::placeholder{color:#28416c;opacity:1}
+.emploi-page .emploi-search-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffca00;color:#061a3c;border:0;border-radius:24px;min-width:172px;padding:0 20px;height:47px;font-weight:900;font-size:16px;white-space:nowrap}
+.emploi-page .emploi-search-btn:hover,.emploi-page .emploi-search-btn:focus-visible{background:#ffde56}
+.emploi-page .emploi-content{display:grid;grid-template-columns:clamp(235px,18vw,290px) minmax(0,1fr);align-items:start;gap:25px}
+.emploi-page .emploi-categories{border:1px solid #c7d7ee;border-radius:14px;overflow:hidden;background:#f7faff}
+.emploi-page .emploi-categories h2{margin:0;background:#07387e;color:#fff;padding:11px 16px;font-weight:900;font-size:22px;line-height:1.2}
+.emploi-page .emploi-categories-inner{padding:9px 10px 13px}
+.emploi-page .emploi-cat{width:100%;display:flex;align-items:center;gap:11px;padding:7px 8px;min-height:37px;line-height:1.25;color:#0a2459;border:0;border-bottom:1px solid #e5ecf7;background:transparent;text-align:left;font-size:14px;font-weight:750;border-radius:6px}
+.emploi-page .emploi-cat svg{flex:none;color:#12366d}
+.emploi-page .emploi-cat span{flex:1;min-width:0}
+.emploi-page .emploi-cat svg:last-child{margin-left:auto}
+.emploi-page .emploi-cat.active,.emploi-page .emploi-cat:hover{background:#ffe5a0;color:#092451}
+.emploi-page .emploi-main{min-width:0}
+.emploi-page .emploi-section-heading{display:flex;align-items:center;gap:13px;justify-content:space-between;margin:3px 0 17px}
+.emploi-page .emploi-section-heading h1{margin:0;display:flex;align-items:center;gap:10px;color:#0a275f;font-size:clamp(22px,1.9vw,31px);line-height:1.2;font-weight:900}
+.emploi-page .emploi-section-heading h1:before{content:"";background:#ffcc00;width:8px;align-self:stretch;border-radius:4px;min-height:32px;flex:none}
+.emploi-page .emploi-section-heading>span{display:flex;align-items:center;gap:7px;background:#edf3fc;border-radius:30px;color:#28416d;padding:8px 13px;white-space:nowrap;font-size:12px;font-weight:700}
+.emploi-page .emploi-sector-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 13px}
+.emploi-page .emploi-sector-card{overflow:hidden;background:#fff;border:1px solid #dae4f1;border-radius:13px;box-shadow:0 3px 9px #0a326013;min-width:0}
+.emploi-page .emploi-sector-card.selected{border-color:#f4bd09;box-shadow:0 0 0 2px #ffd65b70}
+.emploi-page .emploi-sector-button{display:block;width:100%;padding:0!important;border:0;background:#092d66;color:#fff;text-align:left;overflow:hidden}
+.emploi-page .emploi-sector-photo{display:block;width:100%;aspect-ratio:304/105;background-image:url('/emploi/photos-secteurs.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#e4edf7}
+.emploi-page .emploi-sector-name{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:46px;color:#fff;background:linear-gradient(90deg,#003579,#07295b);font-size:clamp(13px,1vw,16px);font-weight:850;line-height:1.15}
+.emploi-page .emploi-sector-name svg:first-child{color:#ffcb00;flex:none}
+.emploi-page .emploi-sector-name strong{flex:1;min-width:0}
+.emploi-page .emploi-sector-name svg:last-child{color:#ffcb00;flex:none}
+.emploi-page .emploi-sector-button:hover .emploi-sector-name{background:#0b4ba1}
+.emploi-page .emploi-subcategories{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 6px 9px;background:#fff}
+.emploi-page .emploi-subcategories button{flex:1 1 auto;padding:5px 7px;background:#eaf0fa;color:#172d59;border:0;border-radius:18px;font-size:clamp(10px,.72vw,12px);white-space:nowrap;font-weight:750;line-height:1.15}
+.emploi-page .emploi-subcategories button:hover,.emploi-page .emploi-subcategories button.active{background:#ffda50;color:#092450}
+.emploi-page .emploi-results{margin-top:24px;padding:20px;border:1px solid #d5e0ef;border-radius:13px;background:#f8fbff}
+.emploi-page .emploi-results-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.emploi-page .emploi-results-heading h2{font-size:22px;margin:0 0 12px;color:#09275a}
+.emploi-page .emploi-results-heading button{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#173b7e;border:1px solid #c6d5eb;padding:9px 13px;border-radius:8px;font-weight:800;font-size:13px}
+.emploi-page .emploi-active-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.emploi-page .emploi-active-filters span{display:inline-flex;align-items:center;gap:5px;border-radius:15px;background:#ffe69a;padding:6px 10px;font-size:13px;font-weight:800}
+.emploi-page .emploi-results p{font-size:15px;line-height:1.6;color:#415671;margin:5px 0 16px}
+.emploi-page .emploi-deposit-link{display:inline-flex;align-items:center;gap:7px;border-radius:8px;background:#ffcd16;padding:10px 15px;color:#092c67;font-size:14px;font-weight:900;text-decoration:none}
+.emploi-page button:focus-visible,.emploi-page a:focus-visible,.emploi-page select:focus-visible,.emploi-page input:focus-visible{outline:3px solid #f7c414!important;outline-offset:2px!important}
+@media(max-width:1350px){.emploi-page .emploi-sector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.emploi-page .emploi-section-heading h1{font-size:24px}}
+@media(max-width:1120px){.emploi-page .emploi-search{grid-template-columns:1fr 1fr}.emploi-page .emploi-search-btn{min-width:0}.emploi-page .emploi-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.emploi-page{padding:8px 12px 30px}.emploi-page .emploi-content{grid-template-columns:1fr;gap:16px}.emploi-page .emploi-categories-inner{display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto}.emploi-page .emploi-cat{width:auto;min-height:38px;border:1px solid #e5ecf7;border-radius:8px}.emploi-page .emploi-cat svg:last-child{display:none}.emploi-page .emploi-section-heading{align-items:flex-start}.emploi-page .emploi-section-heading>span{display:none}}
+@media(max-width:560px){.emploi-page .emploi-search{grid-template-columns:1fr;width:100%;margin:12px 0 20px}.emploi-page .emploi-sector-grid{grid-template-columns:1fr}.emploi-page .emploi-categories h2{font-size:19px}.emploi-page .emploi-hero{border-radius:11px}.emploi-page .emploi-section-heading h1{font-size:22px}.emploi-page .emploi-results-heading{flex-direction:column;align-items:flex-start}}
