@@ -151,7 +151,7 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
  .immo-v2 .immo-reference-banner{display:block;width:100%;height:auto;object-fit:contain}
  `}</style>
- <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.png" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
+ <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
  <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
  <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
