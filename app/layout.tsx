@@ -617,21 +617,30 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Immobilier : l'image validée est plus haute que le ratio Accueil.
-         La laisser à sa largeur réelle évite la réduction à ~50 % (object-fit:contain).
-         Aucun recadrage, texte ou image modifié. */
+      /* Immobilier : le cadre reprend STRICTEMENT le format du bandeau Accueil.
+         La photo conserve ses proportions et remplit le cadre sans étirement. */
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
-        aspect-ratio:auto!important;
+        display:block!important;
+        aspect-ratio:1362 / 294!important;
+        width:100%!important;
         height:auto!important;
         min-height:0!important;
-        width:100%!important;
+        overflow:hidden!important;
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
-        width:100%!important;
-        height:auto!important;
-        max-height:none!important;
-        object-fit:contain!important;
         display:block!important;
+        width:100%!important;
+        height:100%!important;
+        max-height:none!important;
+        aspect-ratio:auto!important;
+        object-fit:cover!important;
+        object-position:center 42%!important;
+        margin:0!important;
+      }
+      @media(max-width:760px){
+        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
+          aspect-ratio:3 / 1!important;
+        }
       }
     `}</style>
     <header className="tim-header">
