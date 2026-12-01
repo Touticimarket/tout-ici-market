@@ -4,6 +4,7 @@ import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
 import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
+import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
@@ -83,8 +84,8 @@ const couleurs=["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Or
 const listeEquipements=["GPS","Apple CarPlay","Android Auto","Caméra recul","Caméra 360","Radar arrière","Sièges chauffants","Toit panoramique","Régulateur adaptatif","Attelage","Feux LED","Jantes alu"];
 const toggleEquipement=(item:string)=>setEquipements(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);
 const [boite,setBoite]=useState("");const [ville,setVille]=useState("");const [tri,setTri]=useState("recent");
-const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);
-const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null)};
+const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
+const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
 const restoreModelId=useRef("");const restoreFinitionId=useRef("");
 const freeQuery=useRef("");
@@ -142,7 +143,7 @@ const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeM
 
 const filtered=useMemo(()=>annonces.filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
-(rayon==="france"||(commune!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm(commune.latitude,commune.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
+(rayon==="france"||((myPosition??commune)!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm((myPosition??commune)!.latitude,(myPosition??commune)!.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
 (!marque||a.marque?.toLocaleLowerCase("fr")===marque)&&
 (!modele||a.modele?.toLocaleLowerCase("fr")===modele)&&
 (!finition||a.finition?.toLocaleLowerCase("fr")===finition)&&
@@ -165,7 +166,7 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 (!boite||a.boite===boite)&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
-[annonces,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune]);
+[annonces,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
 useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  const timeout=setTimeout(async()=>{
   if(rayon!=="france"){
@@ -481,11 +482,12 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 <label>Puissance maximum (ch)<input type="number" min="0" placeholder="Puissance max." value={puissanceMax} onChange={e=>setPuissanceMax(e.target.value)}/></label>
 </div></details>
 <details className="filter-group" open><summary>Localisation et distance</summary><div className="filters">
-<label>Rayon de recherche<select value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value!=="france"){setVille("");setDepartement("")}}}>
+<label>Rayon de recherche<select value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value!=="france"){setVille("");setDepartement("");}else{setMyPosition(null);}}}>
 {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-{rayon!=="france"?<><label>Commune de départ<CommuneSelect value={commune} onChange={setCommune}/></label>{!commune&&<small>Choisissez une commune pour appliquer le rayon.</small>}</>:<>
+{rayon!=="france"?<><label>Commune de départ{myPosition?<span style={{fontWeight:800}}>Position actuelle utilisée</span>:<CommuneSelect value={commune} onChange={setCommune}/>}</label>{!commune&&!myPosition&&<small>Choisissez une commune ou utilisez « Autour de moi » pour appliquer le rayon.</small>}</>:<>
 <label>Ville<input value={ville} onChange={e=>setVille(e.target.value)} placeholder="Ville recherchée"/></label>
 <label>Département<input value={departement} onChange={e=>setDepartement(e.target.value)} placeholder="Nom ou numéro de département"/></label></>}
+<AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setVille("");setDepartement("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
 </div></details>
 <details className="filter-group"><summary>Options et équipements</summary><div className="equip-list">
 {listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}
