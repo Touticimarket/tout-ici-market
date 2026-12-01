@@ -18,7 +18,7 @@ export default function EmploiPage(){
  <style>{`
  .emploi-reel{max-width:1800px;margin:0 auto;padding:10px 20px 38px;background:#fff;color:#0b285e;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
  .emploi-reel *{box-sizing:border-box}
- html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner{display:block!important;position:relative!important;width:100vw!important;max-width:none!important;margin:0 0 0 calc(50% - 50vw)!important;height:auto!important;min-height:0!important;aspect-ratio:2173/724!important;overflow:hidden!important;border-radius:0!important;background:#0b2f6d!important}
+ html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;margin:0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:3/1!important;overflow:hidden!important;border-radius:16px!important;background:#0b2f6d!important}
  html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center center!important;margin:0!important}
  .emploi-reel .emploi-form{display:grid;grid-template-columns:1.75fr 1.1fr 1fr auto;align-items:center;gap:12px;background:#fff;box-shadow:0 6px 19px #123b6225;border-radius:16px;padding:13px 15px;margin:-12px 20px 23px;position:relative;z-index:1;border:1px solid #e3eaf5}
  .emploi-reel .emploi-form input,.emploi-reel .emploi-form select{min-width:0;width:100%;height:46px;background:#f1f5fc;border:1px solid #c1d0e7;border-radius:25px;padding:0 15px;font-family:inherit;font-size:15px;color:#0e285b}
@@ -50,7 +50,7 @@ export default function EmploiPage(){
  @media(max-width:800px){.emploi-reel .emploi-body{grid-template-columns:1fr}.emploi-reel .emploi-left>div{display:flex;overflow:auto;gap:6px}.emploi-reel .emploi-left a{flex:0 0 auto}}
  @media(max-width:540px){.emploi-reel{padding:8px 12px}.emploi-reel .emploi-form{grid-template-columns:1fr;margin:12px 0 19px}.emploi-reel .emploi-grid{grid-template-columns:1fr}.emploi-reel .emploi-section-title{font-size:23px}}
  `}</style>
- <header className="emploi-banniere tim-uniform-banner"><img src="/emploi/bandeau-emploi-plein.webp" width="2173" height="724" alt="EMPLOI — Trouvez votre prochain poste, avec les métiers de la vente, de la santé, du bâtiment et des services"/></header>
+ <header className="emploi-banniere tim-uniform-banner"><img src="/emploi/bandeau-emploi-2172x724.webp" width="2172" height="724" alt="EMPLOI — Trouvez votre prochain poste, avec les métiers de la vente, de la santé, du bâtiment et des services"/></header>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
   <input name="q" type="search" aria-label="Mots-clés" placeholder="Mots-clés (poste, entreprise, compétences…)"/>
   <input name="ville" type="search" aria-label="Ville ou code postal" placeholder="Ville / Code postal"/>
