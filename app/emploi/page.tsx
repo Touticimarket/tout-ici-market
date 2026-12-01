@@ -8,7 +8,7 @@ import {
   UtensilsCrossed, UsersRound, X,
   type LucideIcon
 } from "lucide-react";
-import "./emploi.css";
+
 
 type Secteur={id:string;nom:string;icone:LucideIcon;metiers:string[]};
 
