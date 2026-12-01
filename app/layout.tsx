@@ -617,8 +617,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Immobilier : même gabarit que l'Accueil, sans couper les inscriptions.
-         Le fond comble les espaces latéraux, l'image validée reste entière au premier plan. */
+      /* Immobilier : un seul bandeau fixe, largeur complète, même gabarit que l'Accueil. */
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
         aspect-ratio:1362 / 294!important;
@@ -626,18 +625,7 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:auto!important;
         min-height:0!important;
         overflow:hidden!important;
-        background:#d6e8f4!important;
-      }
-      /* Les sept photos tournantes remplissent le cadre panoramique sans être rapetissées
-         par la règle générique object-fit:contain destinée aux visuels statiques. */
-      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-photo-slide{
-        position:absolute!important;
-        inset:0!important;
-        width:100%!important;
-        height:100%!important;
-        margin:0!important;
-        object-fit:cover!important;
-        object-position:center 55%!important;
+        background:#e9f2f7!important;
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
         display:block!important;
@@ -645,14 +633,12 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:100%!important;
         max-height:none!important;
         aspect-ratio:auto!important;
-        object-fit:contain!important;
-        object-position:center center!important;
+        object-fit:cover!important;
+        object-position:center 38%!important;
         margin:0!important;
       }
       @media(max-width:760px){
-        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
-          aspect-ratio:3 / 1!important;
-        }
+        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
     `}</style>
     <header className="tim-header">
