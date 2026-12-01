@@ -237,31 +237,19 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-hero-inner,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
  .immo-v2 .immo-reference-banner{display:block;width:100%;height:clamp(200px,24vw,390px);object-fit:fill;object-position:center}
- /* Bannière photo : cadrage bas pour écarter le logo et les textes incorporés à l'image,
-   puis slogan droit et net par-dessus le paysage. */
- .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])){display:block;position:relative;overflow:hidden}
- .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-reference-banner{
-  width:100%;height:clamp(200px,24vw,390px);object-fit:cover!important;object-position:center bottom!important;
-  transform:none;display:block;
- }
+ /* Slogan lisible au-dessus de la photographie, jamais masquée. */
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])){display:flex;flex-direction:column}
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-banner-copy{
-  position:absolute;z-index:3;top:clamp(10px,2vw,24px);left:50%;right:auto;
-  transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);
-  display:block;padding:clamp(9px,1vw,14px) clamp(13px,1.8vw,26px);
-  background:rgba(255,255,255,.9);border-radius:11px;text-align:center;
+  position:relative;inset:auto;z-index:3;order:-1;display:block;
+  padding:clamp(10px,1.3vw,16px) 12px;
+  background:#fff;text-align:center;
  }
  .immo-v2 .immo-banner-copy .immo-banner-title{
   margin:0;color:#09285d;font-size:clamp(19px,2.1vw,32px);
-  line-height:1.2;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:normal;
-  letter-spacing:-.02em;text-wrap:balance;
+  line-height:1.2;font-weight:900;font-style:normal;letter-spacing:-.02em;
  }
- @media(max-width:760px){
-  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-reference-banner{
-   transform:scale(2);transform-origin:center bottom;
-  }
-  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-banner-copy{top:12px}
-  .immo-v2 .immo-banner-copy .immo-banner-title{font-size:clamp(18px,4vw,25px)}
- }
+ .immo-v2 .immo-reference-banner{flex-shrink:0}
+ @media(max-width:760px){.immo-v2 .immo-banner-copy .immo-banner-title{font-size:clamp(18px,4vw,25px)}}
  @media(max-width:760px){.immo-v2 .immo-reference-banner{height:clamp(215px,37vw,290px)}}
  `}</style>
  <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-banner-copy"><h1 className="immo-banner-title">Trouvez le bien idéal partout en France</h1></div><div className="immo-hero-inner">
