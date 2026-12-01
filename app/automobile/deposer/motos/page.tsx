@@ -339,5 +339,6 @@ export default function DeposerAnnonceMoto(){
  <div className="moto-nav"><button type="button" className="back" disabled={step===0} onClick={()=>move(step-1)}>← Précédent</button>{step<5?<button type="button" onClick={()=>move(step+1)}>Suivant →</button>:<button type="button" onClick={publish} disabled={sending}>{sending?"Publication en cours…":"Publier mon annonce →"}</button>}</div>
  </section><aside className="moto-help"><h3>💡 Conseils pour votre annonce</h3><ul>{checks.map(t=><li key={t}>{t}</li>)}</ul><div className="moto-help-picture" role="img" aria-label="Moto custom photographiée devant un paysage de montagne"/></aside></div>
  {message&&<div className="moto-message" role="status">{message}</div>}
+ <p style={{textAlign:"right",fontSize:11,margin:"14px 20px",color:"#627489"}}>Modèles complémentaires : <a href="https://vehiclesdb.com" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a></p>
  </main>;
 }
