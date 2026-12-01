@@ -219,9 +219,47 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-hero-inner,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
  .immo-v2 .immo-reference-banner{display:block;width:100%;height:clamp(200px,24vw,390px);object-fit:fill;object-position:center}
+ /* La typographie est rendue en HTML, au-dessus du bandeau photo :
+    la police ne dépend plus de la compression de l'image. */
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-banner-copy{
+  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:clamp(6px,.75vw,11px);
+  padding:clamp(10px,1.3vw,20px) clamp(12px,2vw,30px);
+  color:#09295e;
+  background:linear-gradient(to bottom,rgba(239,248,255,.97) 0%,rgba(239,248,255,.93) 49%,rgba(239,248,255,.82) 75%,rgba(239,248,255,0) 100%);
+ }
+ .immo-v2 .immo-banner-copy .immo-banner-logo{display:block;width:clamp(135px,15vw,220px);max-height:92px;object-fit:contain}
+ .immo-v2 .immo-banner-copy .immo-banner-title{margin:0;font-size:clamp(19px,2.1vw,34px);line-height:1.13;font-weight:900;font-style:normal;letter-spacing:-.02em;color:#052a68;text-wrap:balance}
+ .immo-v2 .immo-banner-copy .immo-banner-benefits{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.2vw,21px);flex-wrap:wrap;max-width:100%;font-size:clamp(12px,1.1vw,17px);line-height:1.25;font-weight:800;font-style:normal}
+ .immo-v2 .immo-banner-copy .immo-banner-benefits span{display:inline-flex;align-items:center;gap:6px;max-width:240px;text-align:left}
+ .immo-v2 .immo-banner-copy .immo-banner-benefits svg{width:clamp(17px,1.6vw,24px);height:clamp(17px,1.6vw,24px);flex:none}
+ .immo-v2 .immo-banner-copy .immo-banner-mia{font-size:clamp(11px,.88vw,14px);font-weight:850;font-style:normal;letter-spacing:.01em}
+ @media(max-width:760px){
+  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-banner-copy{padding:10px 12px;gap:7px;background:linear-gradient(to bottom,rgba(239,248,255,.98) 0%,rgba(239,248,255,.96) 74%,rgba(239,248,255,.18) 100%)}
+  .immo-v2 .immo-banner-copy .immo-banner-logo{width:clamp(120px,31vw,175px);max-height:60px}
+  .immo-v2 .immo-banner-copy .immo-banner-title{font-size:clamp(18px,3.8vw,25px)}
+  .immo-v2 .immo-banner-copy .immo-banner-benefits{font-size:12px;gap:6px 12px}
+  .immo-v2 .immo-banner-copy .immo-banner-benefits span{max-width:48%}
+  .immo-v2 .immo-banner-copy .immo-banner-benefits svg{width:16px;height:16px}
+ }
+ @media(max-width:380px){
+  .immo-v2 .immo-banner-copy .immo-banner-title{font-size:17px}
+  .immo-v2 .immo-banner-copy .immo-banner-benefits{font-size:11px}
+ }
+
  @media(max-width:760px){.immo-v2 .immo-reference-banner{height:clamp(215px,37vw,290px)}}
  `}</style>
- <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
+ <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-banner-copy" aria-label="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France">
+ <img className="immo-banner-logo" src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/>
+ <h1 className="immo-banner-title">Trouvez le bien idéal partout en France</h1>
+ <div className="immo-banner-benefits">
+  <span><ShieldCheck aria-hidden="true"/> Annonces vérifiées</span>
+  <span><House aria-hidden="true"/> Large choix de biens</span>
+  <span><Sparkles aria-hidden="true"/> Meilleurs prix</span>
+  <span><CheckCircle2 aria-hidden="true"/> Accompagnement personnalisé</span>
+ </div>
+ <div className="immo-banner-mia">MIA — Assistance à la recherche</div>
+ </div><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
  <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
  <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
