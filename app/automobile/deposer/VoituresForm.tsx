@@ -539,6 +539,9 @@ export default function DeposerAutoPage() {
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(6)}>← Modifier le récapitulatif</button></div>
       </section>
       </div></div>
+      <p style={{fontSize:11,textAlign:"right",margin:"12px 20px",color:"#627489"}}>
+        Modèles complémentaires : <a href="https://vehiclesdb.com" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
+      </p>
     </main>
   );
 }
