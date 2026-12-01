@@ -131,6 +131,17 @@ export default function ImmobilierPage(){
  @media(max-width:1100px){.immo-v2 .search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.immo-v2 .advanced-list{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .result-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .mia-cta{position:static;max-width:none;margin-top:17px}}
  @media(max-width:760px){.immo-v2{padding:0 5px 28px}.immo-v2 .search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .advanced-list{grid-template-columns:1fr}.immo-v2 .immo-hero{min-height:255px}.immo-v2 .immo-hero-inner{padding:45px 10px 60px}.immo-v2 .hero-features{font-size:10px}.immo-v2 .benefits{grid-template-columns:repeat(2,1fr)}}
  @media(max-width:520px){.immo-v2 .search-grid,.immo-v2 .result-cards{grid-template-columns:1fr}.immo-v2 .checklist{grid-template-columns:repeat(2,minmax(0,1fr))}.immo-v2 .immo-search{padding:12px;margin-top:-22px}.immo-v2 .immo-brand{font-size:33px}}
+ /* Bandeau immobilier : architecture visuelle fidèle à la référence validée. */
+ .immo-v2 .immo-hero{position:relative!important;min-height:320px!important;background:linear-gradient(110deg,#bcecff,#fff 46%,#c6efff)!important;isolation:isolate!important}
+ .immo-v2 .immo-hero::before,.immo-v2 .immo-hero::after{content:"";position:absolute;top:0;bottom:0;opacity:1;pointer-events:none;z-index:0}
+ .immo-v2 .immo-hero::before{left:0;right:auto;width:43%;inset:auto;top:0;bottom:0;left:0;background:linear-gradient(90deg,#ffffff00 0%,#ffffff18 44%,#fff 100%),url("https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1100&q=85") center/cover no-repeat!important}
+ .immo-v2 .immo-hero::after{left:auto;right:0;width:44%;background:linear-gradient(90deg,#fff 0%,#ffffff19 55%,#ffffff00 100%),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat!important}
+ .immo-v2 .immo-hero-inner{position:relative;z-index:1;padding:24px 18px 78px!important}
+ .immo-v2 .mia-tag{z-index:2!important}
+ .immo-v2 .immo-brand{font-size:clamp(35px,5.1vw,83px)!important}
+ .immo-v2 .immo-brand em{font-size:.52em!important;color:#ffbe00!important;white-space:nowrap!important}
+ .immo-v2 .immo-tagline{font-size:clamp(15px,1.5vw,25px)!important}
+ @media(max-width:760px){.immo-v2 .immo-hero{min-height:255px!important}.immo-v2 .immo-hero-inner{padding:60px 10px 60px!important}.immo-v2 .mia-tag{right:7px;top:6px;font-size:10px}}
  `}</style>
  <header className="immo-hero"><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
