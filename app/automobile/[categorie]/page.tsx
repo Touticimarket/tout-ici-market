@@ -10,35 +10,8 @@ import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
 import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet} from "lucide-react";
-type Option={id:string;nom:string};
-type AutoCatalogueTable="marques_auto"|"modeles_auto"|"finitions_auto";
-const AUTO_OPTIONS_PAGE_SIZE=1000;
-
-/* La base contient potentiellement plus de 1 000 entrées :
-   on parcourt les pages Supabase jusqu'à avoir lu toute la sélection. */
-async function loadAutoCatalogue(
- table:AutoCatalogueTable,
- parent?:{column:"marque_id"|"modele_id";id:string}
-):Promise<Option[]>{
- const all:Option[]=[];
- let offset=0;
- while(offset<100000){
-  let query=supabase.from(table)
-   .select("id,nom",{count:"exact"})
-   .order("nom",{ascending:true})
-   .order("id",{ascending:true})
-   .range(offset,offset+AUTO_OPTIONS_PAGE_SIZE-1);
-  if(parent)query=query.eq(parent.column,parent.id);
-  const {data,error,count}=await query;
-  if(error)throw error;
-  if(!data?.length)break;
-  all.push(...data);
-  offset+=data.length;
-  if(count!==null&&all.length>=count)break;
- }
- return all;
-}
-
+import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
+type Option=VehicleOption;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
 const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "voitures":{title:"Automobiles",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
@@ -94,6 +67,7 @@ export default function CategorieVehicules(){
 const params=useParams();const slug=typeof params.categorie==="string"?params.categorie:"";
 const tabsScrollRef=useRef<HTMLElement|null>(null);
 const category=categories[slug];
+const catalogueKind=slug==="motos"?"moto":"auto";
 const [marques,setMarques]=useState<Option[]>([]);
 const [modeles,setModeles]=useState<Option[]>([]);
 const [finitions,setFinitions]=useState<Option[]>([]);
@@ -144,7 +118,7 @@ useEffect(()=>{
 
 useEffect(()=>{if(!category){setLoading(false);return;}let mounted=true;
 async function load(){setLoading(true);const [m,a]=await Promise.all([
-loadAutoCatalogue("marques_auto").then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
+loadVehicleCatalogue(catalogueKind,"marque").then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
 supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur").eq("statut","publiee").in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).limit(200)
 ]);if(!mounted)return;
 if(m.error||a.error)setError("Impossible de récupérer toutes les données. Vérifiez la connexion et les autorisations de lecture Supabase.");
@@ -155,15 +129,15 @@ setMarques(m.data??[]);setAnnonces(a.data??[]);setLoading(false);
  }}
 void load();return()=>{mounted=false;};},[slug]);
 useEffect(()=>{let mounted=true;setModeles([]);setModeleId("");setFinitions([]);setFinitionId("");if(!marqueId)return;
-async function loadModels(){let data:Option[]=[];let error:Error|null=null;try{data=await loadAutoCatalogue("modeles_auto",{column:"marque_id",id:marqueId});}catch(e){error=e instanceof Error?e:new Error("Chargement des modèles impossible");}
+async function loadModels(){let data:Option[]=[];let error:Error|null=null;try{data=await loadVehicleCatalogue(catalogueKind,"modele",marqueId);}catch(e){error=e instanceof Error?e:new Error("Chargement des modèles impossible");}
 if(!mounted)return;if(error)setError("Impossible de charger les modèles.");else {setModeles(data??[]);if(restoreModelId.current){setModeleId(restoreModelId.current);restoreModelId.current="";}
  else if(freeQuery.current){const q=" "+freeQuery.current.toLocaleLowerCase("fr")+" ";
  const found=[...(data??[])].sort((x,y)=>y.nom.length-x.nom.length).find(m=>q.includes(" "+m.nom.toLocaleLowerCase("fr")+" "));if(found)setModeleId(found.id);}
  }}
-void loadModels();return()=>{mounted=false;};},[marqueId]);
+void loadModels();return()=>{mounted=false;};},[marqueId,catalogueKind]);
 useEffect(()=>{let mounted=true;setFinitions([]);setFinitionId("");if(!modeleId)return;
-async function loadFinitions(){let data:Option[]=[];let error:Error|null=null;try{data=await loadAutoCatalogue("finitions_auto",{column:"modele_id",id:modeleId});}catch(e){error=e instanceof Error?e:new Error("Chargement des finitions impossible");}if(!mounted)return;if(error)setError("Impossible de charger les finitions.");else {setFinitions(data??[]);if(restoreFinitionId.current){setFinitionId(restoreFinitionId.current);restoreFinitionId.current="";}}}
-void loadFinitions();return()=>{mounted=false;};},[modeleId]);
+async function loadFinitions(){let data:Option[]=[];let error:Error|null=null;try{data=await loadVehicleCatalogue(catalogueKind,"finition",modeleId);}catch(e){error=e instanceof Error?e:new Error("Chargement des finitions impossible");}if(!mounted)return;if(error)setError("Impossible de charger les finitions.");else {setFinitions(data??[]);if(restoreFinitionId.current){setFinitionId(restoreFinitionId.current);restoreFinitionId.current="";}}}
+void loadFinitions();return()=>{mounted=false;};},[modeleId,catalogueKind]);
 const finition=finitions.find(x=>x.id===finitionId)?.nom.toLocaleLowerCase("fr")??"";
 const marque=marques.find(x=>x.id===marqueId)?.nom.toLocaleLowerCase("fr")??"";
 const modele=modeles.find(x=>x.id===modeleId)?.nom.toLocaleLowerCase("fr")??"";
@@ -487,7 +461,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 <details className="filter-group" open><summary>Marque, modèle et finition</summary><div className="filters">
 <label>Marque<BrandAutocomplete brands={marques} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete brands={modeles} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
-<label>Finition<select aria-label="Finition" value={finitionId} onChange={e=>setFinitionId(e.target.value)} disabled={!modeleId}><option value="">{modeleId?"Toutes les finitions":"Choisir un modèle"}</option>{finitions.map(x=><option key={x.id} value={x.id}>{x.nom}</option>)}</select></label>
+<label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete brands={finitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label>
 </div></details>
 <details className="filter-group" open><summary>Prix, année et kilomètres</summary><div className="filters">
 <label>Prix minimum (€)<input type="number" min="0" placeholder="Prix minimum" value={prixMin} onChange={e=>setPrixMin(e.target.value)}/></label>
