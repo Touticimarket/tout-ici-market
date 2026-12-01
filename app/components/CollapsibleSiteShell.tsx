@@ -9,6 +9,17 @@ export default function CollapsibleSiteShell({sidebar,children}:{sidebar:ReactNo
  const preferCollapsed=/^\/automobile\/[^/]+\/?$/.test(pathname)&&!pathname.startsWith("/automobile/deposer");
  const [expanded,setExpanded]=useState(!preferCollapsed);
  useEffect(()=>{setExpanded(!(/^\/automobile\/[^/]+\/?$/.test(pathname)&&!pathname.startsWith("/automobile/deposer")));},[pathname]);
+ // Account dashboard: do not render the site's left category banner or its toggle.
+ // Keep the account's own navigation visible inside the dashboard.
+ if(pathname==="/compte"||pathname==="/compte/"){
+  return <div className="tim-shell tim-account-shell">
+   <style>{`
+    html body .tim-shell.tim-account-shell{display:block!important;grid-template-columns:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+    html body .tim-shell.tim-account-shell>.tim-content{display:block!important;width:100%!important;min-width:0!important;padding:0!important;margin:0!important}
+   `}</style>
+   <div className="tim-content">{children}</div>
+  </div>;
+ }
  // The global left navigation always browses listings. Posting uses only the dedicated button.
  return <div className={"tim-shell "+(expanded?"tim-sidebar-expanded":"tim-sidebar-collapsed")}>
   <style>{`
