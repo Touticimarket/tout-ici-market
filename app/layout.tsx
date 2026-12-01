@@ -552,7 +552,7 @@ export default function RootLayout({children}:{children:ReactNode}){
         border-left:0!important;
         border-bottom:1px solid #dfe6f0!important;
         border-radius:6px!important;
-        font-size:13px!important;
+        font-size:14px!important;
         line-height:1.25!important;
         padding:9px 7px!important;
         margin-bottom:3px!important;
@@ -561,9 +561,9 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body:has(.tim-home) .tim-sidebar a:not(.tim-auto-sidebar-post),
       html body:has(.depot-entry) .tim-sidebar a:not(.tim-auto-sidebar-post),
       html body .tim-shell:has(.auto-home) .tim-sidebar a:not(.tim-auto-sidebar-post){
-        font-size:13px!important;
+        font-size:14px!important;
         line-height:1.25!important;
-        min-height:38px!important;
+        min-height:41px!important;
         padding:8px 7px!important;
         gap:7px!important;
         color:#0a2b61!important;
@@ -581,11 +581,11 @@ export default function RootLayout({children}:{children:ReactNode}){
         border-left:0!important;
       }
       html body .tim-sidebar .tim-sidebar-icon,
-      html body .tim-sidebar .tim-sidebar-chevron{color:#0a3977!important;font-size:16px!important}
+      html body .tim-sidebar .tim-sidebar-chevron{color:#0a3977!important;font-size:17px!important}
       html body .tim-sidebar a:hover .tim-sidebar-icon,
       html body .tim-sidebar a:hover .tim-sidebar-chevron{color:#082650!important}
       @media(max-width:760px){
-        html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:37px!important;font-size:13px!important}
+        html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:40px!important;font-size:14px!important}
       }
     `}</style>
     <header className="tim-header">
