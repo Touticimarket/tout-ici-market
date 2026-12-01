@@ -149,7 +149,7 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"]))::after,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-hero-inner,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
- .immo-v2 .immo-reference-banner{display:block;width:100%;height:auto;object-fit:contain}
+ .immo-v2 .immo-reference-banner{display:block;width:100%;height:clamp(145px,18vw,290px);object-fit:fill}
  `}</style>
  <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
