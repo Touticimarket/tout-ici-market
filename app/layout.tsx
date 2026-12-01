@@ -617,8 +617,8 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Immobilier : le cadre reprend STRICTEMENT le format du bandeau Accueil.
-         La photo conserve ses proportions et remplit le cadre sans étirement. */
+      /* Immobilier : même gabarit que l'Accueil, sans couper les inscriptions.
+         Le fond comble les espaces latéraux, l'image validée reste entière au premier plan. */
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
         aspect-ratio:1362 / 294!important;
@@ -626,6 +626,7 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:auto!important;
         min-height:0!important;
         overflow:hidden!important;
+        background:#e9f2f7 url("/immobilier/bandeau-sans-logo.webp") center center / cover no-repeat!important;
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
         display:block!important;
@@ -633,8 +634,8 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:100%!important;
         max-height:none!important;
         aspect-ratio:auto!important;
-        object-fit:cover!important;
-        object-position:center 42%!important;
+        object-fit:contain!important;
+        object-position:center center!important;
         margin:0!important;
       }
       @media(max-width:760px){
