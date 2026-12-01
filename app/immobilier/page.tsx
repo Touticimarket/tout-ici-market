@@ -259,8 +259,8 @@ export default function ImmobilierPage(){
  {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
  </select>
  {rayon!=="france"&&!commune&&!myPosition&&<small style={{fontSize:11,color:"#715527"}}>Choisissez une commune de départ ou « Autour de moi ».</small>}
+ <AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setLocation("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
  </div>
- <div className="field"><div className="field-title"><MapPin size={15}/> Ma position</div><AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setLocation("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/></div>
  <div className="field"><div className="field-title">€ Budget</div><div className="field-two"><input aria-label="Budget minimum" inputMode="numeric" type="number" placeholder="De €" value={minPrice} onChange={e=>setMinPrice(e.target.value)}/><input aria-label="Budget maximum" inputMode="numeric" type="number" placeholder="À €" value={maxPrice} onChange={e=>setMaxPrice(e.target.value)}/></div></div>
  <div className="field"><div className="field-title">▱ Surface</div><div className="field-two"><input aria-label="Surface minimale" inputMode="numeric" type="number" placeholder="De m²" value={minArea} onChange={e=>setMinArea(e.target.value)}/><input aria-label="Surface maximale" inputMode="numeric" type="number" placeholder="À m²" value={maxArea} onChange={e=>setMaxArea(e.target.value)}/></div></div>
  <div className="field"><div className="field-title">Nombre de pièces</div><div className="number-pills">{[0,1,2,3,4,5,6].map(x=><button type="button" className={rooms===x?"active":""} aria-pressed={rooms===x} key={x} onClick={()=>setRooms(x)}>{x===0?"Tous":x===6?"6+":x}</button>)}</div></div>
