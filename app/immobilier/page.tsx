@@ -49,7 +49,7 @@ export default function ImmobilierPage(){
        const response=await fetch("/api/communes?q="+encodeURIComponent(p.postal));
        if(!response.ok)return null;
        const data=await response.json() as {communes?:CommuneOption[]};
-       const found=(data.communes||[]).find(c=>c.codePostal===p.postal&&normalize(c.nom)===normalize(p.city));
+       const found=(data.communes||[]).find(c=>c.codePostal===p.postal&&(normalize(c.nom)===normalize(p.city)||normalize(c.nom).startsWith(normalize(p.city)+" ")));
        return found?{postal:p.postal,latitude:found.latitude,longitude:found.longitude}:null;
      }catch{return null;}
    })).then(results=>{
