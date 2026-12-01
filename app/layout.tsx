@@ -1,6 +1,7 @@
 import type {ReactNode} from "react";
 import type { Metadata } from "next";
 import CollapsibleSiteShell from "./components/CollapsibleSiteShell";
+import SiteAccessGate from "./components/SiteAccessGate";
 export const metadata:Metadata={
  title:"TOUT ICI ANNONCES — Annonces gratuites pour les particuliers",
  description:"Tout acheter, tout vendre, tout trouver. Site d’annonces gratuites pour les particuliers : automobile, immobilier, maison, loisirs et plus encore.",
@@ -21,7 +22,7 @@ const rubriques = [
   {nom:"Autres",href:"/autres",icone:"▦"}
 ];
 export default function RootLayout({children}:{children:ReactNode}){
-  return <html lang="fr"><body style={{margin:0,background:"#f2f6fb",fontFamily:"Arial,Helvetica,sans-serif"}}>
+  return <html lang="fr"><body style={{margin:0,background:"#f2f6fb",fontFamily:"Arial,Helvetica,sans-serif"}}><SiteAccessGate>
     <style>{`
       .tim-header{background:#041837;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(15px,3vw,45px)}
       .tim-logo{display:block;width:clamp(250px,27vw,395px);flex-shrink:0}
@@ -675,5 +676,5 @@ export default function RootLayout({children}:{children:ReactNode}){
       </aside>}>
       {children}
     </CollapsibleSiteShell>
-  </body></html>
+  </SiteAccessGate></body></html>
 }
