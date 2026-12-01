@@ -39,6 +39,8 @@ export default function DeposerAutoPage() {
   const [modeles, setModeles] = useState<Item[]>([]);
   const [finitions, setFinitions] = useState<Item[]>([]);
   const [motorisations, setMotorisations] = useState<any[]>([]);
+  const [finitionLibre,setFinitionLibre]=useState(false);
+  const [motorisationLibre,setMotorisationLibre]=useState(false);
   const brandLoadRef=useRef(0);
   const modelLoadRef=useRef(0);
   const [options, setOptions] = useState<string[]>([]);
@@ -391,16 +393,26 @@ export default function DeposerAutoPage() {
             <BrandAutocomplete brands={modeles} value={form.modeleId} onChange={choisirModele} label="Modèle automobile" allLabel="Tous les modèles" placeholder={form.marqueId?"Tapez un modèle ou parcourez la liste":"Choisissez d’abord une marque"} disabled={!form.marqueId}/>
           </label>
           <label className="field">Finition
-            <BrandAutocomplete brands={finitions} value={form.finitionId} onChange={choisirFinition} label="Finition automobile" allLabel="Toutes les finitions" placeholder={form.modeleId?"Tapez une finition ou parcourez la liste":"Choisissez d’abord un modèle"} disabled={!form.modeleId}/>
+            {finitionLibre?
+              <input type="text" value={form.finition} onChange={e=>setForm({...form,finition:e.target.value,finitionId:"",motorisation:""})} placeholder="Saisir la finition exacte" disabled={!form.modeleId}/>:
+              <BrandAutocomplete brands={finitions} value={form.finitionId} onChange={choisirFinition} label="Finition automobile" allLabel="Toutes les finitions" placeholder={form.modeleId?"Tapez une finition ou parcourez la liste":"Choisissez d’abord un modèle"} disabled={!form.modeleId}/>}
+            <button type="button" disabled={!form.modeleId} onClick={()=>{setFinitionLibre(v=>!v);setMotorisationLibre(false);setForm(old=>({...old,finition:"",finitionId:"",motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:12,padding:"4px 0",cursor:"pointer"}}>
+              {finitionLibre?"Revenir aux finitions proposées":"Finition absente ? Saisie libre"}
+            </button>
           </label>
           <label className="field">Motorisation
-            <select value={form.motorisation} onChange={e=>{
-              const m=motorisations.find(m=>m.nom===e.target.value);
-              setForm({...form,motorisation:m?.nom||"",carburant:m?.carburant||form.carburant,boite:m?.boite||form.boite,puissance_ch:String(m?.puissance_ch||form.puissance_ch)});
-            }} disabled={!form.finitionId}>
-              <option value="">Choisir une motorisation</option>
-              {motorisations.map(m=><option key={m.id} value={m.nom}>{m.nom}</option>)}
-            </select>
+            {motorisationLibre || finitionLibre || motorisations.length===0?
+              <input type="text" value={form.motorisation} onChange={e=>setForm({...form,motorisation:e.target.value})} placeholder="Ex. 320d 190 ch, 1.5 BlueHDi 130, électrique 150 kW" disabled={!form.modeleId}/>:
+              <select value={form.motorisation} onChange={e=>{
+                const m=motorisations.find(m=>m.nom===e.target.value);
+                setForm({...form,motorisation:m?.nom||"",carburant:m?.carburant||form.carburant,boite:m?.boite||form.boite,puissance_ch:String(m?.puissance_ch||form.puissance_ch)});
+              }} disabled={!form.modeleId}>
+                <option value="">Choisir une motorisation (à vérifier avec la carte grise)</option>
+                {motorisations.map(m=><option key={m.id} value={m.nom}>{m.nom}</option>)}
+              </select>}
+            {!finitionLibre&&motorisations.length>0&&<button type="button" disabled={!form.modeleId} onClick={()=>{setMotorisationLibre(v=>!v);setForm(old=>({...old,motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:12,padding:"4px 0",cursor:"pointer"}}>
+              {motorisationLibre?"Revenir aux motorisations proposées":"Motorisation absente ? Saisie libre"}
+            </button>}
           </label>
           <label className="field">Année *
             <input type="number" value={form.annee} min="1900" max="2100" placeholder="Ex. 2021" onChange={e=>setForm({...form,annee:e.target.value})}/>
