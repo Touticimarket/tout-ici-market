@@ -592,7 +592,7 @@ export default function RootLayout({children}:{children:ReactNode}){
 
       /* Format unique de bandeau haut : celui de l'Accueil. Les visuels gardent
          leurs proportions (aucun étirement) et leurs inscriptions d'origine. */
-      html body .tim-uniform-banner{
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
         position:relative!important;
         width:100%!important;
@@ -602,9 +602,9 @@ export default function RootLayout({children}:{children:ReactNode}){
         overflow:hidden!important;
         background:#eef5fb!important;
       }
-      html body .tim-uniform-banner > img,
-      html body .tim-uniform-banner > .immo-reference-banner,
-      html body .tim-uniform-banner > .moto-hero-image{
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .immo-reference-banner,
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .moto-hero-image{
         display:block!important;
         width:100%!important;
         height:100%!important;
@@ -615,7 +615,7 @@ export default function RootLayout({children}:{children:ReactNode}){
         margin:0 auto!important;
       }
       @media(max-width:760px){
-        html body .tim-uniform-banner{aspect-ratio:3 / 1!important}
+        html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
     `}</style>
     <header className="tim-header">
