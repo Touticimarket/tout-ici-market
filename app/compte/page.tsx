@@ -51,18 +51,6 @@ export default function MonCompte(){
  const displayName=[person?.prenom,person?.nom].filter(Boolean).join(" ")||email.split("@")[0]||"Mon compte";
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
  const isPro=["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
- const menu=[
-  {name:"Tableau de bord",href:"/compte",icon:<Home size={18}/>,current:true},
-  {name:"Mes favoris",href:"/favoris",icon:<Heart size={18}/>},
-  {name:"Mes annonces",href:"/compte/annonces",icon:<CreditCard size={18}/>},
-  {name:"Mes messages",href:"/compte/messages",icon:<MessageSquare size={18}/>,number:conversationCount},
-  {name:"Mes alertes",href:"/compte/recherches",icon:<Bell size={18}/>,number:savedCount},
-  {name:"Mes avis",href:"",icon:<Star size={18}/>,disabled:true},
-  {name:"Paiement Confiance",href:"/compte/paiements",icon:<ShieldCheck size={18}/>},
-  {name:"Paramètres",href:"/compte/profil",icon:<Settings size={18}/>},
-  {name:"Aide & support",href:"",icon:<HelpCircle size={18}/>,disabled:true}
- ];
- async function logout(){setSigningOut(true);await supabase.auth.signOut();setUserId("");setSigningOut(false);window.location.href="/compte";}
  return <main className="tim-account-dashboard">
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
@@ -262,6 +250,10 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  .tim-account-dashboard .stat small{font-size:13px}
 }
 
+/* Mon compte : aucune colonne latérale ; tableau de bord sur toute la largeur. */
+.tim-account-dashboard .workarea{display:block!important;width:100%!important}
+.tim-account-dashboard .work-content{display:block!important;max-width:none!important;width:100%!important;min-width:0!important}
+
 `}</style>
  <header className="account-topbar">
   <a className="account-brand" href="/" aria-label="Retour à l’accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
@@ -281,10 +273,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
  </section>
  {!userId&&!busy&&<section className="sign-in-notice"><div><strong>Connectez-vous à votre compte</strong><p style={{margin:"6px 0 0",fontSize:13}}>Le tableau de bord est prêt. Vos annonces, favoris et statistiques apparaîtront après connexion.</p></div><a href="/compte/profil">Se connecter →</a></section>}
- <div className="workarea"><nav className="dash-nav" aria-label="Menu de mon compte">
- {menu.map(x=>x.disabled?<div className="disabled" key={x.name}><span className="symbol">{x.icon}</span>{x.name}</div>:<a href={x.href} key={x.name} className={x.current?"active":""}><span className="symbol">{x.icon}</span>{x.name}{x.number? <span className="count">{x.number}</span>:null}</a>)}
- {userId&&<button type="button" disabled={signingOut} onClick={logout} style={{textAlign:"left",border:0,background:"transparent",color:"#c52222",padding:"13px 12px",cursor:"pointer",fontWeight:850}}><LogOut size={17} style={{verticalAlign:"middle",marginRight:10}}/> Déconnexion</button>}
- </nav><div className="work-content"><div className="overview">Vue d’ensemble {isPro?"— Espace professionnel":""}</div>
+ <div className="workarea"><div className="work-content"><div className="overview">Vue d’ensemble {isPro?"— Espace professionnel":""}</div>
  {issue&&<p role="status" style={{color:"#a34113"}}>{issue}</p>}
  <div className="stats-grid">
  <div className="stat"><span className="stat-icon"><Eye size={25}/></span><div><b>{userId?totalViews.toLocaleString("fr-FR"):"—"}</b><small>Vues de vos annonces</small></div></div>
