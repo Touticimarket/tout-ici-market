@@ -24,22 +24,7 @@ const optionGroups=[
 ];
 function eur(n:number){return new Intl.NumberFormat("fr-FR").format(n)+" €";}
 function normalize(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
-const immobilierBanners=[
- {src:"https://images.unsplash.com/photo-1783125127199-860da9744dcc?auto=format&fit=crop&w=2000&q=85",alt:"Maison contemporaine et piscine dans un jardin ensoleillé"},
- {src:"https://images.unsplash.com/photo-1635108201275-b1863fcb9eeb?auto=format&fit=crop&w=2000&q=85",alt:"Maison familiale et grand jardin arboré"},
- {src:"https://images.unsplash.com/photo-1685486230154-a978508098c8?auto=format&fit=crop&w=2000&q=85",alt:"Maison de campagne au bord d'une rivière"},
- {src:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85",alt:"Villa moderne dans un jardin paysager"},
- {src:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=85",alt:"Résidence d'appartements avec balcons"},
- {src:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85",alt:"Intérieur lumineux d'une habitation contemporaine"},
- {src:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85",alt:"Maison moderne avec jardin"}
-];
 export default function ImmobilierPage(){
- const [banniereActive,setBanniereActive]=useState(0);
- useEffect(()=>{
-  const timer=window.setInterval(()=>setBanniereActive(i=>(i+1)%immobilierBanners.length),8500);
-  return ()=>window.clearInterval(timer);
- },[]);
-
  const [transaction,setTransaction]=useState("Achat");
  const [propertyType,setPropertyType]=useState("Tous les biens");
  const [location,setLocation]=useState("");
@@ -245,92 +230,20 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-tagline{font-size:clamp(15px,1.5vw,25px)!important}
  @media(max-width:760px){.immo-v2 .immo-hero{min-height:255px!important}.immo-v2 .immo-hero-inner{padding:60px 10px 60px!important}.immo-v2 .mia-tag{right:7px;top:6px;font-size:10px}}
 
- /* Sept photos naturelles : texte fixe, photographie changeante et ratio Accueil. */
- .immo-v2 .immo-hero.immo-photo-carousel{
-  display:block!important;position:relative!important;aspect-ratio:1362/294!important;
-  min-height:0!important;height:auto!important;overflow:hidden!important;
-  background:#d6e8f4!important;border-radius:16px!important;
- }
- .immo-v2 .immo-hero.immo-photo-carousel::before,.immo-v2 .immo-hero.immo-photo-carousel::after{display:none!important;content:none!important}
- .immo-v2 .immo-hero .immo-photo-slide{
-  display:block;position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 55%;opacity:0;
-  transition:opacity 1.15s ease-in-out;filter:saturate(1.02);
- }
- .immo-v2 .immo-hero .immo-photo-slide.active{opacity:1}
- .immo-v2 .immo-photo-shade{
-  position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(to bottom,rgba(239,249,255,.82) 0%,rgba(244,251,255,.83) 53%,rgba(238,247,255,.19) 100%);
- }
- .immo-v2 .immo-photo-copy{
-  position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-start;padding:clamp(12px,2.1vw,30px) 15% 10px 8%;
-  text-align:center;pointer-events:none;
- }
- .immo-v2 .immo-photo-copy h1{
-  color:#092c83;font-family:Arial,Helvetica,sans-serif;font-style:italic;
-  font-size:clamp(18px,2.6vw,42px);line-height:1.13;
-  letter-spacing:-.03em;font-weight:900;margin:0;text-shadow:0 1px 5px #fff;
-  white-space:nowrap;
- }
- .immo-v2 .immo-photo-benefits{
-  display:flex;align-items:center;justify-content:center;gap:clamp(5px,.9vw,15px);
-  margin-top:clamp(15px,2.1vw,30px);
-  color:#092c83;font-size:clamp(10px,1.08vw,17px);font-weight:850;line-height:1.2;
- }
- .immo-v2 .immo-photo-benefits span{
-  display:flex;align-items:center;text-align:left;gap:clamp(4px,.55vw,10px);
-  padding-right:clamp(6px,1vw,17px);border-right:1px solid #12378f;
- }
- .immo-v2 .immo-photo-benefits span:last-child{border:0;padding:0}
- .immo-v2 .immo-photo-benefits svg{width:clamp(20px,2.6vw,44px);height:clamp(20px,2.6vw,44px);flex:none}
- .immo-v2 .immo-photo-mia{
-  position:absolute;z-index:3;top:clamp(7px,1.25vw,19px);right:clamp(7px,1.25vw,20px);
-  background:rgba(255,255,255,.95);border:2px solid #0e317e;border-radius:12px;
-  padding:clamp(5px,.7vw,12px);color:#082e83;text-align:center;
-  font-size:clamp(9px,.85vw,14px);line-height:1.1;font-weight:900;
-  box-shadow:0 2px 6px #001c441e;
- }
- .immo-v2 .immo-photo-mia strong{display:block;color:#079253;font-size:clamp(18px,2.2vw,34px);line-height:1.08}
- .immo-v2 .immo-photo-dots{
-  position:absolute;bottom:clamp(4px,.65vw,10px);left:50%;transform:translateX(-50%);
-  display:flex;gap:7px;z-index:5;
- }
- .immo-v2 .immo-photo-dots button{
-  width:9px;height:9px;border-radius:50%;border:1px solid #fff;background:#ffffffa3;
-  box-shadow:0 1px 4px #0e255e76;padding:0;cursor:pointer;
- }
- .immo-v2 .immo-photo-dots button.active{background:#0b3387}
- @media(max-width:760px){
-  .immo-v2 .immo-hero.immo-photo-carousel{aspect-ratio:3/1!important}
-  .immo-v2 .immo-photo-copy{padding:10px 15% 5px 5%;align-items:flex-start}
-  .immo-v2 .immo-photo-copy h1{white-space:normal;text-align:left;font-size:clamp(12px,2.8vw,20px)}
-  .immo-v2 .immo-photo-benefits{gap:4px;margin-top:8px;font-size:clamp(7px,1.5vw,10px)}
-  .immo-v2 .immo-photo-benefits svg{width:15px;height:15px}
-  .immo-v2 .immo-photo-benefits span{padding-right:3px}
-  .immo-v2 .immo-photo-mia{font-size:7px;right:4px;top:4px;border-width:1px;padding:4px;border-radius:5px}
-  .immo-v2 .immo-photo-mia strong{font-size:12px}
-  .immo-v2 .immo-photo-dots button{width:6px;height:6px}
- }
- @media(prefers-reduced-motion:reduce){.immo-v2 .immo-photo-slide{transition:none}}
-  `}</style>
- <header className="immo-hero tim-uniform-banner immo-photo-carousel" aria-label="Bannière Immobilier — sept photos de biens et de paysages">
- {immobilierBanners.map((photo,index)=><img key={photo.src} className={`immo-photo-slide ${index===banniereActive?"active":""}`} src={photo.src} alt={photo.alt} loading={index===0?"eager":"lazy"} onError={e=>{e.currentTarget.style.opacity="0"}}/>)}
- <div className="immo-photo-shade" aria-hidden="true"/>
- <div className="immo-photo-copy">
-  <h1>Trouvez le bien idéal partout en France</h1>
-  <div className="immo-photo-benefits">
-   <span><ShieldCheck/>Annonces<br/> vérifiées</span>
-   <span><House/>Large choix<br/> de biens</span>
-   <span><Sparkles/>Meilleurs<br/> prix</span>
-   <span><CheckCircle2/>Accompagnement<br/> personnalisé</span>
-  </div>
- </div>
- <div className="immo-photo-mia">ANNONCES<br/>VÉRIFIÉES PAR<strong>✓ MIA</strong></div>
- <div className="immo-photo-dots" aria-label="Choisir la photographie">
-  {immobilierBanners.map((photo,index)=><button key={photo.src} type="button" className={index===banniereActive?"active":""} aria-label={`Photo ${index+1} sur 7`} aria-pressed={index===banniereActive} onClick={()=>setBanniereActive(index)}/>)}
- </div>
- </header>
+ /* Image immobilière de référence : le visuel intégral devient le bandeau si présent. */
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])){min-height:0!important;background:none!important}
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"]))::before,
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"]))::after,
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-hero-inner,
+ .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
+ .immo-v2 .immo-reference-banner{display:block;width:94%;height:auto;margin:0 auto;object-fit:contain;object-position:center}
+ 
+ `}</style>
+ <header className="immo-hero tim-uniform-banner"><img className="immo-reference-banner" src="/immobilier/bandeau-sans-logo.webp" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
+ <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
+ <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
+ <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
+ </div><div className="mia-tag"><ShieldCheck size={20}/> MIA — Aide à la recherche</div></header>
  <section className="immo-search" aria-label="Recherche immobilière">
  <div className="search-grid">
  <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>setTransaction(e.target.value)}>{["Tous","Achat","Location","Colocation","Viager","Location-accession","Immobilier neuf"].map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x}</option>)}</select></div>
