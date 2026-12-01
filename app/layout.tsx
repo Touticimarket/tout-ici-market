@@ -589,6 +589,34 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:48px!important;font-size:15px!important}
       }
+
+      /* Format unique de bandeau haut : celui de l'Accueil. Les visuels gardent
+         leurs proportions (aucun étirement) et leurs inscriptions d'origine. */
+      html body .tim-uniform-banner{
+        display:block!important;
+        position:relative!important;
+        width:100%!important;
+        height:auto!important;
+        min-height:0!important;
+        aspect-ratio:1362 / 294!important;
+        overflow:hidden!important;
+        background:#eef5fb!important;
+      }
+      html body .tim-uniform-banner > img,
+      html body .tim-uniform-banner > .immo-reference-banner,
+      html body .tim-uniform-banner > .moto-hero-image{
+        display:block!important;
+        width:100%!important;
+        height:100%!important;
+        max-height:none!important;
+        aspect-ratio:auto!important;
+        object-fit:contain!important;
+        object-position:center center!important;
+        margin:0 auto!important;
+      }
+      @media(max-width:760px){
+        html body .tim-uniform-banner{aspect-ratio:3 / 1!important}
+      }
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
