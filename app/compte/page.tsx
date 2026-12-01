@@ -213,6 +213,55 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  .tim-account-dashboard .trust>span{justify-content:flex-start;border-right:0;border-bottom:1px solid #eef2f8}
  .tim-account-dashboard .mia-floating img{width:56px;height:56px}
 }
+
+/* Agrandissement typographique demandé pour Mon compte, sans changer les visuels. */
+.tim-account-dashboard .account-mainnav a{font-size:clamp(14px,1vw,17px)}
+.tim-account-dashboard .account-quick a{font-size:14px}
+.tim-account-dashboard .dash-hero p{font-size:clamp(17px,1.25vw,21px)}
+.tim-account-dashboard .identity h2{font-size:clamp(23px,1.85vw,30px)}
+.tim-account-dashboard .identity .id-small{font-size:clamp(14px,.95vw,16px)}
+.tim-account-dashboard .profile-link{font-size:14px}
+.tim-account-dashboard .dash-nav a,
+.tim-account-dashboard .dash-nav .disabled,
+.tim-account-dashboard .dash-nav>button{font-size:16px;min-height:49px}
+.tim-account-dashboard .dash-nav .count{font-size:13px}
+.tim-account-dashboard .overview{font-size:17px}
+.tim-account-dashboard .stat{min-height:104px}
+.tim-account-dashboard .stat b{font-size:clamp(24px,1.8vw,30px)}
+.tim-account-dashboard .stat small{font-size:clamp(13px,.88vw,15px)}
+.tim-account-dashboard .panel h2{font-size:19px}
+.tim-account-dashboard .panel-header a{font-size:14px}
+.tim-account-dashboard .adtext strong{font-size:16px}
+.tim-account-dashboard .adtext b{font-size:17px}
+.tim-account-dashboard .adtext small{font-size:14px}
+.tim-account-dashboard .account-admetrics{font-size:13px}
+.tim-account-dashboard .ad-actions a{font-size:13px}
+.tim-account-dashboard .fav-card strong{font-size:14px}
+.tim-account-dashboard .fav-card b{font-size:15px}
+.tim-account-dashboard .mia strong{font-size:19px}
+.tim-account-dashboard .mia p{font-size:15px}
+.tim-account-dashboard .mia a{font-size:14px}
+.tim-account-dashboard .trust strong{font-size:14px}
+.tim-account-dashboard .trust small{font-size:13px}
+.tim-account-dashboard .empty{font-size:15px}
+@media(max-width:1420px){
+ .tim-account-dashboard .account-quick a{font-size:13px}
+ .tim-account-dashboard .ad-actions{max-width:142px}
+}
+@media(min-width:1181px) and (max-width:1390px){
+ .tim-account-dashboard .account-topbar{flex-wrap:wrap}
+ .tim-account-dashboard .account-mainnav{order:3;flex:1 0 100%;justify-content:space-between;overflow-x:auto;border-top:1px solid #e7eef9}
+}
+@media(max-width:600px){
+ .tim-account-dashboard .identity h2{font-size:23px}
+ .tim-account-dashboard .profile-link{font-size:13px}
+ .tim-account-dashboard .account-quick a.account-post{font-size:13px}
+ .tim-account-dashboard .dash-nav a,
+ .tim-account-dashboard .dash-nav .disabled,
+ .tim-account-dashboard .dash-nav>button{font-size:15px}
+ .tim-account-dashboard .stat small{font-size:13px}
+}
+
 `}</style>
  <header className="account-topbar">
   <a className="account-brand" href="/" aria-label="Retour à l’accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
@@ -252,14 +301,14 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <div className="account-admetrics">{a.source==="auto"&&<span><Eye size={13}/> {adViews(a.id)} vues</span>}{a.source==="auto"&&<span><Heart size={13}/> Favoris : —</span>}<span><MessageSquare size={13}/> Contacts : —</span></div>
  <div className="ad-actions"><a href="/compte/annonces"><Pencil size={13}/> Modifier</a><a className={isLive(a.statut)?"boost-action":"reactivate-action"} href="/compte/annonces"><Rocket size={13}/>{isLive(a.statut)?"Booster":"Gérer"}</a><a className="more-action" href={a.source==="auto"?"/annonce/"+a.id:"/compte/annonces"} title="Consulter l’annonce"><MoreVertical size={14}/></a></div>
  </div>)}
- <div style={{textAlign:"center",paddingTop:13}}><a href="/compte/annonces" style={{color:"#1248b7",fontWeight:850,fontSize:13}}>Voir toutes mes annonces →</a></div>
+ <div style={{textAlign:"center",paddingTop:13}}><a href="/compte/annonces" style={{color:"#1248b7",fontWeight:850,fontSize:15}}>Voir toutes mes annonces →</a></div>
  </section>
  <div style={{minWidth:0}}><section className="panel"><div className="panel-header"><h2>Mes favoris</h2><a href="/favoris">Voir tous mes favoris →</a></div>
  {favorites.length===0?<p className="empty">{busy?"Chargement des favoris…":userId?"Aucune annonce favorite disponible pour le moment.":"Connectez-vous pour retrouver vos favoris."}</p>:<div className="favgrid">{favorites.slice(0,3).map(a=><a className="fav-card" href={"/annonce/"+a.id} key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt="Annonce favorite" />:<div style={{height:94,background:"#e8eff9",display:"grid",placeItems:"center"}}>📷</div>}<div><strong>{a.titre||[a.marque,a.modele].filter(Boolean).join(" ")||"Véhicule"}</strong><b>{price(a.prix)}</b></div></a>)}</div>}
  </section>
  <section className="mia" id="mia-conseil"><div style={{flex:1}}><strong><Lightbulb size={18} style={{verticalAlign:"middle",marginRight:8}}/> Conseil MIA</strong><p>Votre annonce peut attirer davantage de contacts avec trois photos supplémentaires et une description plus précise.</p><a href="/compte/annonces" style={{display:"inline-block",background:"#008b44",padding:"10px 16px",borderRadius:7,color:"white",fontSize:12,fontWeight:850}}>Améliorer mon annonce ✦</a></div><img className="mia-robot" src="/compte/mia-robot-reference.svg" alt="Mascotte MIA" /></section>
  </div></div>
- <p style={{fontSize:11,color:"#68788f",margin:"8px 0"}}>* Statistiques disponibles pour les annonces automobiles depuis l’activation du suivi. Aucune statistique n’est inventée.</p>
+ <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Statistiques disponibles pour les annonces automobiles depuis l’activation du suivi. Aucune statistique n’est inventée.</p>
  </div></div>
  <div className="trust"><span><Gift size={25}/><span><strong>100% GRATUIT</strong><small>pour les particuliers</small></span></span><span><ShieldCheck size={25}/><span><strong>ANNONCES VÉRIFIABLES</strong><small>par les utilisateurs</small></span></span><span><LockKeyhole size={25}/><span><strong>ESPACE SÉCURISÉ</strong><small>Votre compte personnel</small></span></span><span><UsersRound size={25}/><span><strong>COMMUNAUTÉ TOUT ICI</strong><small>Acheteurs et vendeurs</small></span></span><span><Headset size={25}/><span><strong>AIDE & SUPPORT</strong><small>Informations et assistance</small></span></span></div><a className="mia-floating" href="#mia-conseil" aria-label="Consulter le conseil MIA"><img src="/compte/mia-robot-reference.svg" alt="MIA"/><strong>MIA</strong></a>
  </main>;
