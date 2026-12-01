@@ -4,6 +4,7 @@ import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
 import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
+import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
@@ -138,7 +139,7 @@ const finition=finitions.find(x=>x.id===finitionId)?.nom.toLocaleLowerCase("fr")
 const marque=marques.find(x=>x.id===marqueId)?.nom.toLocaleLowerCase("fr")??"";
 const modele=modeles.find(x=>x.id===modeleId)?.nom.toLocaleLowerCase("fr")??"";
 const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune]);
-const distanceKm=(lat1:number,lon1:number,lat2:number,lon2:number)=>{const rad=Math.PI/180;const dLat=(lat2-lat1)*rad;const dLon=(lon2-lon1)*rad;const h=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)))};
+
 const filtered=useMemo(()=>annonces.filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
 (rayon==="france"||(commune!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm(commune.latitude,commune.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
@@ -481,7 +482,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 </div></details>
 <details className="filter-group" open><summary>Localisation et distance</summary><div className="filters">
 <label>Rayon de recherche<select value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value!=="france"){setVille("");setDepartement("")}}}>
-<option value="france">Toute la France</option>{[20,50,100,150,200].map(km=><option key={km} value={km}>À {km} km</option>)}</select></label>
+{SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
 {rayon!=="france"?<><label>Commune de départ<CommuneSelect value={commune} onChange={setCommune}/></label>{!commune&&<small>Choisissez une commune pour appliquer le rayon.</small>}</>:<>
 <label>Ville<input value={ville} onChange={e=>setVille(e.target.value)} placeholder="Ville recherchée"/></label>
 <label>Département<input value={departement} onChange={e=>setDepartement(e.target.value)} placeholder="Nom ou numéro de département"/></label></>}

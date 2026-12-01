@@ -1,5 +1,7 @@
 "use client";
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
+import CommuneSelect,{type CommuneOption} from "../components/CommuneSelect";
+import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
 import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, TreePine, X} from "lucide-react";
 
 type Property={id:number;title:string;city:string;postal:string;transaction:"Achat"|"Location";type:string;price:number;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];};
@@ -25,6 +27,10 @@ export default function ImmobilierPage(){
  const [transaction,setTransaction]=useState("Achat");
  const [propertyType,setPropertyType]=useState("Tous les biens");
  const [location,setLocation]=useState("");
+ const [rayon,setRayon]=useState("france");
+ const [commune,setCommune]=useState<CommuneOption|null>(null);
+ const [cityCoords,setCityCoords]=useState<Record<string,{latitude:number;longitude:number}>>({});
+ const [geoLoading,setGeoLoading]=useState(false);
  const [minPrice,setMinPrice]=useState("");const [maxPrice,setMaxPrice]=useState("");
  const [minArea,setMinArea]=useState("");const [maxArea,setMaxArea]=useState("");
  const [rooms,setRooms]=useState(0);const [beds,setBeds]=useState(0);
@@ -32,11 +38,38 @@ export default function ImmobilierPage(){
  const [sort,setSort]=useState("recent");const [favorites,setFavorites]=useState<number[]>([]);
  const [applied,setApplied]=useState(0);const [help,setHelp]=useState(false);
  const toggle=(s:string)=>setChosen(p=>p.includes(s)?p.filter(v=>v!==s):[...p,s]);
+ // Les exemples immobiliers n'ont pas encore de coordonnées propres : on utilise
+ // les centres des communes retournés par l'annuaire officiel, sans inventer des positions.
+ useEffect(()=>{
+   if(rayon==="france")return;
+   let active=true;
+   setGeoLoading(true);
+   Promise.all(examples.map(async (p)=>{
+     try {
+       const response=await fetch("/api/communes?q="+encodeURIComponent(p.postal));
+       if(!response.ok)return null;
+       const data=await response.json() as {communes?:CommuneOption[]};
+       const found=(data.communes||[]).find(c=>c.codePostal===p.postal&&(normalize(c.nom)===normalize(p.city)||normalize(c.nom).startsWith(normalize(p.city)+" ")));
+       return found?{postal:p.postal,latitude:found.latitude,longitude:found.longitude}:null;
+     }catch{return null;}
+   })).then(results=>{
+     if(!active)return;
+     const coords:Record<string,{latitude:number;longitude:number}>={};
+     for(const result of results)if(result)coords[result.postal]={latitude:result.latitude,longitude:result.longitude};
+     setCityCoords(coords);
+   }).finally(()=>{if(active)setGeoLoading(false)});
+   return ()=>{active=false};
+ },[rayon]);
  const visible=useMemo(()=>{
    let items=examples.filter(p=>{
      if(transaction!=="Tous" && p.transaction!==transaction)return false;
      if(propertyType!=="Tous les biens" && p.type!==propertyType)return false;
-     if(location && !normalize(p.city+" "+p.postal).includes(normalize(location.trim())))return false;
+     if(rayon==="france"){
+       if(location && !normalize(p.city+" "+p.postal).includes(normalize(location.trim())))return false;
+     }else{
+       const coords=cityCoords[p.postal];
+       if(!commune||!coords||distanceKm(commune.latitude,commune.longitude,coords.latitude,coords.longitude)>Number(rayon))return false;
+     }
      if(minPrice && p.price<Number(minPrice))return false;
      if(maxPrice && p.price>Number(maxPrice))return false;
      if(minArea && p.area<Number(minArea))return false;
@@ -58,9 +91,9 @@ export default function ImmobilierPage(){
    if(sort==="prix-decroissant")items=[...items].sort((a,b)=>b.price-a.price);
    if(sort==="surface")items=[...items].sort((a,b)=>b.area-a.area);
    return items;
- },[transaction,propertyType,location,minPrice,maxPrice,minArea,maxArea,rooms,beds,chosen,sort,applied]);
+ },[transaction,propertyType,location,rayon,commune,cityCoords,minPrice,maxPrice,minArea,maxArea,rooms,beds,chosen,sort,applied]);
  const apply=()=>{setApplied(x=>x+1);setAdvanced(false)};
- const reset=()=>{setTransaction("Achat");setPropertyType("Tous les biens");setLocation("");setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setApplied(x=>x+1)};
+ const reset=()=>{setTransaction("Achat");setPropertyType("Tous les biens");setLocation("");setRayon("france");setCommune(null);setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setApplied(x=>x+1)};
  return <main className="immo-v2">
  <style>{`
  .immo-v2{font-family:Arial,Helvetica,sans-serif;color:#061e56;background:#fff;min-width:0;padding:0 12px 40px}
@@ -161,7 +194,17 @@ export default function ImmobilierPage(){
  <div className="search-grid">
  <div className="field"><div className="field-title">⇄ Type de transaction</div><div className="checks">{["Achat","Location","Tous"].map(x=><label key={x}><input type="radio" name="immo-transaction" checked={transaction===x} onChange={()=>setTransaction(x)}/>{x}</label>)}</div></div>
  <div className="field"><label htmlFor="immo-type"><House size={15}/> Type de bien</label><select id="immo-type" value={propertyType} onChange={e=>setPropertyType(e.target.value)}>{["Tous les biens","Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux"].map(t=><option key={t}>{t}</option>)}</select></div>
- <div className="field"><label htmlFor="immo-location"><MapPin size={15}/> Ville / département</label><input id="immo-location" placeholder="Ville ou code postal" value={location} onChange={e=>setLocation(e.target.value)}/></div>
+ <div className="field"><div className="field-title"><MapPin size={15}/> Ville / département</div>
+ {rayon==="france"
+ ?<input id="immo-location" aria-label="Ville ou code postal" placeholder="Ville ou code postal" value={location} onChange={e=>setLocation(e.target.value)}/>
+ :<CommuneSelect value={commune} onChange={setCommune}/>}
+ </div>
+ <div className="field"><label htmlFor="immo-rayon"><MapPin size={15}/> Rayon de recherche</label>
+ <select id="immo-rayon" value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value==="france")setCommune(null);else setLocation("");}}>
+ {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
+ </select>
+ {rayon!=="france"&&!commune&&<small style={{fontSize:11,color:"#715527"}}>Choisissez une commune de départ.</small>}
+ </div>
  <div className="field"><div className="field-title">€ Budget</div><div className="field-two"><input aria-label="Budget minimum" inputMode="numeric" type="number" placeholder="De €" value={minPrice} onChange={e=>setMinPrice(e.target.value)}/><input aria-label="Budget maximum" inputMode="numeric" type="number" placeholder="À €" value={maxPrice} onChange={e=>setMaxPrice(e.target.value)}/></div></div>
  <div className="field"><div className="field-title">▱ Surface</div><div className="field-two"><input aria-label="Surface minimale" inputMode="numeric" type="number" placeholder="De m²" value={minArea} onChange={e=>setMinArea(e.target.value)}/><input aria-label="Surface maximale" inputMode="numeric" type="number" placeholder="À m²" value={maxArea} onChange={e=>setMaxArea(e.target.value)}/></div></div>
  <div className="field"><div className="field-title">Nombre de pièces</div><div className="number-pills">{[0,1,2,3,4,5].map(x=><button type="button" className={rooms===x?"active":""} aria-pressed={rooms===x} key={x} onClick={()=>setRooms(x)}>{x===0?"Tous":x===5?"5+":x}</button>)}</div></div>
@@ -171,6 +214,8 @@ export default function ImmobilierPage(){
  {advanced&&<div className="advanced"><div className="advanced-header"><h2>Affinez votre recherche</h2><span style={{fontSize:12,color:"#486084"}}>{chosen.length} option(s) choisie(s)</span></div><div className="advanced-list">{optionGroups.map(g=><div key={g.title} className="advanced-group"><h3>{g.title}</h3><div className="checklist">{g.choices.map(x=><label key={x}><input type="checkbox" checked={chosen.includes(x)} onChange={()=>toggle(x)}/>{x}</label>)}</div></div>)}</div><div className="search-actions"><button type="button" className="primary" onClick={apply}>Afficher les résultats <ArrowRight size={16}/></button></div></div>}
  </section>
  <div className="results-top"><div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><h2>ANNONCES IMMOBILIÈRES</h2><span className="demo-pill">{visible.length} exemple(s) de biens — Démonstration</span></div><label style={{fontSize:12,color:"#466182"}}>Trier par : <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Trier les annonces"><option value="recent">Plus récents</option><option value="prix-croissant">Prix croissant</option><option value="prix-decroissant">Prix décroissant</option><option value="surface">Plus grande surface</option></select></label></div>
+ {rayon!=="france"&&geoLoading&&<p role="status" style={{fontSize:12,color:"#496080"}}>Localisation des biens de démonstration en cours…</p>}
+ {rayon!=="france"&&commune&&<p style={{fontSize:12,color:"#496080"}}>Recherche à {rayon} km autour de {commune.nom} — distance à vol d’oiseau calculée depuis le centre des communes.</p>}
  {visible.length?<section className="result-cards" aria-label="Biens de démonstration">{visible.map(p=><article className="property" key={p.id}><div className="photo"><img alt={p.title} src={p.photo} loading="lazy"/><button className="fav" type="button" aria-label={favorites.includes(p.id)?"Retirer des favoris":"Ajouter aux favoris"} aria-pressed={favorites.includes(p.id)} onClick={()=>setFavorites(o=>o.includes(p.id)?o.filter(n=>n!==p.id):[...o,p.id])}><Heart size={18} fill={favorites.includes(p.id)?"#e34564":"none"} color={favorites.includes(p.id)?"#e34564":"#0b2a62"}/></button><span className="demo-label">EXEMPLE — ANNONCE FICTIVE</span></div><div className="property-body"><h3>{p.title}</h3><span className="location"><MapPin size={13}/>{p.city} ({p.postal}) · {p.transaction}</span><div className="property-bottom"><div className="details"><span><House size={13}/>{p.area} m²</span>{p.rooms>0&&<span><Building2 size={13}/>{p.rooms} pièces</span>}{p.beds>0&&<span><BedDouble size={13}/>{p.beds} ch.</span>}</div><span className="price">{eur(p.price)}{p.transaction==="Location"?"/mois":""}</span></div><div className="tags"><span>DPE {p.dpe}</span>{p.tags.slice(0,3).map(t=><span key={t}>{t}</span>)}</div></div></article>)}</section>:<div className="empty"><strong>Aucun exemple ne correspond à ces critères.</strong><p>Les annonces sont fictives et limitées à six biens de démonstration.</p><button type="button" onClick={reset} style={{padding:10,borderRadius:8,border:"1px solid #c9d8ee",background:"white"}}>Réinitialiser la recherche</button></div>}
  <div className="benefits"><div><House size={29}/><span><strong>ESTIMATION</strong>Fonctionnalité à connecter aux données</span></div><div><Sparkles size={29}/><span><strong>CONSEILS PERSONNALISÉS</strong>Parcours MIA à développer</span></div><div><TreePine size={29}/><span><strong>MARCHÉ LOCAL</strong>Comparer votre secteur</span></div><div><ShieldCheck size={29}/><span><strong>SÉCURITÉ & CONFIANCE</strong>Informations à vérifier</span></div></div>
  <aside className="mia-cta"><p><strong>MIA vous accompagne</strong><br/>Besoin d'aide pour trouver un bien ?</p><button type="button" onClick={()=>setHelp(v=>!v)}>Découvrir MIA</button>{help&&<small>La recherche guidée par MIA est prévue pour une étape ultérieure. Aucun assistant immobilier n'est actuellement connecté à cette démonstration.</small>}</aside>
