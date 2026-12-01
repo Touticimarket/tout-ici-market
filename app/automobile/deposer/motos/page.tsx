@@ -233,7 +233,7 @@ export default function DeposerAnnonceMoto(){
  .moto-deposit .moto-type .type-icon{display:block!important;position:relative!important;width:100%!important;height:116px!important;overflow:hidden!important;background:#f0f5fa!important}
  .moto-deposit .moto-type .type-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:center!important;position:static!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;border:0!important}
  `}</style>
- <header className="moto-hero">
+ <header className="moto-hero tim-uniform-banner">
   <img className="moto-hero-image" src="/auto-reel/bandeau-depot-moto.webp" alt="Déposez votre annonce moto en quelques minutes — motos trail, sportive et custom devant un paysage de montagne, avec les garanties MIA" />
  </header>
  <nav className="moto-steps" aria-label="Étapes du dépôt de moto">{labels.map((label,i)=><button key={label} type="button" className={i===step?"current":""} onClick={()=>move(i)}><b>{i+1}</b>{label}</button>)}</nav>
