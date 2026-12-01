@@ -534,6 +534,59 @@ export default function RootLayout({children}:{children:ReactNode}){
         }
       }
 
+
+      /* Menu latéral compact : fond blanc, mêmes caractères que le menu supérieur, survol jaune. */
+      html body .tim-sidebar,
+      html body:has(.tim-home) .tim-sidebar,
+      html body:has(.depot-entry) .tim-sidebar{
+        background:#fff!important;
+        border:1px solid #dfe6f0!important;
+        padding:5px!important;
+        box-shadow:none!important;
+      }
+      html body .tim-sidebar .tim-sidebar-title,
+      html body:has(.tim-home) .tim-sidebar .tim-sidebar-title,
+      html body:has(.depot-entry) .tim-sidebar .tim-sidebar-title{
+        background:#fff!important;
+        color:#09275f!important;
+        border-left:0!important;
+        border-bottom:1px solid #dfe6f0!important;
+        border-radius:6px!important;
+        font-size:13px!important;
+        line-height:1.25!important;
+        padding:9px 7px!important;
+        margin-bottom:3px!important;
+      }
+      html body .tim-sidebar a:not(.tim-auto-sidebar-post),
+      html body:has(.tim-home) .tim-sidebar a:not(.tim-auto-sidebar-post),
+      html body:has(.depot-entry) .tim-sidebar a:not(.tim-auto-sidebar-post),
+      html body .tim-shell:has(.auto-home) .tim-sidebar a:not(.tim-auto-sidebar-post){
+        font-size:13px!important;
+        line-height:1.25!important;
+        min-height:38px!important;
+        padding:8px 7px!important;
+        gap:7px!important;
+        color:#0a2b61!important;
+        background:#fff!important;
+        border-left:0!important;
+        border-bottom:1px solid #edf0f5!important;
+        border-radius:5px!important;
+      }
+      html body .tim-sidebar a:not(.tim-auto-sidebar-post):is(:hover,:focus-visible),
+      html body:has(.tim-home) .tim-sidebar a:not(.tim-auto-sidebar-post):is(:hover,:focus-visible),
+      html body:has(.depot-entry) .tim-sidebar a:not(.tim-auto-sidebar-post):is(:hover,:focus-visible),
+      html body .tim-shell:has(.auto-home) .tim-sidebar a[href="/automobile"]:is(:hover,:focus-visible){
+        background:#ffdf36!important;
+        color:#082650!important;
+        border-left:0!important;
+      }
+      html body .tim-sidebar .tim-sidebar-icon,
+      html body .tim-sidebar .tim-sidebar-chevron{color:#0a3977!important;font-size:16px!important}
+      html body .tim-sidebar a:hover .tim-sidebar-icon,
+      html body .tim-sidebar a:hover .tim-sidebar-chevron{color:#082650!important}
+      @media(max-width:760px){
+        html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:37px!important;font-size:13px!important}
+      }
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
