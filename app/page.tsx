@@ -101,7 +101,7 @@ export default async function Home(){
       }
 
     `}</style>
-    <div className="tim-static-home-hero" aria-label="Tout acheter, tout vendre, tout trouver"><img src="/accueil-reel/bandeau.svg" alt="Tout acheter, tout vendre, tout trouver — catégories de petites annonces" /></div>
+    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout acheter, tout vendre, tout trouver"><img src="/accueil-reel/bandeau.svg" alt="Tout acheter, tout vendre, tout trouver — catégories de petites annonces" /></div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div className="category-grid">
