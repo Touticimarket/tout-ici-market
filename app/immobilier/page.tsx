@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import CommuneSelect,{type CommuneOption} from "../components/CommuneSelect";
-import AroundMeButton,{type SearchCenter} from "../components/AroundMeButton";
+import type {SearchCenter} from "../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
 import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, TreePine, X} from "lucide-react";
 
@@ -31,6 +31,8 @@ export default function ImmobilierPage(){
  const [rayon,setRayon]=useState("france");
  const [commune,setCommune]=useState<CommuneOption|null>(null);
  const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
+ const [positionPending,setPositionPending]=useState(false);
+ const [positionMessage,setPositionMessage]=useState("");
  const [cityCoords,setCityCoords]=useState<Record<string,{latitude:number;longitude:number}>>({});
  const [geoLoading,setGeoLoading]=useState(false);
  const [minPrice,setMinPrice]=useState("");const [maxPrice,setMaxPrice]=useState("");
@@ -40,6 +42,16 @@ export default function ImmobilierPage(){
  const [sort,setSort]=useState("recent");const [favorites,setFavorites]=useState<number[]>([]);
  const [applied,setApplied]=useState(0);const [help,setHelp]=useState(false);
  const toggle=(s:string)=>setChosen(p=>p.includes(s)?p.filter(v=>v!==s):[...p,s]);
+ const locateMe=()=>{
+  setPositionMessage("");
+  if(typeof navigator==="undefined"||!navigator.geolocation){setPositionMessage("La localisation n'est pas disponible. Choisissez une ville.");return;}
+  setPositionPending(true);
+  navigator.geolocation.getCurrentPosition(
+   ({coords})=>{setPositionPending(false);setMyPosition({latitude:coords.latitude,longitude:coords.longitude});setCommune(null);setLocation("");setRayon("1");setPositionMessage("Position activée : choisissez la distance souhaitée.");},
+   error=>{setPositionPending(false);setPositionMessage(error.code===1?"Localisation refusée. Vous pouvez choisir une ville.":"Impossible de vous localiser. Vous pouvez choisir une ville.");},
+   {enableHighAccuracy:false,timeout:12000,maximumAge:60000}
+  );
+ };
  // Les exemples immobiliers n'ont pas encore de coordonnées propres : on utilise
  // les centres des communes retournés par l'annuaire officiel, sans inventer des positions.
  useEffect(()=>{
@@ -255,11 +267,14 @@ export default function ImmobilierPage(){
  :myPosition?<span style={{fontWeight:800,color:"#1a5a30",fontSize:15}}>Position actuelle utilisée</span>:<CommuneSelect value={commune} onChange={setCommune}/>}
  </div>
  <div className="field"><label htmlFor="immo-rayon"><MapPin size={15}/> Rayon de recherche</label>
- <select id="immo-rayon" value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value==="france"){setCommune(null);setMyPosition(null);}else setLocation("");}}>
+ <select id="immo-rayon" value={rayon} disabled={positionPending} onChange={e=>{const value=e.target.value;if(value==="autour"){locateMe();return;}setRayon(value);if(value==="france"){setCommune(null);setMyPosition(null);setPositionMessage("");}else setLocation("");}}>
+ <option value="autour">◎ Ma position — Autour de moi</option>
  {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
  </select>
- {rayon!=="france"&&!commune&&!myPosition&&<small style={{fontSize:11,color:"#715527"}}>Choisissez une commune de départ ou « Autour de moi ».</small>}
- <AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setLocation("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
+ {myPosition&&rayon!=="france"&&<small style={{fontSize:12,color:"#246235",fontWeight:800}}>✓ Recherche autour de votre position, rayon de {rayon} km. <button type="button" onClick={()=>{setMyPosition(null);setPositionMessage("");}} style={{border:0,background:"none",color:"#174887",textDecoration:"underline",cursor:"pointer",padding:2}}>Choisir une ville</button></small>}
+ {positionPending&&<small role="status">Localisation en cours…</small>}
+ {positionMessage&&<small role="status" style={{fontSize:12,color:"#5a5970"}}>{positionMessage}</small>}
+ {rayon!=="france"&&!commune&&!myPosition&&!positionPending&&<small style={{fontSize:11,color:"#715527"}}>Choisissez une ville ou « Ma position » dans cette liste.</small>}
  </div>
  <div className="field"><div className="field-title">€ Budget</div><div className="field-two"><input aria-label="Budget minimum" inputMode="numeric" type="number" placeholder="De €" value={minPrice} onChange={e=>setMinPrice(e.target.value)}/><input aria-label="Budget maximum" inputMode="numeric" type="number" placeholder="À €" value={maxPrice} onChange={e=>setMaxPrice(e.target.value)}/></div></div>
  <div className="field"><div className="field-title">▱ Surface</div><div className="field-two"><input aria-label="Surface minimale" inputMode="numeric" type="number" placeholder="De m²" value={minArea} onChange={e=>setMinArea(e.target.value)}/><input aria-label="Surface maximale" inputMode="numeric" type="number" placeholder="À m²" value={maxArea} onChange={e=>setMaxArea(e.target.value)}/></div></div>
