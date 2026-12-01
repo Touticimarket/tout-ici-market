@@ -267,11 +267,17 @@ export default function ImmobilierPage(){
  :myPosition?<span style={{fontWeight:800,color:"#1a5a30",fontSize:15}}>Position actuelle utilisée</span>:<CommuneSelect value={commune} onChange={setCommune}/>}
  </div>
  <div className="field"><label htmlFor="immo-rayon"><MapPin size={15}/> Rayon de recherche</label>
- <select id="immo-rayon" value={rayon} disabled={positionPending} onChange={e=>{const value=e.target.value;if(value==="autour"){locateMe();return;}setRayon(value);if(value==="france"){setCommune(null);setMyPosition(null);setPositionMessage("");}else setLocation("");}}>
- <option value="autour">◎ Ma position — Autour de moi</option>
+ <select id="immo-rayon" value={myPosition?"autour":rayon} disabled={positionPending} onChange={e=>{const value=e.target.value;if(value==="autour"){locateMe();return;}setRayon(value);setMyPosition(null);setPositionMessage("");if(value==="france"){setCommune(null);}else setLocation("");}}>
+ <option value="autour">◎ Autour de moi — Utiliser ma position</option>
  {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
  </select>
- {myPosition&&rayon!=="france"&&<small style={{fontSize:12,color:"#246235",fontWeight:800}}>✓ Recherche autour de votre position, rayon de {rayon} km. <button type="button" onClick={()=>{setMyPosition(null);setPositionMessage("");}} style={{border:0,background:"none",color:"#174887",textDecoration:"underline",cursor:"pointer",padding:2}}>Choisir une ville</button></small>}
+ {myPosition&&<div style={{display:"flex",flexDirection:"column",gap:6}}>
+ <label htmlFor="immo-rayon-autour" style={{fontSize:14,fontWeight:800,color:"#174c3e"}}>✓ Autour de moi — Distance</label>
+ <select id="immo-rayon-autour" aria-label="Distance autour de ma position" value={rayon} onChange={e=>setRayon(e.target.value)}>
+ {SEARCH_RADIUS_OPTIONS.filter(option=>option.value!=="france").map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
+ </select>
+ <button type="button" onClick={()=>{setMyPosition(null);setPositionMessage("");}} style={{alignSelf:"start",border:0,background:"none",color:"#174887",textDecoration:"underline",cursor:"pointer",padding:2,fontSize:13}}>Rechercher autour d'une ville</button>
+ </div>}
  {positionPending&&<small role="status">Localisation en cours…</small>}
  {positionMessage&&<small role="status" style={{fontSize:12,color:"#5a5970"}}>{positionMessage}</small>}
  {rayon!=="france"&&!commune&&!myPosition&&!positionPending&&<small style={{fontSize:11,color:"#715527"}}>Choisissez une ville ou « Ma position » dans cette liste.</small>}
