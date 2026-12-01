@@ -590,16 +590,17 @@ export default function RootLayout({children}:{children:ReactNode}){
         html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:48px!important;font-size:15px!important}
       }
 
-      /* Format unique de bandeau haut : celui de l'Accueil. Les visuels gardent
+      /* Format unique des bandeaux : référence Immobilier (2172 × 724 = 3:1). Les visuels gardent
          leurs proportions (aucun étirement) et leurs inscriptions d'origine. */
       html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
         position:relative!important;
+        box-sizing:border-box!important;
         width:100%!important;
+        max-width:1500px!important;
         height:auto!important;
         min-height:0!important;
         aspect-ratio:3 / 1!important;
-        max-width:1500px!important;
         margin-left:auto!important;
         margin-right:auto!important;
         overflow:hidden!important;
@@ -609,6 +610,8 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .immo-reference-banner,
       html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .moto-hero-image{
         display:block!important;
+        position:absolute!important;
+        inset:0!important;
         width:100%!important;
         height:100%!important;
         max-height:none!important;
@@ -633,6 +636,8 @@ export default function RootLayout({children}:{children:ReactNode}){
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
         display:block!important;
+        position:absolute!important;
+        inset:0!important;
         width:100%!important;
         height:100%!important;
         max-height:none!important;
