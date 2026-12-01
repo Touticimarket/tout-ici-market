@@ -236,23 +236,10 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"]))::after,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-hero-inner,
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
- .immo-v2 .immo-reference-banner{display:block;width:100%;height:clamp(200px,24vw,390px);object-fit:fill;object-position:center}
- /* Slogan lisible au-dessus de la photographie, jamais masquée. */
- .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])){display:flex;flex-direction:column}
- .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .immo-banner-copy{
-  position:relative;inset:auto;z-index:3;order:-1;display:block;
-  padding:clamp(10px,1.3vw,16px) 12px;
-  background:#fff;text-align:center;
- }
- .immo-v2 .immo-banner-copy .immo-banner-title{
-  margin:0;color:#09285d;font-size:clamp(19px,2.1vw,32px);
-  line-height:1.2;font-weight:900;font-style:normal;letter-spacing:-.02em;
- }
- .immo-v2 .immo-reference-banner{flex-shrink:0}
- @media(max-width:760px){.immo-v2 .immo-banner-copy .immo-banner-title{font-size:clamp(18px,4vw,25px)}}
- @media(max-width:760px){.immo-v2 .immo-reference-banner{height:clamp(215px,37vw,290px)}}
+ .immo-v2 .immo-reference-banner{display:block;width:100%;height:auto;object-fit:contain;object-position:center}
+ 
  `}</style>
- <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-valide.avif" alt="TOUT ICI ANNONCES — Trouvez le bien idéal partout en France, paysage immobilier naturel" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-banner-copy"><h1 className="immo-banner-title">Trouvez le bien idéal partout en France</h1></div><div className="immo-hero-inner">
+ <header className="immo-hero"><img className="immo-reference-banner" src="/immobilier/bandeau-sans-logo.webp" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
  <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
  <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
