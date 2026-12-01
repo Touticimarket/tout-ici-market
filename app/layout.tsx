@@ -626,7 +626,18 @@ export default function RootLayout({children}:{children:ReactNode}){
         height:auto!important;
         min-height:0!important;
         overflow:hidden!important;
-        background:#e9f2f7 url("/immobilier/bandeau-sans-logo.webp") center center / cover no-repeat!important;
+        background:#d6e8f4!important;
+      }
+      /* Les sept photos tournantes remplissent le cadre panoramique sans être rapetissées
+         par la règle générique object-fit:contain destinée aux visuels statiques. */
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-photo-slide{
+        position:absolute!important;
+        inset:0!important;
+        width:100%!important;
+        height:100%!important;
+        margin:0!important;
+        object-fit:cover!important;
+        object-position:center 55%!important;
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
         display:block!important;
