@@ -223,7 +223,7 @@ export default function AutomobilePage(){
 .auto-home .equip-tile .equip-photo-pneus-jantes{object-fit:contain!important;object-position:center!important;padding:2px!important;background:#edf3f8!important}
 .auto-home .category:last-child .exact-photo{background-position:50% 42%!important;background-size:cover!important}
  `}</style>
- <div className="hero"><img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules — sélection de voitures" /></div>
+ <div className="hero tim-uniform-banner"><img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules — sélection de voitures" /></div>
  <section className="auto-search-callout" aria-label="Recherche personnalisée de véhicule">
    <div className="auto-search-callout-heading"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div>
    <div className="auto-search-callout-copy"><strong>Vous recherchez un véhicule ?</strong><span>Décrivez ce que vous souhaitez, consultez les annonces et enregistrez vos critères.</span></div>
