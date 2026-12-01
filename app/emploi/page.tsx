@@ -1,123 +1,73 @@
-"use client";
-
-import {useState,type FormEvent} from "react";
-
-
-type Secteur={id:string;nom:string;icone:string;metiers:string[]};
-
-/* Catégories et sous-catégories de la maquette approuvée. */
-const secteurs:Secteur[]=[
- {id:"commerce-vente",nom:"Commerce & Vente",icone:"🛒",metiers:["Vendeur","Commercial","Conseiller"]},
- {id:"administratif",nom:"Administratif",icone:"▣",metiers:["Assistant","Secrétaire","Comptable"]},
- {id:"btp-construction",nom:"BTP & Construction",icone:"⚒",metiers:["Maçon","Électricien","Conducteur de travaux"]},
- {id:"sante-social",nom:"Santé & Social",icone:"✚",metiers:["Infirmier","Aide-soignant","Auxiliaire de vie"]},
- {id:"transport-logistique",nom:"Transport & Logistique",icone:"▰",metiers:["Chauffeur","Préparateur","Cariste"]},
- {id:"informatique-numerique",nom:"Informatique & Numérique",icone:"▣",metiers:["Développeur","Support","Data"]},
- {id:"hotellerie-restauration",nom:"Hôtellerie & Restauration",icone:"♨",metiers:["Cuisinier","Serveur","Réception"]},
- {id:"industrie",nom:"Industrie",icone:"⚙",metiers:["Technicien","Maintenance","Production"]},
- {id:"services-personne",nom:"Services à la personne",icone:"♧",metiers:["Aide à domicile","Ménage","Garde"]},
- {id:"agriculture",nom:"Agriculture",icone:"♣",metiers:["Saisonnier","Élevage","Maraîchage"]},
- {id:"interim",nom:"Intérim",icone:"◷",metiers:["Missions rapides","Urgent","Courte durée"]},
- {id:"alternance",nom:"Alternance",icone:"◇",metiers:["Apprentissage","Stage","Contrat pro"]}
+const categories=[
+ {nom:"Commerce & Vente",id:"commerce-vente",icone:"▣",sous:["Vendeur","Commercial","Conseiller"]},
+ {nom:"Administratif",id:"administratif",icone:"▤",sous:["Assistant","Secrétaire","Comptable"]},
+ {nom:"BTP & Construction",id:"btp-construction",icone:"⚒",sous:["Maçon","Électricien","Conducteur de travaux"]},
+ {nom:"Santé & Social",id:"sante-social",icone:"✚",sous:["Infirmier","Aide-soignant","Auxiliaire de vie"]},
+ {nom:"Transport & Logistique",id:"transport-logistique",icone:"▰",sous:["Chauffeur","Préparateur","Cariste"]},
+ {nom:"Informatique & Numérique",id:"informatique-numerique",icone:"▣",sous:["Développeur","Support","Data"]},
+ {nom:"Hôtellerie & Restauration",id:"hotellerie-restauration",icone:"♨",sous:["Cuisinier","Serveur","Réception"]},
+ {nom:"Industrie",id:"industrie",icone:"⚙",sous:["Technicien","Maintenance","Production"]},
+ {nom:"Services à la personne",id:"services-personne",icone:"♧",sous:["Aide à domicile","Ménage","Garde"]},
+ {nom:"Agriculture",id:"agriculture",icone:"♣",sous:["Saisonnier","Élevage","Maraîchage"]},
+ {nom:"Intérim",id:"interim",icone:"◷",sous:["Missions rapides","Urgent","Courte durée"]},
+ {nom:"Alternance",id:"alternance",icone:"◇",sous:["Apprentissage","Stage","Contrat pro"]}
 ];
-
-const contrats=["Tous les contrats","CDI","CDD","Intérim","Alternance","Apprentissage","Stage","Indépendant / Freelance"];
-
+const contrats=["Tous les contrats","CDI","CDD","Intérim","Alternance","Stage"];
 export default function EmploiPage(){
- const [motCle,setMotCle]=useState("");
- const [localisation,setLocalisation]=useState("");
- const [contrat,setContrat]=useState("Tous les contrats");
- const [categorie,setCategorie]=useState("");
- const [metier,setMetier]=useState("");
- const [recherche,setRecherche]=useState(false);
- const current=secteurs.find(s=>s.id===categorie);
- const filtres=[motCle.trim(),localisation.trim(),contrat!=="Tous les contrats"?contrat:"",current?.nom||"",metier].filter(Boolean);
-
- function choisirCategorie(id:string){
-  setCategorie(id);setMetier("");setRecherche(id!=="");
- }
- function choisirMetier(id:string,nom:string){
-  setCategorie(id);setMetier(nom);setRecherche(true);
- }
- function chercher(e:FormEvent<HTMLFormElement>){e.preventDefault();setRecherche(true);}
- function toutAfficher(){
-  setCategorie("");setMetier("");setMotCle("");setLocalisation("");
-  setContrat("Tous les contrats");setRecherche(false);
- }
-
- return <main className="emploi-page">
-  <header className="emploi-hero tim-uniform-banner" aria-label="Emploi — Trouvez votre prochain poste">
-   <img src="/emploi/bandeau-emploi.webp" width={1672} height={361} alt="EMPLOI — Trouvez votre prochain poste, avec des professionnels de la vente, du bâtiment, de la santé, des transports, de la restauration et de l'industrie" />
-  </header>
-
-  <form className="emploi-search" role="search" onSubmit={chercher}>
-   <label className="emploi-search-field emploi-search-keywords">
-    <span className="emploi-symbol" aria-hidden="true">⌕</span>
-    <span className="emploi-visually-hidden">Poste, entreprise ou compétences</span>
-    <input type="search" placeholder="Mots-clés (poste, entreprise, compétences…)" value={motCle} onChange={e=>setMotCle(e.target.value)}/>
-   </label>
-   <label className="emploi-search-field emploi-search-location">
-    <span className="emploi-symbol" aria-hidden="true">⌖</span>
-    <span className="emploi-visually-hidden">Ville ou code postal</span>
-    <input type="search" placeholder="Ville / Code postal" value={localisation} onChange={e=>setLocalisation(e.target.value)}/>
-   </label>
-   <label className="emploi-search-field emploi-search-contract">
-    <span className="emploi-symbol" aria-hidden="true">▣</span>
-    <span className="emploi-visually-hidden">Type de contrat</span>
-    <select value={contrat} onChange={e=>setContrat(e.target.value)}>
-     {contrats.map(c=><option key={c} value={c}>{c}</option>)}
-    </select>
-    <span className="emploi-symbol" aria-hidden="true">⌄</span>
-   </label>
-   <button className="emploi-search-btn" type="submit"><span className="emploi-symbol" aria-hidden="true">⌕</span><span>Rechercher</span></button>
-  </form>
-
-  <div className="emploi-content">
-   <aside className="emploi-categories" aria-label="Catégories de l'emploi">
-    <h2>Catégories</h2>
-    <div className="emploi-categories-inner">
-     <button type="button" className={categorie===""?"emploi-cat active":"emploi-cat"} onClick={toutAfficher}>
-      <span className="emploi-symbol" aria-hidden="true">▣</span><span>Tous les emplois</span><span className="emploi-symbol" aria-hidden="true">›</span>
-     </button>
-     {secteurs.map(s=>{
-      
-      return <button type="button" key={s.id} aria-pressed={categorie===s.id} className={categorie===s.id?"emploi-cat active":"emploi-cat"} onClick={()=>choisirCategorie(s.id)}>
-       <span className="emploi-symbol" aria-hidden="true">{s.icone}</span><span>{s.nom}</span><span className="emploi-symbol" aria-hidden="true">›</span>
-      </button>;
-     })}
-    </div>
-   </aside>
-
-   <div className="emploi-main">
-    <div className="emploi-section-heading">
-     <h1>Explorez les offres d’emploi par secteur</h1>
-     <span><span className="emploi-symbol" aria-hidden="true">▣</span> {secteurs.length} secteurs d’activité</span>
-    </div>
-    <div className="emploi-sector-grid">
-     {secteurs.map((s,i)=>{
-      
-      const active=categorie===s.id;
-      return <article className={active?"emploi-sector-card selected":"emploi-sector-card"} key={s.id}>
-       <button className="emploi-sector-button" type="button" onClick={()=>choisirCategorie(s.id)} aria-pressed={active}>
-        <span className="emploi-sector-photo" role="img" aria-label={"Photographie illustrant le secteur "+s.nom}
-         style={{backgroundPosition:
-          ((i%4)*100/3).toFixed(4)+"% "+(Math.floor(i/4)*50)+"%"}}/>
-        <span className="emploi-sector-name"><span className="emploi-symbol" aria-hidden="true">{s.icone}</span><strong>{s.nom}</strong><span className="emploi-symbol" aria-hidden="true">›</span></span>
-       </button>
-       <div className="emploi-subcategories" aria-label={"Métiers : "+s.nom}>
-        {s.metiers.map(m=><button type="button" key={m} className={categorie===s.id&&metier===m?"active":""} aria-pressed={categorie===s.id&&metier===m} onClick={()=>choisirMetier(s.id,m)}>{m}</button>)}
-       </div>
-      </article>;
-     })}
-    </div>
-
-    {recherche&&<section className="emploi-results" aria-live="polite" id="resultats-emploi">
-     <div className="emploi-results-heading"><h2>Votre recherche d’emploi</h2><button type="button" onClick={toutAfficher}><span className="emploi-symbol" aria-hidden="true">×</span> Effacer les filtres</button></div>
-     {filtres.length>0&&<div className="emploi-active-filters">{filtres.map((f,i)=><span key={f+"-"+i}><span className="emploi-symbol" aria-hidden="true">✓</span>{f}</span>)}</div>}
-     <p>Les offres d’emploi de cette rubrique ne sont pas encore publiées. Les catégories et les critères de recherche sont prêts ; les résultats apparaîtront lorsque des offres seront disponibles.</p>
-     <a className="emploi-deposit-link" href="/deposer">Déposer une annonce <span className="emploi-symbol" aria-hidden="true">→</span></a>
-    </section>}
-   </div>
-  </div>
+ return <main className="emploi-reel">
+ <style>{`
+ .emploi-reel{max-width:1800px;margin:0 auto;padding:10px 20px 38px;background:#fff;color:#0b285e;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+ .emploi-reel *{box-sizing:border-box}
+ html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner{display:block;width:100%!important;height:auto!important;aspect-ratio:1362/294!important;overflow:hidden!important;border-radius:16px;background:#0b2f6d!important}
+ html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner>img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+ .emploi-reel .emploi-form{display:grid;grid-template-columns:1.75fr 1.1fr 1fr auto;align-items:center;gap:12px;background:#fff;box-shadow:0 6px 19px #123b6225;border-radius:16px;padding:13px 15px;margin:-12px 20px 23px;position:relative;z-index:1;border:1px solid #e3eaf5}
+ .emploi-reel .emploi-form input,.emploi-reel .emploi-form select{min-width:0;width:100%;height:46px;background:#f1f5fc;border:1px solid #c1d0e7;border-radius:25px;padding:0 15px;font-family:inherit;font-size:15px;color:#0e285b}
+ .emploi-reel .emploi-form button{background:#ffcb07;color:#0c2550;height:46px;border:0;border-radius:25px;font-size:16px;font-weight:900;padding:0 22px;cursor:pointer}
+ .emploi-reel .emploi-body{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:23px}
+ .emploi-reel .emploi-left{border:1px solid #c7d7e9;border-radius:13px;background:#f7faff;overflow:hidden}
+ .emploi-reel .emploi-left h2{margin:0;padding:11px 16px;font-size:23px;color:#fff;background:#07377b}
+ .emploi-reel .emploi-left>div{padding:9px}
+ .emploi-reel .emploi-left a{display:flex;align-items:center;gap:9px;min-height:37px;padding:7px 8px;color:#112956;text-decoration:none;font-size:14px;font-weight:750;border-bottom:1px solid #e1e9f4;border-radius:6px}
+ .emploi-reel .emploi-left a span:first-child{width:24px;text-align:center;color:#0a3777}
+ .emploi-reel .emploi-left a span:last-child{margin-left:auto}
+ .emploi-reel .emploi-left a:hover,.emploi-reel .emploi-left a:first-child{background:#ffe5a0}
+ .emploi-reel .emploi-section-title{display:flex;align-items:center;gap:10px;margin:4px 0 17px;color:#09285e;font-size:clamp(23px,1.9vw,31px);font-weight:900}
+ .emploi-reel .emploi-section-title:before{content:'';height:35px;width:8px;flex-shrink:0;border-radius:6px;background:#ffca0d}
+ .emploi-reel .emploi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 13px}
+ .emploi-reel .emploi-card{min-width:0;border:1px solid #dde5f1;border-radius:12px;overflow:hidden;box-shadow:0 3px 9px #102e5c21;background:#fff}
+ .emploi-reel .emploi-photo{display:block;width:100%;aspect-ratio:304/105;background-image:url('/emploi/photos-secteurs.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#e4edf7}
+ .emploi-reel .emploi-card-title{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#003d88,#07295b);color:white;min-height:46px;padding:8px 10px;font-size:clamp(13px,1vw,16px);font-weight:900;text-decoration:none}
+ .emploi-reel .emploi-card-title span:first-child{color:#ffcb09;font-size:22px;flex:0 0 24px;text-align:center}
+ .emploi-reel .emploi-card-title strong{min-width:0;flex:1;line-height:1.2}
+ .emploi-reel .emploi-card-title span:last-child{color:#ffcb09;font-size:24px}
+ .emploi-reel .emploi-card-title:hover{background:#0b4ea8}
+ .emploi-reel .emploi-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 6px}
+ .emploi-reel .emploi-chips a{flex:1 1 auto;padding:6px 7px;background:#e8eef9;border-radius:20px;text-align:center;color:#142d5c;text-decoration:none;font-weight:800;font-size:clamp(11px,.73vw,12px);white-space:nowrap}
+ .emploi-reel .emploi-chips a:hover{background:#ffe16e}
+ .emploi-reel .emploi-notice{margin:25px 0 0;border-radius:12px;padding:17px 20px;background:#f3f7fd;color:#405675;font-size:14px;line-height:1.6}
+ @media(max-width:1370px){.emploi-reel .emploi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(max-width:1050px){.emploi-reel .emploi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emploi-reel .emploi-form{grid-template-columns:1fr 1fr}}
+ @media(max-width:800px){.emploi-reel .emploi-body{grid-template-columns:1fr}.emploi-reel .emploi-left>div{display:flex;overflow:auto;gap:6px}.emploi-reel .emploi-left a{flex:0 0 auto}}
+ @media(max-width:540px){.emploi-reel{padding:8px 12px}.emploi-reel .emploi-form{grid-template-columns:1fr;margin:12px 0 19px}.emploi-reel .emploi-grid{grid-template-columns:1fr}.emploi-reel .emploi-section-title{font-size:23px}}
+ `}</style>
+ <header className="emploi-banniere tim-uniform-banner"><img src="/emploi/bandeau-emploi.webp" width="1672" height="361" alt="EMPLOI — Trouvez votre prochain poste, avec les métiers de la vente, de la santé, du bâtiment et des services"/></header>
+ <form className="emploi-form" action="/emploi" method="GET" role="search">
+  <input name="q" type="search" aria-label="Mots-clés" placeholder="Mots-clés (poste, entreprise, compétences…)"/>
+  <input name="ville" type="search" aria-label="Ville ou code postal" placeholder="Ville / Code postal"/>
+  <select name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
+  <button type="submit">⌕ Rechercher</button>
+ </form>
+ <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
+  <a href="/emploi"><span>▣</span> Tous les emplois <span>›</span></a>
+  {categories.map(c=><a href={"/emploi?categorie="+encodeURIComponent(c.id)} key={c.id}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
+ </div></aside><div>
+  <h1 className="emploi-section-title">Explorez les offres d’emploi par secteur</h1>
+  <div className="emploi-grid">{categories.map((c,i)=><article className="emploi-card" key={c.id}>
+   <a className="emploi-photo" href={"/emploi?categorie="+encodeURIComponent(c.id)} role="img" aria-label={"Photo du secteur "+c.nom} style={{backgroundPosition:((i%4)*100/3).toFixed(4)+"% "+(Math.floor(i/4)*50)+"%"}}/>
+   <a className="emploi-card-title" href={"/emploi?categorie="+encodeURIComponent(c.id)}><span>{c.icone}</span><strong>{c.nom}</strong><span>›</span></a>
+   <div className="emploi-chips">{c.sous.map(s=><a key={s} href={"/emploi?categorie="+encodeURIComponent(c.id)+"&metier="+encodeURIComponent(s)}>{s}</a>)}</div>
+  </article>)}</div>
+  <p className="emploi-notice">Les catégories et sous-catégories sont prêtes. Les annonces d’emploi seront affichées lorsqu’elles seront publiées ; aucun nombre d’offres fictif n’est présenté.</p>
+ </div></div>
  </main>;
 }
