@@ -43,8 +43,15 @@ export default function ImmobilierPage(){
      if(maxArea && p.area>Number(maxArea))return false;
      if(rooms>0 && p.rooms<rooms)return false;
      if(beds>0 && p.beds<beds)return false;
-     const filters=chosen.filter(x=>!["Achat","Location","Colocation","Viager","Location-accession","Immobilier neuf","Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux"].includes(x));
-     if(!filters.every(x=>x.startsWith("DPE ")?p.dpe===x.slice(4):x==="Avec photos"||p.tags.includes(x)))return false;
+     const transactionOptions=["Achat","Location","Colocation","Viager","Location-accession","Immobilier neuf"];
+     const typeOptions=["Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux"];
+     if(!chosen.every(x=>{
+       if(transactionOptions.includes(x))return p.transaction===x;
+       if(typeOptions.includes(x))return p.type===x;
+       if(x.startsWith("DPE "))return p.dpe===x.slice(4);
+       if(x==="Avec photos")return Boolean(p.photo);
+       return p.tags.includes(x);
+     }))return false;
      return true;
    });
    if(sort==="prix-croissant")items=[...items].sort((a,b)=>a.price-b.price);
