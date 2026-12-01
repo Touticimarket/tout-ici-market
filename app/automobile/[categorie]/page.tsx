@@ -482,7 +482,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 <label>Puissance maximum (ch)<input type="number" min="0" placeholder="Puissance max." value={puissanceMax} onChange={e=>setPuissanceMax(e.target.value)}/></label>
 </div></details>
 <details className="filter-group" open><summary>Localisation et distance</summary><div className="filters">
-<label>Rayon de recherche<select value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value!=="france"){setVille("");setDepartement("")}}}>
+<label>Rayon de recherche<select value={rayon} onChange={e=>{setRayon(e.target.value);if(e.target.value!=="france"){setVille("");setDepartement("");}else{setMyPosition(null);}}}>
 {SEARCH_RADIUS_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
 {rayon!=="france"?<><label>Commune de départ{myPosition?<span style={{fontWeight:800}}>Position actuelle utilisée</span>:<CommuneSelect value={commune} onChange={setCommune}/>}</label>{!commune&&!myPosition&&<small>Choisissez une commune ou utilisez « Autour de moi » pour appliquer le rayon.</small>}</>:<>
 <label>Ville<input value={ville} onChange={e=>setVille(e.target.value)} placeholder="Ville recherchée"/></label>
