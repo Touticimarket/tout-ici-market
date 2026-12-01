@@ -1,5 +1,7 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
+import BrandAutocomplete from "../../../components/BrandAutocomplete";
+import {loadVehicleCatalogue,type VehicleOption} from "../../../lib/vehicleCatalogue";
 import {supabase} from "../../../lib/supabaseClient";
 import {FranceLocation,OrderedPhotos,type Commune} from "../PhotosLocalisation";
 
@@ -23,6 +25,62 @@ export default function DeposerAnnonceMoto(){
  const [step,setStep]=useState(0);
  const [type,setType]=useState("");
  const [f,setF]=useState<Record<string,string>>({});
+ const [motoMarques,setMotoMarques]=useState<VehicleOption[]>([]);
+ const [motoModeles,setMotoModeles]=useState<VehicleOption[]>([]);
+ const [motoVersions,setMotoVersions]=useState<VehicleOption[]>([]);
+ const [motoMarqueId,setMotoMarqueId]=useState("");
+ const [motoModeleId,setMotoModeleId]=useState("");
+ const [motoVersionId,setMotoVersionId]=useState("");
+ const [marqueLibre,setMarqueLibre]=useState(false);
+ const [modeleLibre,setModeleLibre]=useState(false);
+ const [versionLibre,setVersionLibre]=useState(false);
+ const [catalogueErreur,setCatalogueErreur]=useState("");
+ useEffect(()=>{
+  let mounted=true;
+  loadVehicleCatalogue("moto","marque").then(data=>{if(mounted)setMotoMarques(data);})
+   .catch(()=>{if(mounted)setCatalogueErreur("La liste des marques moto est momentanément indisponible. Vous pouvez saisir votre marque manuellement.");});
+  return ()=>{mounted=false;};
+ },[]);
+ useEffect(()=>{
+  let mounted=true;
+  setMotoModeles([]);
+  if(motoMarqueId){
+   loadVehicleCatalogue("moto","modele",motoMarqueId)
+    .then(data=>{if(mounted)setMotoModeles(data);})
+    .catch(()=>{if(mounted)setCatalogueErreur("Impossible de charger les modèles moto. Vous pouvez saisir le modèle manuellement.");});
+  }
+  return ()=>{mounted=false;};
+ },[motoMarqueId]);
+ useEffect(()=>{
+  let mounted=true;
+  setMotoVersions([]);
+  if(motoModeleId){
+   loadVehicleCatalogue("moto","finition",motoModeleId)
+    .then(data=>{if(mounted)setMotoVersions(data);})
+    .catch(()=>{if(mounted)setCatalogueErreur("Impossible de charger les versions moto. Vous pouvez saisir la version manuellement.");});
+  }
+  return ()=>{mounted=false;};
+ },[motoModeleId]);
+ const choisirMotoMarque=(id:string)=>{
+  const nom=motoMarques.find(item=>item.id===id)?.nom||"";
+  setMotoMarqueId(id);setMotoModeleId("");setMotoVersionId("");
+  setMotoModeles([]);setMotoVersions([]);
+  setF(old=>({...old,marque:nom,modele:"",version:""}));
+  setModeleLibre(false);setVersionLibre(false);
+ };
+ const choisirMotoModele=(id:string)=>{
+  const nom=motoModeles.find(item=>item.id===id)?.nom||"";
+  setMotoModeleId(id);setMotoVersionId("");setMotoVersions([]);
+  setF(old=>({...old,modele:nom,version:""}));
+  setVersionLibre(false);
+ };
+ const choisirMotoVersion=(id:string)=>{
+  const nom=motoVersions.find(item=>item.id===id)?.nom||"";
+  setMotoVersionId(id);
+  setF(old=>({...old,version:nom}));
+ };
+ const champLibreStyle={background:"none",border:0,padding:"3px 0",color:"#124c96",fontWeight:750 as const,fontSize:12,cursor:"pointer",textAlign:"left" as const};
+
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
  const [location,setLocation]=useState<Commune|null>(null);
@@ -239,19 +297,40 @@ export default function DeposerAnnonceMoto(){
  <nav className="moto-steps" aria-label="Étapes du dépôt de moto">{labels.map((label,i)=><button key={label} type="button" className={i===step?"current":""} onClick={()=>move(i)}><b>{i+1}</b>{label}</button>)}</nav>
  <div className="moto-step-layout"><section className="moto-panel">
  {step===0&&<><h2>Étape 1/6 – Informations sur la moto</h2><div className="moto-fields">
- {input("marque","Marque *","Ex. Honda, BMW, Yamaha")}
+ <label>Marque *
+ {marqueLibre?<input value={f.marque||""} onChange={e=>field("marque",e.target.value)} placeholder="Saisir une marque absente du catalogue"/>:
+ <BrandAutocomplete brands={motoMarques} value={motoMarqueId} onChange={choisirMotoMarque} label="Marque moto" allLabel="Toutes les marques moto" placeholder="Tapez une lettre ou ouvrez la liste"/>}
+ <button type="button" style={champLibreStyle} onClick={()=>{
+  setMarqueLibre(old=>!old);setMotoMarqueId("");setMotoModeleId("");setMotoVersionId("");
+  setModeleLibre(!marqueLibre);setVersionLibre(!marqueLibre);setMotoModeles([]);setMotoVersions([]);
+  setF(old=>({...old,marque:"",modele:"",version:""}));
+ }}>{marqueLibre?"Revenir au catalogue des marques":"Marque absente ? Saisie libre"}</button>
+ </label>
  {input("kilometrage","Kilométrage *","Ex. 25 000 km","number")}
  {select("boite","Boîte de vitesses *",["Manuelle","Automatique","Semi-automatique"])}
- {input("modele","Modèle *","Ex. MT-07, GS 1250")}
+ <label>Modèle *
+ {modeleLibre?<input value={f.modele||""} onChange={e=>field("modele",e.target.value)} disabled={!f.marque?.trim()} placeholder="Saisir le modèle moto"/>:
+ <BrandAutocomplete brands={motoModeles} value={motoModeleId} onChange={choisirMotoModele} label="Modèle moto" allLabel="Tous les modèles de cette marque" placeholder={motoMarqueId?"Tapez un modèle ou ouvrez la liste":"Choisissez d’abord une marque"} disabled={!motoMarqueId}/>}
+ {!marqueLibre&&<button type="button" style={champLibreStyle} disabled={!motoMarqueId} onClick={()=>{
+  setModeleLibre(old=>!old);setMotoModeleId("");setMotoVersionId("");setMotoVersions([]);
+  setVersionLibre(false);setF(old=>({...old,modele:"",version:""}));
+ }}>{modeleLibre?"Revenir au catalogue des modèles":"Modèle absent ? Saisie libre"}</button>}
+ </label>
  {input("puissance","Puissance (ch) *","Ex. 73","number")}
  {select("couleur","Couleur *",["Noir","Blanc","Gris","Bleu","Rouge","Vert","Orange","Jaune","Autre"])}
- {input("version","Version / Finition","Ex. GT, Sport, Rallye")}
+ <label>Version / Finition
+ {versionLibre?<input value={f.version||""} onChange={e=>field("version",e.target.value)} disabled={!f.modele?.trim()} placeholder="Version ou finition facultative"/>:
+ <BrandAutocomplete brands={motoVersions} value={motoVersionId} onChange={choisirMotoVersion} label="Version ou finition moto" allLabel="Toutes les versions de ce modèle" placeholder={motoModeleId?"Tapez une version ou ouvrez la liste":"Choisissez d’abord un modèle"} disabled={!motoModeleId}/>}
+ {!marqueLibre&&<button type="button" style={champLibreStyle} disabled={!f.modele?.trim()} onClick={()=>{
+  setVersionLibre(old=>!old);setMotoVersionId("");setF(old=>({...old,version:""}));
+ }}>{versionLibre?"Revenir au catalogue des versions":"Version absente ? Saisie libre"}</button>}
+ </label>
  {input("cylindree","Cylindrée (cm³) *","Ex. 689","number")}
  {select("etat","État du véhicule *",["Neuf","Occasion","Reconditionné","À réparer","Non roulant","Pour pièces"])}
  {input("annee","Année de mise en circulation *","Ex. 2021","number")}
  {select("carburant","Carburant *",["Essence","Électrique","Hybride","Autre"])}
  {select("permis","Permis",["AM","A1","A2","A","Sans permis","Non précisé"])}
- </div><h3>Type de moto (catégorie)</h3><div className="type-grid">{types.map(t=><button key={t.title} className={"moto-type"+(type===t.title?" active":"")} type="button" onClick={()=>setType(t.title)}><span className="type-icon"><img src={t.photo} alt={"Moto "+t.title} loading="eager" onError={e=>{if(!e.currentTarget.src.endsWith("/moto-types/custom.svg"))e.currentTarget.src="/moto-types/custom.svg"}}/></span><span>{t.title}</span></button>)}</div></>}
+ </div>{catalogueErreur&&<p role="status" style={{color:"#9a4600",fontSize:13}}>{catalogueErreur}</p>}<h3>Type de moto (catégorie)</h3><div className="type-grid">{types.map(t=><button key={t.title} className={"moto-type"+(type===t.title?" active":"")} type="button" onClick={()=>setType(t.title)}><span className="type-icon"><img src={t.photo} alt={"Moto "+t.title} loading="eager" onError={e=>{if(!e.currentTarget.src.endsWith("/moto-types/custom.svg"))e.currentTarget.src="/moto-types/custom.svg"}}/></span><span>{t.title}</span></button>)}</div></>}
  {step===1&&<><h2>Étape 2/6 – Photos et vidéo</h2><p>Ajoutez jusqu’à 10 photos de votre moto. Vous pouvez modifier leur ordre.</p><OrderedPhotos files={photos} onChange={setPhotos}/><label style={{marginTop:18}}>Vidéo (facultative)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
  {step===2&&<><h2>Étape 3/6 – Description et prix</h2><div className="moto-fields">{input("titre","Titre de l’annonce","Ex. BMW R 1250 GS 2021")}{input("prix","Prix demandé (€) *","Ex. 9 900","number")}</div><label style={{marginTop:16}}>Description détaillée *<textarea value={f.description||""} onChange={e=>field("description",e.target.value)} placeholder="État de la moto, historique, entretien, factures, raisons de la vente..."/></label></>}
  {step===3&&<><h2>Étape 4/6 – Localisation et coordonnées</h2><FranceLocation selected={location} onChange={setLocation}/><div className="moto-fields" style={{marginTop:16}}>{input("email","E-mail de contact","","email")}{input("telephone","Téléphone de contact","","tel")}</div></>}
