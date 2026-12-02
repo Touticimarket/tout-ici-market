@@ -649,6 +649,14 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
+      /* Accueil et Véhicules : la photo remplit intégralement le même cadre 3:1
+         que le bandeau Immobilier, sans changer l'image source. */
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
+        object-fit:cover!important;
+        object-position:center center!important;
+      }
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
