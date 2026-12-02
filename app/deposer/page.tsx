@@ -2,7 +2,7 @@ import Link from "next/link";
 import {depotCategories} from "./categories";
 export const metadata={title:"Déposer une annonce gratuite | TOUT ICI ANNONCES",description:"Découvrez les cinq étapes du dépôt gratuit et choisissez une catégorie pour publier votre annonce."};
 
-const depotOrder=["automobile","immobilier","nautisme","emploi-services","maison-bricolage-jardin","tv-telephonie-informatique","famille","mode-accessoires","animaux","materiel-pro","loisirs-voyages","bons-plans"];
+const depotOrder=["automobile","immobilier","emploi-services","maison-bricolage-jardin","tv-telephonie-informatique","famille","mode-accessoires","materiel-pro","loisirs-voyages","bons-plans","autres"];
 const principal=depotOrder.map(slug=>depotCategories.find(c=>c.slug===slug)).filter((c):c is (typeof depotCategories)[number]=>Boolean(c));
 const etapes=[
  {titre:"Choisissez votre catégorie",description:"Véhicules, immobilier, nautisme, bricolage…",icone:"▦"},
@@ -156,7 +156,7 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 <section className="categories-wrap" id="categories-depot">
 <div className="section-title"><h2>Choisissez votre catégorie</h2><p>Cliquez sur une rubrique pour ouvrir sa page de dépôt spécialisée.</p></div>
 <div className="cards">{principal.map(c=><Link className="card" href={c.slug==="automobile"?"/automobile/deposer":"/deposer/"+c.slug} key={c.slug}>
-<img src={"/depot/photos-valides/"+c.slug+".jpg"} alt={""} />
+<img src={c.slug==="autres"?"/accueil-reel/autres.svg":"/depot/photos-valides/"+c.slug+".jpg"} alt={""} />
 <div className="card-text"><strong>{c.icone} {c.nom}</strong><small>{c.resume}</small><span className="go">Déposer dans cette rubrique ›</span></div></Link>)}</div>
 <div className="other"><Link href="/deposer/autres">Autres catégories →</Link></div>
 </section>
