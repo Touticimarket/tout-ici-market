@@ -25,7 +25,7 @@ Ces « rôles IA » sont des périmètres et des consignes de travail, **pas** d
 ## Décisions à protéger
 1. Nom actuel **TOUT ICI ANNONCES** ; ne pas renommer.
 2. Logo et maquettes déjà validés inchangés.
-3. Bandeaux identiques au format Immobilier : **2172 × 724 (3:1), largeur affichée maximale 1500 px**, sans écrasement ni recadrage des inscriptions validées.
+3. Bandeaux identiques au format Immobilier : **2172 × 724 (3:1), largeur affichée maximale 1500 px**. **Sur Accueil et Véhicules**, la photo doit **remplir toute la bannière** (cadrage `cover`, sans bandes vides), comme demandé expressément le 02/12/2026. **Ne pas remplacer les photos** et ne pas modifier la bannière Immobilier ni Emploi sans demande particulière. Vérifier visuellement les éventuels recadrages.
 4. Bouton « Déposer une annonce » dans l'en-tête, pas dans la colonne latérale Véhicules ; aucune publicité sur Déposer.
 5. Pour les particuliers, décision de principe : **deux annonces gratuites dans Automobile et Immobilier, la troisième et les suivantes payantes**. Les tarifs et la période ne sont pas validés : **NE PAS activer**.
 6. Version française prioritaire. « Europe Annonce » n'est qu'un nom de travail futur.
