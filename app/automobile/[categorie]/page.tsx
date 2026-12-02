@@ -10,7 +10,7 @@ import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
 import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, CarFront, LayoutGrid, List as ListIcon, MapPin, Fuel, Gauge, CalendarDays, Settings2} from "lucide-react";
-import "./recherche-automobile.css";
+
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
@@ -431,6 +431,67 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 }
 .vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{height:auto!important;min-height:159px!important}
 @media(max-width:600px){.vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{min-height:146px!important}}
+/* Présentation Recherche automobile validée : la bannière du site reste inchangée. */
+.vehicles-sub.cars-search{background:#f5f8fe!important;color:#071e52}
+.vehicles-sub.cars-search .cars-category-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px clamp(8px,1vw,20px);background:#fff;border-bottom:1px solid #e4ebf6}
+.vehicles-sub.cars-search .cars-category-switch label{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#0b3473}
+.vehicles-sub.cars-search .cars-category-switch select{width:auto;min-width:220px;max-width:100%;padding:8px 12px;border:1px solid #c4d2e7;border-radius:9px;font-weight:700}
+.vehicles-sub.cars-search .cars-category-switch a{font-size:13px;font-weight:800;color:#07428e;text-decoration:none}
+.vehicles-sub.cars-search .inner{padding:10px clamp(8px,1vw,18px) 25px!important}
+.vehicles-sub.cars-search .search-layout{display:grid!important;grid-template-columns:minmax(255px,310px) minmax(0,1fr)!important;gap:14px!important;align-items:start}
+.vehicles-sub.cars-search .search-sidebar{position:sticky;top:10px;padding:8px!important;overflow:hidden;border:1px solid #ccd9ed;border-radius:15px!important;box-shadow:0 3px 12px #0f32691a!important;background:#fff!important}
+.vehicles-sub.cars-search .filter-heading{gap:9px;margin:0 0 9px!important}
+.vehicles-sub.cars-search .filter-heading h2{margin:0!important;border-radius:10px;padding:14px 12px;background:linear-gradient(100deg,#071d68,#082f9c);color:#fff!important;font-size:clamp(18px,1.4vw,23px)!important;line-height:1.2}
+.vehicles-sub.cars-search .filter-heading>div{padding:9px!important;border-radius:9px!important}
+.vehicles-sub.cars-search .filter-heading strong{font-size:23px!important}
+.vehicles-sub.cars-search .filter-heading .reset{border-radius:8px;padding:8px 12px;font-size:12px}
+.vehicles-sub.cars-search .filter-group{margin-bottom:5px!important;border:0!important;border-bottom:1px solid #e2e8f4!important;border-radius:0!important}
+.vehicles-sub.cars-search .filter-group summary{padding:10px!important;font-size:14px!important;background:#fff!important;color:#0a2d70!important}
+.vehicles-sub.cars-search .filter-group[open] summary{background:#f5f8ff!important}
+.vehicles-sub.cars-search .filter-group .filters,.vehicles-sub.cars-search .equip-list{padding:8px 10px 13px!important;gap:9px!important}
+.vehicles-sub.cars-search .search-sidebar select,.vehicles-sub.cars-search .search-sidebar input{padding:9px!important;font-size:13px!important}
+.vehicles-sub.cars-search .search-sidebar label{font-size:13px!important;line-height:1.4}
+.vehicles-sub.cars-search .search-results{min-width:0!important}
+.vehicles-sub.cars-search .cars-results-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 11px!important;padding:16px!important;background:#fff;border:1px solid #d6e0ef;border-radius:15px;box-shadow:0 3px 12px #16356214}
+.vehicles-sub.cars-search .cars-results-bar h2{display:flex;align-items:center;gap:10px;font-size:clamp(21px,1.9vw,29px)!important;color:#071b65!important}
+.vehicles-sub.cars-search .cars-results-bar .cars-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vehicles-sub.cars-search .cars-results-bar .cars-sort-label{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px}
+.vehicles-sub.cars-search .cars-results-bar .cars-sort-label select{min-width:0!important;width:auto!important;padding:10px!important;background:#082a88;color:#fff;border:0;border-radius:8px;font-size:13px;font-weight:850}
+.vehicles-sub.cars-search .cars-results-bar button{width:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:10px!important;border:1px solid #cad6e9;border-radius:9px;background:#fff;color:#09285d;cursor:pointer;font-size:12px;font-weight:800}
+.vehicles-sub.cars-search .cars-results-bar button[aria-pressed="true"]{background:#ffcf06;color:#062460;border-color:#ffc600}
+.vehicles-sub.cars-search .cars-results-count{font-size:15px;color:#345071;margin:4px 3px 15px}
+.vehicles-sub.cars-search .cars-results-count strong{font-size:20px;color:#071e70}
+.vehicles-sub.cars-search .cars-ads{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.vehicles-sub.cars-search .cars-ads.cars-list-mode{grid-template-columns:minmax(0,1fr)!important}
+.vehicles-sub.cars-search .cars-ad-card{padding:0!important;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #d5dfec!important;border-radius:14px!important;background:#fff;box-shadow:0 3px 9px #0b29591a}
+.vehicles-sub.cars-search .cars-photo-frame{height:auto;aspect-ratio:1.75;position:relative;background:#e8eff8;overflow:hidden}
+.vehicles-sub.cars-search .cars-photo-frame>a{display:block;width:100%;height:100%}
+.vehicles-sub.cars-search .cars-photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.vehicles-sub.cars-search .cars-photo-frame .placeholder-photo{height:100%;border-radius:0}
+.vehicles-sub.cars-search .cars-favorite{position:absolute;top:9px;right:9px;z-index:2}
+.vehicles-sub.cars-search .cars-favorite button{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:50%!important;box-shadow:0 1px 5px #0003!important;font-size:0!important;color:#082554!important}
+.vehicles-sub.cars-search .cars-favorite button::before{content:"♡";font-size:31px;line-height:1}
+.vehicles-sub.cars-search .cars-favorite button[aria-pressed="true"]::before{content:"♥";color:#c62c4b}
+.vehicles-sub.cars-search .cars-ad-body{display:flex;flex-direction:column;flex:1;padding:13px 15px 14px;min-width:0}
+.vehicles-sub.cars-search .cars-ad-body h3{margin:0 0 10px!important;font-size:clamp(16px,1.15vw,19px)!important;line-height:1.32;color:#081d68}
+.vehicles-sub.cars-search .cars-ad-body h3 a{color:inherit;text-decoration:none}
+.vehicles-sub.cars-search .cars-ad-body .price{align-self:flex-start;border-radius:9px;background:#ffca06!important;color:#09234e!important;padding:6px 11px;margin:0 0 10px;font-size:clamp(19px,1.5vw,25px)!important}
+.vehicles-sub.cars-search .cars-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin-bottom:12px}
+.vehicles-sub.cars-search .cars-facts span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:#183059;min-width:0}
+.vehicles-sub.cars-search .cars-facts svg{width:16px;height:16px;flex-shrink:0;color:#061f66}
+.vehicles-sub.cars-search .cars-location{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #e2e9f2;font-size:12px;font-weight:800;color:#14305d}
+.vehicles-sub.cars-search .cars-location>span:first-child{display:flex;align-items:center;gap:5px}
+.vehicles-sub.cars-search .cars-location svg{width:16px;height:16px;flex-shrink:0}
+.vehicles-sub.cars-search .cars-location .seller-type{padding:5px 8px;background:#eaf0fa;border-radius:7px}
+.vehicles-sub.cars-search .cars-ad-actions{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.vehicles-sub.cars-search .cars-ad-actions>a{font-size:12px;font-weight:850;text-decoration:none;border:1px solid #ccdaf0;border-radius:8px;padding:8px 12px;color:#09438e}
+@media(max-width:1500px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:1200px) and (max-width:1500px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:1100px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){.vehicles-sub.cars-search .search-layout{grid-template-columns:1fr!important}.vehicles-sub.cars-search .search-sidebar{position:static}.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:1fr!important}.vehicles-sub.cars-search .cars-results-bar{padding:12px!important}.vehicles-sub.cars-search .cars-results-bar .cars-controls{width:100%}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label{flex:1}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label select{max-width:185px}.vehicles-sub.cars-search .cars-category-switch label{width:100%;justify-content:space-between}.vehicles-sub.cars-search .cars-category-switch select{min-width:0;flex:1}.vehicles-sub.cars-search .cars-favorite button{width:40px!important;height:40px!important}}
+@media(min-width:901px){.vehicles-sub.cars-search .cars-list-mode .cars-ad-card{flex-direction:row}.vehicles-sub.cars-search .cars-list-mode .cars-photo-frame{width:36%;flex:0 0 36%;aspect-ratio:1.65}}
+
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules : sélection de voitures" />
