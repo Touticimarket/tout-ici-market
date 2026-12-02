@@ -649,14 +649,39 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Accueil et Véhicules : la photo remplit intégralement le même cadre 3:1
-         que le bandeau Immobilier, sans changer l'image source. */
+      /* Accueil et Véhicules : conserver les proportions originales et l'image
+         entière. Le fond panoramique diffus comble uniquement l'espace laissé
+         par les photographies plus larges que le cadre Immobilier 3:1. */
       html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
       html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
       html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
-        object-fit:cover!important;
+        object-fit:contain!important;
         object-position:center center!important;
+        z-index:1!important;
       }
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner::before,
+      html body .auto-home .hero.tim-uniform-banner::before,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
+        content:"";
+        display:block;
+        position:absolute;
+        inset:-9%;
+        background-position:center center;
+        background-size:cover;
+        background-repeat:no-repeat;
+        filter:blur(16px);
+        opacity:.42;
+        z-index:0;
+        pointer-events:none;
+      }
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner::before{
+        background-image:url("/accueil-reel/bandeau.svg");
+      }
+      html body .auto-home .hero.tim-uniform-banner::before,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
+        background-image:url("/auto-reel/bandeau.svg");
+      }
+      html body .vehicles-sub .vehicles-hero-back{z-index:2!important;}
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
