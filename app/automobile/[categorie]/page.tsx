@@ -9,7 +9,8 @@ import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
-import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet} from "lucide-react";
+import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, CarFront, LayoutGrid, List as ListIcon, MapPin, Fuel, Gauge, CalendarDays, Settings2} from "lucide-react";
+
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
@@ -86,6 +87,7 @@ const couleurs=["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Or
 const listeEquipements=["GPS","Apple CarPlay","Android Auto","Caméra recul","Caméra 360","Radar arrière","Sièges chauffants","Toit panoramique","Régulateur adaptatif","Attelage","Feux LED","Jantes alu"];
 const toggleEquipement=(item:string)=>setEquipements(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);
 const [boite,setBoite]=useState("");const [ville,setVille]=useState("");const [tri,setTri]=useState("recent");
+const [displayMode,setDisplayMode]=useState<"grid"|"list">("grid");
 const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
 const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
@@ -199,7 +201,7 @@ useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  return()=>{cancelled=true;clearTimeout(timeout)};
 },[slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,puissanceMin,puissanceMax,typeVendeur,rayon,commune]);
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
-return <main className="vehicles-sub">
+return <main className={"vehicles-sub"+(slug==="voitures"?" cars-search":"")}>
 <style>{`
 .vehicles-sub{min-height:100vh;background:#f1f5fa;color:#061c40;font-family:Arial,sans-serif}
 .vehicles-sub *{box-sizing:border-box}
@@ -429,11 +431,80 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 }
 .vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{height:auto!important;min-height:159px!important}
 @media(max-width:600px){.vehicles-sub .vehicle-tab,.vehicles-sub .vehicle-equipment-tab{min-height:146px!important}}
+/* Présentation Recherche automobile validée : la bannière du site reste inchangée. */
+.vehicles-sub.cars-search{background:#f5f8fe!important;color:#071e52}
+.vehicles-sub.cars-search .cars-category-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px clamp(8px,1vw,20px);background:#fff;border-bottom:1px solid #e4ebf6}
+.vehicles-sub.cars-search .cars-category-switch label{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#0b3473}
+.vehicles-sub.cars-search .cars-category-switch select{width:auto;min-width:220px;max-width:100%;padding:8px 12px;border:1px solid #c4d2e7;border-radius:9px;font-weight:700}
+.vehicles-sub.cars-search .cars-category-switch a{font-size:13px;font-weight:800;color:#07428e;text-decoration:none}
+.vehicles-sub.cars-search .inner{padding:10px clamp(8px,1vw,18px) 25px!important}
+.vehicles-sub.cars-search .search-layout{display:grid!important;grid-template-columns:minmax(255px,310px) minmax(0,1fr)!important;gap:14px!important;align-items:start}
+.vehicles-sub.cars-search .search-sidebar{position:sticky;top:10px;padding:8px!important;overflow:hidden;border:1px solid #ccd9ed;border-radius:15px!important;box-shadow:0 3px 12px #0f32691a!important;background:#fff!important}
+.vehicles-sub.cars-search .filter-heading{gap:9px;margin:0 0 9px!important}
+.vehicles-sub.cars-search .filter-heading h2{margin:0!important;border-radius:10px;padding:14px 12px;background:linear-gradient(100deg,#071d68,#082f9c);color:#fff!important;font-size:clamp(18px,1.4vw,23px)!important;line-height:1.2}
+.vehicles-sub.cars-search .filter-heading>div{padding:9px!important;border-radius:9px!important}
+.vehicles-sub.cars-search .filter-heading strong{font-size:23px!important}
+.vehicles-sub.cars-search .filter-heading .reset{border-radius:8px;padding:8px 12px;font-size:12px}
+.vehicles-sub.cars-search .filter-group{margin-bottom:5px!important;border:0!important;border-bottom:1px solid #e2e8f4!important;border-radius:0!important}
+.vehicles-sub.cars-search .filter-group summary{padding:10px!important;font-size:14px!important;background:#fff!important;color:#0a2d70!important}
+.vehicles-sub.cars-search .filter-group[open] summary{background:#f5f8ff!important}
+.vehicles-sub.cars-search .filter-group .filters,.vehicles-sub.cars-search .equip-list{padding:8px 10px 13px!important;gap:9px!important}
+.vehicles-sub.cars-search .search-sidebar select,.vehicles-sub.cars-search .search-sidebar input{padding:9px!important;font-size:13px!important}
+.vehicles-sub.cars-search .search-sidebar label{font-size:13px!important;line-height:1.4}
+.vehicles-sub.cars-search .search-results{min-width:0!important}
+.vehicles-sub.cars-search .cars-results-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 11px!important;padding:16px!important;background:#fff;border:1px solid #d6e0ef;border-radius:15px;box-shadow:0 3px 12px #16356214}
+.vehicles-sub.cars-search .cars-results-bar h2{display:flex;align-items:center;gap:10px;font-size:clamp(21px,1.9vw,29px)!important;color:#071b65!important}
+.vehicles-sub.cars-search .cars-results-bar .cars-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vehicles-sub.cars-search .cars-results-bar .cars-sort-label{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px}
+.vehicles-sub.cars-search .cars-results-bar .cars-sort-label select{min-width:0!important;width:auto!important;padding:10px!important;background:#082a88;color:#fff;border:0;border-radius:8px;font-size:13px;font-weight:850}
+.vehicles-sub.cars-search .cars-results-bar button{width:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:10px!important;border:1px solid #cad6e9;border-radius:9px;background:#fff;color:#09285d;cursor:pointer;font-size:12px;font-weight:800}
+.vehicles-sub.cars-search .cars-results-bar button[aria-pressed="true"]{background:#ffcf06;color:#062460;border-color:#ffc600}
+.vehicles-sub.cars-search .cars-results-count{font-size:15px;color:#345071;margin:4px 3px 15px}
+.vehicles-sub.cars-search .cars-results-count strong{font-size:20px;color:#071e70}
+.vehicles-sub.cars-search .cars-ads{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.vehicles-sub.cars-search .cars-ads.cars-list-mode{grid-template-columns:minmax(0,1fr)!important}
+.vehicles-sub.cars-search .cars-ad-card{padding:0!important;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #d5dfec!important;border-radius:14px!important;background:#fff;box-shadow:0 3px 9px #0b29591a}
+.vehicles-sub.cars-search .cars-photo-frame{height:auto;aspect-ratio:1.75;position:relative;background:#e8eff8;overflow:hidden}
+.vehicles-sub.cars-search .cars-photo-frame>a{display:block;width:100%;height:100%}
+.vehicles-sub.cars-search .cars-photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.vehicles-sub.cars-search .cars-photo-frame .placeholder-photo{height:100%;border-radius:0}
+.vehicles-sub.cars-search .cars-favorite{position:absolute;top:9px;right:9px;z-index:2}
+.vehicles-sub.cars-search .cars-favorite button{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:50%!important;box-shadow:0 1px 5px #0003!important;font-size:0!important;color:#082554!important}
+.vehicles-sub.cars-search .cars-favorite button::before{content:"♡";font-size:31px;line-height:1}
+.vehicles-sub.cars-search .cars-favorite button[aria-pressed="true"]::before{content:"♥";color:#c62c4b}
+.vehicles-sub.cars-search .cars-ad-body{display:flex;flex-direction:column;flex:1;padding:13px 15px 14px;min-width:0}
+.vehicles-sub.cars-search .cars-ad-body h3{margin:0 0 10px!important;font-size:clamp(16px,1.15vw,19px)!important;line-height:1.32;color:#081d68}
+.vehicles-sub.cars-search .cars-ad-body h3 a{color:inherit;text-decoration:none}
+.vehicles-sub.cars-search .cars-ad-body .price{align-self:flex-start;border-radius:9px;background:#ffca06!important;color:#09234e!important;padding:6px 11px;margin:0 0 10px;font-size:clamp(19px,1.5vw,25px)!important}
+.vehicles-sub.cars-search .cars-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin-bottom:12px}
+.vehicles-sub.cars-search .cars-facts span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:#183059;min-width:0}
+.vehicles-sub.cars-search .cars-facts svg{width:16px;height:16px;flex-shrink:0;color:#061f66}
+.vehicles-sub.cars-search .cars-location{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #e2e9f2;font-size:12px;font-weight:800;color:#14305d}
+.vehicles-sub.cars-search .cars-location>span:first-child{display:flex;align-items:center;gap:5px}
+.vehicles-sub.cars-search .cars-location svg{width:16px;height:16px;flex-shrink:0}
+.vehicles-sub.cars-search .cars-location .seller-type{padding:5px 8px;background:#eaf0fa;border-radius:7px}
+.vehicles-sub.cars-search .cars-ad-actions{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.vehicles-sub.cars-search .cars-ad-actions>a{font-size:12px;font-weight:850;text-decoration:none;border:1px solid #ccdaf0;border-radius:8px;padding:8px 12px;color:#09438e}
+@media(max-width:1500px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:1200px) and (max-width:1500px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:1100px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){.vehicles-sub.cars-search .search-layout{grid-template-columns:1fr!important}.vehicles-sub.cars-search .search-sidebar{position:static}.vehicles-sub.cars-search .cars-ads{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:1fr!important}.vehicles-sub.cars-search .cars-results-bar{padding:12px!important}.vehicles-sub.cars-search .cars-results-bar .cars-controls{width:100%}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label{flex:1}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label select{max-width:185px}.vehicles-sub.cars-search .cars-category-switch label{width:100%;justify-content:space-between}.vehicles-sub.cars-search .cars-category-switch select{min-width:0;flex:1}.vehicles-sub.cars-search .cars-favorite button{width:40px!important;height:40px!important}}
+@media(min-width:901px){.vehicles-sub.cars-search .cars-list-mode .cars-ad-card{flex-direction:row}.vehicles-sub.cars-search .cars-list-mode .cars-photo-frame{width:36%;flex:0 0 36%;aspect-ratio:1.65}}
+
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules : sélection de voitures" />
 <div className="vehicles-hero-back"><a href="/automobile">← Toutes les catégories de véhicules</a></div>
 </section>
+{slug==="voitures"? <nav className="cars-category-switch" aria-label="Choisir le type de véhicule">
+ <label>Autres véhicules :
+ <select value={slug} onChange={e=>{window.location.assign("/automobile/"+e.target.value);}} aria-label="Choisir une autre catégorie de véhicules">
+ <optgroup label="Véhicules">{vehiculeTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+ <optgroup label="Équipements et services">{equipementTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+ </select></label>
+ <a href="/automobile">Voir toutes les catégories</a>
+ </nav> : <>
 <section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
 <div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
 <div className="vehicle-tabs-wrap" aria-label="Parcourir les catégories de véhicules">
@@ -449,6 +520,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
  {equipementTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-equipment-tab vehicle-equipment-tab-"+t.slug+(slug===t.slug?" selected":"")} aria-current={slug===t.slug?"page":undefined}><img className="vehicle-equipment-photo" src={t.photo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/><t.Icon size={27} strokeWidth={2.2} aria-hidden="true"/><span>{t.label}</span></a>)}
  </nav>
 </section>
+</>}
 <div className="inner">
 {<div className="search-layout">
 <aside id="filtres-vehicules" className="search-sidebar" aria-label="Filtres de recherche automobile">
@@ -504,8 +576,59 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 </aside>
 <section className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
-<div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label></div>
-{loading?<p>Chargement des annonces…</p>:filtered.length? <div className="ads">{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}
+{slug==="voitures"? <>
+ <div className="results-bar cars-results-bar">
+  <h2><CarFront size={34} strokeWidth={2.2} aria-hidden="true"/> Annonces Automobiles</h2>
+  <div className="cars-controls">
+   <label className="cars-sort-label">Trier par :
+    <select value={tri} onChange={e=>setTri(e.target.value)} aria-label="Trier les annonces de voitures">
+     <option value="recent">Plus récentes</option><option value="prix-asc">Prix croissant</option>
+     <option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option>
+    </select>
+   </label>
+   <button type="button" aria-pressed={tri==="prix-asc"} onClick={()=>setTri("prix-asc")}>Prix croissant</button>
+   <button type="button" aria-pressed={tri==="prix-desc"} onClick={()=>setTri("prix-desc")}>Prix décroissant</button>
+   <button type="button" aria-label="Afficher les annonces en grille" title="Grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button>
+   <button type="button" aria-label="Afficher les annonces en liste" title="Liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button>
+  </div>
+ </div>
+ <p className="cars-results-count" aria-live="polite">
+  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":(exactCount??filtered.length).toLocaleString("fr-FR")}</strong> annonce{(exactCount??filtered.length)===1?"":"s"} correspondant à votre recherche</>}
+ </p>
+ {loading?<p>Chargement des annonces…</p>:filtered.length?
+  <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
+   {filtered.map(a=><article className="cars-ad-card" key={a.id}>
+    <div className="cars-photo-frame">
+     <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
+      {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">🚘</div>}
+     </a>
+     <div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>
+    </div>
+    <div className="cars-ad-body">
+     <h3><a href={"/annonce/"+a.id}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
+     <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
+     <div className="cars-facts">
+      {a.carburant&&<span><Fuel aria-hidden="true"/>{a.carburant}</span>}
+      {a.boite&&<span><Settings2 aria-hidden="true"/>{a.boite}</span>}
+      {a.annee!==null&&<span><CalendarDays aria-hidden="true"/>{a.annee}</span>}
+      {a.kilometrage!==null&&<span><Gauge aria-hidden="true"/>{a.kilometrage.toLocaleString("fr-FR")} km</span>}
+      {a.carrosserie&&<span><CarFront aria-hidden="true"/>{a.carrosserie}</span>}
+      {a.puissance_ch!==null&&<span><CarFront aria-hidden="true"/>{a.puissance_ch} ch</span>}
+     </div>
+     <div className="cars-location">
+      <span><MapPin aria-hidden="true"/>{[a.ville,a.departement||a.code_postal].filter(Boolean).join(" (")+(a.departement||a.code_postal?")":"")||"Localisation non renseignée"}</span>
+      {a.type_vendeur&&<span className="seller-type">{a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":a.type_vendeur}</span>}
+     </div>
+     <div className="cars-ad-actions">
+      <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>Voir l'annonce</a>
+      <ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>
+     </div>
+    </div>
+   </article>)}
+  </div>
+  :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
+ </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label></div>
+{loading?<p>Chargement des annonces…</p>:filtered.length? <div className="ads">{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
 </section></div>}
 <p style={{textAlign:"right",fontSize:11,color:"#627489",margin:"15px 8px 0"}}>
  Données véhicules complémentaires : <a href="https://vehiclesdb.com" target="_blank" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
