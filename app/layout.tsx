@@ -713,8 +713,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
       <a href="/telephones">TV, Téléphonie &amp; Informatique</a>
       <a href="/vacances-loisirs">Loisirs &amp; Voyages</a>
-      <a href="/famille">Famille</a>
-      <a href="/mode">Mode</a>
+      <a href="/mode-famille">Mode et famille</a>
       <a href="/bon-plan">Bon plan</a>
       <a href="/autres">Autres</a>
     </nav>
