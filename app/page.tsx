@@ -61,7 +61,7 @@ export default async function Home(){
       .tim-home .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0 7px}
       .tim-home .category-card{display:block;overflow:hidden;border:1px solid #d9e2ee;border-radius:14px;background:#fff;text-decoration:none;box-shadow:0 1px 2px #0b346b13;transition:transform .15s,box-shadow .15s}
       .tim-home .category-card:hover,.tim-home .category-card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 17px #0b346b24;outline:2px solid #ffd007}
-      .tim-home .category-photo{display:block;position:relative;width:100%;aspect-ratio:261/90;overflow:hidden;background:#eff3f8}
+      .tim-home .category-photo{display:block;position:relative;width:100%;aspect-ratio:261/84;overflow:hidden;background:#eff3f8}
       .tim-home .category-photo img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;object-position:top center}
       .tim-home .category-title{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 5px 10px;min-height:44px;background:#fff;color:#09285c;font-size:clamp(12px,.95vw,16px);font-weight:850;line-height:1.2}
       .tim-home .category-card{height:100%;display:flex;flex-direction:column}
