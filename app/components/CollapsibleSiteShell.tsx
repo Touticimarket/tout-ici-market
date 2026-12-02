@@ -1,14 +1,52 @@
 "use client";
-import {useEffect,useState,type ReactNode} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
 import {usePathname} from "next/navigation";
 
 export default function CollapsibleSiteShell({sidebar,children}:{sidebar:ReactNode;children:ReactNode}){
  const pathname=usePathname()||"/";
- // Keep the approved left categories visible on the home and deposit pages;
- // begin with more room for filters and results on vehicle-search pages.
- const preferCollapsed=/^\/automobile\/[^/]+\/?$/.test(pathname)&&!pathname.startsWith("/automobile/deposer");
- const [expanded,setExpanded]=useState(!preferCollapsed);
- useEffect(()=>{setExpanded(!(/^\/automobile\/[^/]+\/?$/.test(pathname)&&!pathname.startsWith("/automobile/deposer")));},[pathname]);
+ // Test du menu automatique : visible pendant cinq secondes, puis replié.
+ // La souris l'ouvre ; le bouton permet aussi de le garder ouvert sur tactile.
+ const [expanded,setExpanded]=useState(true);
+ const pinned=useRef(false);
+ const hovering=useRef(false);
+ const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const clearClose=()=>{if(closeTimer.current!==null){clearTimeout(closeTimer.current);closeTimer.current=null;}};
+ const isNavigationTarget=(target:EventTarget|null)=>target instanceof Element&&Boolean(target.closest(".tim-sidebar, .tim-side-toggle"));
+ const closeAfter=(ms:number)=>{
+  clearClose();
+  closeTimer.current=setTimeout(()=>{
+   const focusInMenu=isNavigationTarget(document.activeElement);
+   if(!hovering.current&&!pinned.current&&!focusInMenu)setExpanded(false);
+  },ms);
+ };
+ useEffect(()=>{
+  pinned.current=false;
+  hovering.current=false;
+  setExpanded(true);
+  const t=setTimeout(()=>{
+   if(!hovering.current&&!pinned.current&&!isNavigationTarget(document.activeElement))setExpanded(false);
+  },5000);
+  return ()=>{clearTimeout(t);clearClose();};
+ },[pathname]);
+ const onPointerOver=(target:EventTarget|null,pointerType:string)=>{
+  if(pointerType!=="mouse"||!isNavigationTarget(target))return;
+  hovering.current=true;
+  clearClose();
+  setExpanded(true);
+ };
+ const onPointerOut=(target:EventTarget|null,related:EventTarget|null,pointerType:string)=>{
+  if(pointerType!=="mouse"||!isNavigationTarget(target)||isNavigationTarget(related))return;
+  hovering.current=false;
+  if(!pinned.current)closeAfter(1100);
+ };
+ const toggle=()=>{
+  clearClose();
+  setExpanded(wasOpen=>{
+   pinned.current=!wasOpen;
+   if(!wasOpen)hovering.current=false;
+   return !wasOpen;
+  });
+ };
  // Account dashboard: do not render the site's left category banner or its toggle.
  // Keep the account's own navigation visible inside the dashboard.
  if(pathname==="/compte"||pathname==="/compte/"||pathname==="/emploi"||pathname==="/emploi/"){
@@ -21,7 +59,12 @@ export default function CollapsibleSiteShell({sidebar,children}:{sidebar:ReactNo
   </div>;
  }
  // The global left navigation always browses listings. Posting uses only the dedicated button.
- return <div className={"tim-shell "+(expanded?"tim-sidebar-expanded":"tim-sidebar-collapsed")}>
+ return <div className={"tim-shell "+(expanded?"tim-sidebar-expanded":"tim-sidebar-collapsed")}
+  onPointerOver={e=>onPointerOver(e.target,e.pointerType)}
+  onPointerOut={e=>onPointerOut(e.target,e.relatedTarget,e.pointerType)}
+  onFocusCapture={e=>{if(isNavigationTarget(e.target)){clearClose();setExpanded(true);}}}
+  onBlurCapture={e=>{if(isNavigationTarget(e.target)&&!isNavigationTarget(e.relatedTarget)&&!pinned.current)closeAfter(1100);}}
+ >
   <style>{`
     .tim-shell.tim-sidebar-expanded,.tim-shell.tim-sidebar-collapsed{position:relative!important;align-items:start!important}
     html body .tim-shell.tim-sidebar-expanded{grid-template-columns:215px minmax(0,1fr)!important}
@@ -45,7 +88,7 @@ export default function CollapsibleSiteShell({sidebar,children}:{sidebar:ReactNo
       html body .tim-shell.tim-sidebar-collapsed{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important}
     }
   `}</style>
-  <button type="button" className="tim-side-toggle" aria-expanded={expanded} aria-label={expanded?"Masquer les rubriques et agrandir la page":"Afficher les rubriques"} title={expanded?"Masquer les rubriques":"Afficher les rubriques"} onClick={()=>setExpanded(v=>!v)}>{expanded?"‹":"☰"}</button>
+  <button type="button" className="tim-side-toggle" aria-expanded={expanded} aria-label={expanded?"Masquer les rubriques et agrandir la page":"Afficher les rubriques"} title={expanded?"Masquer les rubriques":"Afficher les rubriques"} onClick={toggle}>{expanded?"‹":"☰"}</button>
   {sidebar}
   <div className="tim-content">{children}</div>
  </div>;
