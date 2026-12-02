@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function BricolagePage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function BricolagePage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/maison-jardin.svg" alt="Bannière Bricolage" />
+
       <h1
         style={{
           color: "#0047BB",
