@@ -515,8 +515,59 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 </aside>
 <section className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
-<div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label></div>
-{loading?<p>Chargement des annonces…</p>:filtered.length? <div className="ads">{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}
+{slug==="voitures"? <>
+ <div className="results-bar cars-results-bar">
+  <h2><CarFront size={34} strokeWidth={2.2} aria-hidden="true"/> Annonces Automobiles</h2>
+  <div className="cars-controls">
+   <label className="cars-sort-label">Trier par :
+    <select value={tri} onChange={e=>setTri(e.target.value)} aria-label="Trier les annonces de voitures">
+     <option value="recent">Plus récentes</option><option value="prix-asc">Prix croissant</option>
+     <option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option>
+    </select>
+   </label>
+   <button type="button" aria-pressed={tri==="prix-asc"} onClick={()=>setTri("prix-asc")}>Prix croissant</button>
+   <button type="button" aria-pressed={tri==="prix-desc"} onClick={()=>setTri("prix-desc")}>Prix décroissant</button>
+   <button type="button" aria-label="Afficher les annonces en grille" title="Grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button>
+   <button type="button" aria-label="Afficher les annonces en liste" title="Liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button>
+  </div>
+ </div>
+ <p className="cars-results-count" aria-live="polite">
+  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":(exactCount??filtered.length).toLocaleString("fr-FR")}</strong> annonce{(exactCount??filtered.length)===1?"":"s"} correspondant à votre recherche</>}
+ </p>
+ {loading?<p>Chargement des annonces…</p>:filtered.length?
+  <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
+   {filtered.map(a=><article className="cars-ad-card" key={a.id}>
+    <div className="cars-photo-frame">
+     <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
+      {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">🚘</div>}
+     </a>
+     <div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>
+    </div>
+    <div className="cars-ad-body">
+     <h3><a href={"/annonce/"+a.id}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
+     <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
+     <div className="cars-facts">
+      {a.carburant&&<span><Fuel aria-hidden="true"/>{a.carburant}</span>}
+      {a.boite&&<span><Settings2 aria-hidden="true"/>{a.boite}</span>}
+      {a.annee!==null&&<span><CalendarDays aria-hidden="true"/>{a.annee}</span>}
+      {a.kilometrage!==null&&<span><Gauge aria-hidden="true"/>{a.kilometrage.toLocaleString("fr-FR")} km</span>}
+      {a.carrosserie&&<span><CarFront aria-hidden="true"/>{a.carrosserie}</span>}
+      {a.puissance_ch!==null&&<span><CarFront aria-hidden="true"/>{a.puissance_ch} ch</span>}
+     </div>
+     <div className="cars-location">
+      <span><MapPin aria-hidden="true"/>{[a.ville,a.departement||a.code_postal].filter(Boolean).join(" (")+(a.departement||a.code_postal?")":"")||"Localisation non renseignée"}</span>
+      {a.type_vendeur&&<span className="seller-type">{a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":a.type_vendeur}</span>}
+     </div>
+     <div className="cars-ad-actions">
+      <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>Voir l'annonce</a>
+      <ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>
+     </div>
+    </div>
+   </article>)}
+  </div>
+  :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
+ </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label></div>
+{loading?<p>Chargement des annonces…</p>:filtered.length? <div className="ads">{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
 </section></div>}
 <p style={{textAlign:"right",fontSize:11,color:"#627489",margin:"15px 8px 0"}}>
  Données véhicules complémentaires : <a href="https://vehiclesdb.com" target="_blank" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
