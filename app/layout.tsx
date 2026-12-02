@@ -649,9 +649,10 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
       }
-      /* Accueil et Véhicules : conserver les proportions originales et l'image
-         entière. Le fond panoramique diffus comble uniquement l'espace laissé
-         par les photographies plus larges que le cadre Immobilier 3:1. */
+      /* Bannière panoramique : conserver intégralement les photos source.
+         Le fond flou ajouté précédemment est supprimé. Pour un remplissage
+         sans bandes, préparer des assets d'extension photographique 3:1
+         sans toucher aux éléments validés (issue #16). */
       html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
       html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
       html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
@@ -659,27 +660,11 @@ export default function RootLayout({children}:{children:ReactNode}){
         object-position:center center!important;
         z-index:1!important;
       }
+      /* Aucun effet de flou artificiel en haut ou en bas. */
       html body .tim-home .tim-static-home-hero.tim-uniform-banner::before,
       html body .auto-home .hero.tim-uniform-banner::before,
       html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
-        content:"";
-        display:block;
-        position:absolute;
-        inset:-9%;
-        background-position:center center;
-        background-size:cover;
-        background-repeat:no-repeat;
-        filter:blur(16px);
-        opacity:.42;
-        z-index:0;
-        pointer-events:none;
-      }
-      html body .tim-home .tim-static-home-hero.tim-uniform-banner::before{
-        background-image:url("/accueil-reel/bandeau.svg");
-      }
-      html body .auto-home .hero.tim-uniform-banner::before,
-      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
-        background-image:url("/auto-reel/bandeau.svg");
+        content:none!important;
       }
       html body .vehicles-sub .vehicles-hero-back{z-index:2!important;}
     `}</style>
