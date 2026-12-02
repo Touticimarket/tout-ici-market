@@ -18,6 +18,7 @@ const categories = [
   { name:"TV, Téléphonie & Informatique", href:"/telephones", image:"telephones" },
   { name:"Loisirs & Voyages", href:"/vacances-loisirs", image:"vacances-loisirs" },
   { name:"Famille", href:"/famille", image:"famille" },
+  { name:"Mode et accessoires", href:"/mode", image:"mode" },
   { name:"Bon plan", href:"/bon-plan", image:"bon-plan" },
   { name:"Autres", href:"/autres", image:"autres" }
 ];
