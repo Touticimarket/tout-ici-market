@@ -17,6 +17,7 @@ const rubriques = [
   {nom:"TV, Téléphonie & Informatique",href:"/telephones",icone:"▥"},
   {nom:"Loisirs & Voyages",href:"/vacances-loisirs",icone:"✈"},
   {nom:"Famille",href:"/famille",icone:"♡"},
+  {nom:"Mode et accessoires",href:"/mode",icone:"👗"},
   {nom:"Bon plan",href:"/bon-plan",icone:"★"},
   {nom:"Autres",href:"/autres",icone:"▦"}
 ];
@@ -726,11 +727,12 @@ export default function RootLayout({children}:{children:ReactNode}){
       <a href="/telephones">TV, Téléphonie &amp; Informatique</a>
       <a href="/vacances-loisirs">Loisirs &amp; Voyages</a>
       <a href="/famille">Famille</a>
+      <a href="/mode">Mode et accessoires</a>
       <a href="/bon-plan">Bon plan</a>
       <a href="/autres">Autres</a>
     </nav>
     <CollapsibleSiteShell sidebar={<aside className="tim-sidebar" aria-label="Toutes les rubriques"><div className="tim-sidebar-title">▦ Rubriques / Catégories</div>
-        {rubriques.map(r=><a key={r.href} href={r.href}><span className="tim-sidebar-icon" aria-hidden="true">{r.icone}</span><img className="tim-sidebar-image" src={"/accueil-reel/"+({"automobile":"automobile","immobilier":"immobilier","emploi":"emploi","materiel-pro":"materiel-pro","maison-jardin":"maison-jardin","telephones":"telephones","vacances-loisirs":"vacances-loisirs","famille":"famille","bon-plan":"bon-plan","autres":"autres"} as Record<string,string>)[r.href.slice(1)]+".svg"} alt="" aria-hidden="true"/><span>{r.nom}</span><span className="tim-sidebar-chevron" aria-hidden="true">›</span></a>)}
+        {rubriques.map(r=><a key={r.href} href={r.href}><span className="tim-sidebar-icon" aria-hidden="true">{r.icone}</span><img className="tim-sidebar-image" src={r.href==="/mode"?"/depot/photos-valides/mode-accessoires.jpg":"/accueil-reel/"+({"automobile":"automobile","immobilier":"immobilier","emploi":"emploi","materiel-pro":"materiel-pro","maison-jardin":"maison-jardin","telephones":"telephones","vacances-loisirs":"vacances-loisirs","famille":"famille","bon-plan":"bon-plan","autres":"autres"} as Record<string,string>)[r.href.slice(1)]+".svg"} alt="" aria-hidden="true"/><span>{r.nom}</span><span className="tim-sidebar-chevron" aria-hidden="true">›</span></a>)}
       </aside>}>
       {children}
     </CollapsibleSiteShell>
