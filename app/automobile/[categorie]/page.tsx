@@ -9,7 +9,8 @@ import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
-import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet} from "lucide-react";
+import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, CarFront, LayoutGrid, List as ListIcon, MapPin, Fuel, Gauge, CalendarDays, Settings2} from "lucide-react";
+import "./recherche-automobile.css";
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
@@ -86,6 +87,7 @@ const couleurs=["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Or
 const listeEquipements=["GPS","Apple CarPlay","Android Auto","Caméra recul","Caméra 360","Radar arrière","Sièges chauffants","Toit panoramique","Régulateur adaptatif","Attelage","Feux LED","Jantes alu"];
 const toggleEquipement=(item:string)=>setEquipements(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);
 const [boite,setBoite]=useState("");const [ville,setVille]=useState("");const [tri,setTri]=useState("recent");
+const [displayMode,setDisplayMode]=useState<"grid"|"list">("grid");
 const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
 const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
@@ -199,7 +201,7 @@ useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  return()=>{cancelled=true;clearTimeout(timeout)};
 },[slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,puissanceMin,puissanceMax,typeVendeur,rayon,commune]);
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
-return <main className="vehicles-sub">
+return <main className={"vehicles-sub"+(slug==="voitures"?" cars-search":"")}>
 <style>{`
 .vehicles-sub{min-height:100vh;background:#f1f5fa;color:#061c40;font-family:Arial,sans-serif}
 .vehicles-sub *{box-sizing:border-box}
@@ -434,6 +436,14 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 <img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules : sélection de voitures" />
 <div className="vehicles-hero-back"><a href="/automobile">← Toutes les catégories de véhicules</a></div>
 </section>
+{slug==="voitures"? <nav className="cars-category-switch" aria-label="Choisir le type de véhicule">
+ <label>Autres véhicules :
+ <select value={slug} onChange={e=>{window.location.assign("/automobile/"+e.target.value);}} aria-label="Choisir une autre catégorie de véhicules">
+ <optgroup label="Véhicules">{vehiculeTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+ <optgroup label="Équipements et services">{equipementTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+ </select></label>
+ <a href="/automobile">Voir toutes les catégories</a>
+ </nav> : <>
 <section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
 <div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
 <div className="vehicle-tabs-wrap" aria-label="Parcourir les catégories de véhicules">
@@ -449,6 +459,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
  {equipementTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-equipment-tab vehicle-equipment-tab-"+t.slug+(slug===t.slug?" selected":"")} aria-current={slug===t.slug?"page":undefined}><img className="vehicle-equipment-photo" src={t.photo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/><t.Icon size={27} strokeWidth={2.2} aria-hidden="true"/><span>{t.label}</span></a>)}
  </nav>
 </section>
+</>}
 <div className="inner">
 {<div className="search-layout">
 <aside id="filtres-vehicules" className="search-sidebar" aria-label="Filtres de recherche automobile">
