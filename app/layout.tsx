@@ -648,11 +648,11 @@ export default function RootLayout({children}:{children:ReactNode}){
         width:100%!important;
         height:100%!important;
       }
-      /* Immobilier : la photographie doit couvrir tout le bandeau commun
-         sans être étirée. Le cadrage vers le haut préserve le titre et MIA. */
+      /* Immobilier : nouvelle image panoramique 1500×320 (75:16), le titre
+         et MIA sont entièrement visibles, sans déformation ni recadrage. */
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
-        object-fit:cover!important;
-        object-position:center top!important;
+        object-fit:contain!important;
+        object-position:center center!important;
       }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
         background:#c9e6f4!important;
@@ -675,6 +675,28 @@ export default function RootLayout({children}:{children:ReactNode}){
         html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
         html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
           aspect-ratio:75 / 16!important;
+        }
+      }
+      /* Bouton de dépôt réduit : environ moitié moins haut, typographie lisible. */
+      html body .tim-header-links .tim-post,
+      html body:has(.tim-home) .tim-header-links .tim-post{
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        min-height:25px!important;
+        height:auto!important;
+        font-size:12px!important;
+        line-height:1.15!important;
+        padding:5px 9px!important;
+        border-radius:9px!important;
+        white-space:nowrap!important;
+      }
+      @media(max-width:760px){
+        html body .tim-header-links .tim-post,
+        html body:has(.tim-home) .tim-header-links .tim-post{
+          min-height:25px!important;
+          padding:5px 7px!important;
+          font-size:11px!important;
         }
       }
       html body .vehicles-sub .vehicles-hero-back{z-index:2!important;}
