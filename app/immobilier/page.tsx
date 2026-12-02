@@ -239,7 +239,7 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-reference-banner{display:block;width:94%;height:auto;margin:0 auto;object-fit:contain;object-position:center}
  
  `}</style>
- <header className="immo-hero tim-uniform-banner"><img className="immo-reference-banner" src="/immobilier/bandeau-panorama-valide.webp" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
+ <header className="immo-hero tim-uniform-banner"><img className="immo-reference-banner" src="/immobilier/bandeau-panorama-1500x320.avif" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
  <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
  <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
