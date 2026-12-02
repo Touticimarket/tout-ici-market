@@ -64,8 +64,8 @@ const tabPhotoPositions={
  velos:"25% 100%",nautisme:"50% 100%",
  "vans-amenages":"75% 100%"
 } as const;
-export default function CategorieVehicules(){
-const params=useParams();const slug=typeof params.categorie==="string"?params.categorie:"";
+export default function CategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
+const params=useParams();const slug=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
 const tabsScrollRef=useRef<HTMLElement|null>(null);
 const category=categories[slug];
 const catalogueKind=slug==="motos"?"moto":"auto";
@@ -492,19 +492,62 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 @media(max-width:650px){.vehicles-sub.cars-search .cars-ads{grid-template-columns:1fr!important}.vehicles-sub.cars-search .cars-results-bar{padding:12px!important}.vehicles-sub.cars-search .cars-results-bar .cars-controls{width:100%}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label{flex:1}.vehicles-sub.cars-search .cars-results-bar .cars-sort-label select{max-width:185px}.vehicles-sub.cars-search .cars-category-switch label{width:100%;justify-content:space-between}.vehicles-sub.cars-search .cars-category-switch select{min-width:0;flex:1}.vehicles-sub.cars-search .cars-favorite button{width:40px!important;height:40px!important}}
 @media(min-width:901px){.vehicles-sub.cars-search .cars-list-mode .cars-ad-card{flex-direction:row}.vehicles-sub.cars-search .cars-list-mode .cars-photo-frame{width:36%;flex:0 0 36%;aspect-ratio:1.65}}
 
+/* Rechercher Automobile : nouveau bandeau de six voitures fourni par l'utilisateur.
+   Seule la recherche Voitures reçoit cette image ; les autres rubriques gardent l'ancienne. */
+html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:0!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  aspect-ratio:1598 / 215!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  background:#e8f2f7!important;
+}
+html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  width:100%!important;
+  height:100%!important;
+}
+html body .vehicles-sub.cars-search .inner{
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin:0 0 0 calc(50% - 50vw)!important;
+  padding:0 12px 25px!important;
+}
+html body .vehicles-sub.cars-search .search-layout{
+  grid-template-columns:minmax(310px,330px) minmax(0,1fr)!important;
+  gap:12px!important;
+}
+html body .vehicles-sub.cars-search .search-sidebar{
+  margin-top:clamp(-62px,-3vw,-38px)!important;
+  margin-left:-12px!important;
+  position:relative!important;
+  z-index:5!important;
+  border-radius:0 15px 15px 0!important;
+}
+html body .vehicles-sub.cars-search .cars-category-switch{
+  padding:5px 3px 10px!important;
+  border-bottom:0!important;
+  background:transparent!important;
+}
+html body .vehicles-sub.cars-search .cars-category-switch label{font-size:12px}
+html body .vehicles-sub.cars-search .cars-category-switch select{padding:7px 10px!important;font-size:12px!important;min-width:190px!important}
+@media(max-width:900px){
+ html body .vehicles-sub.cars-search .search-layout{grid-template-columns:1fr!important}
+ html body .vehicles-sub.cars-search .search-sidebar{margin-top:0!important;margin-left:0!important;border-radius:13px!important}
+ html body .vehicles-sub.cars-search .inner{padding:10px 12px 25px!important}
+}
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
-<img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules : sélection de voitures" />
-<div className="vehicles-hero-back"><a href="/automobile">← Toutes les catégories de véhicules</a></div>
+<img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-recherche.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : six voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
+{slug!=="voitures"&&<div className="vehicles-hero-back"><a href="/automobile/vehicules">← Toutes les catégories de véhicules</a></div>}
 </section>
-{slug==="voitures"? <nav className="cars-category-switch" aria-label="Choisir le type de véhicule">
- <label>Autres véhicules :
- <select value={slug} onChange={e=>{window.location.assign("/automobile/"+e.target.value);}} aria-label="Choisir une autre catégorie de véhicules">
- <optgroup label="Véhicules">{vehiculeTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
- <optgroup label="Équipements et services">{equipementTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
- </select></label>
- <a href="/automobile">Voir toutes les catégories</a>
- </nav> : <>
+{slug!=="voitures"&&<>
 <section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
 <div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
 <div className="vehicle-tabs-wrap" aria-label="Parcourir les catégories de véhicules">
@@ -592,6 +635,14 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
    <button type="button" aria-label="Afficher les annonces en liste" title="Liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button>
   </div>
  </div>
+ <nav className="cars-category-switch" aria-label="Parcourir les autres catégories de véhicules">
+ <label htmlFor="cars-other-categories">Autres véhicules :</label>
+ <select id="cars-other-categories" value="voitures" onChange={e=>{window.location.assign("/automobile/"+e.target.value);}} aria-label="Choisir une autre catégorie de véhicules">
+  <optgroup label="Véhicules">{vehiculeTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+  <optgroup label="Équipements et services">{equipementTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
+ </select>
+ <a href="/automobile/vehicules">Voir toutes les catégories</a>
+ </nav>
  <p className="cars-results-count" aria-live="polite">
   {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":(exactCount??filtered.length).toLocaleString("fr-FR")}</strong> annonce{(exactCount??filtered.length)===1?"":"s"} correspondant à votre recherche</>}
  </p>
