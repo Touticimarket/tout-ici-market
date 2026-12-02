@@ -57,7 +57,7 @@ export default async function Home(){
       .tim-home .hero img{display:block;width:100%;height:auto}
       .tim-home .heading{display:flex;justify-content:center;align-items:center;gap:14px;margin:11px 0 11px;color:#09155b;font-size:clamp(22px,2.2vw,29px);font-weight:900;line-height:1.15}
       .tim-home .heading::before,.tim-home .heading::after{content:'';display:block;background:#ffca08;width:50px;height:5px;border-radius:5px}
-      .tim-home .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0 7px}
+      .tim-home .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:0 8px}
       .tim-home .category-card{display:block;overflow:hidden;border:1px solid #d9e2ee;border-radius:14px;background:#fff;text-decoration:none;box-shadow:0 1px 2px #0b346b13;transition:transform .15s,box-shadow .15s}
       .tim-home .category-card:hover,.tim-home .category-card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 17px #0b346b24;outline:2px solid #ffd007}
       .tim-home .category-photo{display:block;position:relative;width:100%;aspect-ratio:261/84;overflow:hidden;background:#eff3f8}
