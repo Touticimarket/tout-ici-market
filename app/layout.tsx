@@ -8,19 +8,6 @@ export const metadata:Metadata={
  openGraph:{title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver. Découvrez les annonces gratuites pour les particuliers.",url:"https://tout-ici-market.vercel.app",siteName:"TOUT ICI ANNONCES",type:"website"},
  twitter:{card:"summary",title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
 };
-const rubriques = [
-  {nom:"Véhicules",href:"/automobile",icone:"🚘"},
-  {nom:"Immobilier",href:"/immobilier",icone:"⌂"},
-  {nom:"Emploi",href:"/emploi",icone:"▣"},
-  {nom:"Matériel pro",href:"/materiel-pro",icone:"🛠"},
-  {nom:"Maison, Bricolage & Jardin",href:"/maison-jardin",icone:"▤"},
-  {nom:"TV, Téléphonie & Informatique",href:"/telephones",icone:"▥"},
-  {nom:"Loisirs & Voyages",href:"/vacances-loisirs",icone:"✈"},
-  {nom:"Famille",href:"/famille",icone:"♡"},
-  {nom:"Mode et accessoires",href:"/mode",icone:"👗"},
-  {nom:"Bon plan",href:"/bon-plan",icone:"★"},
-  {nom:"Autres",href:"/autres",icone:"▦"}
-];
 export default function RootLayout({children}:{children:ReactNode}){
   return <html lang="fr"><body style={{margin:0,background:"#f2f6fb",fontFamily:"Arial,Helvetica,sans-serif"}}>
     <style>{`
@@ -731,9 +718,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       <a href="/bon-plan">Bon plan</a>
       <a href="/autres">Autres</a>
     </nav>
-    <CollapsibleSiteShell sidebar={<aside className="tim-sidebar" aria-label="Toutes les rubriques"><div className="tim-sidebar-title">▦ Rubriques / Catégories</div>
-        {rubriques.map(r=><a key={r.href} href={r.href}><span className="tim-sidebar-icon" aria-hidden="true">{r.icone}</span><img className="tim-sidebar-image" src={r.href==="/mode"?"/depot/photos-valides/mode-accessoires.jpg":"/accueil-reel/"+({"automobile":"automobile","immobilier":"immobilier","emploi":"emploi","materiel-pro":"materiel-pro","maison-jardin":"maison-jardin","telephones":"telephones","vacances-loisirs":"vacances-loisirs","famille":"famille","bon-plan":"bon-plan","autres":"autres"} as Record<string,string>)[r.href.slice(1)]+".svg"} alt="" aria-hidden="true"/><span>{r.nom}</span><span className="tim-sidebar-chevron" aria-hidden="true">›</span></a>)}
-      </aside>}>
+    <CollapsibleSiteShell>
       {children}
     </CollapsibleSiteShell>
   </body></html>
