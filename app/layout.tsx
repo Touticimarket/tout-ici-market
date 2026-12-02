@@ -665,29 +665,56 @@ export default function RootLayout({children}:{children:ReactNode}){
           aspect-ratio:75 / 16!important;
         }
       }
-      /* Bouton de dépôt réduit : environ moitié moins haut, typographie lisible. */
+      /* Bouton Déposer : à nouveau bien visible, sans revenir à l'ancien grand format. */
       html body .tim-header-links .tim-post,
       html body:has(.tim-home) .tim-header-links .tim-post{
         display:inline-flex!important;
         align-items:center!important;
         justify-content:center!important;
-        min-height:25px!important;
+        min-height:40px!important;
         height:auto!important;
-        font-size:12px!important;
-        line-height:1.15!important;
-        padding:5px 9px!important;
-        border-radius:9px!important;
+        font-size:15px!important;
+        line-height:1.2!important;
+        padding:9px 16px!important;
+        border-radius:11px!important;
         white-space:nowrap!important;
       }
       @media(max-width:760px){
         html body .tim-header-links .tim-post,
         html body:has(.tim-home) .tim-header-links .tim-post{
-          min-height:25px!important;
-          padding:5px 7px!important;
-          font-size:11px!important;
+          min-height:36px!important;
+          padding:8px 11px!important;
+          font-size:13px!important;
         }
       }
       html body .vehicles-sub .vehicles-hero-back{z-index:2!important;}
+      /* Automobile uniquement : bandeau bord à bord de l'écran d'ordinateur.
+         Les autres bannières validées (notamment Immobilier) ne changent pas. */
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        width:100vw!important;
+        max-width:none!important;
+        margin-left:calc(50% - 50vw)!important;
+        margin-right:0!important;
+        margin-top:0!important;
+        margin-bottom:16px!important;
+        border-radius:0!important;
+        aspect-ratio:75 / 16!important;
+      }
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
+        width:100%!important;
+        height:100%!important;
+        object-fit:cover!important;
+        object-position:center center!important;
+      }
+      @media(max-width:760px){
+        html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+          aspect-ratio:75 / 16!important;
+        }
+      }
+
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
