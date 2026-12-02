@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function MotoPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function MotoPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/auto-reel/motos.svg" alt="Bannière Motos" />
+
       <h1
         style={{
           color: "#0047BB",

@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function VacancesLoisirsPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function VacancesLoisirsPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/vacances-loisirs.svg" alt="Bannière Loisirs et Voyages" />
+
       <h1
         style={{
           color: "#0047BB",

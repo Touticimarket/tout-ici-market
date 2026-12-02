@@ -1,12 +1,11 @@
 import type {ReactNode} from "react";
 
 /**
- * Bandeau standard du site : référence Immobilier, ratio 2172 × 724 (3:1),
- * largeur maximale 1500 px. La classe commune tim-uniform-banner est
- * définie dans app/layout.tsx.
- *
- * Utiliser ce composant pour les futures pages de catégories et de rubriques :
- * les dimensions s'adaptent à l'écran sans agrandir ou déformer l'image.
+ * Bandeau commun définitif : référence 1500 × 320 pixels (ratio 75:16),
+ * largeur maximale de 1500 pixels. La règle partagée tim-uniform-banner
+ * figure dans app/layout.tsx. Utiliser systématiquement ce composant
+ * sur les futures pages de catégories, sans créer de règles de hauteur locales.
+ * La photographie conserve ses proportions et aucun fond flou n'est appliqué.
  */
 type UniformCategoryBannerProps={
   imageSrc:string;

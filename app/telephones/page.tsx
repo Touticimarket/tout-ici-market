@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function TelephonesPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function TelephonesPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/telephones.svg" alt="Bannière TV, Téléphonie et Informatique" />
+
       <h1
         style={{
           color: "#0047BB",

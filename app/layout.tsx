@@ -590,8 +590,9 @@ export default function RootLayout({children}:{children:ReactNode}){
         html body .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:48px!important;font-size:15px!important}
       }
 
-      /* Format unique des bandeaux : référence Immobilier (2172 × 724 = 3:1). Les visuels gardent
-         leurs proportions (aucun étirement) et leurs inscriptions d'origine. */
+      /* Charte définitive de toutes les bannières photos du site.
+         Format unique 1500 × 320 (75:16), responsive, sans fonds flous.
+         Les images restent entières, sans compression ni étirement. */
       html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
         display:block!important;
         position:relative!important;
@@ -600,86 +601,75 @@ export default function RootLayout({children}:{children:ReactNode}){
         max-width:1500px!important;
         height:auto!important;
         min-height:0!important;
-        aspect-ratio:3 / 1!important;
-        margin-left:auto!important;
-        margin-right:auto!important;
+        max-height:none!important;
+        aspect-ratio:75 / 16!important;
+        margin:0 auto 15px!important;
+        padding:0!important;
         overflow:hidden!important;
-        background:#eef5fb!important;
+        border-radius:16px!important;
+        background:#e9f2f8!important;
       }
       html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
-      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .immo-reference-banner,
-      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .moto-hero-image{
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .moto-hero-image,
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > .immo-reference-banner{
         display:block!important;
         position:absolute!important;
         inset:0!important;
         width:100%!important;
         height:100%!important;
-        max-height:none!important;
-        aspect-ratio:auto!important;
-        object-fit:contain!important;
-        object-position:center center!important;
-        margin:0 auto!important;
-      }
-      @media(max-width:760px){
-        html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
-      }
-      /* Immobilier : bannière validée 2172 × 724, entièrement visible,
-         sans recadrage ni répétition des inscriptions intégrées dans l'image. */
-      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{
-        display:block!important;
-        aspect-ratio:3 / 1!important;
-        width:100%!important;
-        height:auto!important;
-        min-height:0!important;
-        overflow:hidden!important;
-        background:#e9f2f7!important;
-      }
-      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
-        display:block!important;
-        position:absolute!important;
-        inset:0!important;
-        width:100%!important;
-        height:100%!important;
+        max-width:none!important;
         max-height:none!important;
         aspect-ratio:auto!important;
         object-fit:contain!important;
         object-position:center center!important;
         margin:0!important;
-      }
-      @media(max-width:760px){
-        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner{aspect-ratio:3 / 1!important}
-      }
-      /* Accueil et Véhicules : conserver les proportions originales et l'image
-         entière. Le fond panoramique diffus comble uniquement l'espace laissé
-         par les photographies plus larges que le cadre Immobilier 3:1. */
-      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
-      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
-      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
-        object-fit:contain!important;
-        object-position:center center!important;
+        padding:0!important;
+        transform:none!important;
+        filter:none!important;
         z-index:1!important;
       }
+      /* Les anciennes variantes Immobilier et Emploi avaient leur propre
+         ratio 3:1 ; la charte commune est désormais prioritaire. */
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        aspect-ratio:75 / 16!important;
+        width:100%!important;
+        max-width:1500px!important;
+        height:auto!important;
+        min-height:0!important;
+        overflow:hidden!important;
+      }
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner,
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img.moto-hero-image{
+        object-fit:contain!important;
+        object-position:center center!important;
+        width:100%!important;
+        height:100%!important;
+      }
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        background:#c9e6f4!important;
+      }
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        background:#092f69!important;
+      }
+      /* Aucun effet de flou/fond dupliqué : les photos source sont visibles. */
       html body .tim-home .tim-static-home-hero.tim-uniform-banner::before,
       html body .auto-home .hero.tim-uniform-banner::before,
       html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
-        content:"";
-        display:block;
-        position:absolute;
-        inset:-9%;
-        background-position:center center;
-        background-size:cover;
-        background-repeat:no-repeat;
-        filter:blur(16px);
-        opacity:.42;
-        z-index:0;
-        pointer-events:none;
+        content:none!important;
+        display:none!important;
+        background:none!important;
+        filter:none!important;
       }
-      html body .tim-home .tim-static-home-hero.tim-uniform-banner::before{
-        background-image:url("/accueil-reel/bandeau.svg");
-      }
-      html body .auto-home .hero.tim-uniform-banner::before,
-      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner::before{
-        background-image:url("/auto-reel/bandeau.svg");
+      @media(max-width:760px){
+        html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+          aspect-ratio:75 / 16!important;
+        }
       }
       html body .vehicles-sub .vehicles-hero-back{z-index:2!important;}
     `}</style>

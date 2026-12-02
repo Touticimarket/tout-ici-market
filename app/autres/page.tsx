@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function AutresPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function AutresPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/autres.svg" alt="Bannière Autres catégories" />
+
       <h1
         style={{
           color: "#0047BB",
