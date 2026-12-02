@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function JeuxConsolesPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function JeuxConsolesPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/telephones.svg" alt="Bannière Jeux et consoles" />
+
       <h1
         style={{
           color: "#0047BB",
