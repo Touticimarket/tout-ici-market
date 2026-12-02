@@ -648,6 +648,12 @@ export default function RootLayout({children}:{children:ReactNode}){
         width:100%!important;
         height:100%!important;
       }
+      /* Immobilier : la photographie doit couvrir tout le bandeau commun
+         sans être étirée. Le cadrage vers le haut préserve le titre et MIA. */
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img.immo-reference-banner{
+        object-fit:cover!important;
+        object-position:center top!important;
+      }
       html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
         background:#c9e6f4!important;
       }
