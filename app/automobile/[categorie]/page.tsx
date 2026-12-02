@@ -538,6 +538,15 @@ html body .vehicles-sub.cars-search .cars-category-switch{
 html body .vehicles-sub.cars-search .cars-category-switch label{font-size:12px}
 html body .vehicles-sub.cars-search .cars-category-switch select{padding:7px 10px!important;font-size:12px!important;min-width:190px!important}
 @media(max-width:900px){
+ /* Sur mobile, l'ancien compteur fictif intégré à la capture est écarté.
+    Seul le vrai compteur Supabase reste visible dans les filtres. */
+ html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+   aspect-ratio:1598 / 168!important;
+ }
+ html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
+   object-fit:cover!important;
+   object-position:center top!important;
+ }
  html body .vehicles-sub.cars-search .search-layout{grid-template-columns:1fr!important}
  html body .vehicles-sub.cars-search .search-sidebar{margin-top:0!important;margin-left:0!important;border-radius:13px!important}
  html body .vehicles-sub.cars-search .inner{padding:10px 12px 25px!important}
