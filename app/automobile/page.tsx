@@ -215,12 +215,23 @@ export default function AutomobilePage(){
 @media(max-width:440px){.auto-home .cards,.auto-home .equip-grid{grid-template-columns:1fr!important}}
 
 
-/* Corrected visual framing — generous subject centered inside uniform cards. */
-.auto-home .equip-tile .equip-photo{object-fit:cover!important;object-position:center center!important;background:#eff5fb!important}
+/* Photographies équipements : cadre commun sans marges ni étirement,
+   centrées, sans les bordures blanches des montages originaux. */
+.auto-home .equip-tile .equip-photo,
 .auto-home .equip-tile .equip-photo-equipement-caravaning,
 .auto-home .equip-tile .equip-photo-equipement-nautisme,
-.auto-home .equip-tile .equip-photo-equipement-velos{object-fit:contain!important;object-position:50% 50%!important;padding:4px!important;background:#eaf2fc!important}
-.auto-home .equip-tile .equip-photo-pneus-jantes{object-fit:contain!important;object-position:center!important;padding:2px!important;background:#edf3f8!important}
+.auto-home .equip-tile .equip-photo-equipement-velos,
+.auto-home .equip-tile .equip-photo-pneus-jantes{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:2.05!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  padding:0!important;
+  border-radius:0!important;
+  background:#eaf2fc!important;
+}
 .auto-home .category:last-child .exact-photo{background-position:50% 42%!important;background-size:cover!important}
  `}</style>
  <div className="hero tim-uniform-banner"><img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules — sélection de voitures" /></div>
