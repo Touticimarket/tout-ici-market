@@ -1,3 +1,4 @@
+import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function MaisonJardinPage() {
   return (
     <main
@@ -8,6 +9,8 @@ export default function MaisonJardinPage() {
         minHeight: "100vh",
       }}
     >
+<UniformCategoryBanner imageSrc="/accueil-reel/maison-jardin.svg" alt="Bannière Maison, Bricolage et Jardin" />
+
       <h1
         style={{
           color: "#0047BB",
