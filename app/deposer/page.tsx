@@ -79,7 +79,8 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .approved-lower img{display:block;width:100%;height:auto;object-fit:contain}
 .depot-entry .mobile-lower{display:none}
 .depot-entry .mia{display:grid;grid-template-columns:auto 1.6fr 1fr;gap:20px;align-items:center;background:linear-gradient(100deg,#e2f8e9,#effff5);border:1px solid #d3ecdd;border-radius:17px;margin:15px 0;padding:21px}
-.depot-entry .mia-icon{width:75px;height:75px;border:3px solid #87dcaa;display:grid;place-items:center;font-size:36px;border-radius:50%;background:#fff}
+.depot-entry .mia-icon{width:75px;height:75px;border:3px solid #87dcaa;display:grid;place-items:center;font-size:36px;border-radius:50%;background:#fff;overflow:hidden}
+.depot-entry .mia-icon img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
 .depot-entry .mia h2{margin:0 0 7px;font-size:22px;color:#08713b}
 .depot-entry .mia p{font-size:13px;line-height:1.5;margin:0}
 .depot-entry .mia ul{padding-left:18px;margin:0;font-size:13px;line-height:1.75}
@@ -149,11 +150,11 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 <div className="other"><Link href="/deposer/autres">Autres catégories →</Link></div>
 </section>
 <div className="approved-lower">
-<img src="/depot/mia-reference.webp" alt="MIA vous accompagne : conseils pour rédiger votre annonce, plus de visibilité et plus de contacts" />
+<img src="/depot/mia-reference.svg" alt="MIA vous accompagne : conseils pour rédiger votre annonce, plus de visibilité et plus de contacts" />
 <img src="/depot/garanties-reference.webp" alt="Paiement sécurisé, support 7 jours sur 7, annonces vérifiées, zéro commission et communauté fiable" />
 </div>
 <div className="mobile-lower">
-<section className="mia"><div className="mia-icon" aria-hidden="true">🤖</div><div><h2>MIA vous accompagne !</h2><p>Pour réussir votre annonce, choisissez des photos claires, un titre précis et une description complète. Les conseils s'adaptent à votre catégorie.</p></div><ul><li>Une annonce claire et complète</li><li>Des photos et une vidéo si besoin</li><li>Une publication simple et gratuite</li></ul></section>
+<section className="mia"><div className="mia-icon" aria-hidden="true"><img src="/depot/mia-portrait.svg" alt="" /></div><div><h2>MIA vous accompagne !</h2><p>Pour réussir votre annonce, choisissez des photos claires, un titre précis et une description complète. Les conseils s'adaptent à votre catégorie.</p></div><ul><li>Une annonce claire et complète</li><li>Des photos et une vidéo si besoin</li><li>Une publication simple et gratuite</li></ul></section>
 <div className="trust"><div><b>🔒 CONFIDENTIALITÉ</b>Gardez la maîtrise de vos informations</div><div><b>📷 PHOTOS & VIDÉO</b>Présentez votre bien simplement</div><div><b>✓ INFORMATIONS EXACTES</b>Relisez vos informations avant publication</div><div><b>♡ GRATUIT POUR LES PARTICULIERS</b>Déposez gratuitement votre annonce</div></div></div>
 </main>;
 }
