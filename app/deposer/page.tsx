@@ -134,6 +134,17 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .start-wrap{padding:11px 0 9px!important;background:#f6f8ff!important}
 .depot-entry .start-button{background:#ffce00!important;color:#071c40!important;font-size:clamp(14px,1.45vw,18px)!important;padding:12px 27px!important;border-radius:30px!important}
 @media(max-width:600px){.depot-entry .depot-reference-steps h2{font-size:17px!important}.depot-entry .depot-reference-steps p{font-size:9px!important}.depot-entry .start-button{width:auto!important;max-width:98%!important;padding:12px 14px!important;font-size:13px!important}}
+/* Bandeau MIA : 12 % moins haut, largeur et tailles des textes conservées.
+   Recadrage uniquement du bas du bureau, sans toucher au titre, aux visages ou aux logos. */
+.depot-entry .mia-banner-frame{position:relative;display:block;width:100%;aspect-ratio:75 / 22;overflow:hidden;border-radius:12px}
+html body .depot-entry .mia-banner-frame > img,
+html body .depot-entry .approved-lower .mia-banner-frame > img,
+html body .depot-entry .mobile-lower .mia-banner-frame > img{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  max-height:none!important;object-fit:cover!important;
+  object-position:center top!important;margin:0!important;padding:0!important;
+}
 `}</style>
 <div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><img src="/depot/reference-haut.webp" alt="Publiez votre annonce en quelques minutes : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers" /></div>
 <section className="depot-reference-steps" aria-label="Les cinq étapes pour déposer votre annonce">
@@ -150,11 +161,11 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 <div className="other"><Link href="/deposer/autres">Autres catégories →</Link></div>
 </section>
 <div className="approved-lower">
-<img src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une conseillère souriante avec un casque téléphonique, une annonce claire et complète, plus de visibilité et plus de contacts. Le logo officiel TOUT ICI ANNONCES apparaît sur l'ordinateur et le téléphone." />
+<div className="mia-banner-frame"><img src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une conseillère souriante avec un casque téléphonique, une annonce claire et complète, plus de visibilité et plus de contacts. Le logo officiel TOUT ICI ANNONCES apparaît sur l'ordinateur et le téléphone." /></div>
 <img src="/depot/garanties-reference.webp" alt="Paiement sécurisé, support 7 jours sur 7, annonces vérifiées, zéro commission et communauté fiable" />
 </div>
 <div className="mobile-lower">
-<img className="mia-approved-mobile" src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une annonce claire et complète, plus de visibilité et plus de contacts." />
+<div className="mia-banner-frame"><img className="mia-approved-mobile" src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une annonce claire et complète, plus de visibilité et plus de contacts." /></div>
 <div className="trust"><div><b>🔒 CONFIDENTIALITÉ</b>Gardez la maîtrise de vos informations</div><div><b>📷 PHOTOS & VIDÉO</b>Présentez votre bien simplement</div><div><b>✓ INFORMATIONS EXACTES</b>Relisez vos informations avant publication</div><div><b>♡ GRATUIT POUR LES PARTICULIERS</b>Déposez gratuitement votre annonce</div></div></div>
 </main>;
 }
