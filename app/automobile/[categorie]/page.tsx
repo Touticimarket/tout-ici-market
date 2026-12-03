@@ -10,6 +10,7 @@ import {useParams} from "next/navigation";
 import VehicleSearchPage from "../VehicleSearchPage";
 import VehicleCategoryNav from "../../components/VehicleCategoryNav";
 import VehicleQuickSearch from "../../components/VehicleQuickSearch";
+import VehicleResultsLayout from "../../components/VehicleResultsLayout";
 import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
 import {vehicleEquipment} from "../../lib/vehicleEquipment";
 import {configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
@@ -99,7 +100,7 @@ const couleurs=["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Or
 const listeEquipements=["GPS","Apple CarPlay","Android Auto","Caméra recul","Caméra 360","Radar arrière","Sièges chauffants","Toit panoramique","Régulateur adaptatif","Attelage","Feux LED","Jantes alu"];
 const toggleEquipement=(item:string)=>setEquipements(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);
 const [boite,setBoite]=useState("");const [ville,setVille]=useState("");const [tri,setTri]=useState("recent");
-const [displayMode,setDisplayMode]=useState<"grid"|"list">("grid");
+const [displayMode,setDisplayMode]=useState<"grid"|"list">("list");
 const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
 const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
@@ -213,6 +214,16 @@ useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  return()=>{cancelled=true;clearTimeout(timeout)};
 },[slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,puissanceMin,puissanceMax,typeVendeur,rayon,commune]);
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
+const selectedCriteria=[
+ {label:"Marque",value:marques.find(x=>x.id===marqueId)?.nom||""},
+ {label:"Modèle",value:modeles.find(x=>x.id===modeleId)?.nom||""},
+ {label:"Finition",value:finitions.find(x=>x.id===finitionId)?.nom||""},
+ {label:"Prix (€)",value:[prixMin?"De "+prixMin:"",prixMax?"À "+prixMax:""].filter(Boolean).join(" ")},
+ {label:"Année",value:[anneeMin?"De "+anneeMin:"",anneeMax?"À "+anneeMax:""].filter(Boolean).join(" ")},
+ {label:"Kilométrage (km)",value:[kmMin?"De "+kmMin:"",kmMax?"À "+kmMax:""].filter(Boolean).join(" ")},
+ {label:"Puissance (ch)",value:[puissanceMin?"De "+puissanceMin:"",puissanceMax?"À "+puissanceMax:""].filter(Boolean).join(" ")},
+ {label:"Énergie",value:carburant},{label:"Boîte",value:boite},{label:"Carrosserie",value:carrosserie},{label:"Couleur",value:couleur},{label:"Portes",value:portes},{label:"Places",value:places},{label:"Vendeur",value:typeVendeur},{label:"Localisation",value:[ville,departement].filter(Boolean).join(" · ")},{label:"Rayon",value:rayon==="france"?"":rayon+" km"+(myPosition?" · Autour de moi":commune?" · "+commune.nom:"")},{label:"Mot-clé",value:motCle},{label:"Équipements",value:equipements.join(", ")}
+].filter(c=>Boolean(c.value));
 return <main className={"vehicles-sub"+(slug==="voitures"?" cars-search":"")}>
 <style>{`
 .vehicles-sub{min-height:100vh;background:#f1f5fa;color:#061c40;font-family:Arial,sans-serif}
@@ -615,25 +626,8 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
 <AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setVille("");setDepartement("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
 </div>
 </VehicleQuickSearch></div>
-{slug!=="voitures"&&<>
-<section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
-<div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
-<div className="vehicle-tabs-wrap" aria-label="Parcourir les catégories de véhicules">
- <button className="vehicle-tabs-arrow" type="button" aria-label="Voir les catégories précédentes" onClick={()=>tabsScrollRef.current?.scrollBy({left:-480,behavior:"smooth"})}>‹</button>
- <nav ref={tabsScrollRef} className="vehicle-tabs" aria-label="Choisir le type de véhicule">
- {vehiculeTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-tab "+(slug===t.slug?"selected":"")} aria-current={slug===t.slug?"page":undefined}><span className={"vehicle-tab-photo"+(Object.prototype.hasOwnProperty.call(tabPhotoPositions,t.slug)?" vehicle-tab-photo-exact":"")} style={Object.prototype.hasOwnProperty.call(tabPhotoPositions,t.slug)?{backgroundPosition:tabPhotoPositions[t.slug as keyof typeof tabPhotoPositions]}:{backgroundImage:"url("+t.image+")",backgroundSize:t.slug==="autres-vehicules"?"cover":"contain"}} role="img" aria-label={"Illustration : "+t.label}/><strong>{t.label}</strong><span className="vehicle-tab-chevron" aria-hidden="true">›</span></a>)}
- </nav>
- <button className="vehicle-tabs-arrow" type="button" aria-label="Voir les catégories suivantes" onClick={()=>tabsScrollRef.current?.scrollBy({left:480,behavior:"smooth"})}>›</button>
-</div>
-<section className="vehicle-equipment-section" aria-label="Équipements et services de véhicules">
- <h2>Équipements &amp; Services</h2>
- <nav className="vehicle-equipment-tabs" aria-label="Choisir un équipement ou service">
- {equipementTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-equipment-tab vehicle-equipment-tab-"+t.slug+(slug===t.slug?" selected":"")} aria-current={slug===t.slug?"page":undefined}><img className="vehicle-equipment-photo" src={t.photo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/><t.Icon size={27} strokeWidth={2.2} aria-hidden="true"/><span>{t.label}</span></a>)}
- </nav>
-</section>
-</>}
 <div className="inner">
-{<div className="search-layout">
+<VehicleResultsLayout criteria={selectedCriteria} onReset={reset}>{<div className="search-layout">
 
 <section id="tim-vehicle-results" className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
@@ -689,11 +683,29 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
    </article>)}
   </div>
   :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
- </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label></div>
-{loading?<p>Chargement des annonces…</p>:filtered.length? <div className="ads">{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
-</section></div>}
+ </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
+{loading?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"cover",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
+</section></div>}</VehicleResultsLayout>
 <p style={{textAlign:"right",fontSize:11,color:"#627489",margin:"15px 8px 0"}}>
  Données véhicules complémentaires : <a href="https://vehiclesdb.com" target="_blank" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
 </p>
-</div></main>;
+</div>
+{slug!=="voitures"&&<>
+<section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
+<div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
+<div className="vehicle-tabs-wrap" aria-label="Parcourir les catégories de véhicules">
+ <button className="vehicle-tabs-arrow" type="button" aria-label="Voir les catégories précédentes" onClick={()=>tabsScrollRef.current?.scrollBy({left:-480,behavior:"smooth"})}>‹</button>
+ <nav ref={tabsScrollRef} className="vehicle-tabs" aria-label="Choisir le type de véhicule">
+ {vehiculeTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-tab "+(slug===t.slug?"selected":"")} aria-current={slug===t.slug?"page":undefined}><span className={"vehicle-tab-photo"+(Object.prototype.hasOwnProperty.call(tabPhotoPositions,t.slug)?" vehicle-tab-photo-exact":"")} style={Object.prototype.hasOwnProperty.call(tabPhotoPositions,t.slug)?{backgroundPosition:tabPhotoPositions[t.slug as keyof typeof tabPhotoPositions]}:{backgroundImage:"url("+t.image+")",backgroundSize:t.slug==="autres-vehicules"?"cover":"contain"}} role="img" aria-label={"Illustration : "+t.label}/><strong>{t.label}</strong><span className="vehicle-tab-chevron" aria-hidden="true">›</span></a>)}
+ </nav>
+ <button className="vehicle-tabs-arrow" type="button" aria-label="Voir les catégories suivantes" onClick={()=>tabsScrollRef.current?.scrollBy({left:480,behavior:"smooth"})}>›</button>
+</div>
+<section className="vehicle-equipment-section" aria-label="Équipements et services de véhicules">
+ <h2>Équipements &amp; Services</h2>
+ <nav className="vehicle-equipment-tabs" aria-label="Choisir un équipement ou service">
+ {equipementTabs.map(t=><a key={t.slug} href={"/automobile/"+t.slug} className={"vehicle-equipment-tab vehicle-equipment-tab-"+t.slug+(slug===t.slug?" selected":"")} aria-current={slug===t.slug?"page":undefined}><img className="vehicle-equipment-photo" src={t.photo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/><t.Icon size={27} strokeWidth={2.2} aria-hidden="true"/><span>{t.label}</span></a>)}
+ </nav>
+</section>
+</>}
+</main>;
 }

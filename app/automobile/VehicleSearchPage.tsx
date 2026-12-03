@@ -4,6 +4,7 @@ import {useVehicleOptions,sortedNames,sameBrand} from '../lib/useVehicleOptions'
 import VehicleCatalogueField from '../components/VehicleCatalogueField';
 import VehicleCategoryNav from '../components/VehicleCategoryNav';
 import VehicleQuickSearch from '../components/VehicleQuickSearch';
+import VehicleResultsLayout from '../components/VehicleResultsLayout';
 import VehicleEquipmentPicker from '../components/VehicleEquipmentPicker';
 import {readEquipment} from '../lib/vehicleEquipment';
 import {Search,SlidersHorizontal,LayoutGrid,List,MapPin,CalendarDays,Gauge,Fuel,ChevronRight,RotateCcw} from 'lucide-react';
@@ -22,7 +23,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  const cfg=configs[slug];
  const [ads,setAds]=useState<Listing[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  const [filters,setFilters]=useState<Criteria>({}),[radius,setRadius]=useState('france'),[commune,setCommune]=useState<CommuneOption|null>(null),[position,setPosition]=useState<SearchCenter|null>(null);
- const [sort,setSort]=useState('recent'),[mode,setMode]=useState<'grid'|'list'>('grid'),[shown,setShown]=useState(24),[retry,setRetry]=useState(0);
+ const [sort,setSort]=useState('recent'),[mode,setMode]=useState<'grid'|'list'>('list'),[shown,setShown]=useState(24),[retry,setRetry]=useState(0);
  const catalogue=useVehicleOptions(slug,filters.marque??'',filters.modele??'',filters.finition??'');
  const results=useRef<HTMLElement|null>(null);
  useEffect(()=>{const p=new URLSearchParams(window.location.search);if(p.get('q'))setFilters({q:p.get('q')!});const raw=p.get('f');if(!raw)return;try{const saved=JSON.parse(raw);const f=saved.filters??saved;const clean:Criteria={};for(const x of cfg.fields){for(const k of x.kind==='range'?[x.key+'Min',x.key+'Max']:[x.key])if(typeof f[k]==='string')clean[k]=f[k];}for(const k of ['q','ville','equipements'])if(typeof f[k]==='string')clean[k]=f[k];setFilters(clean);const r=saved.radius??saved.rayon;if(SEARCH_RADIUS_OPTIONS.some(o=>o.value===r))setRadius(r);if(saved.commune&&typeof saved.commune.latitude==='number'&&typeof saved.commune.longitude==='number')setCommune(saved.commune);}catch{}},[slug,cfg]);
@@ -41,6 +42,11 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  const renderFields=(fields:typeof cfg.fields)=>fields.map(f=><div className="vs-filter" key={f.key}>
        {f.kind==='range'?<><label htmlFor={'vs-'+f.key+'Min'}>{f.label}{f.unit?' ('+f.unit+')':''}</label><div className="vs-range"><input id={'vs-'+f.key+'Min'} type="number" min="0" step="any" placeholder="De" aria-label={f.label+' minimum'} value={filters[f.key+'Min']??''} onChange={e=>set(f.key+'Min',e.target.value)}/><input type="number" min="0" step="any" placeholder="À" aria-label={f.label+' maximum'} value={filters[f.key+'Max']??''} onChange={e=>set(f.key+'Max',e.target.value)}/></div></>:<><label htmlFor={'vs-'+f.key}>{f.label}</label>{f.kind==='select'?<select id={'vs-'+f.key} value={filters[f.key]??''} onChange={e=>set(f.key,e.target.value)}><option value="">Tous / indifférent</option>{[...new Set([...(f.options??[]),...choices(f.key)])].map(o=><option key={o}>{o}</option>)}</select>:['marque','modele','finition','motorisation'].includes(f.key)?<VehicleCatalogueField key={f.key+':'+(f.key==='marque'?'':filters.marque??'')+':'+(['finition','motorisation'].includes(f.key)?filters.modele??'':'')+':'+(f.key==='motorisation'?filters.finition??'':'')} id={'vs-'+f.key} value={filters[f.key]??''} options={choices(f.key)} onChange={v=>set(f.key,v)} placeholder={f.key==='marque'?'Toutes les marques':f.key==='modele'?'Tous les modèles':f.key==='finition'?'Toutes les versions':'Toutes les motorisations'} disabled={f.key!=='marque'&&!filters.marque||['finition','motorisation'].includes(f.key)&&!filters.modele}/>:<><input id={'vs-'+f.key} list={'vs-options-'+f.key} placeholder={'Toutes / tous'} value={filters[f.key]??''} onChange={e=>set(f.key,e.target.value)}/><datalist id={'vs-options-'+f.key}>{choices(f.key).map(o=><option key={o} value={o}/>)}</datalist></>}</>}
       </div>);
+ const selectedCriteria=cfg.fields.flatMap(f=>{const value=f.kind==='range'?[filters[f.key+'Min']?'De '+filters[f.key+'Min']:'',filters[f.key+'Max']?'À '+filters[f.key+'Max']:''].filter(Boolean).join(' ')+(f.unit&&(filters[f.key+'Min']||filters[f.key+'Max'])?' '+f.unit:''):filters[f.key]??'';return value?[{label:f.label,value}]:[]});
+ if(radius!=='france')selectedCriteria.push({label:'Rayon',value:radius+' km'+(position?' · Autour de moi':commune?' · '+commune.nom:'')});
+ if(filters.ville)selectedCriteria.push({label:'Localisation',value:filters.ville});
+ if(filters.q)selectedCriteria.push({label:'Mot-clé',value:filters.q});
+ if(selectedEquipment.length)selectedCriteria.push({label:'Équipements',value:selectedEquipment.join(', ')});
  return <main className="vs-page">
   <style>{pageCss}</style>
   <div className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
@@ -55,7 +61,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
        <AroundMeButton active={position!==null} onLocate={p=>{setPosition(p);setCommune(null);setFilters(f=>({...f,ville:''}));if(radius==='france')setRadius('1');setShown(24)}} onClear={()=>{setPosition(null);setRadius('france')}}/>
       </div>
   </VehicleQuickSearch>
-  <section className="vs-content">
+  <VehicleResultsLayout criteria={selectedCriteria} onReset={reset}><section className="vs-content">
    <div className="vs-heading">{slug!=="motos"&&<span aria-hidden="true">{cfg.icon}</span>}<div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
    <div className="vs-layout">
 
@@ -65,6 +71,6 @@ export default function VehicleSearchPage({slug}:{slug:string}){
      {error?<div className="vs-empty" role="alert"><p>{error}</p><button type="button" className="vs-search-button" onClick={()=>setRetry(x=>x+1)}>Réessayer</button></div>:loading?<div className="vs-empty" role="status">Recherche des annonces publiées…</div>:!readyLocation?<div className="vs-empty">Sélectionnez une commune ou utilisez « Autour de moi » pour appliquer le rayon.</div>:count===0?<div className="vs-empty">{slug!=="motos"&&<span aria-hidden="true" className="vs-empty-icon">{cfg.icon}</span>}<h3>{ads.length?'Aucune annonce ne correspond à vos filtres.':'Aucune annonce publiée dans cette catégorie pour le moment.'}</h3><p>{ads.length?'Modifiez vos critères pour élargir la recherche.':'Les annonces réelles avec leurs photos apparaîtront ici dès leur publication.'}</p>{ads.length?<button className="vs-reset" type="button" onClick={reset}>Effacer les filtres</button>:<a className="vs-post" href={'/automobile/deposer/'+slug}>Déposer une annonce</a>}</div>:<><div className={'vs-grid'+(mode==='list'?' vs-list':'')}>{filtered.slice(0,shown).map(a=>{const title=a.titre||[a.marque,a.modele,a.finition].filter(Boolean).join(' ')||cfg.title;const type=fieldValue(a,'type');const specifics=(slug==='caravaning'||slug==='vans-amenages')?[type,fieldValue(a,'couchages')?fieldValue(a,'couchages')+' couchages':null]:slug==='remorques'?[type,fieldValue(a,'ptac')?fieldValue(a,'ptac')+' kg PTAC':null]:slug==='nautisme'?[type,fieldValue(a,'longueur')?fieldValue(a,'longueur')+' m':null]:slug==='velos'?[type,a.etat_vehicule]:[type];return <article className="vs-card" key={a.id}><div className="vs-photo"><a href={'/annonce/'+a.id} onClick={()=>track(a.id)}>{a.photos?.[0]?<img loading="lazy" src={a.photos[0]} alt={title}/>:<span role="img" aria-label="Photo non disponible">{slug==="motos"?"Photo non disponible":cfg.icon}</span>}</a><div className="vs-heart"><FavoriteAnnonceButton annonceId={a.id}/></div></div><div className="vs-card-info"><h3><a href={'/annonce/'+a.id} onClick={()=>track(a.id)}>{title}</a></h3><p>{specifics.filter(Boolean).join(' · ')}</p><div className="vs-facts">{a.annee!==null&&<span><CalendarDays size={15}/>{a.annee}</span>}{a.kilometrage!==null&&<span><Gauge size={15}/>{format(a.kilometrage)} km</span>}{a.carburant&&a.carburant!=='Sans objet'&&<span><Fuel size={15}/>{a.carburant}</span>}</div><div className="vs-card-bottom"><strong>{a.prix===null?'Prix non renseigné':format(a.prix)+' €'}</strong><span><MapPin size={15}/>{[a.ville,a.departement?'('+a.departement+')':a.code_postal].filter(Boolean).join(' ')||'Lieu non renseigné'}</span><a href={'/annonce/'+a.id} aria-label={'Voir '+title} onClick={()=>track(a.id)}><ChevronRight size={20}/></a></div></div></article>})}</div>{shown<count&&<button className="vs-more" type="button" onClick={()=>setShown(x=>x+24)}>Voir plus d’annonces ({Math.min(shown,count)} sur {count})</button>}</>}
     </section>
    </div>
-  </section>
+  </section></VehicleResultsLayout>
  </main>;
 }
