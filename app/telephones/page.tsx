@@ -9,7 +9,7 @@ export default function TelephonesPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/telephones.svg" alt="Bannière TV, Téléphonie et Informatique" />
+<UniformCategoryBanner imageSrc="/accueil-originales/telephones.webp" alt="Bannière TV, Téléphonie et Informatique" />
 
       <h1
         style={{

@@ -9,7 +9,7 @@ export default function BricolagePage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/maison-jardin.svg" alt="Bannière Bricolage" />
+<UniformCategoryBanner imageSrc="/accueil-originales/maison-jardin.webp" alt="Bannière Bricolage" />
 
       <h1
         style={{

@@ -9,7 +9,7 @@ export default function AutresPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/autres.svg" alt="Bannière Autres catégories" />
+<UniformCategoryBanner imageSrc="/accueil-originales/autres.webp" alt="Bannière Autres catégories" />
 
       <h1
         style={{

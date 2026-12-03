@@ -9,7 +9,7 @@ export default function JeuxConsolesPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/telephones.svg" alt="Bannière Jeux et consoles" />
+<UniformCategoryBanner imageSrc="/accueil-originales/telephones.webp" alt="Bannière Jeux et consoles" />
 
       <h1
         style={{

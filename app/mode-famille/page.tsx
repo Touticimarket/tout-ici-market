@@ -24,7 +24,7 @@ export default function ModeFamillePage(){
   .mode-famille .links a:hover,.mode-famille .links a:focus-visible{outline:2px solid #f1b800;outline-offset:2px}
   @media(max-width:700px){.mode-famille .rubriques{grid-template-columns:1fr}}
  `}</style>
- <UniformCategoryBanner imageSrc="/mode-famille/bandeau.svg" alt="Mode et famille : vêtements, chaussures, maroquinerie et vie de famille"/>
+ <UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Mode et famille : vêtements, chaussures, maroquinerie et vie de famille"/>
  <h1>Mode et famille</h1>
  <p className="intro">Une seule rubrique pour retrouver les annonces de mode et de famille.</p>
  <div className="rubriques">{familles.map(c=><article key={c.nom}>

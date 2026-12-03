@@ -2,7 +2,7 @@ import UniformCategoryBanner from "../components/UniformCategoryBanner";
 export default function ModePage() {
   return (
     <main style={{ padding: "40px", fontFamily: "Arial", background: "#f8f9fb", minHeight: "100vh" }}>
-<UniformCategoryBanner imageSrc="/depot/photos-valides/mode-accessoires.jpg" alt="Bannière Mode" />
+<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Bannière Mode" />
 
       <h1 style={{ color: "#0047BB", fontSize: "48px" }}>👕 Mode</h1>
       <p style={{ fontSize: "22px", color: "#555" }}>

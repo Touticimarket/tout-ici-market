@@ -9,7 +9,7 @@ export default function MaisonJardinPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/maison-jardin.svg" alt="Bannière Maison, Bricolage et Jardin" />
+<UniformCategoryBanner imageSrc="/accueil-originales/maison-jardin.webp" alt="Bannière Maison, Bricolage et Jardin" />
 
       <h1
         style={{

@@ -2,7 +2,7 @@ import UniformCategoryBanner from "../components/UniformCategoryBanner";
 const sousRubriques=["Puériculture","Jeux & jouets","Vêtements enfants","Équipement familial"];
 export default function Page(){
   return <main style={{minHeight:"70vh",background:"#f7fafe",padding:"clamp(18px,4vw,44px)",fontFamily:"Arial,Helvetica,sans-serif",color:"#091d45"}}>
-<UniformCategoryBanner imageSrc="/accueil-reel/famille.svg" alt="Bannière Famille" />
+<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Bannière Famille" />
 
     <h1 style={{fontSize:"clamp(30px,4vw,45px)",margin:"0 0 12px"}}>Famille</h1>
     <p style={{fontSize:18,lineHeight:1.5,maxWidth:700}}>Tout pour les parents, les enfants et la vie de famille.</p>

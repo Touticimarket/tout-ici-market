@@ -2,7 +2,7 @@ import UniformCategoryBanner from "../components/UniformCategoryBanner";
 const sousRubriques=["Bonnes affaires","Petits prix","Dons & gratuit","Lots & déstockage"];
 export default function Page(){
   return <main style={{minHeight:"70vh",background:"#f7fafe",padding:"clamp(18px,4vw,44px)",fontFamily:"Arial,Helvetica,sans-serif",color:"#091d45"}}>
-<UniformCategoryBanner imageSrc="/accueil-reel/bon-plan.svg" alt="Bannière Bon plan" />
+<UniformCategoryBanner imageSrc="/accueil-originales/bon-plan.webp" alt="Bannière Bon plan" />
 
     <h1 style={{fontSize:"clamp(30px,4vw,45px)",margin:"0 0 12px"}}>Bon plan</h1>
     <p style={{fontSize:18,lineHeight:1.5,maxWidth:700}}>Les bonnes affaires et les petits prix de TOUT ICI MARKET.</p>

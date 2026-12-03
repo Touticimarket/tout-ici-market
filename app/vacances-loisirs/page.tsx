@@ -9,7 +9,7 @@ export default function VacancesLoisirsPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/accueil-reel/vacances-loisirs.svg" alt="Bannière Loisirs et Voyages" />
+<UniformCategoryBanner imageSrc="/accueil-originales/loisirs-voyages.webp" alt="Bannière Loisirs et Voyages" />
 
       <h1
         style={{
