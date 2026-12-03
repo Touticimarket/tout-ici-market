@@ -8,6 +8,7 @@ import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton"
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import VehicleSearchPage from "../VehicleSearchPage";
+import VehicleCategoryNav from "../../components/VehicleCategoryNav";
 import {configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
@@ -562,8 +563,9 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : six voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
-{slug!=="voitures"&&<div className="vehicles-hero-back"><a href="/automobile/vehicules">← Toutes les catégories de véhicules</a></div>}
+
 </section>
+<VehicleCategoryNav/>
 {slug!=="voitures"&&<>
 <section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
 <div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
@@ -652,14 +654,7 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
    <button type="button" aria-label="Afficher les annonces en liste" title="Liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button>
   </div>
  </div>
- <nav className="cars-category-switch" aria-label="Parcourir les autres catégories de véhicules">
- <label htmlFor="cars-other-categories">Autres véhicules :</label>
- <select id="cars-other-categories" value="voitures" onChange={e=>{window.location.assign("/automobile/"+e.target.value);}} aria-label="Choisir une autre catégorie de véhicules">
-  <optgroup label="Véhicules">{vehiculeTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
-  <optgroup label="Équipements et services">{equipementTabs.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}</optgroup>
- </select>
- <a href="/automobile/vehicules">Voir toutes les catégories</a>
- </nav>
+ 
  <p className="cars-results-count" aria-live="polite">
   {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":(exactCount??filtered.length).toLocaleString("fr-FR")}</strong> annonce{(exactCount??filtered.length)===1?"":"s"} correspondant à votre recherche</>}
  </p>

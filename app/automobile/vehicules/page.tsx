@@ -1,3 +1,4 @@
+import VehicleCategoryNav from "../../components/VehicleCategoryNav";
 import {CarFront, Caravan, Sailboat, Bike, Wrench, CircleDot, Armchair, Droplet, ChevronRight} from "lucide-react";
 const categories=[
  {name:"Automobiles",description:"Voitures, berlines, SUV, citadines et voitures de collection.",slug:"voitures",image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85"},
@@ -241,6 +242,7 @@ export default function AutomobilePage(){
    <a href="/automobile/voitures">◎ Créer ma recherche personnalisée</a>
  </section>
  <div className="auto-search-steps" aria-label="Comment fonctionne la recherche"><span>◎ Décrivez votre recherche</span><span>⌕ Consultez les véhicules</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
+ <VehicleCategoryNav/>
  <section className="main-panel"><h1>Choisissez une sous-catégorie</h1>
  <p className="subtitle">dans la rubrique Automobile &amp; Véhicules</p>
  <div className="cards">{categories.map(c=><a className="category" key={c.slug} href={"/automobile/"+c.slug}>

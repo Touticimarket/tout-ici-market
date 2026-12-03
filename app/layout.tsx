@@ -715,6 +715,26 @@ export default function RootLayout({children}:{children:ReactNode}){
         }
       }
 
+    
+      /* Module Véhicules : largeur centrale commune, mêmes bords pour
+         les bandeaux, navigation et recherche, sans colonne de rubriques. */
+      html body:has(.auto-home) .tim-shell.tim-no-sidebar,
+      html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,
+      html body:has(.vs-page) .tim-shell.tim-no-sidebar{
+        display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;width:100%!important;max-width:1536px!important;margin:0 auto!important;padding:12px clamp(8px,1vw,18px) 25px!important;box-sizing:border-box!important;
+      }
+      html body:has(.auto-home) .tim-shell.tim-no-sidebar>.tim-content,
+      html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar>.tim-content,
+      html body:has(.vs-page) .tim-shell.tim-no-sidebar>.tim-content{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+      html body .auto-home.auto-home,html body .vehicles-sub.vehicles-sub,html body .vs-page.vs-page{width:100%!important;max-width:1500px!important;margin:0 auto!important;min-width:0!important;box-sizing:border-box!important}
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        width:100%!important;max-width:100%!important;margin:0 0 12px!important;border-radius:12px!important;aspect-ratio:75/16!important;overflow:hidden!important;
+      }
+      html body .vehicles-sub .inner{margin-left:0!important;margin-right:0!important;max-width:100%!important;box-sizing:border-box!important}
+      html body .auto-home .main-panel{margin:0!important}
+      @media(max-width:760px){html body:has(.auto-home) .tim-shell.tim-no-sidebar,html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,html body:has(.vs-page) .tim-shell.tim-no-sidebar{padding:8px!important}}
     `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
