@@ -2,6 +2,22 @@ import {publicationRules} from "../lib/publicationRules";
 export default function ReglementAnnonces(){return <main style={{maxWidth:1050,margin:"0 auto",padding:"18px 12px 40px",color:"#092451",fontFamily:"Arial,Helvetica,sans-serif",lineHeight:1.65}}>
 <header style={{background:"#082b60",color:"white",padding:22,borderRadius:13}}><h1 style={{margin:"0 0 8px",fontSize:"clamp(25px,3vw,36px)"}}>Conditions générales de publication des annonces</h1><p style={{margin:0}}>TOUT ICI ANNONCES · France · 3 décembre 2026</p></header>
 <section id="general" style={{scrollMarginTop:140}}><h2>Règles communes à toutes les catégories</h2><p>Toute annonce doit être licite, exacte, loyale, correspondre à un bien ou service dont le déposant a le droit de disposer et respecter la propriété intellectuelle, la vie privée et les droits des tiers. Le prix, les frais, les caractéristiques et les conditions doivent être présentés sans tromperie. Les professionnels doivent respecter leurs obligations spécifiques. Les biens volés, contrefaçons, faux documents, fraudes et contenus illégaux sont interdits. Les armes et munitions sont également exclues par notre règlement interne.</p><p>Les articles réglementés ne sont pas nécessairement interdits par la loi ; le déposant doit satisfaire aux conditions légales et aux restrictions propres à la plateforme avant toute publication.</p></section>
+<section id="responsabilite" style={{scrollMarginTop:140,padding:17,border:"1px solid #d5e0ec",borderRadius:11,margin:"16px 0",background:"white"}}>
+<h2>Responsabilité des utilisateurs et de la plateforme</h2>
+<p>TOUT ICI ANNONCES est une plateforme de mise en relation entre particuliers et professionnels. Sauf indication contraire, elle n'est ni propriétaire ni vendeur des biens et services proposés.</p>
+<p>Chaque annonceur est responsable :</p>
+<ul>
+<li>Du contenu de ses annonces.</li>
+<li>De l'exactitude des informations communiquées.</li>
+<li>De l'authenticité des photographies et documents transmis.</li>
+<li>De la provenance et de la conformité des produits proposés.</li>
+<li>Du respect de la réglementation française.</li>
+<li>Des transactions et engagements conclus avec les acheteurs.</li>
+</ul>
+<p>Dans les limites autorisées par la législation applicable, TOUT ICI ANNONCES ne saurait être tenu responsable des litiges entre vendeurs et acheteurs, des vices cachés, des déclarations mensongères, des fraudes ou de la non-conformité des biens proposés par les utilisateurs.</p>
+<p>TOUT ICI ANNONCES se réserve le droit de refuser, suspendre ou supprimer toute annonce contraire à la législation ou à ses conditions générales de publication, ainsi que de suspendre les comptes concernés.</p>
+<p>Ces dispositions ne limitent pas les responsabilités et obligations légales propres à la plateforme.</p>
+</section>
 <nav aria-label="Sommaire des conditions" style={{display:"flex",flexWrap:"wrap",gap:8,margin:"16px 0"}}>{publicationRules.map(r=><a key={r.id} style={{padding:"7px 10px",border:"1px solid #d5e0ec",borderRadius:7,color:"#092451"}} href={"#"+r.id}>{r.title}</a>)}</nav>
 {publicationRules.map(r=><section id={r.id} key={r.id} style={{scrollMarginTop:140,padding:17,border:"1px solid #d5e0ec",borderRadius:11,margin:"12px 0",background:"white"}}><h2 style={{fontSize:23,margin:"0 0 8px"}}>{r.title}</h2><p style={{color:"#465b76"}}>{r.scope}</p><p><strong>Conditions de publication :</strong> {r.conditions}</p><p><strong>Interdictions :</strong> {r.prohibited}</p><a href={r.source} target={r.source.startsWith("/")?undefined:"_blank"} rel="noopener noreferrer">{r.source.startsWith("/")?"Règlement détaillé de la rubrique":"Informations officielles"}</a>{r.id==="immobilier"&&<> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35323">Mentions des annonces de location</a></>}{r.id==="locations"&&<> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2043">Résidence secondaire</a></>}</section>)}
 <h2>Contrôles de publication</h2><p>Un contrôle automatique des textes peut bloquer la publication ou la modification d’une annonce détectée comme interdite. Il ne garantit pas la conformité juridique de chaque annonce, ne vérifie pas actuellement les images, les vidéos ou les autorisations du vendeur et peut produire des erreurs. Le déposant reste tenu de respecter la réglementation.</p>
