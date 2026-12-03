@@ -23,6 +23,13 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:15/4!important;margin:0 0 15px!important;padding:0!important;border:0!important;border-radius:12px!important;overflow:hidden!important;background:#f2f5f8!important}
  html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner)>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;filter:none!important;transform:none!important;z-index:1!important}
  html body #tim-category-shell>.tim-content>main>.emploi-banniere.tim-uniform-banner>img{object-fit:contain!important;object-position:center!important;background:#0b2f6d!important}
+ html body #tim-category-shell>.tim-content>main>.tim-photo-feature.tim-uniform-banner{background:#fff!important;border:1px solid #e1e6ec!important}
+ html body #tim-category-shell>.tim-content>main>.tim-photo-feature.tim-uniform-banner>img{width:66%!important;left:auto!important;right:0!important;object-fit:contain!important;background:#f2f5f8!important}
+ html body #tim-category-shell .tim-feature-copy{position:absolute;inset:0 auto 0 0;width:34%;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(12px,2.4vw,36px);background:#102e58;color:white}
+ html body #tim-category-shell .tim-feature-copy span{font:600 clamp(9px,1vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.1em;color:#e3eaf3}
+ html body #tim-category-shell .tim-feature-copy strong{font:650 clamp(15px,2.2vw,30px)/1.17 system-ui,sans-serif;letter-spacing:-.025em;color:white;overflow-wrap:anywhere}
+ html body #tim-category-shell .tim-feature-copy i{width:35px;height:4px;background:#ffcf06}
+ @media(max-width:600px){html body #tim-category-shell .tim-feature-copy{gap:4px;padding:8px}html body #tim-category-shell .tim-feature-copy span{display:none}html body #tim-category-shell .tim-feature-copy strong{font-size:12px}}
  /* Les photos originales validées sont utilisées directement, sans texte
     incrusté, étirement ni effet flou. Recadrage photographique du panorama. */
  html body #tim-category-shell>.tim-content>main>.tim-uniform-banner>img[src^="/accueil-originales/"]{object-fit:contain!important;object-position:center!important}

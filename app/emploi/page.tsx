@@ -1,3 +1,4 @@
+import MarketplaceCategoryResults from "../components/MarketplaceCategoryResults";
 const categories=[
  {nom:"Commerce & Vente",id:"commerce-vente",icone:"▣",sous:["Vendeur","Commercial","Conseiller"]},
  {nom:"Administratif",id:"administratif",icone:"▤",sous:["Assistant","Secrétaire","Comptable"]},
@@ -67,7 +68,7 @@ export default function EmploiPage(){
    <a className="emploi-card-title" href={"/emploi?categorie="+encodeURIComponent(c.id)}><span>{c.icone}</span><strong>{c.nom}</strong><span>›</span></a>
    <div className="emploi-chips">{c.sous.map(s=><a key={s} href={"/emploi?categorie="+encodeURIComponent(c.id)+"&metier="+encodeURIComponent(s)}>{s}</a>)}</div>
   </article>)}</div>
-  <p className="emploi-notice">Les catégories et sous-catégories sont prêtes. Les annonces d’emploi seront affichées lorsqu’elles seront publiées ; aucun nombre d’offres fictif n’est présenté.</p>
+  <MarketplaceCategoryResults slug="emploi-services" hideFilters sectorAliases={Object.fromEntries(categories.map(c=>[c.id,c.nom]))}/>
  </div></div>
  </main>;
 }

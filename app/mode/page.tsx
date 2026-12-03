@@ -1,13 +1,2 @@
-import UniformCategoryBanner from "../components/UniformCategoryBanner";
-export default function ModePage() {
-  return (
-    <main style={{ padding: "40px", fontFamily: "Arial", background: "#f8f9fb", minHeight: "100vh" }}>
-<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Bannière Mode" />
-
-      <h1 style={{ color: "#0047BB", fontSize: "48px" }}>👕 Mode</h1>
-      <p style={{ fontSize: "22px", color: "#555" }}>
-        Vêtements, chaussures et articles de mode sur TOUT ICI ANNONCES.
-      </p>
-    </main>
-  );
-}
+import MarketplaceCategoryPage from "../components/MarketplaceCategoryPage";
+export default function Page(){return <MarketplaceCategoryPage slug="mode-accessoires" title="Mode" image="/accueil-originales/mode-famille.webp" intro="Vêtements, chaussures, montres, bijoux et bagagerie."/>;}
