@@ -7,8 +7,10 @@ export type AutoAd={
 export function categoryOf(type:string|null){
  const t=norm(type);
  for(const [slug,c] of Object.entries(configs))if(c.types.some(x=>norm(x)===t))return {slug,title:c.title};
- if(["camion","camions","poids lourd","tracteur routier"].includes(t))return {slug:"camions",title:"Camions"};
+ if(["camion","camions","poids lourd","poids-lourd","tracteur routier"].includes(t))return {slug:"camions",title:"Camions"};
  if(["voiture","voitures","auto","automobile",""].includes(t))return {slug:"voitures",title:"Voitures"};
+ const equipment:Record<string,string>={"equipement-auto":"Équipement auto","equipement-caravaning":"Équipement caravaning","equipement-nautisme":"Équipement nautisme","equipement-velos":"Équipements vélos","services-mecaniques":"Services de réparation mécanique","pneus-jantes":"Pneus & Jantes","pieces-accessoires":"Pièces & Accessoires auto","entretien-consommables":"Entretien & Consommables","autres-equipements":"Autres équipements & services"};
+ if(Object.prototype.hasOwnProperty.call(equipment,t))return {slug:t,title:equipment[t]};
  return {slug:"autres-vehicules",title:"Autres véhicules"};
 }
 type Pair=[string,string];
@@ -16,7 +18,7 @@ const pairs=(rows:[string,string|number|null|undefined][]):Pair[]=>rows.filter((
 const num=(v:number|null,u:string)=>v==null?null:v.toLocaleString("fr-FR")+(u?" "+u:"");
 const yes=(v:boolean|null)=>v===true?"Oui — déclaré par le vendeur":null;
 const boolean=(v:boolean|null)=>v==null?null:v===true?"Oui":"Non";
-const extraKeys=["Type de véhicule","Type de moto","Cylindrée (cm³)","Cylindrée","Permis","Permis nécessaire","Version","Motorisation","Type de moteur","Longueur (m)","Longueur utile (m)","Largeur utile (m)","Volume utile (m³)","Charge utile (kg)","Nombre de places","Nombre de couchages","Couchages","PTAC (kg)","Nombre d’essieux","Freinage","Dimensions utiles","Taille du cadre","Taille des roues","Assistance électrique","Suspension","Matériau","Batterie et autonomie (si électrique)","Heures moteur","Cabines","Nombre de cabines","Hauteur (m)","Configuration des essieux","Norme Euro"];
+const extraKeys=["Type de véhicule","Type de moto","Cylindrée (cm³)","Cylindrée","Permis","Permis nécessaire","Version","Motorisation","Type de moteur","Longueur (m)","Longueur utile (m)","Largeur utile (m)","Volume utile (m³)","Charge utile (kg)","Nombre de places","Nombre de couchages","Couchages","PTAC (kg)","Nombre d’essieux","Freinage","Dimensions utiles","Taille du cadre","Taille des roues","Assistance électrique","Suspension","Matériau","Batterie et autonomie (si électrique)","Heures moteur","Cabines","Nombre de cabines","Hauteur (m)","Configuration des essieux","Norme Euro","Type","Largeur (m)","Contrôle d’étanchéité","Homologation VASP","Heures d’utilisation","Usage principal","Véhicules compatibles","Référence de la pièce","Modèle compatible","Compatibilité","Compatibilité et taille","Dimensions des pneus ou jantes","Entraxe et déport","Référence du produit","Prestation détaillée","Zone d’intervention","Remorque freinée"];
 export function buildAutoAdDetails(a:AutoAd){
  const category=categoryOf(a.type_vehicule);
  const supplemental=additionalPairs(a.details_complementaires,technicalSpecs);
@@ -26,10 +28,26 @@ export function buildAutoAdDetails(a:AutoAd){
  for(const entry of supplemental)if(!details.some(([k])=>norm(k)===norm(entry[0])))details.push(entry);
  const allowed=new Map(extraKeys.map(k=>[norm(k),k]));
  for(const line of (a.description||"").split(/\r?\n/)){const i=line.indexOf(":");if(i<1)continue;const label=allowed.get(norm(line.slice(0,i)));const value=line.slice(i+1).trim();if(label&&value&&!details.some(([k])=>norm(k)===norm(label)))details.push([label,value]);}
+ const priorities:Record<string,string[]>={
+ motos:["Type de moto","Type de véhicule","Cylindrée (cm³)","Cylindrée","Permis nécessaire","Permis","Kilométrage","Première immatriculation","Énergie","Puissance","Transmission","État"],
+ utilitaires:["Type de véhicule","Charge utile (kg)","Volume utile (m³)","Longueur utile (m)","Longueur (m)","Nombre de places","Kilométrage","Énergie","Boîte de vitesses","État"],
+ camions:["Type de véhicule","PTAC (kg)","Charge utile (kg)","Nombre d’essieux","Configuration des essieux","Kilométrage","Puissance","Norme Euro","Énergie","État"],
+ caravaning:["Type de véhicule","Nombre de couchages","Couchages","Longueur (m)","PTAC (kg)","Contrôle d’étanchéité","Kilométrage","Énergie","Année","État"],
+ "vans-amenages":["Type de véhicule","Nombre de couchages","Couchages","Longueur (m)","Homologation VASP","Kilométrage","Énergie","Boîte de vitesses","État"],
+ remorques:["Type de véhicule","PTAC (kg)","Charge utile (kg)","Longueur utile (m)","Largeur utile (m)","Nombre d’essieux","Freinage","Dimensions utiles","État"],
+ velos:["Type de véhicule","Taille du cadre","Taille des roues","Assistance électrique","Suspension","Matériau","Batterie et autonomie (si électrique)","État"],
+ nautisme:["Type de véhicule","Longueur (m)","Largeur (m)","Type de moteur","Motorisation","Heures moteur","Puissance","Année","État"],
+ "autres-vehicules":["Type de véhicule","Usage principal","Heures d’utilisation","Puissance","Énergie","Année","État"]
+ };
+ const equipmentPriority=["Type de véhicule","Véhicules compatibles","Modèle compatible","Compatibilité","Compatibilité et taille","Dimensions des pneus ou jantes","Entraxe et déport","Référence de la pièce","Référence du produit","Prestation détaillée","Zone d’intervention","État","Marque","Modèle"];
+ const preferred=priorities[category.slug]??(category.slug==="voitures"?["Première immatriculation","Kilométrage","Puissance","Énergie","Carrosserie","Boîte de vitesses","Couleur","État","Année","Transmission"]:equipmentPriority);
+ const ordered:Pair[]=[];
+ for(const label of [...preferred,"État","Marque","Modèle","Année",...details.map(([k])=>k)]){const found=details.find(([k])=>norm(k)===norm(label));if(found&&!ordered.some(([k])=>norm(k)===norm(found[0])))ordered.push(found);}
+ const primaryDisplay=ordered.slice(0,8);
  const history=pairs([["Première main",yes(a.premiere_main)],["Carnet d’entretien",yes(a.carnet_entretien)],["Factures d’entretien",boolean(a.factures_entretien)],["Contrôle technique déclaré valide",yes(a.controle_technique_ok)],["Véhicule déclaré non accidenté",yes(a.non_accidente)],["Véhicule importé",boolean(a.vehicule_importe)],["Garantie",a.garantie_duree_mois!=null&&a.garantie_duree_mois>0?num(a.garantie_duree_mois,"mois"):yes(a.garantie)],["TVA récupérable",boolean(a.tva_recuperable)]]);
  const battery=pairs([["Capacité",num(a.batterie_capacite_kwh,"kWh")],["État de santé (SOH)",num(a.batterie_soh,"%")],["Autonomie déclarée",num(a.autonomie_km,"km")],["Garantie batterie",num(a.batterie_garantie_mois,"mois")],["Recharge AC",num(a.recharge_ac_kw,"kW")],["Recharge DC",num(a.recharge_dc_kw,"kW")],["Certificat disponible",boolean(a.batterie_certificat)]]);
  battery.push(...extraBattery);
  const reference=typeof a.details_complementaires?.reference_stock==="string"?a.details_complementaires.reference_stock:null;
  const tax={confirmed:a.prix_ttc_confirme===true,rate:a.taux_tva,recuperable:a.tva_recuperable};
- return {category,primary,details,history,battery,tax,reference,sellerType:a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":null,createdAt:a.created_at};
+ return {category,primary:primaryDisplay,details,history,battery,tax,reference,sellerType:a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":null,createdAt:a.created_at};
 }

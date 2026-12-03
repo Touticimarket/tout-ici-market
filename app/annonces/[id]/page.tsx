@@ -4,6 +4,8 @@ import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
 import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
+import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
+import {norm} from "../../lib/vehicleSearchFilters";
 type Props={params:Promise<{id:string}>};
 type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -32,6 +34,13 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const special=a.caracteristiques??{};
  const video=typeof special.video_url==="string"&&special.video_url.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?special.video_url:null;
  const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation"].includes(k)&&displayDetail(v)!=="");
+ if(a.categorie==="automobile"||a.categorie==="nautisme"){
+  const key=norm(a.sous_categorie);
+  const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
+  const labels=new Map(category?.champs.map(f=>[f.key,f.label])??[]);
+  const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
+  return <PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/>;
+ }
  return <main className="market-ad">
  <style>{`
  .market-ad{font-family:Arial,Helvetica,sans-serif;color:#092451;padding:14px 0 35px}
