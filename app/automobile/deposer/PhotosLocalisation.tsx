@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {checkPhotos,photoQuality,PHOTO_MAX_COUNT,type PhotoDimensions} from "../../lib/photoQuality";
 export type Commune={nom:string;code:string;codePostal:string;departement:string;latitude:number;longitude:number};
 export function FranceLocation({selected,onChange}:{selected:Commune|null;onChange:(c:Commune|null)=>void}){
 const [q,setQ]=useState("");const [results,setResults]=useState<Commune[]>([]);const [status,setStatus]=useState("");const [zoom,setZoom]=useState(12);const [expanded,setExpanded]=useState(false);
@@ -34,26 +35,30 @@ return <div className="fr-location">
  </div>
 }
 export function OrderedPhotos({files,onChange}:{files:File[];onChange:(f:File[])=>void}){
- const [previews,setPreviews]=useState<string[]>([]);const source=useRef<number|null>(null);const input=useRef<HTMLInputElement|null>(null);
+ const [previews,setPreviews]=useState<string[]>([]);
+ const [dimensions,setDimensions]=useState<Record<string,PhotoDimensions>>({});const [checking,setChecking]=useState(false),[qualityNotice,setQualityNotice]=useState("");
+ const fileKey=(f:File)=>f.name+":"+f.size+":"+f.lastModified;const source=useRef<number|null>(null);const input=useRef<HTMLInputElement|null>(null);
  useEffect(()=>{const urls=files.map(f=>URL.createObjectURL(f));setPreviews(urls);return()=>urls.forEach(u=>URL.revokeObjectURL(u));},[files]);
- function add(incoming:FileList|null){if(!incoming)return;const valid=Array.from(incoming).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type)&&f.size<=10*1024*1024);onChange([...files,...valid].slice(0,10));if(input.current)input.current.value="";}
+ async function add(incoming:FileList|null){if(!incoming||checking)return;const batch=Array.from(incoming);if(input.current)input.current.value="";setChecking(true);setQualityNotice("");try{const remaining=PHOTO_MAX_COUNT-files.length;const {accepted,rejected,warnings}=await checkPhotos(batch.slice(0,Math.max(0,remaining)));onChange([...files,...accepted].slice(0,PHOTO_MAX_COUNT));setQualityNotice([batch.length>remaining?"Seules les places restantes ont été prises en compte.":"",rejected.length?rejected.length+" photo(s) refusée(s) : format, poids ou fichier illisible.":"",warnings.length?warnings.length+" photo(s) de faible définition : remplacez-les si possible par des originaux.":""].filter(Boolean).join(" "))}finally{setChecking(false)}}
  function move(from:number,to:number){if(to<0||to>=files.length)return;const next=[...files];const item=next.splice(from,1)[0];next.splice(to,0,item);onChange(next)}
  return <div className="ordered-photos">
  <style>{`
  .ordered-photos .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;margin:14px 0}
  .ordered-photos .photo{border:1px solid #c1d8f3;border-radius:12px;background:#f7faff;overflow:hidden}
- .ordered-photos .photo img{width:100%;height:110px;object-fit:cover;display:block}
+ .ordered-photos .photo img{width:100%;height:110px;object-fit:contain;display:block;background:#eef2f6}
+ .ordered-photos .photo-quality{padding:0 8px 7px;font-size:11px;line-height:1.45;color:#526781;overflow-wrap:anywhere}.ordered-photos .photo-quality[data-level="low"]{color:#92520c}.ordered-photos .photo-quality strong{display:block;font-weight:650;color:inherit}
  .ordered-photos .photo .controls{display:flex;gap:4px;padding:7px;justify-content:center}
  .ordered-photos .photo button{padding:6px 9px;border:1px solid #b7cbed;background:white;border-radius:7px;cursor:pointer}
  .ordered-photos .add{display:inline-block;padding:15px;border:2px dashed #a1c2eb;border-radius:12px;background:#f6faff;cursor:pointer;font-weight:800;color:#064bb8}
  `}</style>
  <p><strong>{files.length} / 10 photos.</strong> Glissez une photo à la position voulue, ou utilisez les flèches. La première photo sera la couverture de l’annonce.</p>
- <label className="add">＋ Choisir des photos<input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={e=>add(e.target.files)} disabled={files.length>=10}/></label>
- <div className="items">{files.map((f,i)=><div className="photo" key={f.name+"-"+f.lastModified+"-"+i} draggable
+ <p style={{fontSize:13,color:"#536680"}}>Pour une annonce premium, choisissez des photos originales nettes, prises en bonne lumière : 1 920 × 1 080 px minimum conseillé, 3 840 × 2 160 px ou plus idéalement. La définition originale est conservée. Évitez les captures d’écran, les photos floues et les données personnelles visibles.</p>
+ <label className="add">{checking?"Contrôle des images…":"＋ Choisir des photos HD"}<input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={e=>void add(e.target.files)} disabled={checking||files.length>=10}/></label>{qualityNotice&&<p role="status" style={{fontSize:13,color:"#92520c"}}>{qualityNotice}</p>
+ <div className="items">{files.map((f,i)=><div className="photo" key={f.name+"-"+f.lastModified+"-"+i} draggable={!checking}
  onDragStart={()=>{source.current=i}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(source.current!==null)move(source.current,i);source.current=null}}>
- <img src={previews[i]||""} alt={"Photo "+(i+1)}/>
- <div style={{padding:"6px 8px",fontSize:12,fontWeight:800}}>{i===0?"★ Couverture":"Photo "+(i+1)}</div>
- <div className="controls"><button type="button" aria-label="Déplacer vers la gauche" disabled={i===0} onClick={()=>move(i,i-1)}>←</button><button type="button" aria-label="Déplacer vers la droite" disabled={i===files.length-1} onClick={()=>move(i,i+1)}>→</button><button type="button" aria-label="Supprimer la photo" onClick={()=>onChange(files.filter((_,j)=>j!==i))}>×</button></div>
+ {previews[i]&&<img src={previews[i]} alt={"Photo "+(i+1)} onLoad={e=>{const width=e.currentTarget.naturalWidth,height=e.currentTarget.naturalHeight;const k=fileKey(f);setDimensions(old=>old[k]?.width===width&&old[k]?.height===height?old:{...old,[k]:{width,height}})}}/>}
+ <div style={{padding:"6px 8px",fontSize:12,fontWeight:800}}>{i===0?"★ Couverture":"Photo "+(i+1)}</div>{dimensions[fileKey(f)]&&<div className="photo-quality" data-level={photoQuality(dimensions[fileKey(f)].width,dimensions[fileKey(f)].height).level}><strong>{photoQuality(dimensions[fileKey(f)].width,dimensions[fileKey(f)].height).label}</strong>{dimensions[fileKey(f)].width} × {dimensions[fileKey(f)].height} px</div>}
+ <div className="controls"><button type="button" aria-label="Déplacer vers la gauche" disabled={checking||i===0} onClick={()=>move(i,i-1)}>←</button><button type="button" aria-label="Déplacer vers la droite" disabled={checking||i===files.length-1} onClick={()=>move(i,i+1)}>→</button><button type="button" aria-label="Supprimer la photo" disabled={checking} onClick={()=>onChange(files.filter((_,j)=>j!==i))}>×</button></div>
  </div>)}</div>
  <p style={{fontSize:12,color:"#536680"}}>JPG, PNG ou WebP, 10 Mo maximum par image. L’ordre affiché sera conservé lors de l’enregistrement.</p>
  </div>

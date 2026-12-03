@@ -2,6 +2,7 @@ import {createClient} from "@supabase/supabase-js";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
+import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
 type Props={params:Promise<{id:string}>};
 type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,7 +54,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <a href="/deposer" style={{color:"#164caa"}}>← Toutes les catégories</a>
  <h1>{a.titre}</h1>
  <div className="columns"><div>
- <section className="panel">{a.photos?.length?<div className="gallery">{a.photos.map((src,i)=><img key={i} src={src} alt={"Photo "+(i+1)+" de l’annonce"}/>)}</div>:<p>Cette annonce ne comporte pas de photographies.</p>}</section>
+ <section className="panel"><MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
  {video&&<section className="panel"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}

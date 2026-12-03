@@ -6,6 +6,7 @@ import ShareLinks from "./ShareLinks";
 import ContacterVendeur from "./ContacterVendeur";
 import ProfessionalSellerCard from "./ProfessionalSellerCard";
 import DealerShowcase from "./DealerShowcase";
+import {checkPhotos,photoQuality,type PhotoDimensions} from "../lib/photoQuality";
 import VehicleIdentityFields,{registerVehicleIdentity} from "./VehicleIdentityFields";
 import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
@@ -20,6 +21,7 @@ export default function PremiumAutoAnnonce(p:Props){
  const [photos,setPhotos]=useState(p.photos);
  const primaryIcon=(label:string)=>label.includes("Kilométrage")?Gauge:label.includes("Année")||label.includes("immatriculation")?CalendarDays:label.includes("Énergie")?Fuel:label.includes("Boîte")?Settings2:label.includes("Puissance")?Zap:label.includes("propriétaires")?UsersRound:CarFront;
  const [selected,setSelected]=useState(0);
+ const [photoDimensions,setPhotoDimensions]=useState<Record<string,PhotoDimensions>>({});
  const [zoom,setZoom]=useState(false);
  const [media,setMedia]=useState<"photo"|"video">("photo");
  const [videoError,setVideoError]=useState(false);
@@ -49,10 +51,10 @@ export default function PremiumAutoAnnonce(p:Props){
  function move(from:number,to:number){if(to<0||to>=photos.length)return;setPhotos(old=>{const arr=[...old];const [a]=arr.splice(from,1);arr.splice(to,0,a);return arr});setSelected(to)}
  async function addImages(files:FileList|null){
   if(!files||!files.length)return;
-  const valid=Array.from(files).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type)&&f.size<=10*1024*1024);
-  if(valid.length!==files.length){setNotice("Certaines images ont été refusées : JPG, PNG ou WebP, 10 Mo maximum.");}
-  if(!valid.length||photos.length>=10){setNotice("Maximum 10 photos par annonce.");return;}
+  if(photos.length>=10){setNotice("Maximum 10 photos par annonce.");return;}
   setBusy(true);
+  const {accepted:valid,rejected,warnings}=await checkPhotos(Array.from(files).slice(0,10-photos.length));
+  if(!valid.length){setNotice("Aucune image lisible acceptée : JPG, PNG ou WebP, 10 Mo maximum.");setBusy(false);return;}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user||user.id!==p.ownerId){setNotice("Vous devez être propriétaire de l'annonce.");setBusy(false);return}
   const uploaded:string[]=[];
@@ -63,7 +65,7 @@ export default function PremiumAutoAnnonce(p:Props){
    if(error){setNotice("Impossible d'envoyer une photo : "+error.message);break;}
    uploaded.push(supabase.storage.from("annonces-auto").getPublicUrl(key).data.publicUrl);
   }
-  if(uploaded.length){setPhotos(old=>[...old,...uploaded]);setNotice(uploaded.length+" photo(s) ajoutée(s). Cliquez sur Enregistrer pour publier les changements.")}
+  if(uploaded.length){setPhotos(old=>[...old,...uploaded]);setNotice(uploaded.length+" photo(s) ajoutée(s) en définition originale. "+(rejected.length?rejected.length+" fichier(s) refusé(s). ":"")+(warnings.length?warnings.length+" photo(s) de faible définition : remplacement conseillé. ":"")+"Cliquez sur Enregistrer pour publier les changements.")}
   setBusy(false);
  }
  async function savePhotos(){
@@ -269,6 +271,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .lightbox-count{bottom:76px!important}
  @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}.premium-auto-ad .seller{position:static}}
  @media(max-width:500px){.premium-auto-ad .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .dealer-stock-grid{grid-template-columns:1fr}}
+ .premium-auto-ad .gallery-definition{font-size:11px;color:#536579;margin:9px 3px 2px;font-weight:400}.premium-auto-ad .hero-frame img,.premium-auto-ad .lightbox>img{image-rendering:auto;filter:none!important;object-fit:contain!important}.premium-auto-ad .lightbox>img{max-width:95vw!important;width:auto!important;height:auto!important}
  @media print{
  body{background:white!important}
  header,.tim-header,.tim-navbar,.tim-sidebar,.tim-header-links,footer,.tim-footer{display:none!important}
@@ -304,8 +307,9 @@ export default function PremiumAutoAnnonce(p:Props){
  <div className="content">
  <section className="gallery-card" aria-label="Photos et vidéo de l’annonce">
   <div className="media-tabs"><button type="button" aria-pressed={media==="photo"} onClick={()=>setMedia("photo")}><ImageIcon size={18}/> Photos ({photos.length})</button>{videoUrl&&<button type="button" aria-pressed={media==="video"} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={18}/> Vidéo du véhicule</button>}</div>
-  <div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)} onClick={()=>setZoom(true)} style={{cursor:"zoom-in"}}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}><Maximize2 size={16} strokeWidth={1.7}/> Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
+  <div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)} decoding="async" onLoad={e=>{const width=e.currentTarget.naturalWidth,height=e.currentTarget.naturalHeight;setPhotoDimensions(old=>old[cover]?.width===width&&old[cover]?.height===height?old:{...old,[cover]:{width,height}})}} onClick={()=>setZoom(true)} style={{cursor:"zoom-in"}}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}><Maximize2 size={16} strokeWidth={1.7}/> Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
   {(photos.length>1||videoUrl)&&<div className="thumbs">{photos.map((url,i)=><button key={url+i} type="button" aria-label={"Afficher la photo "+(i+1)} className={"thumb "+(media==="photo"&&selected===i?"active":"")} onClick={()=>{setMedia("photo");setSelected(i)}}><img src={url} alt={"Miniature "+(i+1)}/></button>)}{videoUrl&&<button type="button" className={"thumb video-thumb "+(media==="video"?"active":"")} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={23}/> Vidéo</button>}</div>}
+  {cover&&media==="photo"&&photoDimensions[cover]&&<p className="gallery-definition">{photoQuality(photoDimensions[cover].width,photoDimensions[cover].height).label} · {photoDimensions[cover].width} × {photoDimensions[cover].height} px — agrandissement en définition originale</p>}
   {cover&&media==="video"&&<img className="print-cover" src={cover} alt={p.title}/>}
  </section>
  {isOwner&&editor&&<section className="panel edit-panel"><h2>Gérer les photos de cette annonce</h2><p>Déplacez les photos pour changer leur ordre. La première devient la couverture. Vous pouvez en ajouter ou en retirer, puis enregistrer.</p>
@@ -326,6 +330,6 @@ export default function PremiumAutoAnnonce(p:Props){
  </div>
  <aside className="seller"><p className="seller-kicker">Prix de vente</p><h2 className="seller-vehicle-title">{p.title}</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}{p.tax.confirmed&&p.tax.recuperable&&p.tax.rate!=null&&<small className="ttc-label">TTC</small>}</div>{priceNote}<ProfessionalSellerCard ownerId={p.ownerId} sellerType={p.sellerType}/><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
  </div>
- {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photos.map((url,i)=><button type="button" key={url+i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}><img src={url} alt=""/></button>)}</div></div>}
+ {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} decoding="async" onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photos.map((url,i)=><button type="button" key={url+i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}><img src={url} alt=""/></button>)}</div></div>}
  </main>
 }
