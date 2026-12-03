@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {supabase} from "../../lib/supabaseClient";
+import SellerReviewForm from "../../components/SellerReviewForm";
 import {Search,SlidersHorizontal,ChevronLeft,Heart,MoreVertical,Send,Paperclip,Image as ImageIcon,MapPin,Phone,ShieldCheck,Star,CalendarDays,Share2,Ban,Flag,Lightbulb,Check,Gift,LockKeyhole,UsersRound,Headset,MessageSquare,ArrowRight} from "lucide-react";
 
 type Conversation={id:string;annonce_id:string;acheteur_id:string;vendeur_id:string;created_at:string};
@@ -36,7 +37,7 @@ export default function Messages(){
   const {data,error}=await supabase.from("messages_auto").select("id,conversation_id,auteur_id,contenu,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(300);
   if(!error)setMessages((data??[]) as Message[]);
  },[]);
- useEffect(()=>{void loadThreads()},[loadThreads]);
+ useEffect(()=>{void loadThreads();const {data:{subscription}}=supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"||event==="SIGNED_IN"){setUserId("");setThreads([]);setActive("");setMessages([]);setAds({});setDraft("");setFavorites([]);if(event==="SIGNED_OUT")setStatus("Connectez-vous pour retrouver vos conversations.");else window.location.reload()}});return()=>subscription.unsubscribe()},[loadThreads]);
  useEffect(()=>{if(!active)return;setMessages([]);void loadMessages(active);const timer=setInterval(()=>void loadMessages(active),12000);return()=>clearInterval(timer)},[active,loadMessages]);
  const selected=threads.find(t=>t.id===active);
  const ad=selected?ads[selected.annonce_id]:undefined;
@@ -252,6 +253,7 @@ export default function Messages(){
  <form className="composer" onSubmit={send}><div className="compose-line"><span className="round" title="Les pièces jointes seront disponibles ultérieurement"><Paperclip size={19}/></span><label className="compose-input"><input aria-label="Votre message" value={draft} onChange={e=>setDraft(e.target.value)} disabled={!selected} maxLength={2000} placeholder="Écrivez votre message..."/><ImageIcon size={19} color="#2449e6"/></label><span className="round" title="Partage de localisation bientôt disponible"><MapPin size={18}/></span><span className="round" title="Appels bientôt disponibles"><Phone size={18}/></span><button type="submit" className="round send" disabled={!selected||sending||!draft.trim()} aria-label="Envoyer le message"><Send size={19}/></button></div><div className="quick">{["Message rapide","Bonjour, le bien est-il toujours disponible ?","Je suis intéressé(e)","Pouvez-vous baisser le prix ?"].map((x,i)=><button type="button" key={x} onClick={()=>quick(i===0?"Bonjour, votre annonce est-elle toujours disponible ?":x)}>{x}</button>)}</div></form>
  </section>
  <aside className="right"><section className="panel right-card"><h3>À propos de cet utilisateur</h3><div className="seller"><div className="seller-avatar">👤</div><div><span className="seller-name">{selected?"Votre interlocuteur":"Utilisateur"}</span><span className="online">● Conversation privée</span></div></div><div className="verified"><ShieldCheck size={17}/> Messagerie sécurisée du site</div><p className="aside-text">Les informations personnelles de votre interlocuteur ne sont pas publiques.</p><a className="profile-action" href={selected?"/annonce/"+selected.annonce_id:"/compte"}>Voir l'annonce</a></section>
+ {selected&&selected.acheteur_id===userId&&messages.some(m=>m.conversation_id===selected.id&&m.auteur_id===selected.vendeur_id)&&messages.some(m=>m.conversation_id===selected.id&&m.auteur_id===userId)&&<SellerReviewForm key={selected.id} conversationId={selected.id} buyerId={userId} sellerId={selected.vendeur_id}/>}
  <section className="panel right-card security"><h3><ShieldCheck size={23}/> Conseils sécurité MIA</h3>{showSecurity&&<><p><Check size={15}/> Ne payez jamais avant d'avoir vu le bien et vérifié son état.</p><p><Check size={15}/> Privilégiez les rencontres dans des lieux publics et fréquentés.</p><p><Check size={15}/> Méfiez-vous des offres trop belles pour être vraies.</p></>}<button type="button" onClick={()=>setShowSecurity(v=>!v)}>{showSecurity?"Masquer les conseils":"Voir tous nos conseils"} →</button></section>
  <section className="panel right-card"><h3>Actions</h3><button className="action-item" type="button" style={{border:0,background:"transparent",width:"100%",textAlign:"left"}} onClick={()=>{if(selected)void navigator.clipboard.writeText(window.location.origin+"/annonce/"+selected.annonce_id)}}><Share2 size={17}/> Partager cette annonce</button><p className="action-item"><Ban size={17}/> Blocage : bientôt disponible</p><p className="action-item" style={{color:"#c52c35"}}><Flag size={17}/> Signalement : bientôt disponible</p></section></aside>
  </div>
