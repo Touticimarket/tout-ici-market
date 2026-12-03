@@ -1,5 +1,5 @@
 export const PHOTO_MAX_BYTES=10*1024*1024;
-export const PHOTO_MAX_COUNT=10;
+export const PHOTO_MAX_COUNT=20;
 export const PHOTO_TYPES=["image/jpeg","image/png","image/webp"];
 export type PhotoDimensions={width:number;height:number};
 export function photoQuality(width:number,height:number){

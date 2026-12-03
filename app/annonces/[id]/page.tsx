@@ -54,8 +54,8 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <a href="/deposer" style={{color:"#164caa"}}>← Toutes les catégories</a>
  <h1>{a.titre}</h1>
  <div className="columns"><div>
- <section className="panel"><MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
- {video&&<section className="panel"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
+ <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
+ {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  </div><aside>

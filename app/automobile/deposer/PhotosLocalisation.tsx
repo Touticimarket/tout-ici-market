@@ -51,9 +51,9 @@ export function OrderedPhotos({files,onChange}:{files:File[];onChange:(f:File[])
  .ordered-photos .photo button{padding:6px 9px;border:1px solid #b7cbed;background:white;border-radius:7px;cursor:pointer}
  .ordered-photos .add{display:inline-block;padding:15px;border:2px dashed #a1c2eb;border-radius:12px;background:#f6faff;cursor:pointer;font-weight:800;color:#064bb8}
  `}</style>
- <p><strong>{files.length} / 10 photos.</strong> Glissez une photo à la position voulue, ou utilisez les flèches. La première photo sera la couverture de l’annonce.</p>
+ <p><strong>{files.length} / 20 photos.</strong> Glissez une photo à la position voulue, ou utilisez les flèches. La première photo sera la couverture de l’annonce.</p>
  <p style={{fontSize:13,color:"#536680"}}>Pour une annonce premium, choisissez des photos originales nettes, prises en bonne lumière : 1 920 × 1 080 px minimum conseillé, 3 840 × 2 160 px ou plus idéalement. La définition originale est conservée. Évitez les captures d’écran, les photos floues et les données personnelles visibles.</p>
- <label className="add">{checking?"Contrôle des images…":"＋ Choisir des photos HD"}<input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={e=>void add(e.target.files)} disabled={checking||files.length>=10}/></label>{qualityNotice&&<p role="status" style={{fontSize:13,color:"#92520c"}}>{qualityNotice}</p>}
+ <label className="add">{checking?"Contrôle des images…":"＋ Choisir des photos HD"}<input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={e=>void add(e.target.files)} disabled={checking||files.length>=PHOTO_MAX_COUNT}/></label>{qualityNotice&&<p role="status" style={{fontSize:13,color:"#92520c"}}>{qualityNotice}</p>}
  <div className="items">{files.map((f,i)=><div className="photo" key={f.name+"-"+f.lastModified+"-"+i} draggable={!checking}
  onDragStart={()=>{source.current=i}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(source.current!==null)move(source.current,i);source.current=null}}>
  {previews[i]&&<img src={previews[i]} alt={"Photo "+(i+1)} onLoad={e=>{const width=e.currentTarget.naturalWidth,height=e.currentTarget.naturalHeight;const k=fileKey(f);setDimensions(old=>old[k]?.width===width&&old[k]?.height===height?old:{...old,[k]:{width,height}})}}/>}

@@ -521,7 +521,7 @@ export default function DeposerAutoPage() {
           <div>Marque / modèle : {form.marque||"À compléter"} — {form.modele||"À compléter"}</div>
           <div>Année : {form.annee||"—"} · Kilométrage : {form.kilometrage||"—"} km · Énergie : {form.carburant||"—"}</div>
           <div>État : {etat} · Garantie : {garantieMois?garantieMois+" mois":"Non renseignée"} · TVA récupérable : {tva==="oui"?"Oui":"Non"}</div>
-          <div>Équipements : {options.length} sélectionnés · Photos : {photos.length}/10 · Vidéo : {video?"Oui":"Non"}</div>
+          <div>Équipements : {options.length} sélectionnés · Photos : {photos.length}/20 · Vidéo : {video?"Oui":"Non"}</div>
           <div>Prix : {form.prix?Number(form.prix).toLocaleString("fr-FR")+" €":"À compléter"}</div>
           <div>Localisation : {localisation?localisation.nom+" ("+localisation.codePostal+")":"À sélectionner — France uniquement"}</div>
         </div>

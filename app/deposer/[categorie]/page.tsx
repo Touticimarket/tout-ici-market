@@ -89,7 +89,7 @@ export default function DeposerCategorie(){
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
- <p className="caption">Jusqu'à 10 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
+ <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
  <OrderedPhotos files={photos} onChange={setPhotos}/>
  <div className="video-drop"><label>🎥 Ajouter une vidéo (facultatif)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const f=e.target.files?.[0]||null;setVideo(f);if(f&&f.size>100*1024*1024)setMessage("Vidéo trop volumineuse : maximum 100 Mo.")}}/></label>
  <p className="caption">Une vidéo MP4, WEBM ou MOV, jusqu'à 100 Mo. {video?"Sélectionnée : "+video.name:"Aucune vidéo sélectionnée."}</p></div>

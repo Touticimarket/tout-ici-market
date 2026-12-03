@@ -15,17 +15,18 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  return <div id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
-    Le même cadre PC et le même ratio 75:16 s'appliquent partout.
+    Le même cadre PC et le même ratio 15:4 s'appliquent partout.
     Les pages de dépôt et de compte ne sont pas concernées. */
- html body #tim-category-shell.tim-shell{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:1118px!important;margin:0 auto!important;padding:12px 16px 25px!important;grid-template-columns:none!important;grid-template-areas:none!important}
+ html body #tim-category-shell.tim-shell{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:1232px!important;margin:0 auto!important;padding:12px 16px 25px!important;grid-template-columns:none!important;grid-template-areas:none!important}
  html body #tim-category-shell>.tim-content{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
- html body #tim-category-shell>.tim-content>main{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:1086px!important;margin:0 auto!important;padding:0 0 28px!important}
- html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:75/16!important;margin:0 0 15px!important;padding:0!important;border:0!important;border-radius:12px!important;overflow:hidden!important;background:#eaf1f7!important}
+ html body #tim-category-shell>.tim-content>main{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:1200px!important;margin:0 auto!important;padding:0 0 28px!important}
+ html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:15/4!important;margin:0 0 15px!important;padding:0!important;border:0!important;border-radius:12px!important;overflow:hidden!important;background:#f2f5f8!important}
  html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner)>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;filter:none!important;transform:none!important;z-index:1!important}
+ html body #tim-category-shell>.tim-content>main>.emploi-banniere.tim-uniform-banner>img{object-fit:contain!important;object-position:center!important;background:#0b2f6d!important}
  /* Les photos originales validées sont utilisées directement, sans texte
     incrusté, étirement ni effet flou. Recadrage photographique du panorama. */
- html body #tim-category-shell>.tim-content>main>.tim-uniform-banner>img[src^="/accueil-originales/"]{object-fit:cover!important;object-position:center 55%!important}
- html body #tim-category-shell>.tim-content>main>.tim-uniform-banner>img[src="/accueil-originales/mode-famille.webp"]{object-position:center 25%!important}
+ html body #tim-category-shell>.tim-content>main>.tim-uniform-banner>img[src^="/accueil-originales/"]{object-fit:contain!important;object-position:center!important}
+ html body #tim-category-shell>.tim-content>main>.tim-uniform-banner>img[src="/accueil-originales/mode-famille.webp"]{object-position:center!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner-trailer{background:#08234b!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner-trailer>img{left:auto!important;right:0!important;width:48%!important;object-fit:cover!important;object-position:center!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner-trailer>.vs-banner-title{z-index:2!important}
