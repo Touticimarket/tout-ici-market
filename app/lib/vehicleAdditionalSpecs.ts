@@ -1,0 +1,8 @@
+export const technicalSpecs=[
+ ["serie","Série / génération"],["reference_stock","Référence commerciale (pas le VIN)"],["disponibilite","Disponibilité"],["annee_fabrication","Année de fabrication"],["anciens_proprietaires","Nombre d’anciens propriétaires"],["puissance_kw","Puissance (kW)"],["motorisation_detail","Motorisation détaillée"],["energie_secondaire","Énergie secondaire"],["couleur_constructeur","Nom de couleur constructeur"],["sellerie","Sellerie / intérieur"],["climatisation","Climatisation"],["aide_stationnement","Aides au stationnement"],["airbags","Airbags"],["poids_kg","Poids (kg)"],["remorque_freinee_kg","Charge remorquée freinée (kg)"],["remorque_non_freinee_kg","Charge remorquée non freinée (kg)"],["controle_technique_date","Date du contrôle technique"],["origine","Pays de première commercialisation"]
+] as const;
+export const batterySpecs=[
+ ["autonomie_wltp_km","Autonomie WLTP (km)"],["temps_charge","Temps de charge (ex. 8 h 30)"],["temps_charge_rapide","Temps de charge rapide (avec plage % si connue)"],["connecteurs","Types de connecteurs"],["garantie_batterie_date","Garantie batterie jusqu’à"],["garantie_batterie_km","Garantie batterie jusqu’à (km)"],["origine_certificat","Origine du certificat batterie"]
+] as const;
+export function additionalPayload(v:Record<string,string>){return Object.fromEntries([...technicalSpecs,...batterySpecs].flatMap(([k])=>v[k]?.trim()?[[k,v[k].trim().slice(0,500)]]:[]))}
+export function additionalPairs(v:unknown,fields:ReadonlyArray<readonly [string,string]>):[string,string][]{if(!v||typeof v!=="object"||Array.isArray(v))return [];const x=v as Record<string,unknown>;return fields.flatMap(([k,l])=>typeof x[k]==="string"&&x[k].trim()?[[l,x[k].trim()] as [string,string]]:[])}

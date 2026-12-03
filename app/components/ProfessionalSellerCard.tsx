@@ -6,11 +6,12 @@ export function SellerStars({rating}:{rating:number}){return <span style={{displ
 export function SellerRatings({review,failed=false}:{review:ReviewSummary|null;failed?:boolean}){
  if(failed)return <p>Évaluations momentanément indisponibles.</p>;
  if(!review?.nombre_avis)return <p>Aucun avis publié pour le moment.</p>;
- return <div style={{fontSize:13,lineHeight:1.55}}><div style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap"}}><SellerStars rating={Number(review.note_moyenne)}/><strong>{Number(review.note_moyenne).toLocaleString("fr-FR",{maximumFractionDigits:2})}/5</strong></div><p style={{margin:"4px 0"}}>{review.nombre_avis} avis publiés</p>{review.taux_recommandation!==null&&<p style={{margin:"4px 0"}}>{review.taux_recommandation} % recommandent ce vendeur ({review.nombre_recommandations} réponses)</p>}</div>
+ return <div style={{fontSize:13,lineHeight:1.55}}><div style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap"}}><SellerStars rating={Number(review.note_moyenne)}/><strong>{Number(review.note_moyenne).toLocaleString("fr-FR",{maximumFractionDigits:2})}/5</strong></div><p style={{margin:"4px 0"}}>{review.nombre_avis} avis publiés</p>{review.taux_conformite!=null&&<p style={{margin:"4px 0"}}>{review.taux_conformite} % déclarent le véhicule conforme ({review.nombre_conformite} réponses)</p>}{review.taux_recommandation!==null&&<p style={{margin:"4px 0"}}>{review.taux_recommandation} % recommandent ce vendeur ({review.nombre_recommandations} réponses)</p>}</div>
 }
 export default function ProfessionalSellerCard({ownerId,sellerType}:{ownerId:string;sellerType:string|null}){
+ const [phone,setPhone]=useState(false);
  const [pro,setPro]=useState<ProProfile|null>(null),[stats,setStats]=useState<Awaited<ReturnType<typeof getProStats>>|null>(null),[loading,setLoading]=useState(true),[failed,setFailed]=useState(false);
- useEffect(()=>{let active=true;setLoading(true);setFailed(false);setPro(null);setStats(null);if(!ownerId){setLoading(false);return}getPublicPro(ownerId).then(async p=>{if(!active)return;setPro(p);const s=await getProStats(ownerId);if(active)setStats(s)}).catch(()=>{if(active)setFailed(true)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[ownerId]);
+ useEffect(()=>{let active=true;setLoading(true);setFailed(false);setPhone(false);setPro(null);setStats(null);if(!ownerId){setLoading(false);return}getPublicPro(ownerId).then(async p=>{if(!active)return;setPro(p);const s=await getProStats(ownerId);if(active)setStats(s)}).catch(()=>{if(active)setFailed(true)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[ownerId]);
  if(!ownerId)return <p className="seller-hint">Profil vendeur non renseigné.</p>;
  if(loading)return <p className="seller-hint">Chargement du profil vendeur…</p>;
  const href="/professionnel/"+ownerId;
@@ -18,7 +19,7 @@ export default function ProfessionalSellerCard({ownerId,sellerType}:{ownerId:str
  {stats&&<SellerRatings review={stats.reviews} failed={stats.reviewError}/>}
  {stats?.count!=null&&<p><strong>{stats.count}</strong> annonces véhicules en ligne</p>}
  {pro?.ville&&<p className="seller-hint">{[pro.code_postal,pro.ville,pro.pays].filter(Boolean).join(" ")}</p>}
- {pro?.telephone_public&&<p><a href={"tel:"+pro.telephone_public.replace(/[^+0-9]/g,"")}>{pro.telephone_public}</a></p>}
+ {pro?.interlocuteur_public&&<p><strong>Votre interlocuteur</strong><br/>{pro.interlocuteur_public}</p>}{pro?.telephone_public&&<p>{phone?<a href={"tel:"+pro.telephone_public.replace(/[^+0-9]/g,"")}>{pro.telephone_public}</a>:<button className="action" type="button" onClick={()=>setPhone(true)}>Afficher le téléphone</button>}</p>}
  {pro&&<><a className="action seller-profile-link" href={href}>Voir la vitrine et les annonces <ArrowRight size={16}/></a><a href={href+"#avis"} style={{display:"block",fontSize:13,marginTop:8}}>Lire les évaluations</a></>}
  </div>
 }
