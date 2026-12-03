@@ -6,7 +6,7 @@ import ShareLinks from "./ShareLinks";
 import ContacterVendeur from "./ContacterVendeur";
 import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
-import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck} from "lucide-react";
+import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check} from "lucide-react";
 
 type Props={
  id:string;ownerId:string;title:string;price:number|null;location:string;
@@ -143,6 +143,70 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .print-cover{display:none}
  @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}}
  @media(min-width:1200px){html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar{padding-top:102px!important}}
+
+ /* Identité éditoriale premium, limitée à la fiche véhicule. */
+ html body .premium-auto-ad{
+  --ad-ink:#10243f;--ad-muted:#536579;--ad-line:#e1e6ec;--ad-accent:#ffcf06;
+  font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif!important;
+  font-size:15px;line-height:1.55;font-weight:400;color:var(--ad-ink);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums;
+ }
+ html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){
+  max-width:1118px!important;margin:0 auto!important;padding:12px 16px 25px!important;
+ }
+ html body .premium-auto-ad button,html body .premium-auto-ad input,html body .premium-auto-ad .tim-share{font-family:inherit!important}
+ .premium-auto-ad .breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.01em;color:#536579;margin:4px 0 17px}
+ .premium-auto-ad .breadcrumb:hover{color:#10243f}
+ .premium-auto-ad .top-card,.premium-auto-ad .gallery-card,.premium-auto-ad .panel,.premium-auto-ad .seller{border:1px solid var(--ad-line);border-radius:16px;box-shadow:0 3px 14px #10243f07;background:white}
+ .premium-auto-ad .top-card{padding:27px 30px 22px;margin-bottom:20px;position:relative}
+ .premium-auto-ad .kicker{display:flex;align-items:center;gap:9px;letter-spacing:.14em;font-size:11px;font-weight:600;color:#536579;margin:0 0 12px}
+ .premium-auto-ad .kicker:before{content:"";width:20px;height:3px;border-radius:4px;background:var(--ad-accent)}
+ html body .premium-auto-ad h1{font-family:inherit!important;font-size:clamp(28px,3vw,39px)!important;font-weight:650!important;letter-spacing:-.035em!important;line-height:1.16!important;color:var(--ad-ink)!important;margin:0 0 14px!important;text-transform:none!important}
+ .premium-auto-ad .heading-row{justify-content:flex-start;gap:14px 24px}
+ .premium-auto-ad .price,.premium-auto-ad .seller .seller-price{font-size:clamp(30px,3vw,37px);font-weight:650;color:var(--ad-ink);letter-spacing:-.045em;line-height:1.2}
+ .premium-auto-ad .location{display:inline-flex;align-items:center;gap:6px;color:var(--ad-muted);font-size:14px;font-weight:450}
+ .premium-auto-ad .ad-meta{font-size:12px;font-weight:450;gap:12px;margin:12px 0 0}
+ .premium-auto-ad .ad-meta span+span:before{content:"·";padding-right:12px;color:#8b9aab}
+ .premium-auto-ad .actions{border-top:1px solid var(--ad-line);padding-top:17px;margin-top:19px;gap:8px}
+ .premium-auto-ad .action,.premium-auto-ad .actions .tim-share-btn,.premium-auto-ad .actions span>button,.premium-auto-ad .seller span>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 13px!important;border:1px solid var(--ad-line)!important;background:#fff!important;color:var(--ad-ink)!important;border-radius:8px!important;font-weight:550!important;font-size:13px!important;line-height:1.35;text-decoration:none}
+ .premium-auto-ad .action:hover,.premium-auto-ad .actions .tim-share-btn:hover,.premium-auto-ad .actions span>button:hover{background:#f5f7fa!important;border-color:#aab8c8!important}
+ .premium-auto-ad .actions span>button[aria-pressed=true],.premium-auto-ad .seller span>button[aria-pressed=true]{background:#fff8d8!important;border-color:#e8ce66!important}
+ .premium-auto-ad .layout{grid-template-columns:minmax(0,1fr) 302px;gap:20px}
+ .premium-auto-ad .gallery-card{padding:13px}
+ .premium-auto-ad .hero-frame{background:#eef1f4;border-radius:10px;aspect-ratio:16/10}
+ .premium-auto-ad .media-tabs{border-bottom:1px solid var(--ad-line);margin:0 0 12px;padding:0;gap:17px}
+ .premium-auto-ad .media-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 5px 12px;background:white;color:var(--ad-muted);font-size:13px;font-weight:550;gap:7px}
+ .premium-auto-ad .media-tabs button[aria-pressed=true]{background:white;color:var(--ad-ink);border-color:#e1b400}
+ .premium-auto-ad .zoom-button,.premium-auto-ad .photo-count{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;border-radius:7px}
+ .premium-auto-ad .thumb{border-width:2px;border-radius:7px}
+ .premium-auto-ad .thumb.active{border-color:#e7bc00}
+ .premium-auto-ad .thumbs{gap:7px}
+ .premium-auto-ad .panel{padding:24px;margin-top:20px}
+ html body .premium-auto-ad .panel h2,html body .premium-auto-ad .seller h2{font-family:inherit!important;font-size:21px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.025em!important;color:var(--ad-ink)!important;margin:0 0 17px!important}
+ .premium-auto-ad .panel .details{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+ .premium-auto-ad .detail{padding:13px 0;background:none;border:0;border-bottom:1px solid var(--ad-line);border-radius:0}
+ .premium-auto-ad .detail small{font-size:12px;font-weight:450;color:var(--ad-muted);line-height:1.4}
+ .premium-auto-ad .detail strong{font-size:15px;font-weight:550;color:var(--ad-ink);margin-top:5px;line-height:1.4}
+ .premium-auto-ad .primary-panel .details{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .premium-auto-ad .primary-panel .detail{padding:13px;background:#f6f8fa;border:1px solid #e8ecf0;border-radius:9px}
+ .premium-auto-ad .primary-panel .detail strong{font-size:16px;font-weight:600}
+ .premium-auto-ad .equipment-group h3{font-size:14px;letter-spacing:.005em;font-weight:600;margin:18px 0 8px;color:var(--ad-ink)}
+ .premium-auto-ad .option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+ .premium-auto-ad .option{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:450;border:0;background:transparent;color:var(--ad-ink);padding:5px 0;border-radius:0;line-height:1.5}
+ .premium-auto-ad .option svg{flex-shrink:0;margin-top:2px;color:#305d82}
+ .premium-auto-ad .seller{padding:24px;position:sticky;top:18px}
+ .premium-auto-ad .seller h2{font-size:19px!important}
+ .premium-auto-ad .seller .seller-price{padding:6px 0 12px;border-bottom:1px solid var(--ad-line)}
+ .premium-auto-ad .seller-hint{color:var(--ad-muted);font-size:13px;font-weight:400;line-height:1.6}
+ .premium-auto-ad .seller>div>button{font-weight:600!important;font-size:14px!important;border-radius:8px!important;min-height:46px}
+ .premium-auto-ad .seller>div>strong svg{vertical-align:-3px;margin-right:3px}
+ .premium-auto-ad .buyer-advice{font-size:13px;line-height:1.65}
+ .premium-auto-ad .buyer-advice strong{font-weight:600}
+ .premium-auto-ad .panel p{line-height:1.75;color:#43556a}
+ .premium-auto-ad :focus-visible{outline:2px solid #2e6095;outline-offset:3px}
+ @media(min-width:1200px){html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){padding-top:102px!important}}
+ @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}.premium-auto-ad .seller{position:static}.premium-auto-ad .top-card{padding:20px}.premium-auto-ad .panel{padding:18px}}
+ @media(max-width:530px){.premium-auto-ad .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .option-list{grid-template-columns:1fr}.premium-auto-ad .panel .details{gap:0 12px}.premium-auto-ad .primary-panel .details{gap:8px}.premium-auto-ad .top-card{padding:17px}.premium-auto-ad .heading-row{gap:10px}.premium-auto-ad .actions{gap:6px}}
  @media print{
  body{background:white!important}
  header,.tim-header,.tim-navbar,.tim-sidebar,.tim-header-links,footer,.tim-footer{display:none!important}
@@ -159,18 +223,18 @@ export default function PremiumAutoAnnonce(p:Props){
  @page{size:A4;margin:12mm}
  }
  `}</style>
- <a className="breadcrumb" href={categoryLink}>← Retour aux annonces : {p.category.title}</a>
+ <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card">
    <p className="kicker">TOUT ICI ANNONCES • {p.category.title}</p>
    <h1>{p.title}</h1>
-   <div className="heading-row"><span className="price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</span><span className="location">📍 {p.location||"Localisation non renseignée"}</span></div>
+   <div className="heading-row"><span className="price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</span><span className="location"><MapPin size={17} strokeWidth={1.7}/> {p.location||"Localisation non renseignée"}</span></div>
    <div className="ad-meta">{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
    <div className="actions">
-    <button type="button" className="action" onClick={print}>🖨 Imprimer / PDF</button>
-    <button type="button" className="action" onClick={()=>void copy()}>🔗 Copier</button>
+    <button type="button" className="action" onClick={print}><Printer size={17} strokeWidth={1.7}/> Imprimer / PDF</button>
+    <button type="button" className="action" onClick={()=>void copy()}><Link2 size={17} strokeWidth={1.7}/> Copier le lien</button>
     <ShareLinks title={p.title+" — TOUT ICI ANNONCES"} label="Partager"/>
     <FavoriteAnnonceButton annonceId={p.id}/>
-    {isOwner&&<button type="button" className="action" onClick={()=>setEditor(v=>!v)}>✎ Modifier mes photos</button>}
+    {isOwner&&<button type="button" className="action" onClick={()=>setEditor(v=>!v)}><Pencil size={17} strokeWidth={1.7}/> Modifier mes photos</button>}
    </div>
    {notice&&<p className="notice" role="status">{notice}</p>}
  </div>
@@ -178,7 +242,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <div className="content">
  <section className="gallery-card" aria-label="Photos et vidéo de l’annonce">
   <div className="media-tabs"><button type="button" aria-pressed={media==="photo"} onClick={()=>setMedia("photo")}><ImageIcon size={18}/> Photos ({photos.length})</button>{videoUrl&&<button type="button" aria-pressed={media==="video"} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={18}/> Vidéo du véhicule</button>}</div>
-  <div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}>Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
+  <div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}><Maximize2 size={16} strokeWidth={1.7}/> Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
   {(photos.length>1||videoUrl)&&<div className="thumbs">{photos.map((url,i)=><button key={url+i} type="button" aria-label={"Afficher la photo "+(i+1)} className={"thumb "+(media==="photo"&&selected===i?"active":"")} onClick={()=>{setMedia("photo");setSelected(i)}}><img src={url} alt={"Miniature "+(i+1)}/></button>)}{videoUrl&&<button type="button" className={"thumb video-thumb "+(media==="video"?"active":"")} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={23}/> Vidéo</button>}</div>}
   {cover&&media==="video"&&<img className="print-cover" src={cover} alt={p.title}/>}
  </section>
@@ -189,13 +253,13 @@ export default function PremiumAutoAnnonce(p:Props){
  </section>}
  {p.primary.length>0&&<section className="panel primary-panel"><h2>L’essentiel</h2><div className="details">{p.primary.map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div></section>}
  <section className="panel" id="ad-technical"><h2>Caractéristiques techniques</h2><div className="details">{p.details.length?p.details.map(([label,value])=><div key={label} className="detail"><small>{label}</small><strong>{value}</strong></div>):<p>Caractéristiques non renseignées.</p>}</div></section>
- {p.options.length>0&&<section className="panel" id="ad-equipment"><h2>Équipements & options ({p.options.length})</h2>{optionGroups.map(g=><div className="equipment-group" key={g.title}><h3>{g.title}</h3><div className="option-list">{g.items.map((x,i)=><span key={x+i} className="option">✓ {x}</span>)}</div></div>)}</section>}
+ {p.options.length>0&&<section className="panel" id="ad-equipment"><h2>Équipements & options ({p.options.length})</h2>{optionGroups.map(g=><div className="equipment-group" key={g.title}><h3>{g.title}</h3><div className="option-list">{g.items.map((x,i)=><span key={x+i} className="option"><Check size={16} strokeWidth={1.7}/> {x}</span>)}</div></div>)}</section>}
  {p.history.length>0&&<section className="panel" id="ad-history"><h2>Historique, entretien & garantie</h2><div className="details">{p.history.map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div><p className="seller-hint">Informations déclarées par le vendeur. Demandez les justificatifs avant l’achat.</p></section>}
  {p.description&&<section className="panel"><h2>Description du vendeur</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.8,fontSize:16}}>{p.description}</p></section>}
  {p.location&&<section className="panel"><h2>Localisation du véhicule</h2><p>{p.location}</p><a className="action" href={mapsLink} target="_blank" rel="noopener noreferrer">Voir la commune dans Maps</a><p className="seller-hint">Localisation indicative, pas l’adresse privée du vendeur.</p></section>}
  <section className="panel"><h2>Continuer votre recherche</h2><a className="action" href={categoryLink}>Voir les autres annonces : {p.category.title}</a></section>
  </div>
- <aside className="seller"><h2>Cette annonce vous intéresse ?</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</div><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}>🔒 Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
+ <aside className="seller"><h2>Cette annonce vous intéresse ?</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</div><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
  </div>
  {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span></div>}
  </main>
