@@ -3,6 +3,7 @@ import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
+import MarketplaceProCard from "../../components/MarketplaceProCard";
 import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
 import StayCalendar from "../../components/StayCalendar";
 import {isStay,parseStay,units} from "../../lib/stayAvailability";
@@ -78,6 +79,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
+ <MarketplaceProCard ownerId={a.user_id}/>
  {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
  <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#506886"}}>La prise de contact directe avec le vendeur sera disponible prochainement pour cette rubrique.</p>
