@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {useVehicleOptions,sortedNames,sameBrand} from '../lib/useVehicleOptions';
 import VehicleCatalogueField from '../components/VehicleCatalogueField';
 import VehicleCategoryNav from '../components/VehicleCategoryNav';
+import VehicleQuickSearch from '../components/VehicleQuickSearch';
 import VehicleEquipmentPicker from '../components/VehicleEquipmentPicker';
 import {readEquipment} from '../lib/vehicleEquipment';
 import {Search,SlidersHorizontal,LayoutGrid,List,MapPin,CalendarDays,Gauge,Fuel,ChevronRight,RotateCcw} from 'lucide-react';
@@ -44,20 +45,21 @@ export default function VehicleSearchPage({slug}:{slug:string}){
   <style>{pageCss}</style>
   <div className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
   <VehicleCategoryNav/>
-  <section className="vs-content">
-   <div className="vs-heading">{slug!=="motos"&&<span aria-hidden="true">{cfg.icon}</span>}<div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
-   <div className="vs-layout">
-    <aside className="vs-filters" aria-label="Filtres de recherche">
-     <div className="vs-filter-heading"><SlidersHorizontal size={23}/><h2>Filtres de recherche</h2></div>
-     {catalogue.loading&&<small role="status">Chargement du catalogue…</small>}{catalogue.error&&<p role="status">{catalogue.error} <button type="button" onClick={catalogue.retry}>Réessayer</button></p>}
-     <form onSubmit={e=>{e.preventDefault();results.current?.scrollIntoView({block:'start',behavior:'smooth'})}}>
-      <h3 className="vs-section-title">Recherche rapide</h3>
-      {renderFields(cfg.fields.filter(f=>quickKeys.has(f.key)))}
+  <VehicleQuickSearch onSearch={()=>results.current?.scrollIntoView({block:'start',behavior:'smooth'})} onReset={reset} count={loading||error||!readyLocation?null:count} notice={catalogue.loading||catalogue.error?<>{catalogue.loading&&<small role="status">Chargement du catalogue…</small>}{catalogue.error&&<p role="status">{catalogue.error} <button type="button" onClick={catalogue.retry}>Réessayer</button></p>}</>:null}>
+   {renderFields(cfg.fields.filter(f=>quickKeys.has(f.key)))}
       <div className="vs-local"><label htmlFor="vs-radius">Localisation / rayon</label><select id="vs-radius" value={radius} onChange={e=>changeRadius(e.target.value)}><option value="france">Toute la France</option>{SEARCH_RADIUS_OPTIONS.filter(o=>o.value!=='france').map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>
        {radius==='france'?<input aria-label="Ville ou code postal" placeholder="Ville ou code postal" value={filters.ville??''} onChange={e=>set('ville',e.target.value)}/>:position?<small>Position actuelle utilisée</small>:<CommuneSelect value={commune} onChange={c=>{setCommune(c);setShown(24)}}/>}
        <AroundMeButton active={position!==null} onLocate={p=>{setPosition(p);setCommune(null);setFilters(f=>({...f,ville:''}));if(radius==='france')setRadius('1');setShown(24)}} onClear={()=>{setPosition(null);setRadius('france')}}/>
       </div>
-      <details className="vs-advanced"><summary>Recherche détaillée{cfg.fields.filter(f=>!quickKeys.has(f.key)&&(filters[f.key]||filters[f.key+'Min']||filters[f.key+'Max'])).length?' · critères actifs':''}</summary><div className="vs-advanced-body">{renderFields(cfg.fields.filter(f=>!quickKeys.has(f.key)))}</div></details>
+  </VehicleQuickSearch>
+  <section className="vs-content">
+   <div className="vs-heading">{slug!=="motos"&&<span aria-hidden="true">{cfg.icon}</span>}<div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
+   <div className="vs-layout">
+    <aside className="vs-filters" aria-label="Filtres de recherche">
+     <div className="vs-filter-heading"><SlidersHorizontal size={23}/><h2>Affiner votre recherche</h2></div>
+
+     <form onSubmit={e=>{e.preventDefault();results.current?.scrollIntoView({block:'start',behavior:'smooth'})}}>
+      <details className="vs-advanced"><summary>Caractéristiques détaillées{cfg.fields.filter(f=>!quickKeys.has(f.key)&&(filters[f.key]||filters[f.key+'Min']||filters[f.key+'Max'])).length?' · critères actifs':''}</summary><div className="vs-advanced-body">{renderFields(cfg.fields.filter(f=>!quickKeys.has(f.key)))}</div></details>
       <details className="vs-advanced"><summary>Options et équipements{selectedEquipment.length?' ('+selectedEquipment.length+')':''}</summary><div className="vs-advanced-body"><VehicleEquipmentPicker slug={slug} selected={selectedEquipment} onChange={v=>set('equipements',JSON.stringify(v))}/></div></details>
       <button className="vs-search-button" type="submit"><Search size={20}/> Rechercher {loading||error||!readyLocation?'':'('+format(count)+')'}</button>
       <button className="vs-reset" type="button" onClick={reset}><RotateCcw size={17}/> Réinitialiser les filtres</button>
