@@ -115,6 +115,7 @@ export default async function Home(){
         </a>)}
       </div>
     </section>
+    <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:19,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
     <section className="popular" aria-labelledby="tim-popular-title">
       <div className="popular-head"><h2 id="tim-popular-title">Annonces populaires</h2><a href="/automobile/voitures">Voir toutes les annonces →</a></div>
       {popularAds.length?<div className="popular-grid">{popularAds.map(a=><article className="popular-item" key={a.id}>
