@@ -11,32 +11,32 @@ const groups=[
 ];
 export default function PublicationFooter(){return <footer className="tim-publication-footer" aria-label="Pied de page TOUT ICI ANNONCES">
 <style>{`
-html body .tim-publication-footer{box-sizing:border-box;width:100%;margin-top:32px;padding:0;background:#082b60;color:#fff;border-top:4px solid #ffcf06;font:15px/1.5 Arial,Helvetica,sans-serif}
+html body .tim-publication-footer{box-sizing:border-box;width:100%;margin-top:16px;padding:0;background:#082b60;color:#fff;border-top:3px solid #ffcf06;font:13px/1.35 Arial,Helvetica,sans-serif}
 .tim-publication-footer *{box-sizing:border-box}
-.tim-publication-footer .tim-pf-inner{max-width:1450px;margin:auto;padding:30px clamp(16px,3vw,40px) 20px}
-.tim-publication-footer .tim-pf-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.tim-publication-footer .tim-pf-inner{max-width:1450px;margin:auto;padding:17px clamp(14px,2.4vw,32px) 12px}
+.tim-publication-footer .tim-pf-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .tim-publication-footer .tim-pf-column{min-width:0}
-.tim-publication-footer .tim-pf-column h2{color:#ffcf06;font-size:16px;line-height:1.35;font-weight:800;margin:0 0 13px;padding:0 0 10px;border-bottom:1px solid #ffffff40}
-.tim-publication-footer .tim-pf-column a,.tim-publication-footer .tim-pf-index a{color:#fff;text-decoration:none;overflow-wrap:anywhere;display:block;padding:5px 0;font-size:14px;line-height:1.5}
+.tim-publication-footer .tim-pf-column h2{color:#ffcf06;font-size:14px;line-height:1.3;font-weight:800;margin:0 0 6px;padding:0 0 5px;border-bottom:1px solid #ffffff40}
+.tim-publication-footer .tim-pf-column a,.tim-publication-footer .tim-pf-index a{color:#fff;text-decoration:none;overflow-wrap:anywhere;display:block;padding:3px 0;font-size:12px;line-height:1.35}
 .tim-publication-footer a:hover,.tim-publication-footer a:focus-visible{color:#ffcf06;text-decoration:underline}
 .tim-publication-footer a:focus-visible,.tim-publication-footer summary:focus-visible{outline:2px solid #ffcf06;outline-offset:3px}
-.tim-publication-footer .tim-pf-section{border-top:1px solid #ffffff30;margin:24px 0 0;padding-top:16px;scroll-margin-top:135px}
-.tim-publication-footer .tim-pf-section summary{cursor:pointer;color:#fff;font-size:16px;font-weight:750;line-height:1.5;padding:6px 0}
-.tim-publication-footer .tim-pf-section summary::marker{color:#ffcf06}
-.tim-publication-footer .tim-pf-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 20px;padding:12px 0}
-.tim-publication-footer .tim-pf-bottom{border-top:1px solid #ffffff35;padding-top:17px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.tim-publication-footer .tim-pf-brand{display:flex;align-items:center;gap:14px;min-width:0}
-.tim-publication-footer .tim-pf-brand img{display:block;width:136px;max-width:100%;height:auto;background:#fff;border-radius:6px;padding:6px}
-.tim-publication-footer .tim-pf-bottom p{font-size:13px;color:#e3ecff;margin:3px 0}
-.tim-publication-footer .tim-pf-country{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:700;font-size:13px}
-@media(max-width:1100px){.tim-publication-footer .tim-pf-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.tim-publication-footer .tim-pf-index{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.tim-publication-footer .tim-pf-inner{padding:22px 14px 18px}.tim-publication-footer .tim-pf-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.tim-publication-footer .tim-pf-column h2{font-size:15px;margin-bottom:6px}.tim-publication-footer .tim-pf-column a,.tim-publication-footer .tim-pf-index a{display:flex;align-items:center;min-height:44px;font-size:14px;padding:6px 0}.tim-publication-footer .tim-pf-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.tim-publication-footer .tim-pf-bottom{align-items:flex-start}.tim-publication-footer .tim-pf-brand img{width:105px}.tim-publication-footer .tim-pf-section summary{min-height:44px}}
+.tim-publication-footer .tim-pf-section{border-top:1px solid #ffffff30;margin:9px 0 0;padding-top:5px;scroll-margin-top:135px}
+.tim-publication-footer .tim-pf-section summary{cursor:pointer;color:#fff;font-size:13px;font-weight:750;line-height:1.4;padding:5px 0}
+.tim-publication-footer .tim-pf-section summary::marker{color:#ffcf06}\n.tim-publication-footer .tim-pf-section:target{outline:1px solid #ffcf06;outline-offset:3px}
+.tim-publication-footer .tim-pf-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 14px;padding:5px 0}
+.tim-publication-footer .tim-pf-bottom{border-top:1px solid #ffffff35;padding-top:9px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tim-publication-footer .tim-pf-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.tim-publication-footer .tim-pf-brand img{display:block;width:94px;max-width:100%;height:auto;background:#fff;border-radius:4px;padding:3px}
+.tim-publication-footer .tim-pf-bottom p{font-size:11px;color:#e3ecff;margin:2px 0}
+.tim-publication-footer .tim-pf-country{display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:700;font-size:12px}
+@media(max-width:1100px){.tim-publication-footer .tim-pf-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tim-publication-footer .tim-pf-index{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.tim-publication-footer .tim-pf-inner{padding:14px 12px 10px}.tim-publication-footer .tim-pf-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tim-publication-footer .tim-pf-column h2{font-size:13px;margin-bottom:4px}.tim-publication-footer .tim-pf-column a,.tim-publication-footer .tim-pf-index a{display:flex;align-items:center;min-height:32px;font-size:12px;padding:4px 0}.tim-publication-footer .tim-pf-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}.tim-publication-footer .tim-pf-bottom{align-items:flex-start}.tim-publication-footer .tim-pf-brand img{width:80px}.tim-publication-footer .tim-pf-section summary{min-height:36px}}
 @media(max-width:340px){.tim-publication-footer .tim-pf-columns,.tim-publication-footer .tim-pf-index{grid-template-columns:1fr}}
 @media print{.tim-publication-footer{display:none!important}}
 `}</style>
 <div className="tim-pf-inner">
 <nav className="tim-pf-columns" aria-label="Navigation de pied de page">{groups.map(g=><section className="tim-pf-column" key={g.title}><h2>{g.title}</h2>{g.links.map(([label,href])=><a href={href} key={label}>{label}</a>)}</section>)}</nav>
-<details open className="tim-pf-section" id="tim-footer-categories"><summary>Nos catégories d’annonces</summary><nav className="tim-pf-index" aria-label="Toutes les catégories">{categories.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav></details>
-<details open className="tim-pf-section" id="tim-footer-rules"><summary>Conditions de publication par catégorie</summary><nav className="tim-pf-index" aria-label="Règlements par catégorie">{publicationRules.map(r=><a key={r.id} href={"/reglement-annonces#"+r.id}>{r.title}</a>)}</nav></details>
+<details className="tim-pf-section" id="tim-footer-categories"><summary>Nos catégories d’annonces</summary><nav className="tim-pf-index" aria-label="Toutes les catégories">{categories.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav></details>
+<details className="tim-pf-section" id="tim-footer-rules"><summary>Conditions de publication par catégorie</summary><nav className="tim-pf-index" aria-label="Règlements par catégorie">{publicationRules.map(r=><a key={r.id} href={"/reglement-annonces#"+r.id}>{r.title}</a>)}</nav></details>
 <div className="tim-pf-bottom"><div className="tim-pf-brand"><a href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES" loading="lazy"/></a><div><p style={{fontWeight:750}}>Tout vendre, tout trouver, tout ici</p><p>© 2026 TOUT ICI ANNONCES</p></div></div><div className="tim-pf-country">🇫🇷 France · Français</div></div>
 </div></footer>}
