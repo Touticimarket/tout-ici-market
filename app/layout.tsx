@@ -735,7 +735,31 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body .vehicles-sub .inner{margin-left:0!important;margin-right:0!important;max-width:100%!important;box-sizing:border-box!important}
       html body .auto-home .main-panel{margin:0!important}
       @media(max-width:760px){html body:has(.auto-home) .tim-shell.tim-no-sidebar,html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,html body:has(.vs-page) .tim-shell.tim-no-sidebar{padding:8px!important}}
-    `}</style>
+    
+      /* Module Véhicules : gabarit publicitaire central de 1086 px,
+         sans publicité active et sans incidence sur les pages de dépôt. */
+      html body:has(.auto-home) .tim-shell.tim-no-sidebar,
+      html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,
+      html body:has(.vs-page) .tim-shell.tim-no-sidebar{
+        max-width:1118px!important;width:100%!important;margin:0 auto!important;padding:12px 16px 25px!important;
+      }
+      html body .auto-home.auto-home,html body .vehicles-sub.vehicles-sub,html body .vs-page.vs-page{
+        width:100%!important;max-width:1086px!important;margin:0 auto!important;
+      }
+      html body .vehicles-sub.cars-search .inner,html body .vehicles-sub .inner{
+        width:100%!important;max-width:100%!important;margin:0!important;padding:0 0 20px!important;
+      }
+      @media(min-width:1200px){
+        html body:has(.auto-home) .tim-shell.tim-no-sidebar,
+        html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,
+        html body:has(.vs-page) .tim-shell.tim-no-sidebar{padding-top:102px!important}
+      }
+      @media(max-width:760px){
+        html body:has(.auto-home) .tim-shell.tim-no-sidebar,
+        html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,
+        html body:has(.vs-page) .tim-shell.tim-no-sidebar{padding:8px!important}
+      }
+`}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>
       <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>

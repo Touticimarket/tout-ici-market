@@ -1,7 +1,7 @@
 "use client";
 import type {ReactNode,FormEvent} from "react";
 import {Search,RotateCcw} from "lucide-react";
-export default function VehicleQuickSearch({children,onSearch,onReset,count,notice}:{children:ReactNode;onSearch:()=>void;onReset?:()=>void;count?:number|null;notice?:ReactNode}){
+export default function VehicleQuickSearch({children,onSearch,onReset,count,notice,advanced,footer}:{children:ReactNode;onSearch:()=>void;onReset?:()=>void;count?:number|null;notice?:ReactNode;advanced?:ReactNode;footer?:ReactNode}){
  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();onSearch();}
  return <section className="tim-vehicle-quick" aria-label="Recherche rapide">
  <style>{`
@@ -17,9 +17,21 @@ export default function VehicleQuickSearch({children,onSearch,onReset,count,noti
  html body .tim-vehicle-quick .tim-quick-actions button{min-height:44px;padding:10px 24px;border:1px solid #c7d5e7;border-radius:9px;background:#fff;color:#09285a;font:800 15px Arial,Helvetica,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
  html body .tim-vehicle-quick .tim-quick-actions .tim-quick-submit{background:#ffcf06;border-color:#efbd00;min-width:215px}
  html body .tim-vehicle-quick .tim-quick-notice{margin:6px 0;color:#435675;font-size:13px}
+ html body .tim-vehicle-quick .tim-quick-advanced{margin-top:16px;padding-top:13px;border-top:1px solid #dce5f1}
+ html body .tim-vehicle-quick .tim-quick-advanced h3{margin:0 0 10px;color:#09285a;font-size:19px;font-weight:850}
+ html body .tim-vehicle-quick .tim-advanced-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px}
+ html body .tim-vehicle-quick .tim-advanced-groups>details{min-width:0;margin:0!important;border:1px solid #c9d8ec!important;border-radius:9px!important;background:#fff!important}
+ html body .tim-vehicle-quick .tim-advanced-groups>details[open]{grid-column:1/-1}
+ html body .tim-vehicle-quick .tim-advanced-groups>details>summary{cursor:pointer;min-height:44px;padding:12px!important;font-weight:800;font-size:14px!important;color:#12366d!important;background:#f7faff!important;border-radius:8px}
+ html body .tim-vehicle-quick .tim-advanced-groups>details>.filters,html body .tim-vehicle-quick .tim-advanced-groups>details>.vs-advanced-body{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px!important;padding:12px!important}
+ html body .tim-vehicle-quick .tim-advanced-groups .filters>label{display:grid;gap:5px;min-width:0}
+ html body .tim-vehicle-quick .tim-advanced-groups .tim-equip-picker{grid-column:1/-1}
+ html body .tim-vehicle-quick .tim-quick-footer{display:flex;justify-content:center;margin-top:12px}
+ @media(max-width:950px){html body .tim-vehicle-quick .tim-advanced-groups,html body .tim-vehicle-quick .tim-advanced-groups>details>.filters,html body .tim-vehicle-quick .tim-advanced-groups>details>.vs-advanced-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:540px){html body .tim-vehicle-quick .tim-advanced-groups,html body .tim-vehicle-quick .tim-advanced-groups>details>.filters,html body .tim-vehicle-quick .tim-advanced-groups>details>.vs-advanced-body{grid-template-columns:1fr}}
  @media(max-width:950px){html body .tim-vehicle-quick .tim-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:540px){html body .tim-vehicle-quick .tim-quick-grid{grid-template-columns:1fr}html body .tim-vehicle-quick .tim-quick-actions button{width:100%}}
  `}</style>
  <h2>Recherche rapide</h2>{notice&&<div className="tim-quick-notice" role="status">{notice}</div>}
- <form onSubmit={submit}><div className="tim-quick-grid">{children}</div><div className="tim-quick-actions"><button type="submit" className="tim-quick-submit"><Search size={19}/> Rechercher{typeof count==="number"?" ("+count.toLocaleString("fr-FR")+")":""}</button>{onReset&&<button type="button" onClick={onReset}><RotateCcw size={17}/> Réinitialiser</button>}</div></form></section>;
+ <form onSubmit={submit}><div className="tim-quick-grid">{children}</div>{advanced&&<div className="tim-quick-advanced"><h3>Affiner votre recherche</h3><div className="tim-advanced-groups">{advanced}</div></div>}<div className="tim-quick-actions"><button type="submit" className="tim-quick-submit"><Search size={19}/> Rechercher{typeof count==="number"?" ("+count.toLocaleString("fr-FR")+")":""}</button>{onReset&&<button type="button" onClick={onReset}><RotateCcw size={17}/> Réinitialiser</button>}</div></form>{footer&&<div className="tim-quick-footer">{footer}</div>}</section>;
 }

@@ -563,13 +563,44 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
  html body .vehicles-sub.cars-search .search-sidebar{margin-top:0!important;margin-left:0!important;border-radius:13px!important}
  html body .vehicles-sub.cars-search .inner{padding:10px 12px 25px!important}
 }
+
+html body .vehicles-sub .search-layout,html body .vehicles-sub.cars-search .search-layout{display:block!important;grid-template-columns:none!important;width:100%!important}
+html body .vehicles-sub .search-results,html body .vehicles-sub.cars-search .search-results{width:100%!important;max-width:none!important;min-width:0!important}
+html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:950px){html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:1fr}}
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : six voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
 
 </section>
 <VehicleCategoryNav/>
-<VehicleQuickSearch onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:exactCount}>
+<div id="filtres-vehicules"><VehicleQuickSearch advanced={<><details className="filter-group"><summary>Finition / version</summary><div className="filters"><label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete brands={finitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label></div></details>
+
+<details className="filter-group"><summary>Carrosserie et caractéristiques</summary><div className="filters">
+<label>Type de carrosserie<select value={carrosserie} onChange={e=>setCarrosserie(e.target.value)}><option value="">Toutes les carrosseries</option>{carrosseries.map(x=><option key={x}>{x}</option>)}</select></label>
+<label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{couleurs.map(x=><option key={x}>{x}</option>)}</select></label>
+<label>Nombre de portes<select value={portes} onChange={e=>setPortes(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+<label>Nombre de places<select value={places} onChange={e=>setPlaces(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6,7,8,9].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+</div></details>
+<details className="filter-group"><summary>Motorisation</summary><div className="filters">
+<label>Énergie<select value={carburant} onChange={e=>setCarburant(e.target.value)}><option value="">Toutes les énergies</option>{["Essence","Diesel","Hybride","Hybride rechargeable","Électrique","GPL"].map(x=><option key={x}>{x}</option>)}</select></label>
+<label>Boîte de vitesses<select value={boite} onChange={e=>setBoite(e.target.value)}><option value="">Toutes</option><option>Automatique</option><option>Manuelle</option></select></label>
+<label>Puissance minimum (ch)<input type="number" min="0" placeholder="Puissance min." value={puissanceMin} onChange={e=>setPuissanceMin(e.target.value)}/></label>
+<label>Puissance maximum (ch)<input type="number" min="0" placeholder="Puissance max." value={puissanceMax} onChange={e=>setPuissanceMax(e.target.value)}/></label>
+</div></details>
+
+<details className="filter-group"><summary>Options et équipements{equipements.length?" ("+equipements.length+")":""}</summary><div className="filters">
+{vehicleEquipment(slug).length?<VehicleEquipmentPicker slug={slug} selected={equipements} onChange={setEquipements}/>:<div className="equip-list">{listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}</div>}
+</div></details>
+<details className="filter-group"><summary>Type de vendeur</summary><div className="filters">
+<label>Annonce de <select value={typeVendeur} onChange={e=>setTypeVendeur(e.target.value)}>
+<option value="">Particuliers et professionnels</option><option value="particulier">Particulier</option><option value="professionnel">Professionnel</option></select></label>
+</div></details>
+<details className="filter-group"><summary>Recherche par mot-clé</summary><div className="filters">
+<label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
+</div></details>
+</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:exactCount}>
 <label>Marque<BrandAutocomplete brands={marques} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete brands={modeles} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
 <div className="tim-quick-field"><label>Prix (€)</label><div className="tim-quick-range"><input aria-label="Prix minimum" type="number" min="0" placeholder="Prix minimum" value={prixMin} onChange={e=>setPrixMin(e.target.value)}/><input aria-label="Prix maximum" type="number" min="0" placeholder="Prix maximum" value={prixMax} onChange={e=>setPrixMax(e.target.value)}/></div></div>
@@ -583,7 +614,7 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
 <label>Département<input value={departement} onChange={e=>setDepartement(e.target.value)} placeholder="Nom ou numéro de département"/></label></>}
 <AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setVille("");setDepartement("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
 </div>
-</VehicleQuickSearch>
+</VehicleQuickSearch></div>
 {slug!=="voitures"&&<>
 <section className="vehicles-search-callout"><div className="vehicles-search-brand"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div><div className="vehicles-search-copy"><strong>Vous recherchez un véhicule ?</strong><span>Filtrez les annonces selon votre marque, votre budget et votre localisation.</span></div><a href="#filtres-vehicules">◎ Créer ma recherche personnalisée</a></section>
 <div className="vehicles-search-explain"><span>◎ Décrivez votre recherche</span><span>⌕ Nous cherchons les annonces</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
@@ -603,39 +634,7 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
 </>}
 <div className="inner">
 {<div className="search-layout">
-<aside id="filtres-vehicules" className="search-sidebar" aria-label="Filtres de recherche automobile">
-<div className="filter-heading"><h2>Affiner votre recherche</h2>
- <div style={{border:"1px solid #d5e5f7",borderRadius:12,padding:14,background:"#f6faff"}}>
- <div style={{fontSize:12,color:"#435878",fontWeight:700}}>Véhicules correspondant à vos critères</div>
- <strong aria-live="polite" style={{display:"block",fontSize:30,color:"#073b81",marginTop:4}}>{countLoading?"…":exactCount===null?"Indisponible":exactCount.toLocaleString("fr-FR")}</strong></div>
- <SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>
- <button type="button" className="reset" onClick={reset}>↺ Réinitialiser les filtres</button></div>
-<details className="filter-group" open><summary>Finition / version</summary><div className="filters"><label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete brands={finitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label></div></details>
 
-<details className="filter-group"><summary>Carrosserie et caractéristiques</summary><div className="filters">
-<label>Type de carrosserie<select value={carrosserie} onChange={e=>setCarrosserie(e.target.value)}><option value="">Toutes les carrosseries</option>{carrosseries.map(x=><option key={x}>{x}</option>)}</select></label>
-<label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{couleurs.map(x=><option key={x}>{x}</option>)}</select></label>
-<label>Nombre de portes<select value={portes} onChange={e=>setPortes(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
-<label>Nombre de places<select value={places} onChange={e=>setPlaces(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6,7,8,9].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
-</div></details>
-<details className="filter-group"><summary>Motorisation</summary><div className="filters">
-<label>Énergie<select value={carburant} onChange={e=>setCarburant(e.target.value)}><option value="">Toutes les énergies</option>{["Essence","Diesel","Hybride","Hybride rechargeable","Électrique","GPL"].map(x=><option key={x}>{x}</option>)}</select></label>
-<label>Boîte de vitesses<select value={boite} onChange={e=>setBoite(e.target.value)}><option value="">Toutes</option><option>Automatique</option><option>Manuelle</option></select></label>
-<label>Puissance minimum (ch)<input type="number" min="0" placeholder="Puissance min." value={puissanceMin} onChange={e=>setPuissanceMin(e.target.value)}/></label>
-<label>Puissance maximum (ch)<input type="number" min="0" placeholder="Puissance max." value={puissanceMax} onChange={e=>setPuissanceMax(e.target.value)}/></label>
-</div></details>
-
-<details className="filter-group"><summary>Options et équipements{equipements.length?" ("+equipements.length+")":""}</summary><div className="filters">
-{vehicleEquipment(slug).length?<VehicleEquipmentPicker slug={slug} selected={equipements} onChange={setEquipements}/>:<div className="equip-list">{listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}</div>}
-</div></details>
-<details className="filter-group" open><summary>Type de vendeur</summary><div className="filters">
-<label>Annonce de <select value={typeVendeur} onChange={e=>setTypeVendeur(e.target.value)}>
-<option value="">Particuliers et professionnels</option><option value="particulier">Particulier</option><option value="professionnel">Professionnel</option></select></label>
-</div></details>
-<details className="filter-group"><summary>Recherche par mot-clé</summary><div className="filters">
-<label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
-</div></details>
-</aside>
 <section id="tim-vehicle-results" className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
 {slug==="voitures"? <>
