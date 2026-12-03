@@ -2,7 +2,7 @@
 import {useState} from "react";
 export default function ProfessionalOfferBanner(){
  const [paused,setPaused]=useState(false);
- const message=<><span className="tim-pro-offer-label">OFFRE DE LANCEMENT</span><strong>Professionnels : <b>100 jours Gratuits*</b></strong></>;
+ const message=<><span className="tim-pro-offer-label">OFFRE DE LANCEMENT</span><strong>Professionnels : <b>Gratuit 100 jours*</b></strong></>;
  return <section className="tim-pro-offer" aria-label="Offre de lancement pour les professionnels">
  <style>{`
  .tim-pro-offer{width:100%;margin:0 0 12px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
