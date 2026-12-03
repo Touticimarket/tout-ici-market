@@ -15,4 +15,13 @@ export const depotCategories:DepotCategory[]=[
 {slug:"bons-plans",nom:"Bons plans",resume:"Bonnes affaires, lots et déstockages",icone:"🏷️",image:"bon-plan",sousCategories:["Codes promos","Offres","Jeux concours exclusifs","Promos exclusives","Bonnes affaires","Lots","Déstockage","Dons","Autres offres"],champs:[{key:"prix_initial",label:"Prix initial (€)",type:"number"}]},
 {slug:"autres",nom:"Autres catégories",resume:"Animaux, accessoires animaliers, collections, art et autres annonces",icone:"📦",image:"autres",sousCategories:["Dons","Autres","Animaux","Chiens","Chats","Autres animaux","Accessoires pour animaux","Services animaliers","Collections","Art & Antiquités","Divers","Autres annonces"],champs:[]}
 ];
+// Une rubrique publique commune, avec les anciens identifiants conservés pour les annonces existantes.
+const modeSource=depotCategories.find(c=>c.slug==="mode-accessoires")!;
+const familleSource=depotCategories.find(c=>c.slug==="famille")!;
+const merged=depotCategories.find(c=>c.slug==="mode-famille")!;
+merged.nom="Mode & Famille";
+merged.sousCategories=Array.from(new Set([...modeSource.sousCategories,...familleSource.sousCategories,...merged.sousCategories]));
+merged.champs=Array.from(new Map([...modeSource.champs,...familleSource.champs].map(f=>[f.key,f])).values());
 export function getDepotCategory(slug:string){return depotCategories.find(c=>c.slug===slug)}
+export function modeFamilleStorageCategory(sub:string){return modeSource.sousCategories.includes(sub)?"mode-accessoires":familleSource.sousCategories.includes(sub)?"famille":"mode-famille";}
+

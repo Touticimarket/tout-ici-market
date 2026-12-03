@@ -1,2 +1,2 @@
-import MarketplaceCategoryPage from "../components/MarketplaceCategoryPage";
-export default function Page(){return <MarketplaceCategoryPage slug="mode-accessoires" title="Mode" image="/accueil-originales/mode-famille.webp" intro="Vêtements, chaussures, montres, bijoux et bagagerie."/>;}
+import {redirect} from "next/navigation";
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){const p=await searchParams;const q=new URLSearchParams();for(const [k,v] of Object.entries(p)){if(Array.isArray(v)){for(const x of v)q.append(k,x)}else if(typeof v==="string")q.set(k,v)}redirect("/mode-famille"+(q.size?"?"+q.toString():""));}

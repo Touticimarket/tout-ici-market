@@ -1,15 +1,17 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {useParams,useRouter} from "next/navigation";
+import {useParams,usePathname,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
-import {depotCategories,getDepotCategory} from "../categories";
+import {depotCategories,getDepotCategory,modeFamilleStorageCategory} from "../categories";
+import UniformCategoryBanner from "../../components/UniformCategoryBanner";
 import StayFields from "../../components/StayFields";
 import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
 export default function DeposerCategorie(){
- const params=useParams();const router=useRouter();
- const slug=typeof params.categorie==="string"?params.categorie:"";
+ const params=useParams();const router=useRouter();const pathname=usePathname();
+ const routeSlug=typeof params.categorie==="string"?params.categorie:pathname==="/deposer/mode-famille"?"mode-famille":"";
+ const slug=["mode-accessoires","famille"].includes(routeSlug)?"mode-famille":routeSlug;
  const category=getDepotCategory(slug);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
@@ -39,7 +41,7 @@ export default function DeposerCategorie(){
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
   setBusy(true);
   const {data:ad,error:insertError}=await supabase.from("annonces_marketplace").insert({
-   user_id:user.id,categorie:category.slug,sous_categorie:sousCategorie,
+   user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
    caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
@@ -73,6 +75,7 @@ export default function DeposerCategorie(){
  .depot-special{font-family:Arial,Helvetica,sans-serif;color:#082455;padding:8px 4px 32px}
  .depot-special *{box-sizing:border-box}
  .depot-special .head{border-radius:15px;padding:25px;min-height:170px;background:linear-gradient(90deg,#071c48ed,#071c48ba 51%,#071c4812),url('/accueil-reel/bandeau.svg') center/cover;color:white}
+ .depot-special .head.head-mode-family{background:#fff;color:#092451;border:1px solid #d5e0ec;min-height:0;padding:16px}.depot-special .head.head-mode-family h1{color:#092451}.depot-special .head.head-mode-family a{color:#164caa}
  .depot-special .head h1{font-size:clamp(25px,3vw,38px);margin:8px 0;color:#fff}
  .depot-special .head a{color:#ffdf35}
  .depot-special .steps{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
@@ -88,7 +91,8 @@ export default function DeposerCategorie(){
  .depot-special .caption{font-size:13px;color:#4f6280}
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
  `}</style>
- <header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
+ {slug==="mode-famille"&&<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Mode & Famille : une famille en ville"/>}
+ <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
  <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>

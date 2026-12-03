@@ -17,7 +17,7 @@ const categories = [
   { name:"Maison, Bricolage & Jardin", href:"/maison-jardin", image:"maison-jardin" },
   { name:"TV, Téléphonie & Informatique", href:"/telephones", image:"telephones" },
   { name:"Loisirs & Voyages", href:"/vacances-loisirs", image:"vacances-loisirs" },
-  { name:"Mode et famille", href:"/mode-famille", image:"mode-famille" },
+  { name:"Mode & Famille", href:"/mode-famille", image:"mode-famille" },
   { name:"Bon plan", href:"/bon-plan", image:"bon-plan" },
   { name:"Autres", href:"/autres", image:"autres" }
 ];
