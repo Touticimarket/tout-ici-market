@@ -2,37 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
+import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
+import {equipmentOptions} from "../../lib/vehicleEquipment";
 import {loadVehicleCatalogue} from "../../lib/vehicleCatalogue";
 import { supabase } from "../../lib/supabaseClient";
 import {FranceLocation, OrderedPhotos, type Commune} from "./PhotosLocalisation";
 
 type Item = { id: string; nom: string };
 
-const optionsAuto = [
-  "ABS", "ESP", "Airbags", "Isofix", "Régulateur", "Régulateur adaptatif",
-  "Limiteur", "Maintien dans la voie", "Détecteur angle mort", "Freinage d’urgence",
-  "Lecture panneaux", "Caméra recul", "Caméra 360", "Radar avant", "Radar arrière",
-  "Park Assist", "Alerte fatigue", "Appel SOS",
-
-  "Climatisation", "Clim auto", "Clim bizone", "Sièges chauffants",
-  "Sièges ventilés", "Sièges électriques", "Mémoire conducteur",
-  "Volant chauffant", "Accès mains libres", "Démarrage sans clé",
-  "Hayon électrique", "Vitres électriques", "Rétros rabattables",
-
-  "GPS", "Écran tactile", "Bluetooth", "Apple CarPlay", "Android Auto",
-  "USB", "USB-C", "Charge induction", "Audio premium", "Commande vocale",
-  "Affichage tête haute", "Cockpit digital", "Wi-Fi",
-
-  "Cuir", "Semi-cuir", "Alcantara", "Sièges sport", "Palettes au volant",
-  "Éclairage ambiance", "Banquette rabattable", "Accoudoir",
-
-  "Jantes alu", "Feux LED", "Matrix LED", "Xénon", "Antibrouillards",
-  "Toit ouvrant", "Toit panoramique", "Vitres teintées", "Barres de toit",
-  "Attelage", "Peinture métallisée", "Pack sport",
-
-  "Câble recharge", "Charge rapide", "Pompe à chaleur",
-  "Préconditionnement batterie", "Modes conduite", "Récupération énergie"
-];
+const optionsAuto = equipmentOptions("voitures");
 
 export default function DeposerAutoPage() {
   const [marques, setMarques] = useState<Item[]>([]);
@@ -482,7 +460,7 @@ export default function DeposerAutoPage() {
             </section>
       <section className="form-section" id="etape-2">
         <h2 className="section-title"><span className="section-number">2</span> Équipements et options</h2>
-        <div className="equip-list">{optionsAuto.map(option=><label key={option}><input type="checkbox" checked={options.includes(option)} onChange={()=>toggleOption(option)}/>{option}</label>)}</div>
+        <VehicleEquipmentPicker slug="voitures" selected={options} onChange={setOptions}/>
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(1)}>← Précédent</button><button type="button" onClick={()=>aller(3)}>Suivant : photos →</button></div>
       </section>
       <section className="form-section" id="etape-3">

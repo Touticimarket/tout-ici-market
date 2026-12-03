@@ -3,6 +3,8 @@ import {useParams} from "next/navigation";
 import {useState} from "react";
 import {useVehicleOptions,catalogueTypes} from "../../../lib/useVehicleOptions";
 import VehicleCatalogueField from "../../../components/VehicleCatalogueField";
+import VehicleEquipmentPicker from "../../../components/VehicleEquipmentPicker";
+import {readEquipment,vehicleEquipment} from "../../../lib/vehicleEquipment";
 import {supabase} from "../../../lib/supabaseClient";
 import {FranceLocation,OrderedPhotos,type Commune} from "../PhotosLocalisation";
 
@@ -177,7 +179,8 @@ export default function DeposerVehiculeSpecialise(){
  {renderField("puissance","Puissance (ch, si applicable)","","number")}
  {renderField("couleur","Couleur")}
  <label>État<select value={f.etat||"Occasion"} onChange={e=>field("etat",e.target.value)}>{["0 km","Neuf","Occasion","Reconditionné","À réparer","Non roulant","Pour pièces"].map(x=><option key={x}>{x}</option>)}</select></label>
- {renderField("options","Équipements ou options (séparés par des virgules)","Ex. ABS, attelage, GPS")}
+ {vehicleEquipment(slug).length>0&&<div style={{gridColumn:"1 / -1"}}><h3>Équipements et options</h3><VehicleEquipmentPicker slug={slug} selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/></div>}
+ {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}
  </div></>}
  {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 10 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><label>Vidéo facultative<input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
  {stage===3&&<><h2>4. Décrivez votre annonce</h2><div className="fields">{renderField("titre","Titre de l’annonce",config.title+" — marque et modèle")}{renderField("prix","Prix demandé (€)","","number")}</div><label style={{marginTop:16}}>Description<textarea value={f.description||""} placeholder="État, historique, équipements, précisions sur la vente..." onChange={e=>field("description",e.target.value)}/></label></>}

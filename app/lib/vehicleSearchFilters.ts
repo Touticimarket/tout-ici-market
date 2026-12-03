@@ -1,5 +1,6 @@
+import {readEquipment} from "./vehicleEquipment";
 export type Listing = {
- id:string; type_vehicule:string|null; titre:string|null; marque:string|null; modele:string|null; finition:string|null; prix:number|null; annee:number|null; kilometrage:number|null; ville:string|null; departement:string|null; code_postal:string|null; carburant:string|null; boite:string|null; puissance_ch:number|null; nombre_places:number|null; etat_vehicule:string|null; carrosserie:string|null; description:string|null; photos:string[]|null; latitude:number|null; longitude:number|null; created_at:string; type_vendeur:string|null;
+ id:string; type_vehicule:string|null; titre:string|null; marque:string|null; modele:string|null; finition:string|null; prix:number|null; annee:number|null; kilometrage:number|null; ville:string|null; departement:string|null; code_postal:string|null; carburant:string|null; boite:string|null; puissance_ch:number|null; nombre_places:number|null; etat_vehicule:string|null; carrosserie:string|null; description:string|null; photos:string[]|null; latitude:number|null; longitude:number|null; created_at:string; type_vendeur:string|null; options?:string[]|null;
 };
 export type Filter = {key:string;label:string;kind:'text'|'select'|'range';options?:string[];unit?:string};
 export type VehiclePageConfig = {title:string;subtitle:string;icon:string;types:string[];fields:Filter[]};
@@ -34,6 +35,7 @@ export type Criteria=Record<string,string>;
 const typeAliases:Record<string,string[]>={moto:['motos'],scooter:['scooters'],quad:['quads'],'camping-car':['camping-cars','caravaning'],'van amenage':['van'],'fourgon amenage':['fourgon-amenage'],'velo electrique':['vae'],'bateau a moteur':['bateau','bateaux'],'jet-ski':['jet ski'],'autre remorque':['remorques']};
 export function matches(a:Listing,fields:Filter[],f:Criteria){
  for(const x of fields){const val=fieldValue(a,x.key);if(x.kind==='range'){const min=f[x.key+'Min'],max=f[x.key+'Max'];if(min||max){const n=numeric(val);if(n===null||(min&&n<Number(min))||(max&&n>Number(max)))return false;}}else if(f[x.key]){const wanted=norm(f[x.key]),actual=norm(val);if(x.kind==='text'){if(x.key==='marque'){const normalizeBrand=(s:string)=>s==='bmw motorrad'?'bmw':s==='mercedes'?'mercedes-benz':s==='font vendome'?'font-vendome':s;if(normalizeBrand(actual)!==normalizeBrand(wanted))return false;}else if(!actual.includes(wanted))return false;}else if(x.key==='type'){if(actual!==wanted&&!(typeAliases[wanted]??[]).includes(actual)&&!(wanted==='camping-car'&&actual.startsWith('camping-car ')))return false;}else if(actual!==wanted)return false;}}
+ const wantedEquipment=readEquipment(f.equipements);if(wantedEquipment.length&&!wantedEquipment.every(e=>a.options?.some(o=>norm(o)===norm(e))))return false;
  const q=norm(f.q);if(q&&!norm([a.titre,a.marque,a.modele,a.finition,a.description].join(' ')).includes(q))return false;
  const city=norm(f.ville);if(city&&!norm([a.ville,a.code_postal,a.departement].join(' ')).includes(city))return false;
  return true;

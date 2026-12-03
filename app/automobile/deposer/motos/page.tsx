@@ -1,6 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 import BrandAutocomplete from "../../../components/BrandAutocomplete";
+import VehicleEquipmentPicker from "../../../components/VehicleEquipmentPicker";
+import {readEquipment} from "../../../lib/vehicleEquipment";
 import {loadVehicleCatalogue,type VehicleOption} from "../../../lib/vehicleCatalogue";
 import {supabase} from "../../../lib/supabaseClient";
 import {FranceLocation,OrderedPhotos,type Commune} from "../PhotosLocalisation";
@@ -125,7 +127,7 @@ export default function DeposerAnnonceMoto(){
       titre:f.titre?.trim()||[f.marque,f.modele,f.annee].filter(Boolean).join(" "),
       annee:Number(f.annee),kilometrage:Number(f.kilometrage),
       puissance_ch:Number(f.puissance),carburant:f.carburant,boite:f.boite,
-      couleur:f.couleur,prix:Number(f.prix),
+      couleur:f.couleur,prix:Number(f.prix),options:readEquipment(f.options),
       description:[f.description,specific].filter(Boolean).join("\n\n"),
       etat_vehicule:f.etat,ville:location!.nom,departement:location!.departement,
       code_postal:location!.codePostal,code_insee:location!.code,
@@ -331,7 +333,7 @@ export default function DeposerAnnonceMoto(){
  {input("annee","Année de mise en circulation *","Ex. 2021","number")}
  {select("carburant","Carburant *",["Essence","Électrique","Hybride","Autre"])}
  {select("permis","Permis",["AM","A1","A2","A","Sans permis","Non précisé"])}
- </div>{catalogueErreur&&<p role="status" style={{color:"#9a4600",fontSize:13}}>{catalogueErreur}</p>}<h3>Type de moto (catégorie)</h3><div className="type-grid">{types.map(t=><button key={t.title} className={"moto-type"+(type===t.title?" active":"")} type="button" onClick={()=>setType(t.title)}><span className="type-icon"><img src={t.photo} alt={"Moto "+t.title} loading="eager" onError={e=>{if(!e.currentTarget.src.endsWith("/moto-types/custom.svg"))e.currentTarget.src="/moto-types/custom.svg"}}/></span><span>{t.title}</span></button>)}</div></>}
+ </div>{catalogueErreur&&<p role="status" style={{color:"#9a4600",fontSize:13}}>{catalogueErreur}</p>}<h3>Type de moto (catégorie)</h3><div className="type-grid">{types.map(t=><button key={t.title} className={"moto-type"+(type===t.title?" active":"")} type="button" onClick={()=>setType(t.title)}><span className="type-icon"><img src={t.photo} alt={"Moto "+t.title} loading="eager" onError={e=>{if(!e.currentTarget.src.endsWith("/moto-types/custom.svg"))e.currentTarget.src="/moto-types/custom.svg"}}/></span><span>{t.title}</span></button>)}</div><h3>Équipements et options (facultatif)</h3><VehicleEquipmentPicker slug="motos" selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/><div className="moto-fields" style={{marginTop:10}}>{input("options","Équipements supplémentaires (séparés par des virgules)","Ex. Top case, GPS")}</div></>}
  {step===1&&<><h2>Étape 2/6 – Photos et vidéo</h2><p>Ajoutez jusqu’à 10 photos de votre moto. Vous pouvez modifier leur ordre.</p><OrderedPhotos files={photos} onChange={setPhotos}/><label style={{marginTop:18}}>Vidéo (facultative)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
  {step===2&&<><h2>Étape 3/6 – Description et prix</h2><div className="moto-fields">{input("titre","Titre de l’annonce","Ex. BMW R 1250 GS 2021")}{input("prix","Prix demandé (€) *","Ex. 9 900","number")}</div><label style={{marginTop:16}}>Description détaillée *<textarea value={f.description||""} onChange={e=>field("description",e.target.value)} placeholder="État de la moto, historique, entretien, factures, raisons de la vente..."/></label></>}
  {step===3&&<><h2>Étape 4/6 – Localisation et coordonnées</h2><FranceLocation selected={location} onChange={setLocation}/><div className="moto-fields" style={{marginTop:16}}>{input("email","E-mail de contact","","email")}{input("telephone","Téléphone de contact","","tel")}</div></>}

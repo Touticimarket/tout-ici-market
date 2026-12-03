@@ -9,6 +9,8 @@ import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
 import VehicleSearchPage from "../VehicleSearchPage";
 import VehicleCategoryNav from "../../components/VehicleCategoryNav";
+import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
+import {vehicleEquipment} from "../../lib/vehicleEquipment";
 import {configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
@@ -625,8 +627,8 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
 <label>Département<input value={departement} onChange={e=>setDepartement(e.target.value)} placeholder="Nom ou numéro de département"/></label></>}
 <AroundMeButton active={myPosition!==null} onLocate={position=>{setMyPosition(position);setCommune(null);setVille("");setDepartement("");if(rayon==="france")setRayon("1");}} onClear={()=>setMyPosition(null)}/>
 </div></details>
-<details className="filter-group"><summary>Options et équipements</summary><div className="equip-list">
-{listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}
+<details className="filter-group"><summary>Options et équipements{equipements.length?" ("+equipements.length+")":""}</summary><div className="filters">
+{vehicleEquipment(slug).length?<VehicleEquipmentPicker slug={slug} selected={equipements} onChange={setEquipements}/>:<div className="equip-list">{listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}</div>}
 </div></details>
 <details className="filter-group" open><summary>Type de vendeur</summary><div className="filters">
 <label>Annonce de <select value={typeVendeur} onChange={e=>setTypeVendeur(e.target.value)}>
