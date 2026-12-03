@@ -5,18 +5,20 @@ import FavoriteAnnonceButton from "./FavoriteAnnonceButton";
 import ShareLinks from "./ShareLinks";
 import ContacterVendeur from "./ContacterVendeur";
 import ProfessionalSellerCard from "./ProfessionalSellerCard";
+import DealerShowcase from "./DealerShowcase";
 import VehicleIdentityFields,{registerVehicleIdentity} from "./VehicleIdentityFields";
 import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
-import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check} from "lucide-react";
+import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check,BatteryCharging,Gauge,CalendarDays,Fuel,Settings2,Zap,CarFront,UsersRound,ChevronDown} from "lucide-react";
 
 type Props={
  id:string;ownerId:string;title:string;price:number|null;location:string;
  photos:string[];description:string|null;details:[string,string][];
- options:string[];videoUrl:string|null;category:{slug:string;title:string};primary:[string,string][];history:[string,string][];sellerType:string|null;createdAt:string|null;battery:[string,string][];tax:{confirmed:boolean;rate:number|null;recuperable:boolean|null};
+ options:string[];videoUrl:string|null;category:{slug:string;title:string};primary:[string,string][];history:[string,string][];sellerType:string|null;createdAt:string|null;reference:string|null;battery:[string,string][];tax:{confirmed:boolean;rate:number|null;recuperable:boolean|null};
 };
 export default function PremiumAutoAnnonce(p:Props){
  const [photos,setPhotos]=useState(p.photos);
+ const primaryIcon=(label:string)=>label.includes("Kilométrage")?Gauge:label.includes("Année")||label.includes("immatriculation")?CalendarDays:label.includes("Énergie")?Fuel:label.includes("Boîte")?Settings2:label.includes("Puissance")?Zap:label.includes("propriétaires")?UsersRound:CarFront;
  const [selected,setSelected]=useState(0);
  const [zoom,setZoom]=useState(false);
  const [media,setMedia]=useState<"photo"|"video">("photo");
@@ -215,6 +217,58 @@ export default function PremiumAutoAnnonce(p:Props){
  @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}.premium-auto-ad .seller{position:static}.premium-auto-ad .top-card{padding:20px}.premium-auto-ad .panel{padding:18px}}
  @media(max-width:530px){.premium-auto-ad .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .option-list{grid-template-columns:1fr}.premium-auto-ad .panel .details{gap:0 12px}.premium-auto-ad .primary-panel .details{gap:8px}.premium-auto-ad .top-card{padding:17px}.premium-auto-ad .heading-row{gap:10px}.premium-auto-ad .actions{gap:6px}}
  .premium-auto-ad .tax-note{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#536579;margin:8px 0 12px}.premium-auto-ad .tax-note strong{color:#10243f;font-size:17px;font-weight:600}.premium-auto-ad .seller-pro{padding:15px 0;border-bottom:1px solid #e1e6ec;margin-bottom:12px;font-size:14px}.premium-auto-ad .seller-kicker{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#536579}.premium-auto-ad .more-details{background:#fff;border:1px solid #bdcbda;padding:10px 16px;border-radius:8px;margin-top:15px;font-weight:600;color:#164785;cursor:pointer}.premium-auto-ad .seller-profile-link{width:100%;box-sizing:border-box}.premium-auto-ad .hero-frame img{cursor:zoom-in}
+
+ /* Présentation PC premium : galerie et prix alignés, contenus respirants. */
+ html body .premium-auto-ad{font-family:"Inter","Segoe UI Variable","Segoe UI",Arial,sans-serif!important;letter-spacing:-.012em}
+ .premium-auto-ad .top-card{background:transparent!important;box-shadow:none!important;border:0!important;padding:5px 0 14px!important;margin-bottom:0}
+ .premium-auto-ad .top-card h1{font-size:clamp(28px,3vw,37px)!important;font-weight:650!important;letter-spacing:-.035em!important;margin-bottom:7px!important}
+ .premium-auto-ad .kicker{font-size:10px;letter-spacing:.13em;margin-bottom:8px}
+ .premium-auto-ad .top-card .actions{margin-top:13px;padding-top:12px}
+ .premium-auto-ad .layout{grid-template-columns:minmax(0,1fr) 318px;gap:20px;align-items:start}
+ .premium-auto-ad .gallery-card{padding:10px!important;border-radius:14px!important}
+ .premium-auto-ad .hero-frame{aspect-ratio:4/3!important;border-radius:10px!important;background:#f2f4f7!important}
+ .premium-auto-ad .hero-frame>img{object-fit:contain!important}
+ .premium-auto-ad .thumbs{display:flex!important;overflow-x:auto;gap:7px;padding:2px 0 5px}
+ .premium-auto-ad .thumb{flex:0 0 82px;aspect-ratio:4/3}
+ .premium-auto-ad .thumb img{object-fit:cover}
+ .premium-auto-ad .primary-panel .details{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .premium-auto-ad .primary-panel .detail{display:flex;align-items:center;gap:9px;padding:12px 9px;background:#fff;border:0;border-bottom:1px solid #e1e6ec;border-radius:0}
+ .premium-auto-ad .primary-panel .detail svg{flex-shrink:0;color:#44617f}
+ .premium-auto-ad .primary-panel .detail strong{display:block;font-size:14px!important;overflow-wrap:anywhere}
+ .premium-auto-ad .battery-panel{background:linear-gradient(130deg,#f7fbfa 0%,white 65%)}
+ .premium-auto-ad .battery-panel h2{display:flex;align-items:center;gap:10px}
+ .premium-auto-ad .battery-panel h2 svg{color:#25755c}
+ .premium-auto-ad .battery-panel .detail strong{font-size:19px;color:#183a46}
+ .premium-auto-ad .seller{padding:22px!important;position:sticky;top:14px}
+ .premium-auto-ad .seller .seller-kicker{margin:0 0 8px}
+ .premium-auto-ad .seller .seller-vehicle-title{font-size:18px!important;line-height:1.35!important;margin:0 0 5px!important}
+ .premium-auto-ad .seller .seller-price{font-size:38px!important;font-weight:650!important;display:flex;align-items:baseline;gap:8px;border:0;padding:7px 0}
+ .premium-auto-ad .ttc-label{font-size:13px;letter-spacing:0;font-weight:500;color:#536579}
+ .premium-auto-ad .dealer-overview-top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+ .premium-auto-ad .dealer-overview-top>div:first-child{display:flex;align-items:center;gap:12px}
+ .premium-auto-ad .dealer-overview-top h3{margin:0;font-weight:650;font-size:17px}
+ .premium-auto-ad .dealer-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid #e1e6ec;margin:16px 0;padding-top:15px}
+ .premium-auto-ad .dealer-metrics small{display:block;color:#536579;font-size:12px}
+ .premium-auto-ad .dealer-metrics strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.025em}
+ .premium-auto-ad .dealer-description summary{cursor:pointer;font-weight:600;color:#164785}
+ .premium-auto-ad .dealer-overview p>svg{vertical-align:-3px;margin-right:4px}
+ .premium-auto-ad .dealer-stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .premium-auto-ad .dealer-stock-card{display:block;text-decoration:none;color:#10243f;border:1px solid #e1e6ec;border-radius:10px;overflow:hidden}
+ .premium-auto-ad .dealer-stock-card>img,.premium-auto-ad .dealer-stock-empty{width:100%;aspect-ratio:16/10;display:block;object-fit:contain;background:#f1f3f6}
+ .premium-auto-ad .dealer-stock-empty{display:grid;place-items:center}
+ .premium-auto-ad .dealer-stock-card>div:last-child{padding:11px}
+ .premium-auto-ad .dealer-stock-card strong,.premium-auto-ad .dealer-stock-card b,.premium-auto-ad .dealer-stock-card small{display:block}
+ .premium-auto-ad .dealer-stock-card strong{font-size:14px;font-weight:600}
+ .premium-auto-ad .dealer-stock-card b{font-size:20px;margin:5px 0}
+ .premium-auto-ad .dealer-stock-card small{font-size:12px;color:#536579}
+ .premium-auto-ad .lightbox>img{max-height:76vh!important;margin-bottom:65px}
+ .premium-auto-ad .lightbox-thumbs{position:absolute;bottom:12px;left:8%;right:8%;display:flex;gap:8px;justify-content:safe center;overflow-x:auto}
+ .premium-auto-ad .lightbox-thumbs button{flex:0 0 65px;border:2px solid transparent;border-radius:6px;padding:0;overflow:hidden;background:#fff}
+ .premium-auto-ad .lightbox-thumbs button[aria-pressed=true]{border-color:#ffcf06}
+ .premium-auto-ad .lightbox-thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+ .premium-auto-ad .lightbox-count{bottom:76px!important}
+ @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}.premium-auto-ad .seller{position:static}}
+ @media(max-width:500px){.premium-auto-ad .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .dealer-stock-grid{grid-template-columns:1fr}}
  @media print{
  body{background:white!important}
  header,.tim-header,.tim-navbar,.tim-sidebar,.tim-header-links,footer,.tim-footer{display:none!important}
@@ -235,8 +289,8 @@ export default function PremiumAutoAnnonce(p:Props){
  <div className="top-card">
    <p className="kicker">TOUT ICI ANNONCES • {p.category.title}</p>
    <h1>{p.title}</h1>
-   <div className="heading-row"><span className="price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</span>{p.tax.confirmed&&p.tax.recuperable&&p.tax.rate!=null&&<small style={{fontWeight:500}}>TTC</small>}<span className="location"><MapPin size={17} strokeWidth={1.7}/> {p.location||"Localisation non renseignée"}</span></div>
-   {priceNote}<div className="ad-meta">{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
+   <div className="heading-row"><span className="location"><MapPin size={17} strokeWidth={1.7}/> {p.location||"Localisation non renseignée"}</span></div>
+   <div className="ad-meta">{p.reference&&<span>Réf. {p.reference}</span>}{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
    <div className="actions">
     <button type="button" className="action" onClick={print}><Printer size={17} strokeWidth={1.7}/> Imprimer / PDF</button>
     <button type="button" className="action" onClick={()=>void copy()}><Link2 size={17} strokeWidth={1.7}/> Copier le lien</button>
@@ -259,18 +313,19 @@ export default function PremiumAutoAnnonce(p:Props){
   <div className="editor-cta"><label className="action">＋ Ajouter des photos<input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy||photos.length>=10} onChange={e=>{void addImages(e.target.files);e.currentTarget.value=""}}/></label><button type="button" className="save-btn" disabled={busy} onClick={()=>void savePhotos()}>{busy?"Enregistrement…":"Enregistrer les photos"}</button><button type="button" className="action" onClick={()=>{setPhotos(p.photos);setEditor(false)}} disabled={busy}>Annuler</button></div>
   <p style={{fontSize:13,color:"#64748b"}}>Jusqu'à 10 photos JPG, PNG ou WebP (10 Mo par image). Les photos retirées ne sont plus affichées après l'enregistrement.</p>
  </section>}
- {p.primary.length>0&&<section className="panel primary-panel"><h2>L’essentiel</h2><div className="details">{p.primary.map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div></section>}
+ {p.primary.length>0&&<section className="panel primary-panel"><h2>L’essentiel</h2><div className="details">{p.primary.map(([label,value])=>{const Symbol=primaryIcon(label);return <div className="detail" key={label}><Symbol size={20} strokeWidth={1.6}/><div><small>{label}</small><strong>{value}</strong></div></div>})}</div></section>}
+ {p.battery.length>0&&<section className="panel battery-panel" id="ad-battery"><h2><BatteryCharging size={25} strokeWidth={1.7}/> Informations sur la batterie</h2><div className="details">{(allBattery?p.battery:p.battery.slice(0,4)).map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>{p.battery.length>4&&<button className="more-details" type="button" onClick={()=>setAllBattery(v=>!v)}>{allBattery?"Afficher moins":"Afficher plus"}</button>}<p className="seller-hint">Données déclarées par le vendeur. Demandez les justificatifs et vérifiez l’autonomie réelle.</p></section>}
  <section className="panel" id="ad-technical"><h2>Caractéristiques techniques</h2><div className="details">{p.details.length?(allTechnical?p.details:p.details.slice(0,8)).map(([label,value])=><div key={label} className="detail"><small>{label}</small><strong>{value}</strong></div>):<p>Caractéristiques non renseignées.</p>}</div>{p.details.length>8&&<button type="button" className="more-details" aria-expanded={allTechnical} onClick={()=>setAllTechnical(v=>!v)}>{allTechnical?"Afficher moins":"Afficher plus de caractéristiques ("+p.details.length+")"}</button>}</section>
  {p.options.length>0&&<section className="panel" id="ad-equipment"><h2>Équipements & options ({p.options.length})</h2>{(allEquipment?optionGroups:optionGroups.slice(0,2)).map(g=><div className="equipment-group" key={g.title}><h3>{g.title}</h3><div className="option-list">{g.items.map((x,i)=><span key={x+i} className="option"><Check size={16} strokeWidth={1.7}/> {x}</span>)}</div></div>)}{optionGroups.length>2&&<button type="button" className="more-details" aria-expanded={allEquipment} onClick={()=>setAllEquipment(v=>!v)}>{allEquipment?"Afficher moins":"Afficher tous les équipements ("+p.options.length+")"}</button>}</section>}
  {p.history.length>0&&<section className="panel" id="ad-history"><h2>Historique, entretien & garantie</h2><div className="details">{(allHistory?p.history:p.history.slice(0,4)).map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>{p.history.length>4&&<button type="button" className="more-details" aria-expanded={allHistory} onClick={()=>setAllHistory(v=>!v)}>{allHistory?"Afficher moins":"Afficher plus d’informations"}</button>}<p className="seller-hint">Informations déclarées par le vendeur. Demandez les justificatifs avant l’achat.</p></section>}
- {p.battery.length>0&&<section className="panel" id="ad-battery"><h2>Batterie, autonomie & recharge</h2><div className="details">{(allBattery?p.battery:p.battery.slice(0,4)).map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>{p.battery.length>4&&<button className="more-details" type="button" onClick={()=>setAllBattery(v=>!v)}>{allBattery?"Afficher moins":"Afficher plus"}</button>}<p className="seller-hint">Données déclarées par le vendeur. Demandez les justificatifs et vérifiez l’autonomie réelle.</p></section>}
  {p.description&&<section className="panel"><h2>Description du vendeur</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.8,fontSize:16,overflowWrap:"anywhere"}}>{allDescription||p.description.length<=700?p.description:p.description.slice(0,700)+"…"}</p>{p.description.length>700&&<button className="more-details" type="button" aria-expanded={allDescription} onClick={()=>setAllDescription(v=>!v)}>{allDescription?"Afficher moins":"Afficher la description complète"}</button>}</section>}
  {isOwner&&<section className="panel"><details><summary>Identification confidentielle de mon véhicule</summary><VehicleIdentityFields plate={plate} chassis={chassis} onPlate={setPlate} onChassis={setChassis} serial={["velos","nautisme","remorques"].includes(p.category.slug)}/><button type="button" className="action" disabled={busy} onClick={async()=>{setBusy(true);try{await registerVehicleIdentity(p.id,plate,chassis);setNotice("Identifiants enregistrés.");setPlate("");setChassis("")}catch(e){setNotice(e instanceof Error?e.message:"Enregistrement impossible.")}finally{setBusy(false)}}}>Enregistrer les identifiants</button>{notice&&<p role="status">{notice}</p>}</details></section>}
  {p.location&&<section className="panel"><h2>Localisation du véhicule</h2><p>{p.location}</p><a className="action" href={mapsLink} target="_blank" rel="noopener noreferrer">Voir la commune dans Maps</a><p className="seller-hint">Localisation indicative, pas l’adresse privée du vendeur.</p></section>}
+ <DealerShowcase ownerId={p.ownerId} adId={p.id}/>
  <section className="panel"><h2>Continuer votre recherche</h2><a className="action" href={categoryLink}>Voir les autres annonces : {p.category.title}</a></section>
  </div>
- <aside className="seller"><h2>Cette annonce vous intéresse ?</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</div>{priceNote}<ProfessionalSellerCard ownerId={p.ownerId} sellerType={p.sellerType}/><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
+ <aside className="seller"><p className="seller-kicker">Prix de vente</p><h2 className="seller-vehicle-title">{p.title}</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}{p.tax.confirmed&&p.tax.recuperable&&p.tax.rate!=null&&<small className="ttc-label">TTC</small>}</div>{priceNote}<ProfessionalSellerCard ownerId={p.ownerId} sellerType={p.sellerType}/><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
  </div>
- {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span></div>}
+ {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photos.map((url,i)=><button type="button" key={url+i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}><img src={url} alt=""/></button>)}</div></div>}
  </main>
 }
