@@ -158,7 +158,9 @@ const marque=marques.find(x=>x.id===marqueId)?.nom.toLocaleLowerCase("fr")??"";
 const modele=modeles.find(x=>x.id===modeleId)?.nom.toLocaleLowerCase("fr")??"";
 const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune]);
 
-const filtered=useMemo(()=>annonces.filter(a=>
+const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
+const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:null,nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
+const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...annonces.filter(a=>a.id!==bmwDemoId)]:annonces).filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
 (rayon==="france"||((myPosition??commune)!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm((myPosition??commune)!.latitude,(myPosition??commune)!.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
 (!marque||a.marque?.toLocaleLowerCase("fr")===marque)&&
@@ -183,7 +185,9 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 (!boite||a.boite===boite)&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
-[annonces,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
+[annonces,slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
+const demoCount=filtered.some(a=>a.id===bmwDemoId)?1:0;
+const displayCount=exactCount===null?filtered.length:exactCount+demoCount;
 useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  const timeout=setTimeout(async()=>{
   if(rayon!=="france"){
@@ -612,7 +616,7 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
 <details className="filter-group"><summary>Recherche par mot-clé</summary><div className="filters">
 <label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
 </div></details>
-</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:exactCount}>
+</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:displayCount}>
 <label>Marque<BrandAutocomplete brands={marques} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete brands={modeles} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
 <div className="tim-quick-field"><label>Prix (€)</label><div className="tim-quick-range"><input aria-label="Prix minimum" type="number" min="0" placeholder="Prix minimum" value={prixMin} onChange={e=>setPrixMin(e.target.value)}/><input aria-label="Prix maximum" type="number" min="0" placeholder="Prix maximum" value={prixMax} onChange={e=>setPrixMax(e.target.value)}/></div></div>
@@ -650,18 +654,19 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
  </div>
  
  <p className="cars-results-count" aria-live="polite">
-  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":(exactCount??filtered.length).toLocaleString("fr-FR")}</strong> annonce{(exactCount??filtered.length)===1?"":"s"} correspondant à votre recherche</>}
+  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · dont 1 démonstration non à vendre</span>}</>}
  </p>
  {loading?<p>Chargement des annonces…</p>:filtered.length?
   <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
    {filtered.map(a=><article className="cars-ad-card" key={a.id}>
     <div className="cars-photo-frame">
-     <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
+     <a href={"/annonce/"+a.id} onClick={()=>{if(a.id===bmwDemoId)return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
       {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">🚘</div>}
      </a>
-     <div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>
+     {a.id!==bmwDemoId&&<div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>}
     </div>
     <div className="cars-ad-body">
+     {a.id===bmwDemoId&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>ANNONCE TEST — NON À VENDRE</span>}
      <h3><a href={"/annonce/"+a.id}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
      <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
      <div className="cars-facts">
@@ -677,7 +682,7 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
       {a.type_vendeur&&<span className="seller-type">{a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":a.type_vendeur}</span>}
      </div>
      <div className="cars-ad-actions">
-      <a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>Voir l'annonce</a>
+      <a href={"/annonce/"+a.id} onClick={()=>{if(a.id===bmwDemoId)return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>{a.id===bmwDemoId?"Voir la fiche test":"Voir l’annonce"}</a>
       <ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>
      </div>
     </div>
