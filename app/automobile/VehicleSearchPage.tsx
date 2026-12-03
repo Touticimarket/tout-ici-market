@@ -1,4 +1,5 @@
 "use client";
+import VehicleBanner from "../components/VehicleBanner";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useVehicleOptions,sortedNames,sameBrand} from '../lib/useVehicleOptions';
 import VehicleCatalogueField from '../components/VehicleCatalogueField';
@@ -37,7 +38,6 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  const selectedEquipment=readEquipment(filters.equipements);
  const count=filtered.length;const readyLocation=radius==='france'||center!==null;
  const changeRadius=(r:string)=>{setRadius(r);setShown(24);if(r==='france'){setPosition(null);setCommune(null);}else setFilters(f=>({...f,ville:''}));};
- const banner=slug==='remorques'?'/vehicules-bannieres/remorques.svg':'/vehicules-bannieres/calibrees/'+slug+'.svg';
  const track=(id:string)=>{try{sessionStorage.setItem('tim_pending_click',id)}catch{}void recordAutoEvent(id,'clic')};
  const renderFields=(fields:typeof cfg.fields)=>fields.map(f=><div className="vs-filter" key={f.key}>
        {f.kind==='range'?<><label htmlFor={'vs-'+f.key+'Min'}>{f.label}{f.unit?' ('+f.unit+')':''}</label><div className="vs-range"><input id={'vs-'+f.key+'Min'} type="number" min="0" step="any" placeholder="De" aria-label={f.label+' minimum'} value={filters[f.key+'Min']??''} onChange={e=>set(f.key+'Min',e.target.value)}/><input type="number" min="0" step="any" placeholder="À" aria-label={f.label+' maximum'} value={filters[f.key+'Max']??''} onChange={e=>set(f.key+'Max',e.target.value)}/></div></>:<><label htmlFor={'vs-'+f.key}>{f.label}</label>{f.kind==='select'?<select id={'vs-'+f.key} value={filters[f.key]??''} onChange={e=>set(f.key,e.target.value)}><option value="">Tous / indifférent</option>{[...new Set([...(f.options??[]),...choices(f.key)])].map(o=><option key={o}>{o}</option>)}</select>:['marque','modele','finition','motorisation'].includes(f.key)?<VehicleCatalogueField key={f.key+':'+(f.key==='marque'?'':filters.marque??'')+':'+(['finition','motorisation'].includes(f.key)?filters.modele??'':'')+':'+(f.key==='motorisation'?filters.finition??'':'')} id={'vs-'+f.key} value={filters[f.key]??''} options={choices(f.key)} onChange={v=>set(f.key,v)} placeholder={f.key==='marque'?'Toutes les marques':f.key==='modele'?'Tous les modèles':f.key==='finition'?'Toutes les versions':'Toutes les motorisations'} disabled={f.key!=='marque'&&!filters.marque||['finition','motorisation'].includes(f.key)&&!filters.modele}/>:<><input id={'vs-'+f.key} list={'vs-options-'+f.key} placeholder={'Toutes / tous'} value={filters[f.key]??''} onChange={e=>set(f.key,e.target.value)}/><datalist id={'vs-options-'+f.key}>{choices(f.key).map(o=><option key={o} value={o}/>)}</datalist></>}</>}
@@ -49,7 +49,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  if(selectedEquipment.length)selectedCriteria.push({label:'Équipements',value:selectedEquipment.join(', ')});
  return <main className="vs-page">
   <style>{pageCss}</style>
-  <div data-banner={slug} className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
+  <VehicleBanner slug={slug} title={cfg.title}/>
   <VehicleCategoryNav/>
   <VehicleQuickSearch advanced={<>
       <details className="vs-advanced"><summary>Caractéristiques détaillées{cfg.fields.filter(f=>!quickKeys.has(f.key)&&(filters[f.key]||filters[f.key+'Min']||filters[f.key+'Max'])).length?' · critères actifs':''}</summary><div className="vs-advanced-body">{renderFields(cfg.fields.filter(f=>!quickKeys.has(f.key)))}</div></details>

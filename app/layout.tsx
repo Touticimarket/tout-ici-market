@@ -778,6 +778,19 @@ export default function RootLayout({children}:{children:ReactNode}){
       }
       html body .vs-page .vs-banner.vs-banner-trailer{background:#08234b!important}
       html body .vs-page .vs-banner.vs-banner-trailer>img{width:53%!important;object-fit:contain!important;object-position:center!important}
+
+@media(max-width:760px){
+html body .tim-header,html body:has(.tim-home) .tim-header,html body:has(.tim-account-dashboard) .tim-header{box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;min-height:0!important;padding:10px 12px!important;gap:10px!important;max-width:100%!important;align-items:center!important}
+html body .tim-header .tim-logo,html body:has(.tim-home) .tim-header .tim-logo,html body:has(.tim-account-dashboard) .tim-header .tim-logo{width:clamp(135px,43vw,205px)!important;max-width:100%!important}
+html body .tim-header .tim-logo img{max-height:80px!important;object-fit:contain!important}
+html body .tim-header .tim-home-search,html body:has(.tim-home) .tim-home-search,html body:has(.tim-account-dashboard) .tim-home-search{order:3;flex:1 1 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;height:48px!important}
+html body .tim-home-search input{font-size:16px!important;min-width:0!important}
+html body .tim-header-links{flex:1 1 145px!important;justify-content:flex-end!important;min-width:0!important;gap:7px!important}
+html body .tim-header-links .tim-post,html body:has(.tim-home) .tim-header-links .tim-post,html body:has(.tim-account-dashboard) .tim-header-links .tim-post{min-height:44px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important;padding:8px 10px!important}
+html body .tim-navbar{max-width:100%!important;overflow-x:auto!important;min-height:48px!important;flex-wrap:nowrap!important}
+html body .tim-navbar a{flex-shrink:0!important;min-height:44px!important}
+html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+}
 `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>

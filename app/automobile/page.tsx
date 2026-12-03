@@ -1,3 +1,4 @@
+import VehicleBanner from "../components/VehicleBanner";
 import VehicleCategoryNav from "../components/VehicleCategoryNav";
 import {CarFront, Caravan, Sailboat, Bike, Wrench, CircleDot, Armchair, Droplet, ChevronRight} from "lucide-react";
 const categories=[
@@ -241,7 +242,7 @@ html body .auto-home .tile-photo img,html body .auto-home .equip-tile .equip-pho
 html body .auto-home .tile-photo .exact-photo{width:100%;height:100%;background-size:500% 200%;background-repeat:no-repeat;transform:none!important}
 html body .auto-home .category:last-child .exact-photo{background-size:contain!important;background-position:center!important}
  `}</style>
- <div className="hero tim-uniform-banner"><img src="/vehicules-bannieres/calibrees/accueil.svg" alt="Automobile et véhicules — sélection de voitures" /></div>
+ <VehicleBanner slug="accueil"/>
  
  <VehicleCategoryNav/>
  <section className="auto-search-callout" aria-label="Recherche personnalisée de véhicule">

@@ -1,0 +1,28 @@
+const labels:Record<string,[string,string]>={"accueil":["Automobile & Véhicules","Vendez ou achetez tous types de véhicules et équipements"],"voitures":["Automobile","Rechercher une voiture"],"motos":["Motos & Scooters","Motos, scooters, trois-roues et quads"],"caravaning":["Caravaning & Camping-car","Camping-cars, profilés, intégraux et caravanes"],"vans-amenages":["Véhicule van aménagé","Vans et fourgons aménagés"],"utilitaires":["Utilitaires","Fourgons, camionnettes et pick-up"],"velos":["Vélos & Trottinettes","Vélos, VAE, VTT et trottinettes"],"nautisme":["Nautisme","Bateaux, jet-skis, voiliers et remorques bateau"],"camions":["Camions","Poids lourds et tracteurs routiers"],"remorques":["Remorques","Bagagères, plateaux et porte-véhicules"],"autres-vehicules":["Autres véhicules","Tracteurs, engins et véhicules spécifiques"]};
+export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
+ const canonical=slug==="camping-cars"?"caravaning":slug;
+ const known=Object.prototype.hasOwnProperty.call(labels,canonical),[heading,subtitle]=labels[canonical]??[title??"Équipements et accessoires","Retrouvez les annonces de cette rubrique"];
+ const compact=["camions","remorques","autres-vehicules"].includes(canonical);
+ const main=canonical==="accueil";
+ const source=known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg";
+ return <section className={"tim-vehicle-banner-v4"+(compact?" tim-banner-compact":"")+(main?" tim-banner-main":"")} aria-label={heading}>
+ <style>{`
+ html body .tim-vehicle-banner-v4{box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:space-between;width:100%!important;max-width:none!important;min-width:0!important;aspect-ratio:75/16;overflow:hidden;border:1px solid #d5e0ed;border-radius:12px;background:#fff;margin:0 0 14px!important;padding:0!important;position:relative}
+ html body .tim-vehicle-banner-v4 .tim-banner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 auto;padding:10px 24px;color:#09285a;background:#fff;min-width:0}
+ html body .tim-vehicle-banner-v4 .tim-banner-heading strong{font:800 clamp(22px,2.4vw,36px)/1.15 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;display:inline-block;border-left:7px solid #ffcf00;padding-left:13px}
+ html body .tim-vehicle-banner-v4 .tim-banner-heading span{font:600 clamp(14px,1.3vw,19px)/1.35 Arial,Helvetica,sans-serif;color:#31496a;text-align:right}
+ html body .tim-vehicle-banner-v4 .tim-banner-photo{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;flex:0 1 auto;min-height:0}
+ html body .tim-vehicle-banner-v4.tim-banner-compact{flex-direction:row}
+ html body .tim-vehicle-banner-v4.tim-banner-compact .tim-banner-heading{flex-direction:column;align-items:flex-start;justify-content:center;flex:1}
+ html body .tim-vehicle-banner-v4.tim-banner-compact .tim-banner-heading span{text-align:left}
+ html body .tim-vehicle-banner-v4.tim-banner-compact .tim-banner-photo{height:100%!important;width:auto!important;max-width:64%!important;object-fit:contain!important}
+ html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-photo{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important}
+ html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading{position:absolute;z-index:1;top:10px;left:12px;display:block;padding:7px 12px;background:#ffcf00;border-radius:7px}
+ html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading strong{border:0;padding:0;font-size:clamp(20px,2vw,30px)}
+ html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading span{display:none}
+ @media(max-width:760px){html body .tim-vehicle-banner-v4,html body .tim-vehicle-banner-v4.tim-banner-compact{aspect-ratio:auto!important;flex-direction:column!important;border-radius:10px;margin-bottom:12px!important}html body .tim-vehicle-banner-v4 .tim-banner-heading,html body .tim-vehicle-banner-v4.tim-banner-compact .tim-banner-heading,html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading{position:static;flex-direction:column;display:flex;align-items:flex-start;justify-content:flex-start;gap:6px;padding:14px 12px;background:#fff;border-radius:0}html body .tim-vehicle-banner-v4 .tim-banner-heading strong,html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading strong{font-size:23px;border-left:5px solid #ffcf00;padding-left:10px}html body .tim-vehicle-banner-v4 .tim-banner-heading span,html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-heading span{display:block;font-size:14px;text-align:left}html body .tim-vehicle-banner-v4 .tim-banner-photo,html body .tim-vehicle-banner-v4.tim-banner-compact .tim-banner-photo,html body .tim-vehicle-banner-v4.tim-banner-main .tim-banner-photo{position:static;height:auto!important;width:100%!important;max-width:100%!important;flex:none}}
+ `}</style>
+ <div className="tim-banner-heading"><strong>{heading}</strong><span>{subtitle}</span></div>
+ <img className="tim-banner-photo" src={source} alt={heading} decoding="async"/>
+ </section>;
+}

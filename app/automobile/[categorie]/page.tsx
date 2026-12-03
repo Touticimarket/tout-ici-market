@@ -1,4 +1,5 @@
 "use client";
+import VehicleBanner from "../../components/VehicleBanner";
 import {useEffect,useMemo,useRef,useState} from "react";
 import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
@@ -590,11 +591,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo,html body .vehicles-sub 
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo-exact{background-size:500% 200%!important}
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-exact){background-size:contain!important;background-position:center!important}
 `}</style>
-<section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
-<img src={slug==="voitures"?"/vehicules-bannieres/calibrees/voitures.svg":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
-
-
-</section>
+<VehicleBanner slug={slug} title={category.title}/>
 <VehicleCategoryNav/>
 <div id="filtres-vehicules"><VehicleQuickSearch advanced={<><details className="filter-group"><summary>Finition / version</summary><div className="filters"><label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete brands={finitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label></div></details>
 
