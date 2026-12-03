@@ -1,3 +1,4 @@
+import PublicationFooter from "./components/PublicationFooter";
 import type {ReactNode} from "react";
 import type { Metadata } from "next";
 import CollapsibleSiteShell from "./components/CollapsibleSiteShell";
@@ -823,5 +824,6 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
     <CollapsibleSiteShell>
       {children}
     </CollapsibleSiteShell>
+    <PublicationFooter/>
   </body></html>
 }
