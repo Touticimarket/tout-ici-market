@@ -117,7 +117,7 @@ export default function DeposerAnnonceMoto(){
   if(sending)return;
   setSending(true);
   try{
-    const specific=[["Type de moto",type],["Cylindrée",f.cylindree+" cm³"],["Permis",f.permis],["Version",f.version]]
+    const specific=[["Type de moto",type],["Cylindrée",f.cylindree+" cm³"],["Permis",f.permis],["Version",f.version],["Motorisation",f.motorisation]]
       .filter(([,v])=>Boolean(v)).map(([k,v])=>k+" : "+v).join("\n");
     const {data:draft,error}=await supabase.from("annonces_auto").insert({
       user_id:user.id,statut:"brouillon",type_vehicule:selected?.dbType||"moto",
@@ -326,6 +326,7 @@ export default function DeposerAnnonceMoto(){
  }}>{versionLibre?"Revenir au catalogue des versions":"Version absente ? Saisie libre"}</button>}
  </label>
  {input("cylindree","Cylindrée (cm³) *","Ex. 689","number")}
+ {input("motorisation","Motorisation (facultatif)","Ex. CP2, Boxer bicylindre, moteur électrique")}
  {select("etat","État du véhicule *",["Neuf","Occasion","Reconditionné","À réparer","Non roulant","Pour pièces"])}
  {input("annee","Année de mise en circulation *","Ex. 2021","number")}
  {select("carburant","Carburant *",["Essence","Électrique","Hybride","Autre"])}
