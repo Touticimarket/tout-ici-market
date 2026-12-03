@@ -1,0 +1,19 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import {usePathname} from "next/navigation";
+import {audienceAllowed,audienceSection,audienceTarget,consentKey,countAudience} from "../lib/audience";
+export default function AudienceMeasurement(){
+ const path=usePathname()||"/";
+ const [choice,setChoice]=useState<"yes"|"no"|null>(null),[ready,setReady]=useState(false),[opened,setOpened]=useState(false);
+ const last=useRef("");
+ useEffect(()=>{try{const c=localStorage.getItem(consentKey);if(c==="yes"||c==="no")setChoice(c)}catch{}setReady(true);const open=()=>setOpened(true);window.addEventListener("tim-audience-preferences",open);return()=>window.removeEventListener("tim-audience-preferences",open)},[]);
+ function select(value:"yes"|"no"){try{localStorage.setItem(consentKey,value);if(value==="no"){sessionStorage.removeItem("tim_visiteur");sessionStorage.removeItem("tim_pending_click")}}catch{}setChoice(value);setOpened(false);if(value==="no")last.current=""}
+ useEffect(()=>{if(choice!=="yes"||last.current===path||path.startsWith("/administration")||path.includes("/apercu"))return;last.current=path;void countAudience("page_vue",audienceSection(path));const t=audienceTarget(path);if(t&&t.source!=="auto")void countAudience(t.kind==="vitrine"?"vitrine_vue":"annonce_vue",audienceSection(path),t)},[choice,path]);
+ useEffect(()=>{if(choice!=="yes"||path.startsWith("/administration")||path.includes("/apercu"))return;
+ const click=(e:MouseEvent)=>{if(!audienceAllowed())return;const el=e.target instanceof Element?e.target.closest("a,button"):null;if(!el)return;const href=el.getAttribute("href")||"";const t=audienceTarget(path);if(href.startsWith("tel:")){void countAudience("telephone_clic",audienceSection(path),t?.kind==="vitrine"?t:null);return}if(el.getAttribute("data-audience-event")==="telephone_clic"){void countAudience("telephone_clic",audienceSection(path));return}if(!href)return;try{const u=new URL(href,location.origin);if(u.origin!==location.origin){if(t?.kind==="vitrine"&&u.protocol==="https:")void countAudience(u.hostname==="www.google.com"&&u.pathname.startsWith("/maps")?"itineraire_clic":"site_pro_clic",audienceSection(path),t);return}const target=audienceTarget(u.pathname);if(target&&target.source!=="auto")void countAudience(target.kind==="vitrine"?"vitrine_clic":"annonce_clic",audienceSection(path),target)}catch{}};
+ const search=(e:Event)=>{const f=e.target;if(f instanceof HTMLFormElement&&(f.getAttribute("role")==="search"||f.querySelector('input[type="search"]')))void countAudience("recherche",audienceSection(path))};
+ document.addEventListener("click",click,true);document.addEventListener("submit",search,true);return()=>{document.removeEventListener("click",click,true);document.removeEventListener("submit",search,true)}
+ },[choice,path]);
+ if(!ready||(!opened&&choice!==null))return null;
+ return <aside aria-label="Préférences de mesure d’audience" style={{position:"fixed",bottom:12,left:12,right:12,zIndex:11000,maxWidth:560,margin:"0 auto",border:"1px solid #c8d6e5",borderRadius:10,background:"white",color:"#092451",boxShadow:"0 6px 26px #10243f30",padding:15,fontFamily:"Arial,Helvetica,sans-serif"}}><strong>Statistiques de fréquentation</strong><p style={{fontSize:13,lineHeight:1.5,margin:"6px 0 12px"}}>Avec votre accord, nous mesurons les visites et interactions pour améliorer le site. Les nouveaux compteurs sont agrégés et ne stockent ni votre identité ni votre adresse IP. Le refus ne limite pas l’accès au site. Vous pouvez modifier votre choix à tout moment.</p><div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{([["no","Refuser"],["yes","Accepter"]] as const).map(([v,label])=><button type="button" key={v} onClick={()=>select(v)} style={{flex:1,minHeight:42,background:"#082b60",color:"white",border:0,borderRadius:7,fontWeight:700,fontSize:14,cursor:"pointer"}}>{label}</button>)}</div></aside>
+}

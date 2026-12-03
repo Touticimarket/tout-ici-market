@@ -1,3 +1,4 @@
+import AudiencePreferencesLink from "./AudiencePreferencesLink";
 import {publicationRules} from "../lib/publicationRules";
 const categories=[
 ["Véhicules","/automobile"],["Immobilier","/immobilier"],["Emploi","/emploi"],["Matériel pro","/materiel-pro"],["Maison, Bricolage & Jardin","/maison-jardin"],["TV, Téléphonie & Informatique","/telephones"],["Loisirs & Voyages","/vacances-loisirs"],["Mode & Famille","/mode-famille"],["Bons plans","/bon-plan"],["Autres","/autres"]
@@ -38,5 +39,5 @@ html body .tim-publication-footer{box-sizing:border-box;width:100%;margin-top:16
 <nav className="tim-pf-columns" aria-label="Navigation de pied de page">{groups.map(g=><section className="tim-pf-column" key={g.title}><h2>{g.title}</h2>{g.links.map(([label,href])=><a href={href} key={label}>{label}</a>)}</section>)}</nav>
 <details className="tim-pf-section" id="tim-footer-categories"><summary>Nos catégories d’annonces</summary><nav className="tim-pf-index" aria-label="Toutes les catégories">{categories.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav></details>
 <details className="tim-pf-section" id="tim-footer-rules"><summary>Conditions de publication par catégorie</summary><nav className="tim-pf-index" aria-label="Règlements par catégorie">{publicationRules.map(r=><a key={r.id} href={"/reglement-annonces#"+r.id}>{r.title}</a>)}</nav></details>
-<div className="tim-pf-bottom"><div className="tim-pf-brand"><a href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES" loading="lazy"/></a><div><p style={{fontWeight:750}}>Tout vendre, tout trouver, tout ici</p><p>© 2026 TOUT ICI ANNONCES</p></div></div><div className="tim-pf-country">🇫🇷 France · Français</div></div>
+<div className="tim-pf-bottom"><div className="tim-pf-brand"><a href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES" loading="lazy"/></a><div><p style={{fontWeight:750}}>Tout vendre, tout trouver, tout ici</p><p>© 2026 TOUT ICI ANNONCES</p></div></div><div className="tim-pf-country">🇫🇷 France · Français</div><AudiencePreferencesLink/></div>
 </div></footer>}

@@ -1,3 +1,4 @@
+import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
 import type {ReactNode} from "react";
 import type { Metadata } from "next";
@@ -825,5 +826,6 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       {children}
     </CollapsibleSiteShell>
     <PublicationFooter/>
+    <AudienceMeasurement/>
   </body></html>
 }

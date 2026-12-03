@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
+import {audienceAllowed} from "../lib/audience";
 export default function FavoriteAnnonceButton({annonceId}:{annonceId:string}){
  const [fav,setFav]=useState(false);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  useEffect(()=>{let live=true;void (async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {data}=await supabase.from("favoris").select("id").eq("user_id",user.id).eq("annonce_id",annonceId).maybeSingle();if(live)setFav(Boolean(data));})();return()=>{live=false};},[annonceId]);
@@ -18,6 +19,7 @@ export default function FavoriteAnnonceButton({annonceId}:{annonceId:string}){
  </span>;
 }
 export async function recordAutoEvent(id:string,type:"vue"|"clic"){
+ if(!audienceAllowed())return;
  try{let visitor=sessionStorage.getItem("tim_visiteur");if(!visitor){visitor=crypto.randomUUID();sessionStorage.setItem("tim_visiteur",visitor);}await supabase.rpc("enregistrer_interaction_auto",{p_annonce_id:id,p_type:type,p_visiteur_id:visitor});}catch{}
 }
 export function TrackAutoView({annonceId}:{annonceId:string}){

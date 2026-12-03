@@ -19,7 +19,7 @@ export default function ProfessionalSellerCard({ownerId,sellerType}:{ownerId:str
  {stats&&<SellerRatings review={stats.reviews} failed={stats.reviewError}/>}
  {stats?.count!=null&&<p><strong>{stats.count}</strong> annonces véhicules en ligne</p>}
  {pro?.ville&&<p className="seller-hint">{[pro.code_postal,pro.ville,pro.pays].filter(Boolean).join(" ")}</p>}
- {pro?.interlocuteur_public&&<p><strong>Votre interlocuteur</strong><br/>{pro.interlocuteur_public}</p>}{pro?.telephone_public&&<p>{phone?<a href={"tel:"+pro.telephone_public.replace(/[^+0-9]/g,"")}>{pro.telephone_public}</a>:<button className="action" type="button" onClick={()=>setPhone(true)}>Afficher le téléphone</button>}</p>}
+ {pro?.interlocuteur_public&&<p><strong>Votre interlocuteur</strong><br/>{pro.interlocuteur_public}</p>}{pro?.telephone_public&&<p>{phone?<a href={"tel:"+pro.telephone_public.replace(/[^+0-9]/g,"")}>{pro.telephone_public}</a>:<button className="action" data-audience-event="telephone_clic" type="button" onClick={()=>setPhone(true)}>Afficher le téléphone</button>}</p>}
  {pro&&<><a className="action seller-profile-link" href={href}>Voir la vitrine et les annonces <ArrowRight size={16}/></a><a href={href+"#avis"} style={{display:"block",fontSize:13,marginTop:8}}>Lire les évaluations</a></>}
  </div>
 }
