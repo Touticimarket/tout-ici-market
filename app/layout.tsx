@@ -665,6 +665,37 @@ export default function RootLayout({children}:{children:ReactNode}){
           aspect-ratio:75 / 16!important;
         }
       }
+      /* Bannières transversales : grand format bord à bord, emplacement publicitaire réservé pour plus tard.
+         Aucune publicité affichée et aucun filtre de flou. */
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        width:100vw!important;
+        max-width:none!important;
+        margin-left:calc(50% - 50vw)!important;
+        margin-right:0!important;
+        left:auto!important;
+        border-radius:0!important;
+        aspect-ratio:75 / 16!important;
+        background:#e4edf7!important;
+      }
+      html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img,
+      html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
+        object-fit:cover!important;
+        object-position:center center!important;
+      }
+      @media(max-width:760px){
+        html body .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+        html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+          aspect-ratio:auto!important;height:clamp(170px,42vw,250px)!important;
+          min-height:170px!important;
+        }
+      }
       /* Bouton Déposer : à nouveau bien visible, sans revenir à l'ancien grand format. */
       html body .tim-header-links .tim-post,
       html body:has(.tim-home) .tim-header-links .tim-post{

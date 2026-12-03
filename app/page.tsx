@@ -10,14 +10,14 @@ async function latestAds():Promise<HomeAnnonce[]>{
  if(error)return [];return (data??[]) as HomeAnnonce[];}catch{return []}
 }
 const categories = [
-  { name:"Véhicules", href:"/automobile", image:"automobile" },
+  { name:"Véhicules", href:"/automobile", image:"vehicules" },
   { name:"Immobilier", href:"/immobilier", image:"immobilier" },
   { name:"Emploi", href:"/emploi", image:"emploi" },
   { name:"Matériel pro", href:"/materiel-pro", image:"materiel-pro" },
-  { name:"Maison, Bricolage & Jardin", href:"/maison-jardin", image:"maison-jardin" },
-  { name:"TV, Téléphonie & Informatique", href:"/telephones", image:"telephones" },
-  { name:"Loisirs & Voyages", href:"/vacances-loisirs", image:"vacances-loisirs" },
-  { name:"Mode et famille", href:"/mode-famille", image:"mode-famille" },
+  { name:"Maison · Bricolage · Jardin", href:"/maison-jardin", image:"maison-jardin" },
+  { name:"TV · Téléphonie · Informatique", href:"/telephones", image:"telephones" },
+  { name:"Loisirs et Voyages", href:"/vacances-loisirs", image:"loisirs-voyages" },
+  { name:"Mode et Famille", href:"/mode-famille", image:"mode-famille" },
   { name:"Bon plan", href:"/bon-plan", image:"bon-plan" },
   { name:"Autres", href:"/autres", image:"autres" }
 ];
@@ -103,13 +103,23 @@ export default async function Home(){
         body:has(.tim-home) .tim-sidebar-image{width:42px;height:33px}
       }
 
+
+/* Accueil, planche choisie et validée : 10 photos précises, trois cartes par ligne */
+.tim-home .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;padding:0 clamp(8px,1.3vw,20px)!important}
+.tim-home .category-card{border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+.tim-home .category-photo{aspect-ratio:2.1!important;background:#dfeafa!important;overflow:hidden!important;border-radius:12px 12px 0 0!important}
+.tim-home .category-photo img{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center center!important}
+.tim-home .category-title{min-height:48px!important;padding:9px!important;background:#06265f!important;color:#fff!important;font-size:clamp(16px,1.45vw,22px)!important;font-weight:900!important;letter-spacing:.1px}
+.tim-home .category-card:hover .category-title,.tim-home .category-card:focus-visible .category-title{background:#164f9a!important;color:#fff!important}
+@media(max-width:870px){.tim-home .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.tim-home .category-title{font-size:clamp(14px,2.1vw,18px)!important}}
+@media(max-width:520px){.tim-home .category-grid{grid-template-columns:1fr!important;gap:13px!important}.tim-home .category-title{font-size:19px!important}}
     `}</style>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout acheter, tout vendre, tout trouver"><img src="/accueil-reel/bandeau.svg" alt="Tout acheter, tout vendre, tout trouver — catégories de petites annonces" /></div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div className="category-grid">
         {categories.map(c=><a className="category-card" key={c.href} href={c.href} aria-label={c.name}>
-          <span className="category-photo"><img src={["automobile","immobilier","emploi"].includes(c.image)?"/accueil-reel/"+c.image+"-nouvelle.webp":"/accueil-reel/"+c.image+".svg"} alt="" loading="lazy" /></span><span className="category-title">{c.name}</span>
+          <span className="category-photo"><img src={c.image==="vehicules"?"/accueil-reel/automobile-nouvelle.webp":c.image==="immobilier"?"/accueil-reel/immobilier-nouvelle.webp":c.image==="emploi"?"/accueil-reel/emploi-nouvelle.webp":c.image==="loisirs-voyages"?"/accueil-reel/vacances-loisirs.svg":"/accueil-reel/"+c.image+".svg"} alt={c.name} loading="lazy" /></span><span className="category-title">{c.name}</span>
         </a>)}
       </div>
     </section>

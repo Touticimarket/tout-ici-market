@@ -42,11 +42,10 @@ const vehiculeTabs=[
  {slug:"caravaning",label:"Camping-cars & Caravaning",image:"/auto-reel/caravaning.svg"},
  {slug:"vans-amenages",label:"Vans aménagés",image:"/auto-reel/vans-amenages.svg"},
  {slug:"utilitaires",label:"Utilitaires",image:"/auto-reel/utilitaires.svg"},
- {slug:"camions",label:"Camions",image:"/auto-reel/camions.svg"},
  {slug:"remorques",label:"Remorques",image:"/auto-reel/remorques.svg"},
  {slug:"velos",label:"Vélos",image:"/auto-reel/velos.svg"},
  {slug:"nautisme",label:"Nautisme",image:"/auto-reel/nautisme.svg"},
- {slug:"autres-vehicules",label:"Autres véhicules",image:"https://images.unsplash.com/photo-1618346976725-71ee4a1ecc89?auto=format&fit=crop&w=960&h=560&q=85"}
+ {slug:"autres-vehicules",label:"Autres véhicules",image:"/auto-reel/voitures.svg"}
 ];
 const equipementTabs=[
  {slug:"equipement-caravaning",label:"Équipement caravaning",Icon:Caravan,photo:"/auto-reel/caravaning.svg"},

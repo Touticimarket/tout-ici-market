@@ -2,14 +2,13 @@ import {CarFront, Caravan, Sailboat, Bike, Wrench, CircleDot, Armchair, Droplet,
 const categories=[
  {name:"Automobiles",description:"Voitures, berlines, SUV, citadines et voitures de collection.",slug:"voitures",image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85"},
  {name:"Utilitaires",description:"Fourgons, fourgonnettes, camionnettes, pick-up...",slug:"utilitaires",image:"https://images.unsplash.com/photo-1768400554801-2002b63e0591?auto=format&fit=crop&w=1200&q=85"},
- {name:"Camions",description:"Poids lourds, tracteurs, porteurs, remorques...",slug:"camions",image:"https://images.unsplash.com/photo-1725889283394-bc0b15c5f15d?auto=format&fit=crop&w=1200&q=85"},
  {name:"Caravaning",description:"Camping-cars, caravanes, cellules, vans aménagés...",slug:"caravaning",image:"https://images.unsplash.com/photo-1782046820445-d2798c847f8f?auto=format&fit=crop&w=1200&q=85"},
  {name:"Remorques",description:"Bagagères, porte-voitures, plateaux, spéciales...",slug:"remorques",image:"https://images.unsplash.com/photo-1682980799090-c4c6342be01a?auto=format&fit=crop&w=1200&q=85"},
  {name:"Motos, Scooters & Quads",description:"Motos, scooters, trois-roues et quads.",slug:"motos",image:"https://images.unsplash.com/photo-1662788019557-443ef532cccd?auto=format&fit=crop&w=1200&q=85"},
  {name:"Vélos",description:"Vélos, VAE, VTT, route, enfants, accessoires...",slug:"velos",image:"https://images.unsplash.com/photo-1760892471867-d50bb945c13d?auto=format&fit=crop&w=1200&q=85"},
  {name:"Nautisme",description:"Bateaux, jet-skis, voiliers, remorques bateau...",slug:"nautisme",image:"https://images.unsplash.com/photo-1768740615503-52872b6707b1?auto=format&fit=crop&w=1200&q=85"},
  {name:"Vans aménagés",description:"Vans, fourgons aménagés, minibus, loisirs...",slug:"vans-amenages",image:"https://images.unsplash.com/photo-1792525233093-229dd8252f2b?auto=format&fit=crop&w=1200&q=85"},
- {name:"Autres véhicules",description:"Tracteurs, engins agricoles et véhicules spécifiques...",slug:"autres-vehicules",image:"https://images.unsplash.com/photo-1689791649990-03f270b73ce3?auto=format&fit=crop&w=1200&q=85"},
+ {name:"Autres véhicules",description:"Véhicules spéciaux et autres types de véhicules...",slug:"autres-vehicules",image:"https://images.unsplash.com/photo-1689791649990-03f270b73ce3?auto=format&fit=crop&w=1200&q=85"},
 ];
 const equipements=[
  {name:"Équipement caravaning",icon:<Caravan size={33}/>,slug:"equipement-caravaning",photo:"/auto-reel/caravaning.svg"},
@@ -142,6 +141,16 @@ export default function AutomobilePage(){
 .auto-home .category:nth-child(9) .exact-photo{background-position:75% 100%}
 .auto-home .category:nth-child(10) .exact-photo{background-position:100% 100%}
 
+/* Après reclassement des poids lourds : les neuf photos gardent leur cadrage. */
+.auto-home .category:nth-child(1) .exact-photo{background-position:0% 0%!important}
+.auto-home .category:nth-child(2) .exact-photo{background-position:25% 0%!important}
+.auto-home .category:nth-child(3) .exact-photo{background-position:75% 0%!important}
+.auto-home .category:nth-child(4) .exact-photo{background-position:100% 0%!important}
+.auto-home .category:nth-child(5) .exact-photo{background-position:0% 100%!important}
+.auto-home .category:nth-child(6) .exact-photo{background-position:25% 100%!important}
+.auto-home .category:nth-child(7) .exact-photo{background-position:50% 100%!important}
+.auto-home .category:nth-child(8) .exact-photo{background-position:75% 100%!important}
+.auto-home .category:nth-child(9) .exact-photo{background-position:100% 100%!important}
 /* Agrandissement modéré de la page Automobile, sans remplacer les photos validées. */
 .auto-home .main-panel{padding:16px 16px 32px!important}
 .auto-home .main-panel h1{font-size:clamp(28px,2.5vw,39px)!important}
@@ -244,9 +253,10 @@ export default function AutomobilePage(){
  <section className="main-panel"><h1>Choisissez une sous-catégorie</h1>
  <p className="subtitle">dans la rubrique Automobile &amp; Véhicules</p>
  <div className="cards">{categories.map(c=><a className="category" key={c.slug} href={"/automobile/"+c.slug}>
- <div className="tile-photo"><div className="exact-photo" style={c.slug==="autres-vehicules"?{backgroundImage:"url(https://images.unsplash.com/photo-1618346976725-71ee4a1ecc89?auto=format&fit=crop&w=960&h=560&q=85)",backgroundPosition:"50% 45%",backgroundSize:"cover"}:undefined} role="img" aria-label={"Photo : "+c.name}/></div>
+ <div className="tile-photo"><div className="exact-photo" style={c.slug==="autres-vehicules"?{backgroundImage:"url(/auto-reel/voitures.svg)",backgroundPosition:"50% 45%",backgroundSize:"cover"}:undefined} role="img" aria-label={"Photo : "+c.name}/></div>
  <div className="tile-copy"><div className="tile-title"><span>{c.name}</span><span className="arrow"><ChevronRight size={17}/></span></div><p className="tile-description">{c.description}</p></div>
  </a>)}</div>
+ <p style={{margin:"12px 0",fontWeight:850,color:"#0a3375"}}>Camions, poids lourds et tracteurs : <a href="/materiel-pro" style={{color:"#0d4db3"}}>voir la rubrique Matériel professionnel</a>.</p>
  <div className="equip-section"><h2>Équipements &amp; Services</h2>
  <div className="equip-grid">{equipements.map(e=><a href={"/automobile/"+e.slug} key={e.slug} className="equip-tile"><img className={"equip-photo equip-photo-"+e.slug} src={e.photo} alt="" loading="lazy"/><span className="equip-icon" aria-hidden="true">{e.icon}</span><span>{e.name}</span></a>)}</div></div>
  </section></main>

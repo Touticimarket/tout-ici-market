@@ -3,12 +3,18 @@ import {useEffect,useMemo,useState} from "react";
 import {useParams,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import {depotCategories,getDepotCategory} from "../categories";
+import CategoryCascadeSelect,{taxonomyForDeposit,isSelectableLeaf} from "../../components/CategoryCascadeSelect";
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
 export default function DeposerCategorie(){
  const params=useParams();const router=useRouter();
  const slug=typeof params.categorie==="string"?params.categorie:"";
  const category=getDepotCategory(slug);
+ // Préremplir le type exact sélectionné dans les rubriques du catalogue.
+ useEffect(()=>{
+  const chosen=new URLSearchParams(window.location.search).get("sous_categorie");
+  if(chosen&&category?.sousCategories.includes(chosen))setSousCategorie(chosen);
+ },[slug]);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
  const [titre,setTitre]=useState("");const [description,setDescription]=useState("");
@@ -24,7 +30,7 @@ export default function DeposerCategorie(){
  const fileSummary=useMemo(()=>photos.map(p=>p.name).join(", "),[photos]);
  async function publish(){
   setMessage("");if(!category||busy)return;
-  if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
+  if(!sousCategorie||!isSelectableLeaf(slug,sousCategorie)||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
   if(!confirmed){setMessage("Veuillez confirmer les informations avant de publier.");return}
   const {data:{user}}=await supabase.auth.getUser();
@@ -85,7 +91,7 @@ export default function DeposerCategorie(){
  <header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>setSousCategorie(e.target.value)}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>
+ {taxonomyForDeposit(slug)?<CategoryCascadeSelect slug={slug} value={sousCategorie} onChange={setSousCategorie}/>:<label>Type d'annonce<select required value={sousCategorie} onChange={e=>setSousCategorie(e.target.value)}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>

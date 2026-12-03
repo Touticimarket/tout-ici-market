@@ -1,13 +1,7 @@
-import UniformCategoryBanner from "../components/UniformCategoryBanner";
-export default function ModePage() {
-  return (
-    <main style={{ padding: "40px", fontFamily: "Arial", background: "#f8f9fb", minHeight: "100vh" }}>
-<UniformCategoryBanner imageSrc="/depot/photos-valides/mode-accessoires.jpg" alt="Bannière Mode" />
-
-      <h1 style={{ color: "#0047BB", fontSize: "48px" }}>👕 Mode</h1>
-      <p style={{ fontSize: "22px", color: "#555" }}>
-        Vêtements, chaussures et articles de mode sur TOUT ICI ANNONCES.
-      </p>
-    </main>
-  );
+import DirectoryPage from "../components/DirectoryPage";
+export const dynamic="force-dynamic";
+type SearchParams={searchParams?:Promise<Record<string,string|string[]|undefined>>};
+export default async function Page({searchParams}:SearchParams){
+ const values=searchParams?await searchParams:{};
+ return <DirectoryPage universe="mode" filterValues={values}/>;
 }

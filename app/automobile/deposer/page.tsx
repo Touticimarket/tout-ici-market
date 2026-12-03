@@ -5,11 +5,10 @@ const groups=[
  {slug:"caravaning",name:"Camping-cars & caravanes",details:"Camping-cars, caravanes, cellules",photo:3},
  {slug:"vans-amenages",name:"Vans aménagés",details:"Fourgons et vans aménagés",photo:8},
  {slug:"utilitaires",name:"Utilitaires",details:"Fourgons, camionnettes et pick-up",photo:1},
- {slug:"camions",name:"Camions",details:"Poids lourds et véhicules professionnels",photo:2},
  {slug:"remorques",name:"Remorques",details:"Plateaux, bagagères et porte-véhicules",photo:4},
  {slug:"velos",name:"Vélos",details:"Vélos, VAE, VTT et cycles",photo:6},
  {slug:"nautisme",name:"Nautisme",details:"Bateaux, voiliers et jet-skis",photo:7},
- {slug:"autres-vehicules",name:"Autres véhicules",details:"Tracteurs et engins spécifiques",photo:9}
+ {slug:"autres-vehicules",name:"Autres véhicules",details:"Véhicules particuliers et engins spéciaux",photo:9}
 ];
 const accessories=[
  ["pieces-accessoires","Pièces & accessoires auto"],["equipement-caravaning","Équipement caravaning"],
@@ -46,7 +45,7 @@ export default function DeposerVehiculeAccueil(){
  `}</style>
  <header className="intro"><a href="/deposer">← Retour au choix des catégories</a><h1>Déposer une annonce — Automobile & véhicules</h1><p>Choisissez d'abord votre type de véhicule. Chaque rubrique ouvre son propre formulaire, avec des informations adaptées à votre annonce. Aucune publicité sur ces pages.</p></header>
  <h2>Quel véhicule souhaitez-vous vendre ?</h2>
- <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><div className="card-picture" style={{backgroundPosition:(g.photo%5)*25+"% "+(g.photo<5?"0%":"100%")}} aria-hidden="true"/><div className="card-body"><h3>{g.name} <ChevronRight size={17}/></h3><p>{g.details}</p></div></a>)}</div>
+ <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><div className="card-picture" style={{backgroundImage:g.slug==="autres-vehicules"?"url(/auto-reel/voitures.svg)":undefined,backgroundSize:g.slug==="autres-vehicules"?"cover":undefined,backgroundPosition:(g.photo%5)*25+"% "+(g.photo<5?"0%":"100%")}} aria-hidden="true"/><div className="card-body"><h3>{g.name} <ChevronRight size={17}/></h3><p>{g.details}</p></div></a>)}</div>
  <h2>Équipements, pièces & services</h2><div className="accessories">{accessories.map(([slug,label])=><a href={"/automobile/deposer/"+slug} key={slug}>{label} ›</a>)}</div>
  </main>
 }
