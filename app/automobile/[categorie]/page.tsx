@@ -22,14 +22,14 @@ import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogu
 type Option=VehicleOption;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
 const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
-"voitures":{title:"Automobiles",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
+"voitures":{title:"Automobile",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
 "utilitaires":{title:"Utilitaires",icon:"🚐",dbTypes:["utilitaire","utilitaires"]},
 "camions":{title:"Camions",icon:"🚚",dbTypes:["camion","camions","poids-lourd"]},
 "caravaning":{title:"Caravaning & Camping-car",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
 "camping-cars":{title:"Caravaning & Camping-car",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
 "remorques":{title:"Remorques",icon:"🛻",dbTypes:["remorque","remorques"]},
 "motos":{title:"Motos, Scooters & Quads",icon:"🏍️",dbTypes:["moto","motos","scooter","scooters","quad","quads"]},
-"velos":{title:"Vélos",icon:"🚲",dbTypes:["velo","velos","vélo","vélos","vae"]},
+"velos":{title:"Vélos & Trottinettes",icon:"🚲",dbTypes:["velo","velos","vélo","vélos","vae"]},
 "nautisme":{title:"Nautisme",icon:"⛵",dbTypes:["nautisme","bateau","bateaux","jet-ski","voilier"]},
 "vans-amenages":{title:"Vans & Aménagés",icon:"🚐",dbTypes:["van","van-amenage","vans-amenages","fourgon-amenage"]},
 "autres-vehicules":{title:"Autres véhicules",icon:"🚜",dbTypes:["autres-vehicules","tracteur","tracteurs","engin"]},
@@ -591,8 +591,8 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo-exact{background-size:50
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-exact){background-size:contain!important;background-position:center!important}
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
-<img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
-{slug==="voitures"&&<div className="tim-panorama-label">Rechercher une voiture</div>}
+<img src={slug==="voitures"?"/vehicules-bannieres/calibrees/voitures.svg":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
+
 
 </section>
 <VehicleCategoryNav/>

@@ -1,7 +1,7 @@
 "use client";
 import {usePathname} from "next/navigation";
 import {CarFront,ChevronDown,LayoutGrid} from "lucide-react";
-const vehicles=[["voitures","Voitures"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["vans-amenages","Vans aménagés"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
+const vehicles=[["voitures","Automobile"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["vans-amenages","Vans aménagés"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos & Trottinettes"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
 const equipment=[["equipement-auto","Équipement auto"],["equipement-caravaning","Équipement caravaning"],["equipement-nautisme","Équipement nautisme"],["equipement-velos","Équipements vélos"],["pneus-jantes","Pneus & Jantes"],["pieces-accessoires","Pièces & Accessoires auto"],["entretien-consommables","Entretien & Consommables"],["services-mecaniques","Services de réparation mécanique"]];
 export default function VehicleCategoryNav(){
  const pathname=usePathname()||"";
