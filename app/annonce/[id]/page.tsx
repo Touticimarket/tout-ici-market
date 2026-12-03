@@ -1,4 +1,5 @@
 import {createClient} from "@supabase/supabase-js";
+import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import AutoAnnonceBrowserFallback from "../../components/AutoAnnonceBrowserFallback";
 import type {Metadata} from "next";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
@@ -11,10 +12,9 @@ type Props={params:Promise<{id:string}>};
 function titleOf(a:AutoAd){return a.titre?.trim()||[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce véhicule"}
 async function getAd(id:string):Promise<AutoAd|null>{
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return null;
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
- const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+ const url=supabaseUrl,key=supabasePublicKey;
  if(!url||!key)return null;
- const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+ const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
  const {data,error}=await client.from("annonces_auto").select(autoAdSelect).eq("id",id).eq("statut","publiee").maybeSingle();
  if(error||!data)return null;
  return data as AutoAd;

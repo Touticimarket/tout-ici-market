@@ -1,4 +1,5 @@
 import {createClient} from "@supabase/supabase-js";
+import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
@@ -8,9 +9,9 @@ type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:str
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function getAnnonce(id:string):Promise<MarketplaceAd|null>{
  if(!uuid.test(id))return null;
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+ const url=supabaseUrl,key=supabasePublicKey;
  if(!url||!key)return null;
- const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+ const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
  const {data,error}=await client.from("annonces_marketplace").select("id,user_id,categorie,sous_categorie,titre,description,prix,ville,code_postal,caracteristiques,photos,statut,created_at").eq("id",id).eq("statut","publiee").maybeSingle();
  return error?null:(data as MarketplaceAd|null);
 }
