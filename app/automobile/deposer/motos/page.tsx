@@ -1,4 +1,8 @@
 "use client";
+import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../../components/VehicleIdentityFields";
+import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../../components/VehicleExtraFields";
+import {sellerTypeFor} from "../../../lib/professionalProfile";
+
 import {useEffect,useState} from "react";
 import BrandAutocomplete from "../../../components/BrandAutocomplete";
 import VehicleEquipmentPicker from "../../../components/VehicleEquipmentPicker";
@@ -27,6 +31,10 @@ export default function DeposerAnnonceMoto(){
  const [step,setStep]=useState(0);
  const [type,setType]=useState("");
  const [f,setF]=useState<Record<string,string>>({});
+ const [chassis,setChassis]=useState("");
+ const [immatriculation,setImmatriculation]=useState("");
+ const [extraValues,setExtraValues]=useState<ExtraValues>({});
+ const extraField=(k:string,v:string)=>setExtraValues(old=>({...old,[k]:v}));
  const [motoMarques,setMotoMarques]=useState<VehicleOption[]>([]);
  const [motoModeles,setMotoModeles]=useState<VehicleOption[]>([]);
  const [motoVersions,setMotoVersions]=useState<VehicleOption[]>([]);
@@ -116,6 +124,7 @@ export default function DeposerAnnonceMoto(){
   if(!confirmed){setMessage("Cochez la confirmation avant publication.");return;}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setMessage("Connectez-vous à votre compte pour publier l’annonce.");return;}
+  const identification=identityError(immatriculation,chassis)||validateExtra(extraValues);if(identification){setMessage(identification);setStep(0);return;}
   if(sending)return;
   setSending(true);
   try{
@@ -123,6 +132,7 @@ export default function DeposerAnnonceMoto(){
       .filter(([,v])=>Boolean(v)).map(([k,v])=>k+" : "+v).join("\n");
     const {data:draft,error}=await supabase.from("annonces_auto").insert({
       user_id:user.id,statut:"brouillon",type_vehicule:selected?.dbType||"moto",
+    ...vehicleExtraPayload(extraValues),type_vendeur:await sellerTypeFor(user.id),
       marque:f.marque.trim(),modele:f.modele.trim(),finition:f.version||null,
       titre:f.titre?.trim()||[f.marque,f.modele,f.annee].filter(Boolean).join(" "),
       annee:Number(f.annee),kilometrage:Number(f.kilometrage),
@@ -136,7 +146,8 @@ export default function DeposerAnnonceMoto(){
       mia_verifie:false
     }).select("id").single();
     if(error||!draft)throw Error(error?.message||"Impossible d’enregistrer le brouillon.");
-    const uploaded:string[]=[];
+    await registerVehicleIdentity(draft.id,immatriculation,chassis);
+   const uploaded:string[]=[];
     for(let i=0;i<photos.length;i++){
       const file=photos[i];
       const ext=file.name.split(".").pop()?.toLowerCase()||"jpg";
@@ -298,7 +309,7 @@ export default function DeposerAnnonceMoto(){
  </header>
  <nav className="moto-steps" aria-label="Étapes du dépôt de moto">{labels.map((label,i)=><button key={label} type="button" className={i===step?"current":""} onClick={()=>move(i)}><b>{i+1}</b>{label}</button>)}</nav>
  <div className="moto-step-layout"><section className="moto-panel">
- {step===0&&<><h2>Étape 1/6 – Informations sur la moto</h2><div className="moto-fields">
+ {step===0&&<><h2>Étape 1/6 – Informations sur la moto</h2><VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis}/><VehicleExtraFields value={extraValues} onChange={extraField}/><div className="moto-fields">
  <label>Marque *
  {marqueLibre?<input value={f.marque||""} onChange={e=>field("marque",e.target.value)} placeholder="Saisir une marque absente du catalogue"/>:
  <BrandAutocomplete brands={motoMarques} value={motoMarqueId} onChange={choisirMotoMarque} label="Marque moto" allLabel="Toutes les marques moto" placeholder="Tapez une lettre ou ouvrez la liste"/>}

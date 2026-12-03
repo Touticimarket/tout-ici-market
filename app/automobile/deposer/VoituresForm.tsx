@@ -1,4 +1,8 @@
 "use client";
+import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../components/VehicleIdentityFields";
+import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../components/VehicleExtraFields";
+import {sellerTypeFor} from "../../lib/professionalProfile";
+
 
 import { useEffect, useRef, useState } from "react";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
@@ -24,6 +28,9 @@ export default function DeposerAutoPage() {
   const [options, setOptions] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [immatriculation, setImmatriculation] = useState("");
+ const [chassis,setChassis]=useState("");
+ const [extraValues,setExtraValues]=useState<ExtraValues>({});
+ const extraField=(k:string,v:string)=>setExtraValues(old=>({...old,[k]:v}));
   const [immatMessage, setImmatMessage] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [localisation, setLocalisation] = useState<Commune|null>(null);
@@ -132,6 +139,7 @@ export default function DeposerAutoPage() {
       setMessage("Vérifiez l’année, le kilométrage et le prix indiqués.");
       return;
     }
+    const identification=identityError(immatriculation,chassis)||validateExtra({...extraValues,tva_recuperable:tva});if(identification){setMessage(identification);aller(1);return;}
     if(!confirm){setMessage("Confirmez les informations et les conditions avant publication.");aller(7);return;}
     const { data: userData } = await supabase.auth.getUser();
 
@@ -141,6 +149,7 @@ export default function DeposerAutoPage() {
     }
 
     setPublicationEnCours(true);
+    let sellerType:string;try{sellerType=await sellerTypeFor(userData.user.id)}catch(e){setMessage(e instanceof Error?e.message:"Profil indisponible");setPublicationEnCours(false);return;}
     const { data: draft, error: draftError } = await supabase.from("annonces_auto").insert({
       user_id: userData.user.id,
       marque: form.marque,
@@ -164,7 +173,8 @@ export default function DeposerAutoPage() {
       etat_vehicule:etat,
       garantie_duree_mois:garantieMois?Number(garantieMois):null,
       garantie:!!garantieMois,
-      tva_recuperable:tva==="oui",
+      ...vehicleExtraPayload({...extraValues,tva_recuperable:tva}),
+      type_vendeur:sellerType,
       carnet_entretien:carnet,
       factures_entretien:factures,
       vehicule_importe:importe,
@@ -180,6 +190,7 @@ export default function DeposerAutoPage() {
       mia_verifie: false,
     }).select("id").single();
     if(draftError || !draft) {setMessage("Impossible de créer le brouillon : "+(draftError?.message||"erreur inconnue"));setPublicationEnCours(false);return;}
+    try{await registerVehicleIdentity(draft.id,immatriculation,chassis)}catch(e){setMessage(e instanceof Error?e.message:"Identification impossible");setPublicationEnCours(false);return;}
     const uploaded:string[]=[];
     for(let i=0;i<photos.length;i++){
       const file=photos[i];
@@ -362,7 +373,7 @@ export default function DeposerAutoPage() {
           </div>
           {immatMessage&&<p className="immat-status" role="status">{immatMessage}</p>}
         </div>
-        <h3 style={{color:"#0b2c69",margin:"0 0 16px"}}>2. Marque, modèle et caractéristiques</h3>
+        <VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis}/><h3 style={{color:"#0b2c69",margin:"0 0 16px"}}>2. Marque, modèle et caractéristiques</h3><VehicleExtraFields value={{...extraValues,tva_recuperable:tva}} onChange={(k,v)=>k==="tva_recuperable"?setTva(v):extraField(k,v)}/>
         <div className="fields">
           <label className="field">Marque *
             <BrandAutocomplete brands={marques} value={form.marqueId} onChange={choisirMarque} label="Marque automobile" allLabel="Toutes les marques" placeholder="Tapez une lettre ou ouvrez la liste"/>
