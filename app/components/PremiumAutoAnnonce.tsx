@@ -13,6 +13,39 @@ import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
 import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check,BatteryCharging,Gauge,CalendarDays,Fuel,Settings2,Zap,CarFront,UsersRound,ChevronDown} from "lucide-react";
 
+function CreditSimulator({price}:{price:number|null}){
+ const [amount,setAmount]=useState(price!=null&&price>0?String(price):"");
+ const [deposit,setDeposit]=useState("0");
+ const [months,setMonths]=useState(60);
+ const [rate,setRate]=useState("8");
+ const value=(v:string)=>v.trim()===""?NaN:Number(v);
+ const purchase=value(amount),cash=value(deposit),annual=value(rate);
+ const valid=Number.isFinite(purchase)&&purchase>0&&purchase<=100000000&&Number.isFinite(cash)&&cash>=0&&cash<=purchase&&Number.isFinite(annual)&&annual>=0&&annual<=100;
+ const principal=valid?purchase-cash:0;
+ const r=valid?Math.expm1(Math.log1p(annual/100)/12):0;
+ const monthly=principal===0?0:r===0?principal/months:principal*r/(-Math.expm1(-months*Math.log1p(r)));
+ const total=monthly*months;
+ const euros=(n:number)=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+ const durations=[12,24,36,48,60,72,84];
+ return <section className="panel tim-credit" id="ad-financement" aria-label="Simulation de crédit automobile">
+  <h2><Gauge size={20} strokeWidth={1.8}/> Simulateur de crédit</h2>
+  <div className="tim-credit-intro">Calculez votre budget en quelques secondes.</div>
+  <div className="tim-credit-fields">
+   <label>Prix du véhicule <span className="tim-credit-input"><input type="number" min="0" max="100000000" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} inputMode="decimal"/><span>€</span></span></label>
+   <label>Apport personnel <span className="tim-credit-input"><input type="number" min="0" max={Number.isFinite(purchase)?purchase:undefined} step="0.01" value={deposit} onChange={e=>setDeposit(e.target.value)} inputMode="decimal"/><span>€</span></span></label>
+   <label>Taux annuel effectif hypothétique <span className="tim-credit-input"><input type="number" min="0" max="100" step="0.1" value={rate} onChange={e=>setRate(e.target.value)} inputMode="decimal"/><span>%</span></span></label>
+  </div>
+  <div className="tim-credit-duration"><strong>Durée du crédit</strong><span>{months} mois</span></div>
+  <div className="tim-credit-options" role="group" aria-label="Durée en mois">{durations.map(n=><button key={n} type="button" aria-pressed={months===n} onClick={()=>setMonths(n)}>{n}</button>)}</div>
+  {valid?<div aria-live="polite">
+   <div className="tim-credit-payment"><small>Mensualité estimée</small><strong>{euros(monthly)}<span> / mois</span></strong><div>{months} mensualités · taux annuel {annual.toLocaleString("fr-FR")} %</div></div>
+   <dl className="tim-credit-totals"><div><dt>Montant emprunté</dt><dd>{euros(principal)}</dd></div><div><dt>Coût estimé des intérêts</dt><dd>{euros(Math.max(0,total-principal))}</dd></div><div><dt>Total des remboursements</dt><dd>{euros(total)}</dd></div><div><dt>Coût total avec apport</dt><dd>{euros(total+cash)}</dd></div></dl>
+  </div>:<p className="tim-credit-error" role="status">Renseignez un prix positif, un apport inférieur ou égal au prix et un taux valide.</p>}
+  <button type="button" className="tim-credit-reset" onClick={()=>{setAmount(price!=null&&price>0?String(price):"");setDeposit("0");setMonths(60);setRate("8")}}>Réinitialiser la simulation</button>
+  <p className="tim-credit-note">Simulation indicative, sans engagement, à échéances constantes, hors frais et assurance. Le taux de 8 % est une hypothèse de calcul, pas un TAEG contractuel ni une offre de crédit. Aucun financement n’est proposé par TOUT ICI ANNONCES.</p>
+  <p className="tim-credit-warning">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+ </section>;
+}
 type DemoSeller={name:string;rating:number;reviews:number;years:number;count:number;recommendation:number;conformity:number;address:string;showroom:string[]};
 type Props={
  demo?:DemoSeller;
@@ -336,6 +369,47 @@ export default function PremiumAutoAnnonce(p:Props){
  @media(max-width:780px){.premium-auto-ad .tim-feature-grid,.premium-auto-ad .tim-overview-pair,.premium-auto-ad .tim-dealer-rail:not(:empty){grid-template-columns:1fr!important}.premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .hero-frame,.premium-auto-ad .tim-gallery-stage.has-photo-rail .hero-frame{max-height:360px}.premium-auto-ad .thumb{min-width:55px}}
  @media print{.premium-auto-ad .tim-overview-pair{display:block}.premium-auto-ad .tim-feature-grid{display:block}}
 
+
+ /* Finition premium et calculateur de financement : grille et en-tête conservés. */
+ .premium-auto-ad .tim-ad-v3:has(.tim-credit){grid-template-columns:minmax(0,1fr) minmax(0,25%)!important}
+ .premium-auto-ad .seller,.premium-auto-ad .tim-dealer-rail>.panel,.premium-auto-ad .tim-overview-pair>.panel,.premium-auto-ad .content>.panel{border-color:#d6e0ee!important;box-shadow:0 4px 18px #0527640c}
+ .premium-auto-ad .hero-frame{box-shadow:0 4px 16px #05276410}
+ .premium-auto-ad .thumb{transition:border-color .15s,box-shadow .15s}
+ .premium-auto-ad .thumb:hover{border-color:#e0b700;box-shadow:0 2px 6px #05276418}
+ .premium-auto-ad .tim-ad-tabs a,.premium-auto-ad .seller-actions button{transition:background .15s,border-color .15s}
+ .premium-auto-ad .seller-actions button:hover{border-color:#052764!important;background:#f0f5fc!important}
+ .premium-auto-ad .tim-dealer-rail .dealer-metrics{column-gap:13px;row-gap:7px}
+ .premium-auto-ad .tim-dealer-rail .dealer-metrics small{font-size:11px;line-height:1.35}
+ .premium-auto-ad .tim-dealer-rail .dealer-metrics strong{font-weight:780;letter-spacing:-.02em}
+ .premium-auto-ad .tim-credit h2{display:flex;align-items:center;gap:8px}
+ .premium-auto-ad .tim-credit-intro{font-size:12px;color:#52647e;line-height:1.5;margin:0 0 13px}
+ .premium-auto-ad .tim-credit-fields{display:grid;gap:9px}
+ .premium-auto-ad .tim-credit-fields label{display:grid;gap:4px;font-size:12px;font-weight:650;color:#12366c;min-width:0}
+ .premium-auto-ad .tim-credit-input{display:flex;align-items:center;gap:5px;border:1px solid #c5d3e6;border-radius:8px;padding:0 10px;background:#fff;color:#52647e;min-width:0}
+ .premium-auto-ad .tim-credit-input:focus-within{border-color:#0751a3;box-shadow:0 0 0 2px #0751a31c}
+ .premium-auto-ad .tim-credit-input input{width:100%;min-width:0;box-sizing:border-box;border:0!important;outline:0!important;background:transparent;color:#071b42;font-size:15px!important;font-weight:750;padding:9px 0!important;line-height:1.4}
+ .premium-auto-ad .tim-credit-duration{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:15px 0 7px;gap:5px}
+ .premium-auto-ad .tim-credit-duration span{font-weight:750;color:#07458f}
+ .premium-auto-ad .tim-credit-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+ .premium-auto-ad .tim-credit-options button{background:#f5f8fc;border:1px solid #d5e0ed;border-radius:7px;color:#052764;padding:8px 2px;min-height:35px;font-size:12px;font-weight:700}
+ .premium-auto-ad .tim-credit-options button[aria-pressed=true]{background:#ffcf00;border-color:#e7bc00;box-shadow:0 2px 5px #05276412}
+ .premium-auto-ad .tim-credit-payment{background:linear-gradient(115deg,#052764,#0751a3);color:#fff;border-radius:10px;padding:14px 12px}
+ .premium-auto-ad .tim-credit-payment small{display:block;color:#e4edff;font-size:12px}
+ .premium-auto-ad .tim-credit-payment strong{display:block;font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:3px 0 6px;overflow-wrap:anywhere}
+ .premium-auto-ad .tim-credit-payment strong span{font-size:12px;font-weight:500;letter-spacing:0;white-space:nowrap}
+ .premium-auto-ad .tim-credit-payment>div{color:#e4edff;font-size:11px}
+ .premium-auto-ad .tim-credit-totals{display:grid;gap:0;margin:11px 0}
+ .premium-auto-ad .tim-credit-totals div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #e4eaf3;padding:6px 0;font-size:11px}
+ .premium-auto-ad .tim-credit-totals dt{color:#52647e;min-width:0}
+ .premium-auto-ad .tim-credit-totals dd{margin:0;color:#09234e;font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .premium-auto-ad .tim-credit-reset{background:#fff;border:1px solid #b9c9de;border-radius:7px;color:#052764;font-size:12px;font-weight:700;padding:8px;width:100%}
+ .premium-auto-ad .tim-credit-note,.premium-auto-ad .tim-credit-warning{font-size:10px;line-height:1.5;color:#52647e;margin:10px 0 0}
+ .premium-auto-ad .tim-credit-warning{font-weight:700;color:#09234e}
+ .premium-auto-ad .tim-credit-error{font-size:12px;color:#a32929}
+ @media(max-width:1150px){.premium-auto-ad .tim-ad-v3:has(.tim-credit){grid-template-columns:1fr!important}.premium-auto-ad .tim-dealer-rail:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:780px){.premium-auto-ad .tim-dealer-rail:not(:empty){grid-template-columns:1fr!important}}
+ @media print{.premium-auto-ad .tim-credit{break-inside:avoid}.premium-auto-ad .tim-credit-payment{background:white!important;color:#052764!important}.premium-auto-ad .tim-credit-payment *{color:#052764!important}}
+
  `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
@@ -360,7 +434,7 @@ export default function PremiumAutoAnnonce(p:Props){
  </section>
  <aside className="seller"><div className="tim-price-head"><p className="seller-kicker">Prix de vente</p><div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}{p.tax.confirmed&&p.tax.recuperable&&p.tax.rate!=null&&<small className="ttc-label">TTC</small>}</div>{priceNote}</div><div className="tim-seller-body">{p.demo?<><p className="tim-seller-model">{p.demo.name}</p><div className="tim-rating-line"><SellerStars rating={p.demo.rating}/><strong>{p.demo.rating.toLocaleString("fr-FR")}/5</strong><span>({p.demo.reviews} avis)</span></div></>:<ProfessionalSellerCard ownerId={p.ownerId} sellerType={p.sellerType}/>}<p className="seller-location"><MapPin size={16}/> {p.location||"Localisation non renseignée"}</p>{p.demo?<><button type="button" className="demo-contact" onClick={()=>setNotice("Aperçu uniquement : aucun message ne sera envoyé.")}>✉ Contacter le vendeur</button><button type="button" className="action demo-phone" onClick={()=>setNotice("Numéro non disponible dans cet aperçu.")}>Afficher le numéro de téléphone</button></>:p.ownerId?<><ContacterVendeur annonceId={p.id}/><p className="seller-hint">Contact direct via la messagerie du site.</p></>:<p className="tim-demo-note">Aucun vendeur associé à cette annonce.</p>}<div className="actions seller-actions">{p.demo?<button className="action" type="button" onClick={()=>setNotice("Les favoris sont réservés aux annonces publiées.")}>♡ Sauvegarder</button>:<FavoriteAnnonceButton annonceId={p.id}/>}<ShareLinks title={p.title+" — TOUT ICI ANNONCES"} label="Partager"/><button type="button" className="action seller-print" onClick={print}><Printer size={17}/> Imprimer l’annonce (PDF)</button></div></div></aside>
  </div>
- <nav className="tim-ad-tabs" aria-label="Rubriques de l’annonce"><a href="#ad-apercu"><ImageIcon size={17}/> Aperçu</a><a href="#ad-technical"><Settings2 size={17}/> Caractéristiques</a>{p.options.length>0&&<a href="#ad-equipment"><Check size={17}/> Équipements & options</a>}{p.description&&<a href="#ad-description">Description</a>}<a className="tim-professional-tab" href="#ad-professional"><UsersRound size={17}/> Professionnel</a><a href="#ad-services"><ShieldCheck size={17}/> Services</a></nav>
+ <nav className="tim-ad-tabs" aria-label="Rubriques de l’annonce"><a href="#ad-apercu"><ImageIcon size={17}/> Aperçu</a><a href="#ad-technical"><Settings2 size={17}/> Caractéristiques</a>{p.options.length>0&&<a href="#ad-equipment"><Check size={17}/> Équipements & options</a>}{p.description&&<a href="#ad-description">Description</a>}<a className="tim-professional-tab" href="#ad-professional"><UsersRound size={17}/> Professionnel</a><a href="#ad-services"><ShieldCheck size={17}/> Services</a><a href="#ad-financement"><Gauge size={17}/> Financement</a></nav>
  {isOwner&&editor&&<section className="panel edit-panel"><h2>Gérer les photos de cette annonce</h2><p>Déplacez les photos pour changer leur ordre. La première devient la couverture. Vous pouvez en ajouter ou en retirer, puis enregistrer.</p>
   <div className="edit-grid">{photos.map((url,i)=><div key={url+i} className="edit-photo"><img src={url} alt={"Photo "+(i+1)}/><div><strong>{i===0?"★ Photo principale":"Photo "+(i+1)}</strong></div><div className="edit-controls"><button type="button" disabled={busy||i===0} onClick={()=>move(i,i-1)}>←</button><button type="button" disabled={busy||i===photos.length-1} onClick={()=>move(i,i+1)}>→</button><button type="button" disabled={busy} onClick={()=>{setPhotos(old=>old.filter((_,j)=>j!==i));setSelected(0)}}>Retirer</button></div></div>)}</div>
   <div className="editor-cta"><label className="action">＋ Ajouter des photos<input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy||photos.length>=20} onChange={e=>{void addImages(e.target.files);e.currentTarget.value=""}}/></label><button type="button" className="save-btn" disabled={busy} onClick={()=>void savePhotos()}>{busy?"Enregistrement…":"Enregistrer les photos"}</button><button type="button" className="action" onClick={()=>{setPhotos(p.photos);setEditor(false)}} disabled={busy}>Annuler</button></div>
@@ -378,7 +452,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <section className="panel tim-services-panel" id="ad-services"><h2>Vérification et services supplémentaires</h2><div className="tim-history-service"><ShieldCheck size={42} strokeWidth={1.5}/><div><h3>HistoVec — historique du véhicule</h3><p>Demandez au vendeur un rapport d’historique, les justificatifs du kilométrage et les informations sur les éventuels dommages ou importations.</p><a className="tim-yellow-link" href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Accéder à HistoVec</a></div></div><details className="seller-service"><summary><LockKeyhole size={16}/> Paiement Confiance — bientôt disponible</summary><div style={{padding:"12px 0"}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div></details><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><span>Pour les véhicules immatriculés en France, demandez au vendeur de partager son rapport HistoVec.</span></div></section>
  <section className="panel"><h2>Continuer votre recherche</h2><a className="action" href={categoryLink}>Voir les autres annonces : {p.category.title}</a></section>
  </div>
- <div className="tim-dealer-rail">{p.demo?<><section className="panel dealer-overview" id="ad-professional"><h2>À propos de ce professionnel</h2><div className="tim-demo-score"><strong>{p.demo.rating.toLocaleString("fr-FR")}</strong><div><SellerStars rating={p.demo.rating}/><p>({p.demo.reviews} évaluations)</p></div></div><div className="dealer-metrics"><div><small>Inscrit sur la plateforme source depuis</small><strong>{p.demo.years} ans</strong></div><div><small>Annonces en ligne</small><strong>{p.demo.count}</strong></div><div><small>Recommandations</small><strong>{p.demo.recommendation} %</strong><progress max={100} value={p.demo.recommendation}/></div><div><small>Conforme à la description</small><strong>{p.demo.conformity} %</strong><progress max={100} value={p.demo.conformity}/></div></div><p className="seller-hint">Données de l’exemple Mobile.de fourni, non certifiées par TOUT ICI ANNONCES.</p></section><section className="panel dealer-overview tim-demo-showroom"><ShowroomGallery urls={p.demo.showroom}/><h3>{p.demo.name}</h3><p><MapPin size={16}/> {p.demo.address}</p><button className="demo-contact" type="button" onClick={()=>setNotice("Vitrine de démonstration uniquement.")}>Voir la vitrine du concessionnaire</button></section></>:<DealerShowcase ownerId={p.ownerId} adId={p.id}/>}</div>
+ <div className="tim-dealer-rail">{p.demo?<><section className="panel dealer-overview" id="ad-professional"><h2>À propos de ce professionnel</h2><div className="tim-demo-score"><strong>{p.demo.rating.toLocaleString("fr-FR")}</strong><div><SellerStars rating={p.demo.rating}/><p>({p.demo.reviews} évaluations)</p></div></div><div className="dealer-metrics"><div><small>Inscrit sur la plateforme source depuis</small><strong>{p.demo.years} ans</strong></div><div><small>Annonces en ligne</small><strong>{p.demo.count}</strong></div><div><small>Recommandations</small><strong>{p.demo.recommendation} %</strong><progress max={100} value={p.demo.recommendation}/></div><div><small>Conforme à la description</small><strong>{p.demo.conformity} %</strong><progress max={100} value={p.demo.conformity}/></div></div><p className="seller-hint">Données de l’exemple Mobile.de fourni, non certifiées par TOUT ICI ANNONCES.</p></section><section className="panel dealer-overview tim-demo-showroom"><ShowroomGallery urls={p.demo.showroom}/><h3>{p.demo.name}</h3><p><MapPin size={16}/> {p.demo.address}</p><button className="demo-contact" type="button" onClick={()=>setNotice("Vitrine de démonstration uniquement.")}>Voir la vitrine du concessionnaire</button></section></>:<DealerShowcase ownerId={p.ownerId} adId={p.id}/>}<CreditSimulator key={p.id} price={p.price}/></div>
  </div>
  {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} decoding="async" onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photos.map((url,i)=><button type="button" key={url+i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}><img src={url} alt=""/></button>)}</div></div>}
  </main>
