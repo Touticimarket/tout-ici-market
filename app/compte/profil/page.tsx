@@ -60,7 +60,7 @@ export default function MonProfil(){
    </div></section>
   </div>
  </div>
- <div className="account-quicklinks">
+ <div className="account-quicklinks"><a href="/compte/professionnel">Ma vitrine professionnelle<small>Gérer uniquement mon établissement et mes annonces.</small></a>
   <a href="/compte/recherches">⌕ Mes recherches enregistrées<small>Retrouvez vos recherches sauvegardées.</small></a>
   <a href="/favoris">♡ Mes annonces favorites<small>Consultez les annonces mises de côté.</small></a>
   <a href="/compte/messages">✉ Mes messages<small>Conversations privées avec acheteurs et vendeurs.</small></a>
