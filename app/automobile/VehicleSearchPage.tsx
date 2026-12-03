@@ -27,7 +27,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  const choices=(key:string)=>[...new Set(ads.filter(a=>key!=='modele'||!filters.marque||norm(a.marque).includes(norm(filters.marque))).map(a=>String(fieldValue(a,key)??'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
  const count=filtered.length;const readyLocation=radius==='france'||center!==null;
  const changeRadius=(r:string)=>{setRadius(r);setShown(24);if(r==='france'){setPosition(null);setCommune(null);}else setFilters(f=>({...f,ville:''}));};
- const banner=slug==='remorques'?'/auto-reel/remorques.svg':'/vehicules-bannieres/'+slug+'.webp';
+ const banner=slug==='remorques'?'/vehicules-bannieres/remorques.svg':'/vehicules-bannieres/'+slug+'.webp';
  const track=(id:string)=>{try{sessionStorage.setItem('tim_pending_click',id)}catch{}void recordAutoEvent(id,'clic')};
  return <main className="vs-page">
   <div className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
