@@ -3,6 +3,8 @@ import {useEffect,useMemo,useState} from "react";
 import {useParams,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
 import {depotCategories,getDepotCategory} from "../categories";
+import StayFields from "../../components/StayFields";
+import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
 export default function DeposerCategorie(){
@@ -16,6 +18,9 @@ export default function DeposerCategorie(){
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
  const [fields,setFields]=useState<Record<string,string>>({});
+ const [stay,setStay]=useState<StaySettings>(emptyStay);
+ const seasonal=isStay(slug,sousCategorie,fields.transaction);
+ const travel=slug==="loisirs-voyages"&&sousCategorie==="Voyages";
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  const [confirmed,setConfirmed]=useState(false);const [publishedId,setPublishedId]=useState("");
  const [email,setEmail]=useState("");
@@ -26,6 +31,7 @@ export default function DeposerCategorie(){
   setMessage("");if(!category||busy)return;
   if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
+  if(seasonal){if(prix.trim()===""||!Number.isFinite(Number(prix))||Number(prix)<0){setMessage("Renseignez le tarif de la location ou du voyage.");return}const stayError=validateStay(stay);if(stayError){setMessage(stayError);return}}
   if(!confirmed){setMessage("Veuillez confirmer les informations avant de publier.");return}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
@@ -36,7 +42,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...fields,localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -56,7 +62,7 @@ export default function DeposerCategorie(){
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer la vidéo : "+error.message);setBusy(false);return}
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage("Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -85,7 +91,7 @@ export default function DeposerCategorie(){
  <header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>setSousCategorie(e.target.value)}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
@@ -96,15 +102,16 @@ export default function DeposerCategorie(){
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
- <label>Prix en euros (laisser vide si non applicable)<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
+ <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
  <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>
  {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
  </div>
+ {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
  <FranceLocation selected={localisation} onChange={setLocalisation}/>
  </section>
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
- <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €":"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
+ <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
  <p style={{whiteSpace:"pre-wrap"}}>{description||"Votre description apparaîtra ici."}</p>
  <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p></div>
  <label style={{flexDirection:"row",alignItems:"start",fontWeight:500}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Je confirme l'exactitude de mon annonce et le respect des conditions de publication.</label>

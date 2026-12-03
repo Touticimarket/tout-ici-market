@@ -4,6 +4,8 @@ import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
 import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
+import StayCalendar from "../../components/StayCalendar";
+import {isStay,parseStay,units} from "../../lib/stayAvailability";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {norm} from "../../lib/vehicleSearchFilters";
 type Props={params:Promise<{id:string}>};
@@ -32,8 +34,11 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const {id}=await params;const a=await getAnnonce(id);if(!a)notFound();
  const category=depotCategories.find(c=>c.slug===a.categorie);
  const special=a.caracteristiques??{};
+ const seasonal=isStay(a.categorie,a.sous_categorie,special.transaction);
+ const stay=parseStay(special.sejour);
+ const travel=a.categorie==="loisirs-voyages"&&a.sous_categorie==="Voyages";
  const video=typeof special.video_url==="string"&&special.video_url.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?special.video_url:null;
- const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation"].includes(k)&&displayDetail(v)!=="");
+ const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation","sejour"].includes(k)&&displayDetail(v)!=="");
  if(a.categorie==="automobile"||a.categorie==="nautisme"){
   const key=norm(a.sous_categorie);
   const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
@@ -59,9 +64,9 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  .market-ad video{display:block;width:100%;max-height:420px;border-radius:12px;background:#082451}
  .market-ad .actions{display:flex;flex-direction:column;gap:9px}
  .market-ad .actions a{padding:12px 15px;border-radius:9px;background:#ffcf06;color:#0a1f4d;font-weight:800;text-decoration:none;text-align:center}
- @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}}
+ @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}.market-ad .columns>div,.market-ad .columns>aside{min-width:0}.market-ad .panel{padding:12px}.market-ad .columns:has(.tim-stay-calendar)>aside{display:flex;flex-direction:column}.market-ad .columns:has(.tim-stay-calendar) .tim-stay-calendar{order:0}}
  `}</style>
- <a href="/deposer" style={{color:"#164caa"}}>← Toutes les catégories</a>
+ <a href={seasonal?(a.categorie==="immobilier"?"/immobilier":"/vacances-loisirs"):"/deposer"} style={{color:"#164caa"}}>← {seasonal?"Retour aux annonces":"Toutes les catégories"}</a>
  <h1>{a.titre}</h1>
  <div className="columns"><div>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
@@ -69,10 +74,11 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  </div><aside>
- <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div>
+ <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
+ {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
  <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#506886"}}>La prise de contact directe avec le vendeur sera disponible prochainement pour cette rubrique.</p>
  <div style={{background:"#f2f7ff",border:"1px solid #dbe7f5",borderRadius:13,padding:15,marginTop:15}}><strong>🔒 Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.55,color:"#506886"}}>Bientôt, un partenaire agréé pourra sécuriser le règlement et permettre aux deux parties de suivre la transaction. Aucun paiement actif actuellement.</p><a href="/paiement-confiance" style={{display:"block",background:"#ffcf06",padding:"11px 13px",borderRadius:9,color:"#092451",fontWeight:800,textDecoration:"none",textAlign:"center"}}>Découvrir le service →</a></div>
