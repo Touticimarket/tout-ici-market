@@ -2,6 +2,8 @@ import {createClient} from "@supabase/supabase-js";
 import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import AutoAnnonceBrowserFallback from "../../components/AutoAnnonceBrowserFallback";
 import type {Metadata} from "next";
+import {redirect} from "next/navigation";
+const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {TrackAutoView} from "../../components/FavoriteAnnonceButton";
 import {autoAdSelect,buildAutoAdDetails,type AutoAd} from "../../lib/autoAdDetails";
@@ -20,7 +22,7 @@ async function getAd(id:string):Promise<AutoAd|null>{
  return data as AutoAd;
 }
 export async function generateMetadata({params}:Props):Promise<Metadata>{
- const {id}=await params;const a=await getAd(id);
+ const {id}=await params;if(id===bmwDemoId)return {title:"BMW iX1 — annonce de test | TOUT ICI ANNONCES",robots:{index:false,follow:false}};const a=await getAd(id);
  if(!a)return {title:"Annonce indisponible | TOUT ICI ANNONCES",robots:{index:false,follow:false}};
  const title=titleOf(a)+" | TOUT ICI ANNONCES";
  const description=[a.prix!=null?a.prix.toLocaleString("fr-FR")+" €":null,a.ville,a.description].filter(Boolean).join(" · ").slice(0,190);
@@ -29,6 +31,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function AnnoncePage({params}:Props){
  const {id}=await params;
+ if(id===bmwDemoId)redirect("/annonce/apercu");
  const a=await getAd(id);
  if(!a)return <AutoAnnonceBrowserFallback id={id}/>;
  const info=buildAutoAdDetails(a);
