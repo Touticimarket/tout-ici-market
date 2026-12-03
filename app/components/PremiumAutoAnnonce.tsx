@@ -423,7 +423,46 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-overview-pair>.panel{height:100%}
  .premium-auto-ad .tim-history-preview .tim-history-service>div{min-width:0;overflow-wrap:anywhere}
  @media(max-width:780px){.premium-auto-ad .tim-overview-pair{grid-template-columns:1fr!important}}
- `}</style>
+ 
+ /* Lisibilité premium commune : typographie renforcée, photos et grille conservées. */
+ html body .premium-auto-ad{font-size:16px;line-height:1.55;--muted:#405470;--ink:#071b42}
+ html body .premium-auto-ad .title-block h1{font-size:clamp(31px,3.3vw,45px)!important;font-weight:780!important;line-height:1.17!important}
+ html body .premium-auto-ad .breadcrumb,html body .premium-auto-ad .location{font-size:15px!important;font-weight:600}
+ html body .premium-auto-ad .ad-meta{font-size:14px!important;line-height:1.45}
+ html body .premium-auto-ad .kicker{font-size:13px!important;letter-spacing:.045em}
+ html body .premium-auto-ad .content>.panel h2,html body .premium-auto-ad .tim-overview-pair>.panel h2,html body .premium-auto-ad .tim-dealer-rail>.panel h2{font-size:clamp(20px,1.55vw,24px)!important;line-height:1.28!important;font-weight:750!important;overflow-wrap:anywhere}
+ html body .premium-auto-ad .detail small,html body .premium-auto-ad .tim-overview-pair .primary-panel .detail small{font-size:14px!important;font-weight:550;line-height:1.4;color:#405470}
+ html body .premium-auto-ad .detail strong,html body .premium-auto-ad .primary-panel .detail strong,html body .premium-auto-ad .tim-overview-pair .primary-panel .detail strong{font-size:17px!important;font-weight:720;line-height:1.35;color:#071b42}
+ html body .premium-auto-ad .tim-overview-pair .primary-panel .detail{min-height:84px;gap:6px;padding:10px 0;align-items:flex-start}
+ html body .premium-auto-ad .detail>div{min-width:0;overflow-wrap:anywhere}
+ html body .premium-auto-ad .option,html body .premium-auto-ad .equipment-group h3,html body .premium-auto-ad .more-details{font-size:16px!important;line-height:1.5}
+ html body .premium-auto-ad .content>.panel p{font-size:16px;line-height:1.65}
+ html body .premium-auto-ad .tim-price-head .seller-price{font-size:clamp(34px,3.5vw,54px);line-height:1.13}
+ html body .premium-auto-ad .seller-kicker{font-size:14px!important}
+ html body .premium-auto-ad .tim-price-head .tax-note{font-size:15px!important}
+ html body .premium-auto-ad .tim-price-head .tax-note strong{font-size:18px!important}
+ html body .premium-auto-ad .tim-seller-model{font-size:20px!important;line-height:1.3}
+ html body .premium-auto-ad .seller-location,html body .premium-auto-ad .tim-rating-line,html body .premium-auto-ad .seller-pro,html body .premium-auto-ad .tim-seller-body .seller-hint,html body .premium-auto-ad .seller-hint,html body .premium-auto-ad .tim-demo-note{font-size:14px!important;line-height:1.5}
+ html body .premium-auto-ad .seller-actions button,html body .premium-auto-ad .seller .action,html body .premium-auto-ad .demo-contact,html body .premium-auto-ad .demo-phone{font-size:15px!important;min-height:46px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+ html body .premium-auto-ad .tim-ad-tabs a{font-size:15px!important;line-height:1.35;padding:12px 9px}
+ html body .premium-auto-ad .tim-ad-tabs a svg,html body .premium-auto-ad .detail svg{flex-shrink:0}
+ html body .premium-auto-ad .tim-dealer-rail .dealer-metrics small{font-size:14px!important;line-height:1.4;overflow-wrap:anywhere}
+ html body .premium-auto-ad .tim-dealer-rail .dealer-metrics strong{font-size:24px!important;line-height:1.2}
+ html body .premium-auto-ad .tim-demo-score p,html body .premium-auto-ad .tim-demo-showroom p,html body .premium-auto-ad .tim-history-preview .tim-history-service p,html body .premium-auto-ad .tim-history-items,html body .premium-auto-ad .buyer-advice,html body .premium-auto-ad .seller-service{font-size:15px!important;line-height:1.55}
+ html body .premium-auto-ad .tim-demo-showroom h3,html body .premium-auto-ad .dealer-overview-top h3,html body .premium-auto-ad .tim-history-service h3{font-size:20px!important;line-height:1.35;overflow-wrap:anywhere}
+ html body .premium-auto-ad .tim-yellow-link{font-size:15px!important;line-height:1.4;min-height:44px}
+ html body .premium-auto-ad .tim-credit-intro,html body .premium-auto-ad .tim-credit-fields label,html body .premium-auto-ad .tim-credit-duration,html body .premium-auto-ad .tim-credit-payment small,html body .premium-auto-ad .tim-credit-payment>div,html body .premium-auto-ad .tim-credit-totals div,html body .premium-auto-ad .tim-credit-reset,html body .premium-auto-ad .tim-credit-options button{font-size:14px!important;line-height:1.5}
+ html body .premium-auto-ad .tim-credit-input input{font-size:17px!important}
+ html body .premium-auto-ad .tim-credit-options button{min-height:42px}
+ html body .premium-auto-ad .tim-credit-payment strong{font-size:clamp(27px,2.4vw,36px);line-height:1.25}
+ html body .premium-auto-ad .tim-credit-payment strong span{font-size:14px}
+ html body .premium-auto-ad .tim-credit-note,html body .premium-auto-ad .tim-credit-warning{font-size:12px!important;line-height:1.55}
+ html body .premium-auto-ad .tim-credit-totals dd{white-space:normal;overflow-wrap:anywhere;flex-shrink:0;max-width:52%}
+ html body .premium-auto-ad .tim-credit-totals dt{overflow-wrap:anywhere}
+ @media(min-width:781px) and (max-width:1350px){html body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:780px){html body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}html body .premium-auto-ad .tim-ad-tabs a{font-size:14px!important}}
+ @media print{html body .premium-auto-ad .tim-ad-tabs a{display:none!important}}
+`}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
    {p.demo&&<p className="kicker">Aperçu de démonstration · Non disponible à la vente</p>}
