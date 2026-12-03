@@ -3,16 +3,11 @@ import AutoAnnonceBrowserFallback from "../../components/AutoAnnonceBrowserFallb
 import type {Metadata} from "next";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {TrackAutoView} from "../../components/FavoriteAnnonceButton";
+import {autoAdSelect,buildAutoAdDetails,type AutoAd} from "../../lib/autoAdDetails";
 
 
 type Props={params:Promise<{id:string}>};
-type AutoAd={
- id:string;user_id:string;titre:string|null;marque:string|null;modele:string|null;finition:string|null;
- prix:number|null;annee:number|null;kilometrage:number|null;carburant:string|null;
- boite:string|null;ville:string|null;departement:string|null;description:string|null;
- photos:string[]|null;code_postal:string|null;puissance_ch:number|null;
- type_vehicule:string|null;couleur:string|null;carrosserie:string|null;options:string[]|null;video_url:string|null
-};
+
 function titleOf(a:AutoAd){return a.titre?.trim()||[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce véhicule"}
 async function getAd(id:string):Promise<AutoAd|null>{
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return null;
@@ -20,7 +15,7 @@ async function getAd(id:string):Promise<AutoAd|null>{
  const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
  if(!url||!key)return null;
  const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data,error}=await client.from("annonces_auto").select("id,user_id,titre,marque,modele,finition,prix,annee,kilometrage,carburant,boite,ville,departement,description,photos,code_postal,puissance_ch,type_vehicule,couleur,carrosserie,options,video_url").eq("id",id).eq("statut","publiee").maybeSingle();
+ const {data,error}=await client.from("annonces_auto").select(autoAdSelect).eq("id",id).eq("statut","publiee").maybeSingle();
  if(error||!data)return null;
  return data as AutoAd;
 }
@@ -36,21 +31,14 @@ export default async function AnnoncePage({params}:Props){
  const {id}=await params;
  const a=await getAd(id);
  if(!a)return <AutoAnnonceBrowserFallback id={id}/>;
- const details:[string,string][]=[
-  ["Marque",a.marque],["Modèle",a.modele],["Finition",a.finition],
-  ["Année",a.annee!=null?String(a.annee):null],
-  ["Kilométrage",a.kilometrage!=null?a.kilometrage.toLocaleString("fr-FR")+" km":null],
-  ["Énergie",a.carburant],["Boîte de vitesses",a.boite],
-  ["Puissance",a.puissance_ch!=null?a.puissance_ch+" ch":null],
-  ["Couleur",a.couleur],["Carrosserie",a.carrosserie],["Catégorie",a.type_vehicule]
- ].filter((x):x is [string,string]=>typeof x[1]==="string"&&x[1].trim().length>0);
+ const info=buildAutoAdDetails(a);
  return <>
   <TrackAutoView annonceId={a.id}/>
   <PremiumAutoAnnonce
-   id={a.id} ownerId={a.user_id} title={titleOf(a)} price={a.prix}
+   id={a.id} ownerId={a.user_id||""} title={titleOf(a)} price={a.prix}
    location={[a.ville,a.code_postal,a.departement].filter(Boolean).join(" · ")}
    photos={Array.isArray(a.photos)?a.photos:[]}
-   description={a.description} details={details}
+   description={a.description} {...info}
    options={Array.isArray(a.options)?a.options:[]}
    videoUrl={a.video_url||null}
   />

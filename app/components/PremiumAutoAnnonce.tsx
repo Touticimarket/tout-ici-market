@@ -4,22 +4,34 @@ import {supabase} from "../lib/supabaseClient";
 import FavoriteAnnonceButton from "./FavoriteAnnonceButton";
 import ShareLinks from "./ShareLinks";
 import ContacterVendeur from "./ContacterVendeur";
+import {vehicleEquipment} from "../lib/vehicleEquipment";
+import {norm} from "../lib/vehicleSearchFilters";
+import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck} from "lucide-react";
 
 type Props={
  id:string;ownerId:string;title:string;price:number|null;location:string;
  photos:string[];description:string|null;details:[string,string][];
- options:string[];videoUrl:string|null;
+ options:string[];videoUrl:string|null;category:{slug:string;title:string};primary:[string,string][];history:[string,string][];sellerType:string|null;createdAt:string|null;
 };
 export default function PremiumAutoAnnonce(p:Props){
  const [photos,setPhotos]=useState(p.photos);
  const [selected,setSelected]=useState(0);
  const [zoom,setZoom]=useState(false);
+ const [media,setMedia]=useState<"photo"|"video">("photo");
+ const [videoError,setVideoError]=useState(false);
  const [isOwner,setIsOwner]=useState(false);
  const [editor,setEditor]=useState(false);
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
  useEffect(()=>{let active=true;void supabase.auth.getUser().then(({data})=>{if(active)setIsOwner(Boolean(data.user&&data.user.id===p.ownerId))});return()=>{active=false}},[p.ownerId]);
  const cover=photos[Math.min(selected,Math.max(0,photos.length-1))];
+ const step=(delta:number)=>setSelected(i=>photos.length?(i+delta+photos.length)%photos.length:0);
+ useEffect(()=>{if(!zoom)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape")setZoom(false);if(e.key==="ArrowLeft")setSelected(i=>photos.length?(i-1+photos.length)%photos.length:0);if(e.key==="ArrowRight")setSelected(i=>photos.length?(i+1)%photos.length:0)};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)},[zoom,photos.length]);
+ const videoUrl=p.videoUrl&&/^https:\/\//i.test(p.videoUrl)?p.videoUrl:null;
+ const optionGroups=vehicleEquipment(p.category.slug).map(g=>({title:g.title,items:p.options.filter(o=>g.items.some(i=>norm(i)===norm(o)))})).filter(g=>g.items.length);
+ const grouped=new Set(optionGroups.flatMap(g=>g.items));const remaining=p.options.filter(x=>!grouped.has(x));if(remaining.length)optionGroups.push({title:"Autres équipements",items:remaining});
+ const categoryLink="/automobile/"+p.category.slug;
+ const mapsLink="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.location);
  const print=()=>window.print();
  async function copy(){
   try{await navigator.clipboard.writeText(window.location.href);setNotice("Lien de l'annonce copié.")}
@@ -108,6 +120,29 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .video{width:100%;max-height:450px;border-radius:12px;background:#071a42}
  @media(max-width:1100px){.premium-auto-ad .layout{grid-template-columns:1fr}.premium-auto-ad .seller{position:static}.premium-auto-ad .details{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:600px){.premium-auto-ad .top-card{padding:18px}.premium-auto-ad .panel,.premium-auto-ad .seller{padding:17px}.premium-auto-ad .details{grid-template-columns:1fr 1fr}.premium-auto-ad .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.premium-auto-ad .edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .lightbox{padding:45px 8px}}
+
+ html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar{max-width:1118px!important;width:100%!important;padding:12px 16px 25px!important;margin:0 auto!important}
+ .premium-auto-ad{max-width:1086px;margin:0 auto;width:100%;padding:0 0 28px;background:transparent}
+ .premium-auto-ad .layout{grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:14px}
+ .premium-auto-ad .top-card,.premium-auto-ad .gallery-card,.premium-auto-ad .panel,.premium-auto-ad .seller{border-radius:12px}
+ .premium-auto-ad .top-card{padding:18px 20px}
+ .premium-auto-ad .panel{padding:18px}
+ .premium-auto-ad .ad-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:#526781;font-size:13px;font-weight:700}
+ .premium-auto-ad .media-tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+ .premium-auto-ad .media-tabs button{display:inline-flex;align-items:center;gap:7px;border:1px solid #c8d9f0;background:#fff;color:#0b285a;padding:10px 14px;border-radius:8px;font-weight:800}
+ .premium-auto-ad .media-tabs button[aria-pressed=true]{background:#ffcf06;border-color:#efbd00}
+ .premium-auto-ad .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#fff;color:#09285a;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;box-shadow:0 2px 9px #0002;z-index:3}
+ .premium-auto-ad .gallery-arrow.previous{left:10px}.premium-auto-ad .gallery-arrow.next{right:10px}
+ .premium-auto-ad .gallery-video{width:100%;height:100%;object-fit:contain;background:#071a42}
+ .premium-auto-ad .video-error{position:absolute;bottom:40px;background:#fff;padding:12px;margin:10px}
+ .premium-auto-ad .video-thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#09285a;font-weight:800}
+ .premium-auto-ad .equipment-group h3{font-size:15px;margin:14px 0 8px}
+ .premium-auto-ad .buyer-advice{border-top:1px solid #dfe8f5;padding-top:14px;font-size:13px;line-height:1.55;color:#425771}
+ .premium-auto-ad .buyer-advice strong{display:flex;gap:6px;align-items:center;color:#0b285a}
+ .premium-auto-ad .buyer-advice a{color:#164785;font-weight:700}
+ .premium-auto-ad .print-cover{display:none}
+ @media(max-width:850px){.premium-auto-ad .layout{grid-template-columns:1fr}}
+ @media(min-width:1200px){html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar{padding-top:102px!important}}
  @media print{
  body{background:white!important}
  header,.tim-header,.tim-navbar,.tim-sidebar,.tim-header-links,footer,.tim-footer{display:none!important}
@@ -119,15 +154,17 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .details{grid-template-columns:repeat(3,1fr)}
  .premium-auto-ad .panel h2{font-size:18px}
  .premium-auto-ad h1{font-size:25px}
- .premium-auto-ad .lightbox,.premium-auto-ad .edit-panel{display:none!important}
+ .premium-auto-ad .lightbox,.premium-auto-ad .edit-panel,.premium-auto-ad .media-tabs,.premium-auto-ad .gallery-arrow,.premium-auto-ad .gallery-video,.premium-auto-ad .video-error{display:none!important}
+ .premium-auto-ad .hero-frame:has(.gallery-video){display:none!important}.premium-auto-ad .print-cover{display:block;width:100%;max-height:105mm;object-fit:contain}
  @page{size:A4;margin:12mm}
  }
  `}</style>
- <a className="breadcrumb" href="/automobile/voitures">← Retour aux annonces automobiles</a>
+ <a className="breadcrumb" href={categoryLink}>← Retour aux annonces : {p.category.title}</a>
  <div className="top-card">
-   <p className="kicker">TOUT ICI ANNONCES • Véhicules</p>
+   <p className="kicker">TOUT ICI ANNONCES • {p.category.title}</p>
    <h1>{p.title}</h1>
    <div className="heading-row"><span className="price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</span><span className="location">📍 {p.location||"Localisation non renseignée"}</span></div>
+   <div className="ad-meta">{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
    <div className="actions">
     <button type="button" className="action" onClick={print}>🖨 Imprimer / PDF</button>
     <button type="button" className="action" onClick={()=>void copy()}>🔗 Copier</button>
@@ -139,22 +176,27 @@ export default function PremiumAutoAnnonce(p:Props){
  </div>
  <div className="layout">
  <div className="content">
- <section className="gallery-card" aria-label="Photographies de l'annonce">
-  <div className="hero-frame">{cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}>⛶ Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span></>:<div>📷 Aucune photo ajoutée</div>}</div>
-  {photos.length>1&&<div className="thumbs">{photos.map((url,i)=><button key={url+i} type="button" aria-label={"Afficher la photo "+(i+1)} className={"thumb "+(selected===i?"active":"")} onClick={()=>setSelected(i)}><img src={url} alt={"Miniature "+(i+1)}/></button>)}</div>}
+ <section className="gallery-card" aria-label="Photos et vidéo de l’annonce">
+  <div className="media-tabs"><button type="button" aria-pressed={media==="photo"} onClick={()=>setMedia("photo")}><ImageIcon size={18}/> Photos ({photos.length})</button>{videoUrl&&<button type="button" aria-pressed={media==="video"} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={18}/> Vidéo du véhicule</button>}</div>
+  <div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:cover?<><img src={cover} alt={p.title+" — photo "+(selected+1)}/><button type="button" className="zoom-button" onClick={()=>setZoom(true)}>Agrandir</button><span className="photo-count">{selected+1} / {photos.length} photos</span>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
+  {(photos.length>1||videoUrl)&&<div className="thumbs">{photos.map((url,i)=><button key={url+i} type="button" aria-label={"Afficher la photo "+(i+1)} className={"thumb "+(media==="photo"&&selected===i?"active":"")} onClick={()=>{setMedia("photo");setSelected(i)}}><img src={url} alt={"Miniature "+(i+1)}/></button>)}{videoUrl&&<button type="button" className={"thumb video-thumb "+(media==="video"?"active":"")} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={23}/> Vidéo</button>}</div>}
+  {cover&&media==="video"&&<img className="print-cover" src={cover} alt={p.title}/>}
  </section>
  {isOwner&&editor&&<section className="panel edit-panel"><h2>Gérer les photos de cette annonce</h2><p>Déplacez les photos pour changer leur ordre. La première devient la couverture. Vous pouvez en ajouter ou en retirer, puis enregistrer.</p>
   <div className="edit-grid">{photos.map((url,i)=><div key={url+i} className="edit-photo"><img src={url} alt={"Photo "+(i+1)}/><div><strong>{i===0?"★ Photo principale":"Photo "+(i+1)}</strong></div><div className="edit-controls"><button type="button" disabled={busy||i===0} onClick={()=>move(i,i-1)}>←</button><button type="button" disabled={busy||i===photos.length-1} onClick={()=>move(i,i+1)}>→</button><button type="button" disabled={busy} onClick={()=>{setPhotos(old=>old.filter((_,j)=>j!==i));setSelected(0)}}>Retirer</button></div></div>)}</div>
   <div className="editor-cta"><label className="action">＋ Ajouter des photos<input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy||photos.length>=10} onChange={e=>{void addImages(e.target.files);e.currentTarget.value=""}}/></label><button type="button" className="save-btn" disabled={busy} onClick={()=>void savePhotos()}>{busy?"Enregistrement…":"Enregistrer les photos"}</button><button type="button" className="action" onClick={()=>{setPhotos(p.photos);setEditor(false)}} disabled={busy}>Annuler</button></div>
   <p style={{fontSize:13,color:"#64748b"}}>Jusqu'à 10 photos JPG, PNG ou WebP (10 Mo par image). Les photos retirées ne sont plus affichées après l'enregistrement.</p>
  </section>}
- <section className="panel"><h2>Caractéristiques du véhicule</h2><div className="details">{p.details.length?p.details.map(([label,value])=><div key={label} className="detail"><small>{label}</small><strong>{value}</strong></div>):<p>Caractéristiques non renseignées.</p>}</div></section>
- {p.options.length>0&&<section className="panel"><h2>Équipements & options</h2><div className="option-list">{p.options.map((x,i)=><span key={x+i} className="option">✓ {x}</span>)}</div></section>}
+ {p.primary.length>0&&<section className="panel primary-panel"><h2>L’essentiel</h2><div className="details">{p.primary.map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div></section>}
+ <section className="panel" id="ad-technical"><h2>Caractéristiques techniques</h2><div className="details">{p.details.length?p.details.map(([label,value])=><div key={label} className="detail"><small>{label}</small><strong>{value}</strong></div>):<p>Caractéristiques non renseignées.</p>}</div></section>
+ {p.options.length>0&&<section className="panel" id="ad-equipment"><h2>Équipements & options ({p.options.length})</h2>{optionGroups.map(g=><div className="equipment-group" key={g.title}><h3>{g.title}</h3><div className="option-list">{g.items.map((x,i)=><span key={x+i} className="option">✓ {x}</span>)}</div></div>)}</section>}
+ {p.history.length>0&&<section className="panel" id="ad-history"><h2>Historique, entretien & garantie</h2><div className="details">{p.history.map(([label,value])=><div className="detail" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div><p className="seller-hint">Informations déclarées par le vendeur. Demandez les justificatifs avant l’achat.</p></section>}
  {p.description&&<section className="panel"><h2>Description du vendeur</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.8,fontSize:16}}>{p.description}</p></section>}
- {p.videoUrl&&<section className="panel"><h2>Vidéo du véhicule</h2><video className="video" controls preload="metadata" playsInline src={p.videoUrl}>Vidéo non disponible dans ce navigateur.</video></section>}
+ {p.location&&<section className="panel"><h2>Localisation du véhicule</h2><p>{p.location}</p><a className="action" href={mapsLink} target="_blank" rel="noopener noreferrer">Voir la commune dans Maps</a><p className="seller-hint">Localisation indicative, pas l’adresse privée du vendeur.</p></section>}
+ <section className="panel"><h2>Continuer votre recherche</h2><a className="action" href={categoryLink}>Voir les autres annonces : {p.category.title}</a></section>
  </div>
- <aside className="seller"><h2>Cette annonce vous intéresse ?</h2><div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</div><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}>🔒 Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
+ <aside className="seller"><h2>Cette annonce vous intéresse ?</h2>{p.sellerType&&<p className="seller-hint">Vendeur : {p.sellerType}</p>}<div className="seller-price">{p.price==null?"Prix sur demande":p.price.toLocaleString("fr-FR")+" €"}</div><p className="seller-hint">Échangez directement avec le vendeur via la messagerie sécurisée du site.</p><ContacterVendeur annonceId={p.id}/><div style={{margin:"18px 0",background:"#f1f7ff",border:"1px solid #d9e7f9",borderRadius:13,padding:15}}><strong style={{display:"block",fontSize:16,marginBottom:6}}>🔒 Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p><a href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Demander un rapport HistoVec (véhicules concernés)</a></div><p className="seller-hint">Conservez cette annonce dans vos favoris ou partagez-la avec vos proches.</p><FavoriteAnnonceButton annonceId={p.id}/></aside>
  </div>
- {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/><span className="lightbox-count">{selected+1} / {photos.length}</span></div>}
+ {zoom&&cover&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button><img src={cover} alt={p.title} onClick={e=>e.stopPropagation()}/>{photos.length>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photos.length}</span></div>}
  </main>
 }
