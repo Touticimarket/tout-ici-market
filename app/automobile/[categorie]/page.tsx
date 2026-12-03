@@ -7,6 +7,8 @@ import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
 import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
 import {useParams} from "next/navigation";
+import VehicleSearchPage from "../VehicleSearchPage";
+import {configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
 import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, CarFront, LayoutGrid, List as ListIcon, MapPin, Fuel, Gauge, CalendarDays, Settings2} from "lucide-react";
@@ -18,8 +20,8 @@ const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "voitures":{title:"Automobiles",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
 "utilitaires":{title:"Utilitaires",icon:"🚐",dbTypes:["utilitaire","utilitaires"]},
 "camions":{title:"Camions",icon:"🚚",dbTypes:["camion","camions","poids-lourd"]},
-"caravaning":{title:"Caravaning",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
-"camping-cars":{title:"Caravaning",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
+"caravaning":{title:"Caravaning & Camping-car",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
+"camping-cars":{title:"Caravaning & Camping-car",icon:"🚍",dbTypes:["caravaning","camping-car","camping-cars","caravane"]},
 "remorques":{title:"Remorques",icon:"🛻",dbTypes:["remorque","remorques"]},
 "motos":{title:"Motos, Scooters & Quads",icon:"🏍️",dbTypes:["moto","motos","scooter","scooters","quad","quads"]},
 "velos":{title:"Vélos",icon:"🚲",dbTypes:["velo","velos","vélo","vélos","vae"]},
@@ -39,7 +41,7 @@ const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 const vehiculeTabs=[
  {slug:"voitures",label:"Automobiles",image:"/auto-reel/voitures.svg"},
  {slug:"motos",label:"Motos, Scooters & Quads",image:"/auto-reel/motos.svg"},
- {slug:"caravaning",label:"Camping-cars & Caravaning",image:"/auto-reel/caravaning.svg"},
+ {slug:"caravaning",label:"Caravaning & Camping-car",image:"/auto-reel/caravaning.svg"},
  {slug:"vans-amenages",label:"Vans aménagés",image:"/auto-reel/vans-amenages.svg"},
  {slug:"utilitaires",label:"Utilitaires",image:"/auto-reel/utilitaires.svg"},
  {slug:"camions",label:"Camions",image:"/auto-reel/camions.svg"},
@@ -65,6 +67,12 @@ const tabPhotoPositions={
  "vans-amenages":"75% 100%"
 } as const;
 export default function CategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
+ const params=useParams();const requested=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
+ const dedicated=requested==="camping-cars"?"caravaning":requested;
+ if(Object.prototype.hasOwnProperty.call(dedicatedVehicleConfigs,dedicated))return <VehicleSearchPage key={dedicated} slug={dedicated}/>;
+ return <LegacyCategorieVehicules key={requested} forcedSlug={requested}/>;
+}
+function LegacyCategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
 const params=useParams();const slug=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
 const tabsScrollRef=useRef<HTMLElement|null>(null);
 const category=categories[slug];

@@ -5,33 +5,33 @@ import {supabase} from "../../../lib/supabaseClient";
 import {FranceLocation,OrderedPhotos,type Commune} from "../PhotosLocalisation";
 
 type Choice={name:string;dbType:string};
-type Field={name:string;label:string;placeholder?:string};
+type Field={name:string;label:string;placeholder?:string;options?:string[]};
 type Config={title:string;description:string;choices:Choice[];extras:Field[];image:string};
 const configs:Record<string,Config>={
  motos:{title:"Motos, scooters & quads",description:"Déposez votre moto, scooter, trois-roues ou quad.",image:"/auto-reel/motos.svg",
   choices:[{name:"Moto",dbType:"moto"},{name:"Scooter",dbType:"scooter"},{name:"Trois-roues",dbType:"moto"},{name:"Quad",dbType:"quad"}],
   extras:[{name:"cylindree",label:"Cylindrée (cm³)"},{name:"permis",label:"Permis nécessaire"},{name:"transmission",label:"Transmission"}]},
- caravaning:{title:"Camping-cars & caravanes",description:"Pour camping-cars, caravanes, cellules et véhicules de loisirs.",image:"/auto-reel/caravaning.svg",
-  choices:[{name:"Camping-car",dbType:"camping-car"},{name:"Caravane",dbType:"caravane"},{name:"Cellule",dbType:"caravaning"}],
+ caravaning:{title:"Caravaning & Camping-car",description:"Pour camping-cars, caravanes, cellules et véhicules de loisirs.",image:"/auto-reel/caravaning.svg",
+  choices:[{name:"Camping-car",dbType:"camping-car"},{name:"Camping-car profilé",dbType:"camping-car"},{name:"Camping-car intégral",dbType:"camping-car"},{name:"Camping-car capucine",dbType:"camping-car"},{name:"Caravane",dbType:"caravane"},{name:"Caravane pliante",dbType:"caravane"},{name:"Cellule",dbType:"caravaning"}],
   extras:[{name:"longueur",label:"Longueur (m)"},{name:"couchages",label:"Nombre de couchages"},{name:"ptac",label:"PTAC (kg)"},{name:"etancheite",label:"Contrôle d’étanchéité"}]},
  "vans-amenages":{title:"Vans aménagés",description:"Vans, fourgons aménagés et minibus de loisirs.",image:"/auto-reel/vans-amenages.svg",
   choices:[{name:"Van aménagé",dbType:"van"},{name:"Fourgon aménagé",dbType:"fourgon-amenage"},{name:"Minibus aménagé",dbType:"vans-amenages"}],
   extras:[{name:"couchages",label:"Nombre de couchages"},{name:"longueur",label:"Longueur (m)"},{name:"homologation",label:"Homologation VASP"}]},
  utilitaires:{title:"Utilitaires",description:"Fourgonnettes, fourgons, pick-up et utilitaires.",image:"/auto-reel/utilitaires.svg",
-  choices:[{name:"Fourgon",dbType:"utilitaire"},{name:"Fourgonnette",dbType:"utilitaire"},{name:"Pick-up",dbType:"utilitaire"},{name:"Autre utilitaire",dbType:"utilitaires"}],
-  extras:[{name:"charge",label:"Charge utile (kg)"},{name:"volume",label:"Volume utile (m³)"},{name:"tva",label:"TVA récupérable"}]},
+  choices:[{name:"Fourgon",dbType:"utilitaire"},{name:"Fourgonnette",dbType:"utilitaire"},{name:"Pick-up",dbType:"utilitaire"},{name:"Camionnette",dbType:"utilitaire"},{name:"Benne",dbType:"utilitaire"},{name:"Châssis cabine",dbType:"utilitaire"},{name:"Autre utilitaire",dbType:"utilitaires"}],
+  extras:[{name:"charge",label:"Charge utile (kg)"},{name:"volume",label:"Volume utile (m³)"},{name:"longueur",label:"Longueur (m)"},{name:"places",label:"Nombre de places"},{name:"tva",label:"TVA récupérable",options:["Oui","Non"]}]},
  camions:{title:"Camions",description:"Poids lourds, porteurs et tracteurs routiers.",image:"/auto-reel/camions.svg",
   choices:[{name:"Porteur",dbType:"camion"},{name:"Tracteur routier",dbType:"poids-lourd"},{name:"Camion benne",dbType:"camion"}],
   extras:[{name:"ptac",label:"PTAC (kg)"},{name:"essieux",label:"Nombre d’essieux"},{name:"charge",label:"Charge utile (kg)"}]},
  remorques:{title:"Remorques",description:"Remorques bagagères, plateaux et porte-véhicules.",image:"/auto-reel/remorques.svg",
-  choices:[{name:"Bagagère",dbType:"remorque"},{name:"Plateau",dbType:"remorque"},{name:"Porte-voiture",dbType:"remorque"},{name:"Autre remorque",dbType:"remorques"}],
-  extras:[{name:"ptac",label:"PTAC (kg)"},{name:"charge",label:"Charge utile (kg)"},{name:"dimensions",label:"Dimensions utiles"}]},
+  choices:["Bagagère","Plateau","Porte-voiture","Porte-moto","Porte-bateau","Benne","Fourgon fermé","Van à chevaux","Remorque frigorifique","Autre remorque"].map(name=>({name,dbType:"remorque"})),
+  extras:[{name:"ptac",label:"PTAC (kg)"},{name:"charge",label:"Charge utile (kg)"},{name:"longueur",label:"Longueur utile (m)"},{name:"largeur",label:"Largeur utile (m)"},{name:"essieux",label:"Nombre d’essieux"},{name:"freinee",label:"Freinage",options:["Freinée","Non freinée"]},{name:"dimensions",label:"Dimensions utiles"}]},
  velos:{title:"Vélos",description:"Vélo de route, VTT, vélo électrique, urbain ou enfant.",image:"/auto-reel/velos.svg",
-  choices:[{name:"Vélo de route",dbType:"velo"},{name:"VTT",dbType:"velo"},{name:"Vélo électrique",dbType:"vae"},{name:"Vélo enfant",dbType:"velo"},{name:"Autre vélo",dbType:"velos"}],
-  extras:[{name:"taille",label:"Taille du cadre"},{name:"roues",label:"Taille des roues"},{name:"batterie",label:"Batterie et autonomie (si électrique)"}]},
+  choices:["Vélo de route","VTT","Vélo électrique","Vélo de ville","VTC","Gravel","Vélo enfant","Vélo pliant","BMX","Vélo cargo","Autre vélo"].map(name=>({name,dbType:name==="Vélo électrique"?"vae":"velo"})),
+  extras:[{name:"taille",label:"Taille du cadre"},{name:"roues",label:"Taille des roues"},{name:"assistance",label:"Assistance électrique",options:["Oui","Non"]},{name:"suspension",label:"Suspension",options:["Rigide","Semi-rigide","Tout-suspendu"]},{name:"materiau",label:"Matériau",options:["Aluminium","Carbone","Acier","Titane","Autre"]},{name:"batterie",label:"Batterie et autonomie (si électrique)"}]},
  nautisme:{title:"Nautisme",description:"Bateaux à moteur, voiliers, semi-rigides et jet-skis.",image:"/auto-reel/nautisme.svg",
-  choices:[{name:"Bateau à moteur",dbType:"bateau"},{name:"Voilier",dbType:"voilier"},{name:"Jet-ski",dbType:"jet-ski"},{name:"Semi-rigide",dbType:"nautisme"}],
-  extras:[{name:"longueur",label:"Longueur (m)"},{name:"largeur",label:"Largeur (m)"},{name:"moteur",label:"Type de moteur"},{name:"heures",label:"Heures moteur"}]},
+  choices:[{name:"Bateau à moteur",dbType:"bateau"},{name:"Voilier",dbType:"voilier"},{name:"Jet-ski",dbType:"jet-ski"},{name:"Semi-rigide",dbType:"nautisme"},{name:"Yacht",dbType:"nautisme"},{name:"Catamaran",dbType:"nautisme"},{name:"Remorque bateau",dbType:"nautisme"}],
+  extras:[{name:"longueur",label:"Longueur (m)"},{name:"largeur",label:"Largeur (m)"},{name:"moteur",label:"Type de moteur",options:["Hors-bord","In-bord","Z-drive","Jet","Électrique","Voile","Sans moteur","Autre"]},{name:"heures",label:"Heures moteur"}]},
  "autres-vehicules":{title:"Autres véhicules",description:"Tracteurs, machines et véhicules spécifiques.",image:"/auto-reel/autres-vehicules.svg",
   choices:[{name:"Tracteur agricole",dbType:"tracteur"},{name:"Engin spécialisé",dbType:"engin"},{name:"Autre véhicule",dbType:"autres-vehicules"}],
   extras:[{name:"heures",label:"Heures d’utilisation"},{name:"usage",label:"Usage principal"}]},
@@ -88,7 +88,7 @@ export default function DeposerVehiculeSpecialise(){
   if(!user){setNotice("Connectez-vous à votre compte pour publier cette annonce.");return;}
   if(sending)return;setSending(true);setNotice("");
   try{
-   const extraDescription=Object.entries(extras).filter(([,v])=>v.trim()).map(([key,value])=>key+" : "+value).join("\n");
+   const extraDescription=[["Type de véhicule",subtype],...Object.entries(extras)].filter(([,v])=>v.trim()).map(([key,value])=>key+" : "+value).join("\n");
    const {data:draft,error}=await supabase.from("annonces_auto").insert({
     user_id:user.id,statut:"brouillon",type_vehicule:selected.dbType,
     marque:f.marque.trim(),modele:f.modele.trim(),finition:f.finition||null,
@@ -169,7 +169,7 @@ export default function DeposerVehiculeSpecialise(){
  {renderField("km",isEquipment?"Utilisation (si applicable)":"Kilométrage (km)","","number")}
  </div></>}
  {stage===1&&<><h2>2. Caractéristiques spécifiques</h2><div className="fields">
- {config.extras.map(e=><label key={e.name}>{e.label}<input value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))} placeholder={e.placeholder||e.label}/></label>)}
+ {config.extras.map(e=><label key={e.name}>{e.label}{e.options?<select value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))}><option value="">Non renseigné</option>{e.options.map(o=><option key={o}>{o}</option>)}</select>:<input value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))} placeholder={e.placeholder||e.label}/>}</label>)}
  <label>Énergie / carburant<select value={f.energie||""} onChange={e=>field("energie",e.target.value)}><option value="">Non renseigné</option>{["Essence","Diesel","Hybride","Électrique","GPL","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  <label>Boîte / transmission<select value={f.boite||""} onChange={e=>field("boite",e.target.value)}><option value="">Non renseignée</option>{["Manuelle","Automatique","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  {renderField("puissance","Puissance (ch, si applicable)","","number")}
