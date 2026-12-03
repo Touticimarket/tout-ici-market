@@ -167,5 +167,5 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 <div className="mobile-lower">
 <div className="mia-banner-frame"><img className="mia-approved-mobile" src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une annonce claire et complète, plus de visibilité et plus de contacts." /></div>
 <div className="trust"><div><b>🔒 CONFIDENTIALITÉ</b>Gardez la maîtrise de vos informations</div><div><b>📷 PHOTOS & VIDÉO</b>Présentez votre bien simplement</div><div><b>✓ INFORMATIONS EXACTES</b>Relisez vos informations avant publication</div><div><b>♡ GRATUIT POUR LES PARTICULIERS</b>Déposez gratuitement votre annonce</div></div></div>
-</main>;
+<p style={{textAlign:"center",fontSize:14,margin:"18px 0"}}><a href="/reglement-annonces">Règlement général des annonces et produits interdits</a></p></main>;
 }

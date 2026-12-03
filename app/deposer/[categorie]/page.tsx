@@ -123,7 +123,7 @@ export default function DeposerCategorie(){
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
  <p style={{whiteSpace:"pre-wrap"}}>{description||"Votre description apparaîtra ici."}</p>
  <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p></div>
- <label style={{flexDirection:"row",alignItems:"start",fontWeight:500}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Je confirme l'exactitude de mon annonce et le respect des conditions de publication.</label>
+ <label style={{flexDirection:"row",alignItems:"start",fontWeight:500}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> <span>Je confirme l'exactitude de mon annonce et le respect du <a href="/reglement-annonces" target="_blank" rel="noopener noreferrer">règlement général des annonces</a> et de la législation applicable.</span></label>
  </section>
  <section className="box"><h2>5. Publiez votre annonce</h2>
  <p>Publication gratuite pour les particuliers. Votre annonce apparaîtra dans votre espace « Mes annonces ».</p>
