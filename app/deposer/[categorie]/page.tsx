@@ -5,6 +5,7 @@ import {supabase} from "../../lib/supabaseClient";
 import {depotCategories,getDepotCategory,modeFamilleStorageCategory,natureGroup,natureSubcategories} from "../categories";
 import UniformCategoryBanner from "../../components/UniformCategoryBanner";
 import StayFields from "../../components/StayFields";
+import {natureRulesVersion} from "../../lib/natureRules";
 import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
@@ -24,6 +25,8 @@ export default function DeposerCategorie(){
  const seasonal=isStay(slug,sousCategorie,fields.transaction);
  const travel=slug==="loisirs-voyages"&&sousCategorie==="Voyages";
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
+ const [natureConfirmed,setNatureConfirmed]=useState(false);
+ const nature=slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie);
  const [confirmed,setConfirmed]=useState(false);const [publishedId,setPublishedId]=useState("");
  const [email,setEmail]=useState("");
  const [auth,setAuth]=useState(false);
@@ -34,6 +37,7 @@ export default function DeposerCategorie(){
   if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
   if(seasonal){if(prix.trim()===""||!Number.isFinite(Number(prix))||Number(prix)<0){setMessage("Renseignez le tarif de la location ou du voyage.");return}const stayError=validateStay(stay);if(stayError){setMessage(stayError);return}}
+  if(nature&&!natureConfirmed){setMessage("Acceptez le règlement Pêche, Chasse & Nature avant publication.");return}
   if(!confirmed){setMessage("Veuillez confirmer les informations avant de publier.");return}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
@@ -44,7 +48,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -64,7 +68,7 @@ export default function DeposerCategorie(){
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer la vidéo : "+error.message);setBusy(false);return}
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage("Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -95,8 +99,8 @@ export default function DeposerCategorie(){
  <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-voyages"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s}>{s}</option>)}{slug==="loisirs-voyages"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
- {slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie)&&<p className="caption">Cette rubrique est réservée au matériel non réglementé. Les armes, munitions et articles réglementés ne sont pas acceptés dans cette rubrique.</p>}
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-voyages"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s}>{s}</option>)}{slug==="loisirs-voyages"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ {slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#fff9df",border:"1px solid #e4b900",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche, Chasse & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
@@ -124,7 +128,7 @@ export default function DeposerCategorie(){
  <section className="box"><h2>5. Publiez votre annonce</h2>
  <p>Publication gratuite pour les particuliers. Votre annonce apparaîtra dans votre espace « Mes annonces ».</p>
  {auth?<p className="caption">Connecté : {email}</p>:<p>Connectez-vous dans <a href="/compte">Mon compte</a> avant publication.</p>}
- <button type="button" className="main" disabled={busy||Boolean(publishedId)} onClick={()=>void publish()}>{busy?"Publication en cours…":publishedId?"✓ Annonce publiée":"Publier gratuitement"}</button>
+ <button type="button" className="main" disabled={busy||Boolean(publishedId)||(nature&&!natureConfirmed)} onClick={()=>void publish()}>{busy?"Publication en cours…":publishedId?"✓ Annonce publiée":"Publier gratuitement"}</button>
  {message&&<p role="status" style={{fontWeight:700,marginTop:13}}>{message}</p>}
  {publishedId&&<p><a href={"/annonces/"+publishedId}>Voir mon annonce publiée →</a> · <a href="/compte/annonces">Mes annonces</a></p>}
  </section></main>;
