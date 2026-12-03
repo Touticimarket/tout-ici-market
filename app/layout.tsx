@@ -759,6 +759,25 @@ export default function RootLayout({children}:{children:ReactNode}){
         html body:has(.vehicles-sub) .tim-shell.tim-no-sidebar,
         html body:has(.vs-page) .tim-shell.tim-no-sidebar{padding:8px!important}
       }
+
+      /* Charte photo commune véhicules : cadre 75:16, image entière, sans zoom. */
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .vs-page .vs-banner{
+        width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+        aspect-ratio:75/16!important;margin:0 0 12px!important;padding:0!important;
+        border-radius:12px!important;overflow:hidden!important;background:#e8eff7!important;
+      }
+      html body .auto-home .hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img,
+      html body .vehicles-sub .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img,
+      html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img,
+      html body .vs-page .vs-banner>img{
+        object-fit:contain!important;object-position:center center!important;transform:none!important;filter:none!important;
+        width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+      }
+      html body .vs-page .vs-banner.vs-banner-trailer{background:#08234b!important}
+      html body .vs-page .vs-banner.vs-banner-trailer>img{width:53%!important;object-fit:contain!important;object-position:center!important}
 `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/><span className="tim-logo-caption">Site d’annonces gratuites pour les particuliers</span></a>

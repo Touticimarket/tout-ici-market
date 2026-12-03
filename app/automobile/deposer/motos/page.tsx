@@ -237,7 +237,7 @@ export default function DeposerAnnonceMoto(){
  .moto-deposit .moto-hero{
   display:block!important;
   height:auto!important;min-height:0!important;
-  aspect-ratio:2172 / 724!important;
+  aspect-ratio:75 / 16!important;
   overflow:hidden!important;background:#f3f6fc!important;
   margin-bottom:12px!important;
  }
@@ -261,7 +261,7 @@ export default function DeposerAnnonceMoto(){
   background-repeat:no-repeat;background-size:500% 100%;background-position:50% center;
   background-color:#e8f1fa;
  }
- @media(max-width:580px){.moto-deposit .moto-hero{height:auto!important;aspect-ratio:2172 / 724!important}.moto-deposit .moto-type .type-icon{aspect-ratio:275 / 168!important}}
+ @media(max-width:580px){.moto-deposit .moto-hero{height:auto!important;aspect-ratio:75 / 16!important}.moto-deposit .moto-type .type-icon{aspect-ratio:275 / 168!important}}
 
  /* Affichage fiable des petites photos moto : véritables images, non des fonds CSS. */
  .moto-deposit .moto-type{min-height:142px!important;height:auto!important;padding:7px!important;gap:8px!important}
@@ -303,7 +303,10 @@ export default function DeposerAnnonceMoto(){
  /* Photo réelle en element img, indépendante des règles de découpe CSS. */
  .moto-deposit .moto-type .type-icon{display:block!important;position:relative!important;width:100%!important;height:116px!important;overflow:hidden!important;background:#f0f5fa!important}
  .moto-deposit .moto-type .type-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:center!important;position:static!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;border:0!important}
- `}</style>
+ 
+html body .moto-deposit .moto-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img.moto-hero-image{object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important}
+html body .moto-deposit .moto-type .type-icon img{object-fit:contain!important;object-position:center!important;transform:none!important}
+`}</style>
  <header className="moto-hero tim-uniform-banner">
   <img className="moto-hero-image" src="/auto-reel/bandeau-depot-moto.webp" alt="Déposez votre annonce moto en quelques minutes — motos trail, sportive et custom devant un paysage de montagne, avec les garanties MIA" />
  </header>

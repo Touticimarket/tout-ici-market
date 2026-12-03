@@ -528,7 +528,7 @@ html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-
   margin-right:0!important;
   margin-top:0!important;
   margin-bottom:0!important;
-  aspect-ratio:1844 / 181!important;
+  aspect-ratio:75 / 16!important;
   border-radius:0!important;
   overflow:hidden!important;
   background:#e8f2f7!important;
@@ -568,11 +568,11 @@ html body .vehicles-sub.cars-search .cars-category-switch select{padding:10px 13
  /* Sur mobile, l'ancien compteur fictif intégré à la capture est écarté.
     Seul le vrai compteur Supabase reste visible dans les filtres. */
  html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
-   aspect-ratio:1844 / 181!important;
+   aspect-ratio:75 / 16!important;
  }
  html body .vehicles-sub.cars-search .vehicles-photo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img{
-   object-fit:cover!important;
-   object-position:center top!important;
+   object-fit:contain!important;
+   object-position:center center!important;
  }
  html body .vehicles-sub.cars-search .search-layout{grid-template-columns:1fr!important}
  html body .vehicles-sub.cars-search .search-sidebar{margin-top:0!important;margin-left:0!important;border-radius:13px!important}
@@ -584,6 +584,11 @@ html body .vehicles-sub .search-results,html body .vehicles-sub.cars-search .sea
 html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:950px){html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:1fr}}
+
+/* Vignettes : même cadre 15:8, aucune coupe ni zoom. */
+html body .vehicles-sub .vehicle-tab .vehicle-tab-photo,html body .vehicles-sub .vehicle-equipment-tab .vehicle-equipment-photo{width:100%!important;height:auto!important;aspect-ratio:15/8!important;flex:0 0 auto!important;object-fit:contain!important;object-position:center!important;padding:0!important;transform:none!important}
+html body .vehicles-sub .vehicle-tab .vehicle-tab-photo-exact{background-size:500% 200%!important}
+html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-exact){background-size:contain!important;background-position:center!important}
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
 <img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />

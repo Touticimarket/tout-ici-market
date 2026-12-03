@@ -234,6 +234,12 @@ export default function AutomobilePage(){
   background:#eaf2fc!important;
 }
 .auto-home .category:last-child .exact-photo{background-position:50% 42%!important;background-size:cover!important}
+
+/* Cadres identiques : ratio natif des cellules 150 × 80, pas de déformation. */
+html body .auto-home .tile-photo,html body .auto-home .equip-tile .equip-photo{aspect-ratio:15/8!important;height:auto!important;width:100%!important;background:#eaf2fb!important}
+html body .auto-home .tile-photo img,html body .auto-home .equip-tile .equip-photo{object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;padding:0!important}
+html body .auto-home .tile-photo .exact-photo{width:100%;height:100%;background-size:500% 200%;background-repeat:no-repeat;transform:none!important}
+html body .auto-home .category:last-child .exact-photo{background-size:contain!important;background-position:center!important}
  `}</style>
  <div className="hero tim-uniform-banner"><img src="/auto-reel/bandeau.svg" alt="Automobile et véhicules — sélection de voitures" /></div>
  <VehicleCategoryNav/>
