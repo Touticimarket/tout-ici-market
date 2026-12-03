@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {useParams,usePathname,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
-import {depotCategories,getDepotCategory,modeFamilleStorageCategory} from "../categories";
+import {depotCategories,getDepotCategory,modeFamilleStorageCategory,natureGroup,natureSubcategories} from "../categories";
 import UniformCategoryBanner from "../../components/UniformCategoryBanner";
 import StayFields from "../../components/StayFields";
 import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
@@ -95,7 +95,8 @@ export default function DeposerCategorie(){
  <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.map(s=><option key={s}>{s}</option>)}</select></label>
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-voyages"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s}>{s}</option>)}{slug==="loisirs-voyages"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ {slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie)&&<p className="caption">Cette rubrique est réservée au matériel non réglementé. Les armes, munitions et articles réglementés ne sont pas acceptés dans cette rubrique.</p>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
