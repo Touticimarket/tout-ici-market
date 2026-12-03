@@ -582,7 +582,8 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
 @media(max-width:540px){html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-columns:1fr}}
 `}</style>
 <section className="hero vehicles-photo-hero tim-uniform-banner" aria-label="Automobile et véhicules">
-<img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : six voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
+<img src={slug==="voitures"?"/auto-reel/bandeau-six-voitures-sans-encart.webp":"/auto-reel/bandeau.svg"} alt={slug==="voitures"?"Rechercher un véhicule : voitures sur fond de paysage montagneux":"Automobile et véhicules : sélection de voitures"} />
+{slug==="voitures"&&<div className="tim-panorama-label">Rechercher une voiture</div>}
 
 </section>
 <VehicleCategoryNav/>

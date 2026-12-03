@@ -49,7 +49,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  if(selectedEquipment.length)selectedCriteria.push({label:'Équipements',value:selectedEquipment.join(', ')});
  return <main className="vs-page">
   <style>{pageCss}</style>
-  <div className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
+  <div data-banner={slug} className={'vs-banner'+(slug==='remorques'?' vs-banner-trailer':'')}><img src={banner} alt={cfg.title+' — '+cfg.subtitle}/>{slug!=='remorques'&&<div className="tim-panorama-label">{cfg.title}</div>}{slug==='remorques'&&<div className="vs-banner-title"><strong>Remorques</strong><span>Bagagères, plateaux et porte-véhicules</span></div>}</div>
   <VehicleCategoryNav/>
   <VehicleQuickSearch advanced={<>
       <details className="vs-advanced"><summary>Caractéristiques détaillées{cfg.fields.filter(f=>!quickKeys.has(f.key)&&(filters[f.key]||filters[f.key+'Min']||filters[f.key+'Max'])).length?' · critères actifs':''}</summary><div className="vs-advanced-body">{renderFields(cfg.fields.filter(f=>!quickKeys.has(f.key)))}</div></details>
