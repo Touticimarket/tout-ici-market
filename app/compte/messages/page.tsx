@@ -1,5 +1,5 @@
 "use client";
-import {useCallback,useEffect,useMemo,useState} from "react";
+import {useCallback,useEffect,useMemo,useState,useRef} from "react";
 import {supabase} from "../../lib/supabaseClient";
 import SellerReviewForm from "../../components/SellerReviewForm";
 import {Search,SlidersHorizontal,ChevronLeft,Heart,MoreVertical,Send,Paperclip,Image as ImageIcon,MapPin,Phone,ShieldCheck,Star,CalendarDays,Share2,Ban,Flag,Lightbulb,Check,Gift,LockKeyhole,UsersRound,Headset,MessageSquare,ArrowRight} from "lucide-react";
@@ -17,11 +17,15 @@ export default function Messages(){
  const [status,setStatus]=useState("Chargement…");const [sending,setSending]=useState(false);
  const [favorites,setFavorites]=useState<string[]>([]);const [menuOpen,setMenuOpen]=useState(false);
  const [showSecurity,setShowSecurity]=useState(true);
+ const sessionUser=useRef<string|null>(null),generation=useRef(0),messageGeneration=useRef(0);
  const loadThreads=useCallback(async()=>{
+  const request=++generation.current;
   const {data:{user}}=await supabase.auth.getUser();
-  if(!user){setStatus("Connectez-vous pour retrouver vos conversations.");return;}
-  setUserId(user.id);
+  if(request!==generation.current)return;
+  if(!user){sessionUser.current=null;setUserId("");setThreads([]);setActive("");setMessages([]);setAds({});setDraft("");setFavorites([]);setStatus("Connectez-vous pour retrouver vos conversations.");return;}
+  sessionUser.current=user.id;setUserId(user.id);
   const {data,error}=await supabase.from("conversations_auto").select("id,annonce_id,acheteur_id,vendeur_id,created_at").or("acheteur_id.eq."+user.id+",vendeur_id.eq."+user.id).order("created_at",{ascending:false});
+  if(request!==generation.current||sessionUser.current!==user.id)return;
   if(error){setStatus("Impossible de charger vos conversations.");return;}
   const rows=(data??[]) as Conversation[];setThreads(rows);setStatus("");
   const requested=new URLSearchParams(window.location.search).get("conversation");
@@ -29,16 +33,20 @@ export default function Messages(){
   if(!rows.length)return;
   const ids=[...new Set(rows.map(x=>x.annonce_id))];
   const {data:adRows}=await supabase.from("annonces_auto").select("id,titre,marque,modele,photos,prix,ville,created_at").in("id",ids);
+  if(request!==generation.current||sessionUser.current!==user.id)return;
   setAds(Object.fromEntries(((adRows??[]) as Ad[]).map(a=>[a.id,a])));
   const {data:favRows}=await supabase.from("favoris").select("annonce_id").eq("user_id",user.id).in("annonce_id",ids);
+  if(request!==generation.current||sessionUser.current!==user.id)return;
   setFavorites((favRows??[]).map((f:{annonce_id:string})=>f.annonce_id));
  },[]);
  const loadMessages=useCallback(async(id:string)=>{
+  const request=++messageGeneration.current,owner=sessionUser.current;
+  if(!owner)return;
   const {data,error}=await supabase.from("messages_auto").select("id,conversation_id,auteur_id,contenu,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(300);
-  if(!error)setMessages((data??[]) as Message[]);
+  if(!error&&request===messageGeneration.current&&owner===sessionUser.current)setMessages((data??[]) as Message[]);
  },[]);
- useEffect(()=>{void loadThreads();const {data:{subscription}}=supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"||event==="SIGNED_IN"){setUserId("");setThreads([]);setActive("");setMessages([]);setAds({});setDraft("");setFavorites([]);if(event==="SIGNED_OUT")setStatus("Connectez-vous pour retrouver vos conversations.");else window.location.reload()}});return()=>subscription.unsubscribe()},[loadThreads]);
- useEffect(()=>{if(!active)return;setMessages([]);void loadMessages(active);const timer=setInterval(()=>void loadMessages(active),12000);return()=>clearInterval(timer)},[active,loadMessages]);
+ useEffect(()=>{void loadThreads();let timer:ReturnType<typeof setTimeout>|undefined;const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{const uid=session?.user.id??null;if((event==="SIGNED_OUT"||event==="SIGNED_IN")&&uid!==sessionUser.current){sessionUser.current=uid;generation.current++;messageGeneration.current++;setUserId("");setThreads([]);setActive("");setMessages([]);setAds({});setDraft("");setFavorites([]);setStatus(uid?"Chargement…":"Connectez-vous pour retrouver vos conversations.");if(timer)clearTimeout(timer);if(uid)timer=setTimeout(()=>void loadThreads(),0)}});return()=>{subscription.unsubscribe();if(timer)clearTimeout(timer);generation.current++;messageGeneration.current++}},[loadThreads]);
+ useEffect(()=>{messageGeneration.current++;setMessages([]);if(!active)return;void loadMessages(active);const timer=setInterval(()=>void loadMessages(active),12000);return()=>{clearInterval(timer);messageGeneration.current++}},[active,loadMessages]);
  const selected=threads.find(t=>t.id===active);
  const ad=selected?ads[selected.annonce_id]:undefined;
  const adTitle=(a?:Ad)=>a?.titre||[a?.marque,a?.modele].filter(Boolean).join(" ")||"Annonce automobile";
