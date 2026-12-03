@@ -1,6 +1,8 @@
 "use client";
 import {useParams} from "next/navigation";
 import {useState} from "react";
+import {useVehicleOptions,catalogueTypes} from "../../../lib/useVehicleOptions";
+import VehicleCatalogueField from "../../../components/VehicleCatalogueField";
 import {supabase} from "../../../lib/supabaseClient";
 import {FranceLocation,OrderedPhotos,type Commune} from "../PhotosLocalisation";
 
@@ -64,6 +66,8 @@ export default function DeposerVehiculeSpecialise(){
  const [stage,setStage]=useState(0);
  const [subtype,setSubtype]=useState("");
  const [f,setF]=useState<Record<string,string>>({});
+ const catalogue=useVehicleOptions(slug,f.marque||"",f.modele||"",f.finition||"");
+ const hasCatalogue=Object.prototype.hasOwnProperty.call(catalogueTypes,slug);
  const [location,setLocation]=useState<Commune|null>(null);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
@@ -88,7 +92,7 @@ export default function DeposerVehiculeSpecialise(){
   if(!user){setNotice("Connectez-vous à votre compte pour publier cette annonce.");return;}
   if(sending)return;setSending(true);setNotice("");
   try{
-   const extraDescription=[["Type de véhicule",subtype],...Object.entries(extras)].filter(([,v])=>v.trim()).map(([key,value])=>key+" : "+value).join("\n");
+   const extraDescription=[["Type de véhicule",subtype],["Motorisation",f.motorisation||""],...Object.entries(extras)].filter(([,v])=>v.trim()).map(([key,value])=>key+" : "+value).join("\n");
    const {data:draft,error}=await supabase.from("annonces_auto").insert({
     user_id:user.id,statut:"brouillon",type_vehicule:selected.dbType,
     marque:f.marque.trim(),modele:f.modele.trim(),finition:f.finition||null,
@@ -162,9 +166,7 @@ export default function DeposerVehiculeSpecialise(){
  <section className="panel">
  {stage===0&&<><h2>1. Quel véhicule ou équipement proposez-vous ?</h2><div className="fields">
  <label>Type de {isEquipment?"produit ou service":"véhicule"}<select value={subtype} onChange={e=>setSubtype(e.target.value)}><option value="">Choisir une sous-catégorie</option>{config.choices.map(c=><option key={c.name}>{c.name}</option>)}</select></label>
- {renderField("marque",isEquipment?"Marque ou fabricant":"Marque","Saisir la marque")}
- {renderField("modele",isEquipment?"Modèle ou référence":"Modèle","Saisir le modèle")}
- {renderField("finition","Version / finition (facultatif)")}
+ {hasCatalogue?<><label>Marque<VehicleCatalogueField options={catalogue.marque} value={f.marque||""} placeholder="Choisir la marque" onChange={v=>setF(old=>({...old,marque:v,modele:"",finition:"",motorisation:""}))}/></label><label>Modèle<VehicleCatalogueField key={f.marque} options={catalogue.modele} value={f.modele||""} placeholder="Choisir le modèle" disabled={!f.marque} onChange={v=>setF(old=>({...old,modele:v,finition:"",motorisation:""}))}/></label><label>Version / finition (facultatif)<VehicleCatalogueField key={(f.marque||"")+":"+(f.modele||"")} options={catalogue.finition} value={f.finition||""} placeholder="Choisir la version" disabled={!f.modele} onChange={v=>setF(old=>({...old,finition:v,motorisation:""}))}/></label>{!["remorques","velos"].includes(slug)&&<label>Motorisation (facultatif)<VehicleCatalogueField key={(f.modele||"")+":"+(f.finition||"")} options={catalogue.motorisation} value={f.motorisation||""} placeholder="Choisir la motorisation" disabled={!f.modele} onChange={v=>field("motorisation",v)}/></label>}{catalogue.error&&<p role="status">{catalogue.error}</p>}</>:<>{renderField("marque",isEquipment?"Marque ou fabricant":"Marque","Saisir la marque")}{renderField("modele",isEquipment?"Modèle ou référence":"Modèle","Saisir le modèle")}{renderField("finition","Version / finition (facultatif)")}</>}
  {renderField("annee","Année","","number")}
  {renderField("km",isEquipment?"Utilisation (si applicable)":"Kilométrage (km)","","number")}
  </div></>}
