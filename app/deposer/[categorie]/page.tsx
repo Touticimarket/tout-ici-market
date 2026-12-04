@@ -63,7 +63,7 @@ export default function DeposerCategorie(){
    links.push(supabase.storage.from("annonces-marketplace").getPublicUrl(key).data.publicUrl);
   }
   const panoramaUrls:string[]=[];
-  for(const file of panoramas){const key=user.id+"/"+ad.id+"/panorama-"+crypto.randomUUID()+".jpg";const {error}=await supabase.storage.from("annonces-marketplace-photos").upload(key,file,{contentType:"image/jpeg",upsert:false});if(error)throw error;panoramaUrls.push(supabase.storage.from("annonces-marketplace-photos").getPublicUrl(key).data.publicUrl);}
+  for(const file of panoramas){const key=user.id+"/"+ad.id+"/panorama-"+crypto.randomUUID()+".jpg";const {error}=await supabase.storage.from("annonces-marketplace").upload(key,file,{contentType:"image/jpeg",upsert:false});if(error)throw error;panoramaUrls.push(supabase.storage.from("annonces-marketplace").getPublicUrl(key).data.publicUrl);}
   let videoUrl="";
   if(video){
    const ext=video.name.split(".").pop()?.toLowerCase()||"mp4";
