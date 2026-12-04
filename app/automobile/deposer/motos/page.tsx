@@ -1,4 +1,5 @@
 "use client";
+import {optimizeListingPhoto} from "../../../lib/photoQuality";
 import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../../components/VehicleIdentityFields";
 import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../../components/VehicleExtraFields";
 import {sellerTypeFor} from "../../../lib/professionalProfile";
@@ -149,7 +150,7 @@ export default function DeposerAnnonceMoto(){
     await registerVehicleIdentity(draft.id,immatriculation,chassis);
    const uploaded:string[]=[];
     for(let i=0;i<photos.length;i++){
-      const file=photos[i];
+      const file=await optimizeListingPhoto(photos[i]);
       const ext=file.name.split(".").pop()?.toLowerCase()||"jpg";
       const key=user.id+"/"+draft.id+"/"+String(i+1).padStart(2,"0")+"-"+crypto.randomUUID()+"."+ext;
       const {error:upError}=await supabase.storage.from("annonces-auto").upload(key,file,{contentType:file.type,upsert:false});

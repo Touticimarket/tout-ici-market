@@ -1,4 +1,5 @@
 "use client";
+import {optimizeListingPhoto} from "../../lib/photoQuality";
 import {useEffect,useMemo,useState} from "react";
 import {useParams,usePathname,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
@@ -54,7 +55,7 @@ export default function DeposerCategorie(){
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
   const links:string[]=[];
   for(let i=0;i<photos.length;i++){
-   const file=photos[i];const ext=file.name.split(".").pop()?.toLowerCase()||"jpg";
+   const file=await optimizeListingPhoto(photos[i]);const ext=file.name.split(".").pop()?.toLowerCase()||"jpg";
    const key=user.id+"/"+ad.id+"/"+String(i+1).padStart(2,"0")+"-"+crypto.randomUUID()+"."+ext;
    const {error}=await supabase.storage.from("annonces-marketplace").upload(key,file,{contentType:file.type,upsert:false});
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer une photo : "+error.message);setBusy(false);return}
