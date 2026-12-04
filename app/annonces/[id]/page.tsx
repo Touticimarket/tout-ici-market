@@ -3,6 +3,7 @@ import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {depotCategories} from "../../deposer/categories";
+import ImmoPublicDossier from "../../components/ImmoPublicDossier";
 import MarketplaceProCard from "../../components/MarketplaceProCard";
 import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
 import StayCalendar from "../../components/StayCalendar";
@@ -74,6 +75,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
+ {a.categorie==="immobilier"&&<ImmoPublicDossier code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")}/>}
  </div><aside>
  <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
