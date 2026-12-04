@@ -25,6 +25,7 @@ import {autoSpecimens,specimenHref,specimenPrefix,specimenGroupHref} from "../..
 import {SpecimenVisual} from "../../components/SpecimenGallery";
 import {specimenVisual} from "../../lib/specimenVisuals";
 import {colmarReference,colmarShowroomHref} from "../../lib/colmarStock";
+import {dealerMatch} from "../../lib/dealerMatches";
 const oldTestId="f5e52f36-abef-41ce-b0ee-db277bd6da06";
 const isSpecimen=(id:string)=>id.startsWith(specimenPrefix);
 const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):"/annonce/"+id;
@@ -170,7 +171,7 @@ const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
 const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:null,nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
 const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  const official=colmarReference(r.id);
- return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:[],type_vendeur:"professionnel"};
+ return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
 });
 const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:annonces.filter(a=>a.id!==oldTestId)).filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
@@ -680,7 +681,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
      {a.id!==bmwDemoId&&!isSpecimen(a.id)&&<div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>}
     </div>
     <div className="cars-ad-body">
-     {(a.id===bmwDemoId||isSpecimen(a.id))&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>{colmarReference(a.id)?"CATALOGUE DU VENDEUR":specimenVisual(a.id)?"SPÉCIMEN · VISUEL ILLUSTRATIF":"SPÉCIMEN — NON À VENDRE"}</span>}
+     {(a.id===bmwDemoId||isSpecimen(a.id))&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>{(colmarReference(a.id)||dealerMatch(a.id)?.photos.length)?"CATALOGUE DU VENDEUR":specimenVisual(a.id)?"SPÉCIMEN · VISUEL ILLUSTRATIF":"SPÉCIMEN — NON À VENDRE"}</span>}
      <h3><a href={adHref(a.id)}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
      <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
      <div className="cars-facts">
