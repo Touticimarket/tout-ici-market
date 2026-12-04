@@ -1,3 +1,4 @@
+import VirtualTour from "../../components/VirtualTour";
 import {createClient} from "@supabase/supabase-js";
 import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import {notFound} from "next/navigation";
@@ -40,13 +41,13 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const stay=parseStay(special.sejour);
  const travel=a.categorie==="loisirs-voyages"&&a.sous_categorie==="Voyages";
  const video=typeof special.video_url==="string"&&special.video_url.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?special.video_url:null;
- const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation","sejour"].includes(k)&&displayDetail(v)!=="");
+ const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation","sejour","panorama_urls"].includes(k)&&displayDetail(v)!=="");
  if(a.categorie==="automobile"||a.categorie==="nautisme"){
   const key=norm(a.sous_categorie);
   const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
   const labels=new Map(category?.champs.map(f=>[f.key,f.label])??[]);
   const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
-  return <PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/>;
+  return <PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/>;
  }
  return <main className="market-ad">
  <style>{`
@@ -73,7 +74,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <div className="columns"><div>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
  {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
- <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
+ <VirtualTour urls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]}/><section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  {a.categorie==="immobilier"&&<ImmoPublicDossier code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")} propertyType={a.sous_categorie}/>}
  </div><aside>
