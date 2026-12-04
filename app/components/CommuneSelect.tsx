@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-export type CommuneOption={nom:string;codePostal:string;latitude:number;longitude:number;departement:string};
+export type CommuneOption={nom:string;code?:string;codePostal:string;latitude:number;longitude:number;departement:string};
 export default function CommuneSelect({value,onChange}:{value:CommuneOption|null;onChange:(c:CommuneOption|null)=>void}){
  const [query,setQuery]=useState("");const [options,setOptions]=useState<CommuneOption[]>([]);const [open,setOpen]=useState(false);const [error,setError]=useState("");
  useEffect(()=>{if(query.trim().length<2||!open){setOptions([]);return;}const controller=new AbortController();
