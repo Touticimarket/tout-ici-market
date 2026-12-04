@@ -7,7 +7,7 @@ const groups=[
 {title:"TOUT ICI ANNONCES",links:[["Accueil","/"],["Qui sommes-nous ?","/aide#presentation"],["Plan du site","#tim-footer-categories"],["Toutes nos catégories","#tim-footer-categories"]]},
 {title:"Mon espace & services",links:[["Déposer une annonce","/deposer"],["Mon compte","/compte"],["Mes annonces","/compte/annonces"],["Mes favoris","/favoris"],["Mes recherches","/compte/recherches"],["Messagerie","/compte/messages"]]},
 {title:"Espace professionnel",links:[["Annuaire des professionnels","/annuaire-professionnels"],["Mon espace professionnel","/compte/professionnel"],["Annonces automobiles","/automobile"],["Annonces immobilières","/immobilier"],["Emploi & recrutement","/emploi"],["Matériel professionnel","/materiel-pro"]]},
-{title:"Aide & sécurité",links:[["Aide et questions fréquentes","/aide"],["Conseils pour acheter et vendre","/aide#securite"],["Paiement Confiance","/paiement-confiance"],["Règlement Pêche, Chasse & Nature","/reglement-nature"]]},
+{title:"Aide & sécurité",links:[["Aide et questions fréquentes","/aide"],["Conseils pour acheter et vendre","/aide#securite"],["Paiement Confiance","/paiement-confiance"],["Règlement Pêche & Nature","/reglement-nature"]]},
 {title:"Informations légales",links:[["Conditions générales de publication","/reglement-annonces"],["Responsabilité des utilisateurs et de la plateforme","/reglement-annonces#responsabilite"],["Produits et annonces interdits","/reglement-annonces#general"],["Règlements par catégorie","#tim-footer-rules"]]}
 ];
 export default function PublicationFooter(){return <footer className="tim-publication-footer" aria-label="Pied de page TOUT ICI ANNONCES">

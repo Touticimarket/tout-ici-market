@@ -1,6 +1,6 @@
 import {supabase} from "./supabaseClient";
 import {getDepotCategory} from "../deposer/categories";
-export const proCategories=[["automobile","Véhicules"],["nautisme","Nautisme"],["immobilier","Immobilier"],["emploi-services","Emploi & Services"],["materiel-pro","Matériel professionnel"],["maison-bricolage-jardin","Maison, Bricolage & Jardin"],["tv-telephonie-informatique","TV, Téléphonie & Informatique"],["loisirs-voyages","Loisirs & Voyages"],["mode-famille","Mode & Famille"],["bons-plans","Bons plans"],["animaux","Animaux"],["autres","Autres"]] as const;
+export const proCategories=[["automobile","Véhicules"],["nautisme","Nautisme"],["immobilier","Immobilier"],["emploi-services","Emploi & Services"],["materiel-pro","Matériel professionnel"],["maison-bricolage-jardin","Maison, Bricolage & Jardin"],["tv-telephonie-informatique","TV, Téléphonie & Informatique"],["loisirs-voyages","Loisirs & Voyages"],["mode-famille","Mode & Famille"],["bons-plans","Bons plans"],["animaux","Accessoires et services animaliers"],["autres","Autres"]] as const;
 export function publicCategory(slug:string){return ["mode-accessoires","famille"].includes(slug)?"mode-famille":slug;}
 export function categoryLabel(slug:string){return proCategories.find(([id])=>id===publicCategory(slug))?.[1]??getDepotCategory(slug)?.nom??"Autres";}
 export type ProListing={id:string;href:string;title:string;price:number|null;photos:string[];category:string;sub:string;detail:string;created:string};

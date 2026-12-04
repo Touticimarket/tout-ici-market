@@ -58,9 +58,9 @@ export const publicationRules = [
   {
     "id": "loisirs-voyages",
     "title": "Loisirs & Voyages",
-    "scope": "Sport, collections, loisirs, voyages et activités.",
+    "scope": "Sport, collections, loisirs, voyages, gastronomie sans alcool et activités.",
     "conditions": "Respecter les droits d’auteur, les conditions légales de revente de billets et les autorisations requises pour les activités et voyages. Afficher des prix et prestations exacts.",
-    "prohibited": "Contrefaçons, billetterie revendue illicitement, offres trompeuses, biens ou services interdits.",
+    "prohibited": "Contrefaçons, billetterie revendue illicitement, offres trompeuses, boissons alcoolisées et biens ou services interdits.",
     "source": "https://www.economie.gouv.fr/dgccrf"
   },
   {
@@ -73,10 +73,10 @@ export const publicationRules = [
   },
   {
     "id": "nature",
-    "title": "Pêche, Chasse & Nature",
+    "title": "Pêche & Nature",
     "scope": "Pêche, observation, randonnée, camping et matériel de plein air.",
     "conditions": "Se limiter au matériel autorisé et respecter les règles locales et nationales applicables à la pratique.",
-    "prohibited": "Armes, munitions et pièces d’armes interdites par notre règlement interne ; captures de pêche de loisir, commerce illicite d’espèces protégées et matériel interdit.",
+    "prohibited": "Chasse, armes, munitions et pièces d’armes exclues par notre règlement interne ; captures de pêche de loisir, commerce illicite d’espèces protégées et matériel interdit.",
     "source": "/reglement-nature"
   },
   {
@@ -98,17 +98,17 @@ export const publicationRules = [
   {
     "id": "animaux",
     "title": "Animaux",
-    "scope": "Animaux, accessoires et services animaliers.",
-    "conditions": "Respecter les conditions légales de cession selon l’espèce, le statut du cédant, les mentions, documents, identification, âge minimum et obligations de la plateforme applicables. Ne pas publier si les conditions ne sont pas réunies.",
-    "prohibited": "Commerce illégal d’espèces protégées, cession d’animaux interdite, trafic et maltraitance.",
-    "source": "https://www.service-public.gouv.fr/"
+    "scope": "Accessoires et services animaliers autorisés uniquement.",
+    "conditions": "Les annonces d’accessoires et services animaliers doivent respecter les règles applicables. Toute cession d’animal vivant, payante ou gratuite, est suspendue sur notre plateforme tant que les contrôles requis ne sont pas opérationnels.",
+    "prohibited": "Vente, don ou adoption d’animaux vivants, commerce illégal d’espèces protégées, trafic et maltraitance.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34329"
   },
   {
     "id": "autres",
     "title": "Autres catégories",
     "scope": "Dons, art, antiquités et autres annonces.",
     "conditions": "Vérifier la provenance, le droit de cession et les autorisations applicables, notamment aux biens culturels et produits réglementés.",
-    "prohibited": "Biens volés, faux documents, stupéfiants, tabac vendu en ligne, médicaments hors circuits autorisés, contrefaçons et tout bien ou service illégal.",
+    "prohibited": "Biens volés, faux documents, stupéfiants, tabac, produits de vapotage, boissons alcoolisées, médicaments, contrefaçons et tout bien ou service illégal.",
     "source": "https://www.economie.gouv.fr/dgccrf"
   }
 ];
