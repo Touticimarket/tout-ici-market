@@ -21,6 +21,10 @@ import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, Ca
 
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
+import {autoSpecimens,specimenHref,specimenPrefix} from "../../lib/autoSpecimens";
+const oldTestId="f5e52f36-abef-41ce-b0ee-db277bd6da06";
+const isSpecimen=(id:string)=>id.startsWith(specimenPrefix);
+const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):"/annonce/"+id;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
 const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "voitures":{title:"Automobile",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
@@ -135,7 +139,7 @@ useEffect(()=>{
 useEffect(()=>{if(!category){setLoading(false);return;}let mounted=true;
 async function load(){setLoading(true);const [m,a]=await Promise.all([
 loadVehicleCatalogue(catalogueKind,"marque").then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
-supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur").eq("statut","publiee").in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).limit(200)
+supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur").eq("statut","publiee").neq("id",oldTestId).in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).limit(200)
 ]);if(!mounted)return;
 if(m.error||a.error)setError("Impossible de récupérer toutes les données. Vérifiez la connexion et les autorisations de lecture Supabase.");
 setMarques(m.data??[]);setAnnonces(a.data??[]);setLoading(false);
@@ -161,7 +165,8 @@ const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeM
 
 const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
 const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:null,nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
-const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...annonces.filter(a=>a.id!==bmwDemoId)]:annonces).filter(a=>
+const specimenAds:Annonce[]=autoSpecimens.map(r=>({id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:null,departement:null,options:[],description:r.g+" · "+r.shop+" · SPÉCIMEN non à vendre",photos:[],type_vendeur:"professionnel"}));
+const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:annonces.filter(a=>a.id!==oldTestId)).filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
 (rayon==="france"||((myPosition??commune)!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm((myPosition??commune)!.latitude,(myPosition??commune)!.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
 (!marque||a.marque?.toLocaleLowerCase("fr")===marque)&&
@@ -187,7 +192,7 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
 [annonces,slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
-const demoCount=filtered.some(a=>a.id===bmwDemoId)?1:0;
+const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)).length;
 const displayCount=exactCount===null?filtered.length:exactCount+demoCount;
 useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  const timeout=setTimeout(async()=>{
@@ -656,20 +661,20 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
  </div>
  
  <p className="cars-results-count" aria-live="polite">
-  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · dont 1 démonstration non à vendre</span>}</>}
+  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · dont {demoCount} spécimen(s) non à vendre</span>}</>}
  </p>
  {loading?<p>Chargement des annonces…</p>:filtered.length?
   <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
    {filtered.map(a=><article className="cars-ad-card" key={a.id}>
     <div className="cars-photo-frame">
-     <a href={"/annonce/"+a.id} onClick={()=>{if(a.id===bmwDemoId)return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
-      {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">🚘</div>}
+     <a href={adHref(a.id)} onClick={()=>{if(a.id===bmwDemoId||isSpecimen(a.id))return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
+      {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">{isSpecimen(a.id)?"Photo exacte à obtenir":"🚘"}</div>}
      </a>
-     {a.id!==bmwDemoId&&<div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>}
+     {a.id!==bmwDemoId&&!isSpecimen(a.id)&&<div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>}
     </div>
     <div className="cars-ad-body">
-     {a.id===bmwDemoId&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>ANNONCE TEST — NON À VENDRE</span>}
-     <h3><a href={"/annonce/"+a.id}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
+     {(a.id===bmwDemoId||isSpecimen(a.id))&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>SPÉCIMEN — NON À VENDRE</span>}
+     <h3><a href={adHref(a.id)}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
      <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
      <div className="cars-facts">
       {a.carburant&&<span><Fuel aria-hidden="true"/>{a.carburant}</span>}
@@ -684,15 +689,15 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
       {a.type_vendeur&&<span className="seller-type">{a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":a.type_vendeur}</span>}
      </div>
      <div className="cars-ad-actions">
-      <a href={"/annonce/"+a.id} onClick={()=>{if(a.id===bmwDemoId)return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>{a.id===bmwDemoId?"Voir la fiche test":"Voir l’annonce"}</a>
-      <ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>
+      <a href={adHref(a.id)} onClick={()=>{if(a.id===bmwDemoId||isSpecimen(a.id))return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>{(a.id===bmwDemoId||isSpecimen(a.id))?"Voir la fiche test":"Voir l’annonce"}</a>
+      {!isSpecimen(a.id)&&<ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>}
      </div>
     </div>
    </article>)}
   </div>
   :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
  </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
-{loading?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"contain",objectPosition:"center",background:"#f4f6f9",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={"/annonce/"+a.id} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
+{loading?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"contain",objectPosition:"center",background:"#f4f6f9",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={adHref(a.id)} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
 </section></div>}</VehicleResultsLayout>
 <p style={{textAlign:"right",fontSize:11,color:"#627489",margin:"15px 8px 0"}}>
  Données véhicules complémentaires : <a href="https://vehiclesdb.com" target="_blank" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
