@@ -49,7 +49,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
   const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
   return <PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/>;
  }
- return <main className="market-ad">
+ return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}>
  <style>{`
  .market-ad{font-family:Arial,Helvetica,sans-serif;color:#092451;padding:14px 0 35px}
  .market-ad *{box-sizing:border-box}
@@ -65,25 +65,26 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  .market-ad dt{font-size:12px;color:#526781}
  .market-ad dd{margin:4px 0 0;font-weight:700}
  .market-ad video{display:block;width:100%;max-height:420px;border-radius:12px;background:#082451}
+ .market-ad.immo-premium h1{font-size:clamp(29px,3vw,46px)}.market-ad.immo-premium .columns{grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr)}.market-ad.immo-premium .price{font-size:clamp(32px,3vw,48px)}.market-ad.immo-premium h2{font-size:23px}.market-ad.immo-premium dt{font-size:15px}.market-ad.immo-premium dd{font-size:18px}.market-ad.immo-premium .panel{padding:20px}.market-ad.immo-premium .keyfacts{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.market-ad.immo-premium .keyfacts span{background:#edf4ff;padding:9px 13px;border-radius:8px;font-weight:700}@media(max-width:850px){.market-ad.immo-premium .columns{grid-template-columns:1fr}.market-ad.immo-premium .panel{padding:13px}}
  .market-ad .actions{display:flex;flex-direction:column;gap:9px}
  .market-ad .actions a{padding:12px 15px;border-radius:9px;background:#ffcf06;color:#0a1f4d;font-weight:800;text-decoration:none;text-align:center}
  @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}.market-ad .columns>div,.market-ad .columns>aside{min-width:0}.market-ad .panel{padding:12px}.market-ad .columns:has(.tim-stay-calendar)>aside{display:flex;flex-direction:column}.market-ad .columns:has(.tim-stay-calendar) .tim-stay-calendar{order:0}}
  `}</style>
- <a href={seasonal?(a.categorie==="immobilier"?"/immobilier":"/vacances-loisirs"):"/deposer"} style={{color:"#164caa"}}>← {seasonal?"Retour aux annonces":"Toutes les catégories"}</a>
- <h1>{a.titre}</h1>
+ <a href={a.categorie==="immobilier"?"/immobilier":seasonal?"/vacances-loisirs":"/deposer"} style={{color:"#164caa"}}>← {seasonal?"Retour aux annonces":"Toutes les catégories"}</a>
+ <h1>{a.titre}</h1>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
  <div className="columns"><div>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
  {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
  <VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]}/>
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
- {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
+ {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{category?.champs.find(f=>f.key===k)?.label??k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  {a.categorie==="immobilier"&&<ImmoPublicDossier code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")} propertyType={a.sous_categorie}/>}
  </div><aside>
  <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
- <MarketplaceProCard ownerId={a.user_id}/>
+ <MarketplaceProCard ownerId={a.user_id}/>{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
  {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
  <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#506886"}}>La prise de contact directe avec le vendeur sera disponible prochainement pour cette rubrique.</p>
