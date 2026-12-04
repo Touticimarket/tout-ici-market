@@ -1,4 +1,6 @@
 "use client";
+import TourInputs from "../../../components/TourInputs";
+import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
 import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../../components/VehicleIdentityFields";
 import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../../components/VehicleExtraFields";
@@ -82,6 +84,7 @@ export default function DeposerVehiculeSpecialise(){
  const [location,setLocation]=useState<Commune|null>(null);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
+ const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
  const [extras,setExtras]=useState<Record<string,string>>({});
  const [confirm,setConfirm]=useState(false);
  const [sending,setSending]=useState(false);
@@ -140,6 +143,7 @@ export default function DeposerVehiculeSpecialise(){
     if(upErr)throw new Error("Annonce enregistrée en brouillon, mais vidéo non envoyée : "+upErr.message);
     videoUrl=supabase.storage.from("annonces-auto-videos").getPublicUrl(key).data.publicUrl;
    }
+   if(tourInputs.length){await addTour("auto",draft.id,tourInputs)}
    const {error:pubErr}=await supabase.from("annonces_auto").update({photos:uploaded,video_url:videoUrl,statut:"publiee"}).eq("id",draft.id).eq("user_id",user.id);
    if(pubErr)throw new Error("Annonce en brouillon : "+pubErr.message);
    setNotice("Annonce publiée avec succès ! Consultez-la dans votre compte.");
@@ -194,7 +198,7 @@ export default function DeposerVehiculeSpecialise(){
  {vehicleEquipment(slug).length>0&&<div style={{gridColumn:"1 / -1"}}><h3>Équipements et options</h3><VehicleEquipmentPicker slug={slug} selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/></div>}
  {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}
  </div></>}
- {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><label>Vidéo facultative<input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
+ {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><label>Vidéo facultative<input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
  {stage===3&&<><h2>4. Décrivez votre annonce</h2><div className="fields">{renderField("titre","Titre de l’annonce",config.title+" — marque et modèle")}{renderField("prix","Prix demandé (€)","","number")}</div><label style={{marginTop:16}}>Description<textarea value={f.description||""} placeholder="État, historique, équipements, précisions sur la vente..." onChange={e=>field("description",e.target.value)}/></label></>}
  {stage===4&&<><h2>5. Localisation et coordonnées</h2><p>Choisissez une commune française dans la liste.</p><FranceLocation selected={location} onChange={setLocation}/><div className="fields" style={{marginTop:18}}>{renderField("email","E-mail de contact","","email")}{renderField("telephone","Téléphone de contact","","tel")}</div></>}
  {stage===5&&<><h2>6. Récapitulatif</h2><div className="recap"><b>Catégorie</b><span>{config.title}</span><b>Type</b><span>{subtype||"À préciser"}</span><b>Marque / modèle</b><span>{f.marque} {f.modele}</span><b>Année / km</b><span>{f.annee||"—"} / {f.km||"—"}</span><b>Prix</b><span>{f.prix||"—"} €</span><b>Commune</b><span>{location?.nom||"—"}</span><b>Photos</b><span>{photos.length}</span><b>Description</b><span>{f.description||"—"}</span></div><p>Vous pouvez revenir aux étapes précédentes pour apporter des corrections.</p></>}

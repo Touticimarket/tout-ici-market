@@ -1,4 +1,6 @@
 "use client";
+import TourInputs from "../../components/TourInputs";
+import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
 import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../components/VehicleIdentityFields";
 import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../components/VehicleExtraFields";
@@ -37,6 +39,7 @@ export default function DeposerAutoPage() {
   const [localisation, setLocalisation] = useState<Commune|null>(null);
   const [publicationEnCours,setPublicationEnCours] = useState(false);
   const [video,setVideo]=useState<File|null>(null);
+ const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
   const [titre,setTitre]=useState("");
   const [etat,setEtat]=useState("Occasion");
   const [garantieMois,setGarantieMois]=useState("");
@@ -209,6 +212,7 @@ export default function DeposerAutoPage() {
       if(videoError){setMessage("Annonce en brouillon : échec de la vidéo : "+videoError.message);setPublicationEnCours(false);return;}
       videoUrl=supabase.storage.from("annonces-auto-videos").getPublicUrl(key).data.publicUrl;
     }
+   if(tourInputs.length){try{await addTour("auto",draft.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setPublicationEnCours(false);return}}
     const {error:publishError}=await supabase.from("annonces_auto").update({photos:uploaded,video_url:videoUrl,statut:"publiee"}).eq("id",draft.id).eq("user_id",userData.user.id);
     setPublicationEnCours(false);
     setMessage(publishError?"Brouillon enregistré, mais publication non terminée : "+publishError.message:"Annonce publiée avec succès ✅");
@@ -478,7 +482,7 @@ export default function DeposerAutoPage() {
       <section className="form-section" id="etape-3">
         <h2 className="section-title"><span className="section-number">3</span> Photos et vidéo du véhicule</h2>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
-        <div className="video-input"><strong>Ajouter une vidéo (facultatif, 1 maximum)</strong>
+        <TourInputs value={tourInputs} onChange={setTourInputs}/><div className="video-input"><strong>Ajouter une vidéo (facultatif, 1 maximum)</strong>
           <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{
             const f=e.target.files?.[0]??null;
             if(f&&f.size>200*1024*1024){setMessage("La vidéo ne doit pas dépasser 200 Mo.");setVideo(null);return;}

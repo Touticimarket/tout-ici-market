@@ -110,7 +110,7 @@ export default function ImmobilierPage(){
  const apply=()=>{setApplied(x=>x+1);setAdvanced(false)};
  const reset=()=>{setTransaction("Achat");setPropertyType("Tous les biens");setLocation("");setRayon("france");setCommune(null);setMyPosition(null);setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setApplied(x=>x+1)};
  return <main className="immo-v2">
- <a href="/immobilier/dossier" style={{display:"block",textAlign:"right",color:"#082b60",fontWeight:800,padding:"9px 0",textDecoration:"underline"}}>Dossier immobilier gratuit · données publiques →</a>
+ <a href="/immobilier/dossier" style={{display:"block",textAlign:"right",color:"#082b60",fontWeight:800,padding:"9px 0",textDecoration:"underline"}}>Dossier immobilier gratuit · données publiques →</a><a href="/visite-360/apercu" style={{display:"block",textAlign:"right",color:"#082b60",fontWeight:800,padding:"8px 0"}}>Découvrir la visite virtuelle 360° →</a>
  <style>{`
  .immo-v2{font-family:Arial,Helvetica,sans-serif;color:#061e56;background:#fff;min-width:0;padding:0 12px 40px}
  .immo-v2 *{box-sizing:border-box}

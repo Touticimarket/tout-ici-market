@@ -1,4 +1,6 @@
 "use client";
+import TourInputs from "../../../components/TourInputs";
+import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
 import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../../components/VehicleIdentityFields";
 import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../../components/VehicleExtraFields";
@@ -94,6 +96,7 @@ export default function DeposerAnnonceMoto(){
 
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
+ const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
  const [location,setLocation]=useState<Commune|null>(null);
  const [confirmed,setConfirmed]=useState(false);
  const [sending,setSending]=useState(false);
@@ -165,6 +168,7 @@ export default function DeposerAnnonceMoto(){
       if(ve)throw Error("Brouillon enregistré mais vidéo non envoyée : "+ve.message);
       videoUrl=supabase.storage.from("annonces-auto-videos").getPublicUrl(key).data.publicUrl;
     }
+   if(tourInputs.length){await addTour("auto",draft.id,tourInputs)}
     const {error:publishError}=await supabase.from("annonces_auto").update({photos:uploaded,video_url:videoUrl,statut:"publiee"}).eq("id",draft.id).eq("user_id",user.id);
     if(publishError)throw Error("Brouillon enregistré mais publication impossible : "+publishError.message);
     setMessage("Votre annonce moto est publiée. Vous pouvez la retrouver dans votre compte.");
@@ -349,7 +353,7 @@ html body .moto-deposit .moto-type .type-icon img{object-fit:contain!important;o
  {select("carburant","Carburant *",["Essence","Électrique","Hybride","Autre"])}
  {select("permis","Permis",["AM","A1","A2","A","Sans permis","Non précisé"])}
  </div>{catalogueErreur&&<p role="status" style={{color:"#9a4600",fontSize:13}}>{catalogueErreur}</p>}<h3>Type de moto (catégorie)</h3><div className="type-grid">{types.map(t=><button key={t.title} className={"moto-type"+(type===t.title?" active":"")} type="button" onClick={()=>setType(t.title)}><span className="type-icon"><img src={t.photo} alt={"Moto "+t.title} loading="eager" onError={e=>{if(!e.currentTarget.src.endsWith("/moto-types/custom.svg"))e.currentTarget.src="/moto-types/custom.svg"}}/></span><span>{t.title}</span></button>)}</div><h3>Équipements et options (facultatif)</h3><VehicleEquipmentPicker slug="motos" selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/><div className="moto-fields" style={{marginTop:10}}>{input("options","Équipements supplémentaires (séparés par des virgules)","Ex. Top case, GPS")}</div></>}
- {step===1&&<><h2>Étape 2/6 – Photos et vidéo</h2><p>Ajoutez jusqu’à 20 photos de votre moto. Vous pouvez modifier leur ordre.</p><OrderedPhotos files={photos} onChange={setPhotos}/><label style={{marginTop:18}}>Vidéo (facultative)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
+ {step===1&&<><h2>Étape 2/6 – Photos et vidéo</h2><p>Ajoutez jusqu’à 20 photos de votre moto. Vous pouvez modifier leur ordre.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><label style={{marginTop:18}}>Vidéo (facultative)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setVideo(e.target.files?.[0]||null)}/></label></>}
  {step===2&&<><h2>Étape 3/6 – Description et prix</h2><div className="moto-fields">{input("titre","Titre de l’annonce","Ex. BMW R 1250 GS 2021")}{input("prix","Prix demandé (€) *","Ex. 9 900","number")}</div><label style={{marginTop:16}}>Description détaillée *<textarea value={f.description||""} onChange={e=>field("description",e.target.value)} placeholder="État de la moto, historique, entretien, factures, raisons de la vente..."/></label></>}
  {step===3&&<><h2>Étape 4/6 – Localisation et coordonnées</h2><FranceLocation selected={location} onChange={setLocation}/><div className="moto-fields" style={{marginTop:16}}>{input("email","E-mail de contact","","email")}{input("telephone","Téléphone de contact","","tel")}</div></>}
  {step===4&&<><h2>Étape 5/6 – Récapitulatif</h2><dl className="moto-recap"><dt>Catégorie</dt><dd>{type}</dd><dt>Marque et modèle</dt><dd>{f.marque} {f.modele}</dd><dt>Année / kilomètres</dt><dd>{f.annee} / {f.kilometrage} km</dd><dt>Puissance / cylindrée</dt><dd>{f.puissance} ch / {f.cylindree} cm³</dd><dt>Prix</dt><dd>{f.prix} €</dd><dt>Commune</dt><dd>{location?.nom||"Non renseignée"}</dd><dt>Photos</dt><dd>{photos.length}</dd><dt>Description</dt><dd>{f.description||"—"}</dd></dl></>}

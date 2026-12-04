@@ -1,4 +1,6 @@
 "use client";
+import TourInputs from "../../components/TourInputs";
+import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
 import {useEffect,useMemo,useState} from "react";
 import {useParams,usePathname,useRouter} from "next/navigation";
@@ -17,7 +19,7 @@ export default function DeposerCategorie(){
  const category=getDepotCategory(slug);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
- const [panoramas,setPanoramas]=useState<File[]>([]);
+ const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
  const [titre,setTitre]=useState("");const [description,setDescription]=useState("");
  const [prix,setPrix]=useState("");const [sousCategorie,setSousCategorie]=useState("");
  const [etat,setEtat]=useState("Occasion");
@@ -62,8 +64,6 @@ export default function DeposerCategorie(){
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer une photo : "+error.message);setBusy(false);return}
    links.push(supabase.storage.from("annonces-marketplace").getPublicUrl(key).data.publicUrl);
   }
-  const panoramaUrls:string[]=[];
-  for(const file of panoramas){const key=user.id+"/"+ad.id+"/panorama-"+crypto.randomUUID()+".jpg";const {error}=await supabase.storage.from("annonces-marketplace").upload(key,file,{contentType:"image/jpeg",upsert:false});if(error)throw error;panoramaUrls.push(supabase.storage.from("annonces-marketplace").getPublicUrl(key).data.publicUrl);}
   let videoUrl="";
   if(video){
    const ext=video.name.split(".").pop()?.toLowerCase()||"mp4";
@@ -72,7 +72,8 @@ export default function DeposerCategorie(){
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer la vidéo : "+error.message);setBusy(false);return}
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,panorama_urls:panoramaUrls,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+   if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage("Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -109,7 +110,7 @@ export default function DeposerCategorie(){
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
- <OrderedPhotos files={photos} onChange={setPhotos}/><div className="video-drop"><label>Visite virtuelle 360° (facultatif)<input type="file" accept="image/jpeg" multiple onChange={e=>{const f=Array.from(e.target.files||[]);if(f.length>10||f.some(x=>x.type!=="image/jpeg"||x.size>10*1024*1024)){setMessage("Maximum 10 panoramas JPEG de 10 Mo chacun.");e.target.value="";setPanoramas([]);return}setPanoramas(f)}}/></label><p className="caption">Photographies panoramiques équirectangulaires 2:1, JPEG, jusqu’à 10 vues. {panoramas.length} sélectionnée(s).</p></div>
+ <OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/>
  <div className="video-drop"><label>🎥 Ajouter une vidéo (facultatif)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const f=e.target.files?.[0]||null;setVideo(f);if(f&&f.size>100*1024*1024)setMessage("Vidéo trop volumineuse : maximum 100 Mo.")}}/></label>
  <p className="caption">Une vidéo MP4, WEBM ou MOV, jusqu'à 100 Mo. {video?"Sélectionnée : "+video.name:"Aucune vidéo sélectionnée."}</p></div>
  </section>
