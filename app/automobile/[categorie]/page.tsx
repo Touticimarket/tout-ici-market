@@ -21,7 +21,7 @@ import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, Ca
 
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
-import {autoSpecimens,specimenHref,specimenPrefix} from "../../lib/autoSpecimens";
+import {autoSpecimens,specimenHref,specimenPrefix,specimenGroupHref} from "../../lib/autoSpecimens";
 const oldTestId="f5e52f36-abef-41ce-b0ee-db277bd6da06";
 const isSpecimen=(id:string)=>id.startsWith(specimenPrefix);
 const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):"/annonce/"+id;
@@ -688,6 +688,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
       <span><MapPin aria-hidden="true"/>{[a.ville,a.departement||a.code_postal].filter(Boolean).join(" (")+(a.departement||a.code_postal?")":"")||"Localisation non renseignée"}</span>
       {a.type_vendeur&&<span className="seller-type">{a.type_vendeur==="professionnel"?"Professionnel":a.type_vendeur==="particulier"?"Particulier":a.type_vendeur}</span>}
      </div>
+     {isSpecimen(a.id)&&<a style={{fontWeight:800,color:"#164caa"}} href={specimenGroupHref(autoSpecimens.find(r=>r.id===a.id)?.g||"")}>{autoSpecimens.find(r=>r.id===a.id)?.g} · Voir la vitrine test →</a>}
      <div className="cars-ad-actions">
       <a href={adHref(a.id)} onClick={()=>{if(a.id===bmwDemoId||isSpecimen(a.id))return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}>{(a.id===bmwDemoId||isSpecimen(a.id))?"Voir la fiche test":"Voir l’annonce"}</a>
       {!isSpecimen(a.id)&&<ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/>}
