@@ -46,8 +46,10 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell .immo-v2 .immo-search{max-width:100%!important;width:100%!important;box-sizing:border-box!important;margin:0 0 15px!important}
  html body #tim-category-shell .auto-home .main-panel,html body #tim-category-shell .vs-page .vs-content{margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
  html body #tim-category-shell .tim-home .category-grid{max-width:100%!important;padding:0!important}
+ html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:6px!important}
  @media(min-width:1200px){
   html body #tim-category-shell.tim-shell{padding-top:102px!important}
+  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:86px!important}
   html body #tim-category-shell .tim-home .category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  }
  @media(min-width:1051px){
@@ -55,7 +57,10 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
   html body:has(#tim-category-shell) .tim-header .tim-logo{width:260px!important}
   html body:has(#tim-category-shell) .tim-header .tim-logo img{max-height:102px!important;width:100%!important;height:auto!important;object-fit:contain!important}
  }
- @media(max-width:760px){html body #tim-category-shell.tim-shell{padding:8px!important}}
+ @media(max-width:760px){
+  html body #tim-category-shell.tim-shell{padding:8px!important}
+  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:4px!important}
+ }
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;
