@@ -3,6 +3,7 @@ import VehicleBanner from "../components/VehicleBanner";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useVehicleOptions,sortedNames} from '../lib/useVehicleOptions';
 import BrandAutocomplete from '../components/BrandAutocomplete';
+import {vehicleBrandSuggestions} from '../lib/vehicleBrandSuggestions';
 import VehicleCatalogueField from '../components/VehicleCatalogueField';
 import VehicleCategoryNav from '../components/VehicleCategoryNav';
 import VehicleQuickSearch from '../components/VehicleQuickSearch';
@@ -51,7 +52,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  const filtered=useMemo(()=>allAds.filter(a=>matches(a,cfg.fields,filters)&&(radius==='france'||(center!==null&&a.latitude!==null&&a.longitude!==null&&distanceKm(center.latitude,center.longitude,a.latitude,a.longitude)<=Number(radius)))).sort((a,b)=>{if(sort==='prix-asc'||sort==='prix-desc'){if(a.prix===null)return b.prix===null?0:1;if(b.prix===null)return -1;return sort==='prix-asc'?a.prix-b.prix:b.prix-a.prix;}if(sort==='annee-desc')return (b.annee??0)-(a.annee??0);if(sort==='km-asc')return (a.kilometrage??Infinity)-(b.kilometrage??Infinity);return 0;}),[allAds,cfg,filters,radius,center,sort]);
  const set=(k:string,v:string)=>{setFilters(old=>({...old,[k]:v,...(k==='marque'?{modele:'',finition:'',motorisation:''}:k==='modele'?{finition:'',motorisation:''}:k==='finition'?{motorisation:''}:{})}));setShown(24);};
  const reset=()=>{setFilters({});setRadius('france');setCommune(null);setPosition(null);setSort('recent');setShown(24);};
- const choices=(key:string)=>{const related=allAds.filter(a=>(key==='marque'||!filters.marque||sameBrand(a.marque,filters.marque))&&(key==='marque'||key==='modele'||!filters.modele||matchesModel(a.modele,filters.modele))&&(key!=='motorisation'||!filters.finition||norm(a.finition).includes(norm(filters.finition))));const base=key==='marque'?catalogue.marque:key==='modele'?catalogue.modele:key==='finition'?catalogue.finition:key==='motorisation'?catalogue.motorisation:[];const names=sortedNames([...base,...related.map(a=>String(fieldValue(a,key)??'').trim())]);return key==='marque'?[...new Map(names.map(name=>[brandKey(name),name])).values()]:names;};
+ const choices=(key:string)=>{const related=allAds.filter(a=>(key==='marque'||!filters.marque||sameBrand(a.marque,filters.marque))&&(key==='marque'||key==='modele'||!filters.modele||matchesModel(a.modele,filters.modele))&&(key!=='motorisation'||!filters.finition||norm(a.finition).includes(norm(filters.finition))));const base=key==='marque'?[...(vehicleBrandSuggestions[slug]??[]),...catalogue.marque]:key==='modele'?catalogue.modele:key==='finition'?catalogue.finition:key==='motorisation'?catalogue.motorisation:[];const names=sortedNames([...base,...related.map(a=>String(fieldValue(a,key)??'').trim())]);return key==='marque'?[...new Map(names.map(name=>[brandKey(name),name])).values()]:names;};
  const brandOptions=choices('marque').map(nom=>({id:brandKey(nom),nom,count:brandCounts.get(brandKey(nom))}))
   .sort((a,b)=>Number(Boolean(b.count))-Number(Boolean(a.count)));
  const modelOptions=choices('modele').map(nom=>({id:norm(nom),nom}));

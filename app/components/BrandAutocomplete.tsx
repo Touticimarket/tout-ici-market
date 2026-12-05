@@ -12,6 +12,7 @@ type Props={
  disabled?:boolean;
  id?:string;
  commitExact?:boolean;
+ allowCustom?:boolean;
 };
 const normalize=(text:string)=>text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").trim();
 const compact=(value:string)=>value.replace(/[^a-z0-9]/g,"");
@@ -22,7 +23,7 @@ export default function BrandAutocomplete({
  placeholder="Peugeot, Renault, BMW, BYD…",
  label="Saisir une marque",
  allLabel="Toutes les marques",
- disabled=false,id,commitExact=false
+ disabled=false,id,commitExact=false,allowCustom=false
 }:Props){
  const listId=useId();
  const [query,setQuery]=useState("");
@@ -34,9 +35,11 @@ export default function BrandAutocomplete({
  const inputRef=useRef<HTMLInputElement|null>(null);
 
  useEffect(()=>{
-  if(!editing)setQuery(brands.find(item=>item.id===value)?.nom??"");
- },[brands,value,editing]);
+  if(!editing)setQuery(brands.find(item=>item.id===value)?.nom??(allowCustom?value:""));
+ },[brands,value,editing,allowCustom]);
  useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);},[]);
+
+ const selectedName=brands.find(item=>item.id===value)?.nom??(allowCustom?value:"");
 
  const items=useMemo(()=>{
   const term=normalize(query);
@@ -47,7 +50,7 @@ export default function BrandAutocomplete({
   for(const item of brands){
    const name=normalize(item.nom);
    if(name.startsWith(term)||(compactTerm&&compact(name).startsWith(compactTerm)))starts.push(item);
-   else if(name.includes(term)||(compactTerm&&compact(name).includes(compactTerm)))contains.push(item);
+   else if(term.length>1&&(name.includes(term)||(compactTerm&&compact(name).includes(compactTerm))))contains.push(item);
   }
   return [...starts,...contains];
  },[brands,query]);
@@ -65,7 +68,7 @@ export default function BrandAutocomplete({
   closeTimer.current=setTimeout(()=>{
    setOpen(false);
    setEditing(false);
-   setQuery(brands.find(item=>item.id===value)?.nom??"");
+   setQuery(selectedName);
   },160);
  };
  const onInputKeyDown=(event:KeyboardEvent<HTMLInputElement>)=>{
@@ -86,6 +89,7 @@ export default function BrandAutocomplete({
     ref={inputRef}
     id={id}
     type="text"
+    spellCheck={false}
     role="combobox"
     aria-label={label}
     aria-expanded={open&&!disabled}
@@ -104,7 +108,8 @@ export default function BrandAutocomplete({
      const exact=commitExact&&term?brands.find(item=>normalize(item.nom)===term):undefined;
      if(exact){choose(exact);return;}
      setEditing(true);setQuery(next);setOpen(true);setActive(-1);
-     if(value)onChange("");
+     if(allowCustom)onChange(next);
+     else if(value)onChange("");
     }}
     onKeyDown={onInputKeyDown}
     style={{paddingRight:36}}
@@ -133,7 +138,7 @@ export default function BrandAutocomplete({
     onClick={()=>choose(item)}
     style={{display:"block",width:"100%",padding:"10px 12px",textAlign:"left",border:0,borderBottom:"1px solid #eef2f8",background:item.id===value?"#fff1c1":index===active?"#eaf3ff":"#fff",color:"#09295e",fontSize:15,cursor:"pointer"}}
    >{item.nom}{item.count!==undefined&&<span style={{float:"right",fontSize:12,color:"#345272"}}>{item.count} {item.count===1?"annonce":"annonces"}</span>}</button>)}
-   {items.length===0?<div style={{padding:12,color:"#57677b"}}>Aucune option correspondante.</div>:
+   {items.length===0?<div style={{padding:12,color:"#57677b"}}>{allowCustom?"Vous pouvez conserver cette saisie.":"Aucune option correspondante."}</div>:
     <div style={{position:"sticky",bottom:0,background:"#f4f8ff",padding:"7px 10px",fontSize:12,color:"#345272",borderTop:"1px solid #dfe9f3"}}>
      {items.length} {items.length===1?"résultat":"résultats"} — faites défiler pour parcourir la liste complète
     </div>}

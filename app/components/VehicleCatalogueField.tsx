@@ -1,6 +1,7 @@
 "use client";
 import {useId,useState} from "react";
-export default function VehicleCatalogueField({id,value,options,onChange,placeholder="Tous / indifférent",disabled=false}:{id?:string;value:string;options:string[];onChange:(value:string)=>void;placeholder?:string;disabled?:boolean}){
+import BrandAutocomplete from "./BrandAutocomplete";
+export default function VehicleCatalogueField({id,value,options,onChange,placeholder="Tous / indifférent",disabled=false,searchable=false}:{id?:string;value:string;options:string[];onChange:(value:string)=>void;placeholder?:string;disabled?:boolean;searchable?:boolean}){
  const unique=useId();const [manual,setManual]=useState(false);
  const free=manual||Boolean(value&&!options.includes(value));const custom="__tim_saisie_libre__";
  return <div style={{minWidth:0,display:"grid",gap:5}}>

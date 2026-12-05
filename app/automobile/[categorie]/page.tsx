@@ -4,6 +4,7 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
+import {vehicleBrandSuggestions} from "../../lib/vehicleBrandSuggestions";
 import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
 import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
@@ -200,7 +201,8 @@ const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
 });
 const stock=useMemo(()=>slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:[...regionalAds.filter(a=>a.category===slug),...annonces.filter(a=>a.id!==oldTestId)],[slug,annonces]);
-const stockBrands=searchOptions(marques,stock.map(a=>a.marque),brandKey,marqueId);
+const fallbackBrands=(vehicleBrandSuggestions[slug]??[]).map(nom=>({id:stockOptionPrefix+nom,nom}));
+const stockBrands=searchOptions([...marques,...fallbackBrands],stock.map(a=>a.marque),brandKey,marqueId);
 const stockModels=searchOptions(modeles,marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
 const filtered=useMemo(()=>stock.filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&

@@ -12,11 +12,16 @@ import {natureRulesVersion} from "../../lib/natureRules";
 import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
+import BrandAutocomplete from "../../components/BrandAutocomplete";
+import {useMarketplaceBrands} from "../../lib/marketplaceBrands";
+
 export default function DeposerCategorie(){
  const params=useParams();const router=useRouter();const pathname=usePathname();
  const routeSlug=typeof params.categorie==="string"?params.categorie:pathname==="/deposer/mode-famille"?"mode-famille":"";
  const slug=["mode-accessoires","famille"].includes(routeSlug)?"mode-famille":routeSlug;
  const category=getDepotCategory(slug);
+ const {options:brandOptions}=useMarketplaceBrands(slug,!!category?.champs.some(field=>field.key==="marque"));
+ const brands=useMemo(()=>brandOptions.map(({nom})=>({id:nom,nom})),[brandOptions]);
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
  const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
@@ -119,7 +124,7 @@ export default function DeposerCategorie(){
  <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
  <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>
- {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
+ {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
  </div>
  {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
  <FranceLocation selected={localisation} onChange={setLocalisation}/>
