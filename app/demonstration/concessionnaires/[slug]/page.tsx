@@ -1,9 +1,21 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
-import {autoSpecimens,specimenGroups,specimenGroupHref} from "../../../lib/autoSpecimens";
-import SpecimenStock from "../../../components/SpecimenStock";
-import ShowroomHero from "../../../components/ShowroomHero";
-import {colmarShowroomHref} from "../../../lib/colmarStock";
-export const metadata:Metadata={title:"Vitrine automobile de démonstration | TOUT ICI ANNONCES",robots:{index:false,follow:false}};
-export function generateStaticParams(){return specimenGroups.map(g=>({slug:g.slug}))}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const g=specimenGroups.find(x=>x.slug===slug);if(!g)notFound();const records=autoSpecimens.filter(x=>x.g===g.name);const shops=[...new Map(records.map(x=>[x.shop+"|"+x.city,x])).values()];return <main style={{maxWidth:1400,margin:"auto",padding:16,color:"#082b60",font:"16px/1.5 Arial,sans-serif"}}><a href="/demonstration/concessionnaires">← Toutes les vitrines de test</a><ShowroomHero slug={slug} title={g.label} caption="Vitrine de démonstration"><p>{records.length} véhicules référencés · {shops.length} concessions repérées</p><p><a href="#vehicules" style={{display:"inline-block",background:"#ffcf06",color:"#082b60",padding:"10px 14px",borderRadius:8,fontWeight:800}}>Voir les véhicules</a></p></ShowroomHero><p style={{background:"#fff5cb",padding:15,borderRadius:9}}>Cette vitrine est un exemple indépendant, non commandé par le groupe. Les annonces externes renvoient à leur vendeur. Prix relevés le 4 décembre 2026 ; disponibilité non garantie. Ce catalogue est partiel.</p><section style={{border:"1px solid #d5e0ec",borderRadius:12,padding:18}}><h2>Concessions référencées</h2>{shops.map(x=><p key={x.shop+x.city}><strong>{x.shop}</strong> · {x.city} — <a href={x.url} target="_blank" rel="noopener noreferrer">Catalogue source ↗</a></p>)}<a href={g.website} target="_blank" rel="noopener noreferrer">Site du groupe ↗</a></section>{slug==="passion-automobiles"&&<p><a href={colmarShowroomHref}>Voir le showroom SEAT, Škoda et CUPRA Colmar</a></p>}<SpecimenStock group={g.name}/><p>Autres vitrines : {specimenGroups.filter(x=>x.slug!==slug).map(x=><span key={x.slug}><a href={specimenGroupHref(x.name)}>{x.name}</a> · </span>)}</p></main>}
+import AutoShowroom from "../../../components/AutoShowroom";
+import {showrooms} from "../../../lib/showrooms";
+
+export function generateStaticParams() {
+  return showrooms.map(({slug}) => ({slug}));
+}
+
+export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
+  const {slug} = await params;
+  const showroom = showrooms.find(item => item.slug === slug);
+  return {title: showroom?.title ?? "Vitrine automobile", robots: {index: false, follow: false}};
+}
+
+export default async function Page({params}: {params: Promise<{slug: string}>}) {
+  const {slug} = await params;
+  const showroom = showrooms.find(item => item.slug === slug);
+  if (!showroom) notFound();
+  return <AutoShowroom showroom={showroom}/>;
+}

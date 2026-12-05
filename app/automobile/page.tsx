@@ -253,6 +253,7 @@ html body .auto-home .category:last-child .exact-photo{background-size:contain!i
  <div className="auto-search-steps" aria-label="Comment fonctionne la recherche"><span>◎ Décrivez votre recherche</span><span>⌕ Consultez les véhicules</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
  <section className="main-panel"><h1>Choisissez une sous-catégorie</h1>
  <p className="subtitle">dans la rubrique Automobile &amp; Véhicules</p>
+ <p><a href="/demonstration/concessionnaires">Voir les vitrines auto des concessionnaires →</a></p>
  <div className="cards">{categories.map(c=><a className="category" key={c.slug} href={"/automobile/"+c.slug}>
  <div className="tile-photo"><div className="exact-photo" style={c.slug==="autres-vehicules"?{backgroundImage:"url(https://images.unsplash.com/photo-1618346976725-71ee4a1ecc89?auto=format&fit=crop&w=960&h=560&q=85)",backgroundPosition:"50% 45%",backgroundSize:"cover"}:undefined} role="img" aria-label={"Photo : "+c.name}/></div>
  <div className="tile-copy"><div className="tile-title"><span>{c.name}</span><span className="arrow"><ChevronRight size={17}/></span></div><p className="tile-description">{c.description}</p></div>

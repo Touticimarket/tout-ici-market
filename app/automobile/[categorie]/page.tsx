@@ -654,6 +654,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 {slug==="voitures"? <>
  <div className="results-bar cars-results-bar">
   <h2><CarFront size={34} strokeWidth={2.2} aria-hidden="true"/> Annonces Automobiles</h2>
+  <a href="/demonstration/concessionnaires" style={{fontWeight: 750, color: "#154d9f"}}>Vitrines des concessionnaires →</a>
   <div className="cars-controls">
    <label className="cars-sort-label">Trier par :
     <select value={tri} onChange={e=>setTri(e.target.value)} aria-label="Trier les annonces de voitures">
