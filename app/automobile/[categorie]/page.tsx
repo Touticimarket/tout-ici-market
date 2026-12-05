@@ -14,7 +14,7 @@ import VehicleQuickSearch from "../../components/VehicleQuickSearch";
 import VehicleResultsLayout from "../../components/VehicleResultsLayout";
 import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
 import {vehicleEquipment} from "../../lib/vehicleEquipment";
-import {configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
+import {brandKey,sameBrand,norm,matchesModel,configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
 import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, CarFront, LayoutGrid, List as ListIcon, MapPin, Fuel, Gauge, CalendarDays, Settings2} from "lucide-react";
@@ -97,6 +97,21 @@ export default function CategorieVehicules({forcedSlug}:{forcedSlug?:string}={})
  if(Object.prototype.hasOwnProperty.call(dedicatedVehicleConfigs,dedicated))return <VehicleSearchPage key={dedicated} slug={dedicated}/>;
  return <LegacyCategorieVehicules key={requested} forcedSlug={requested}/>;
 }
+const stockOptionPrefix="stock:";
+function searchOptions(references:Option[], values:(string|null|undefined)[], key:(v:string)=>string, activeId=""){
+ const counts=new Map<string,number>();
+ const merged=new Map<string,Option>();
+ for(const row of references){const k=key(row.nom);if(!merged.has(k)||row.id===activeId)merged.set(k,row);}
+ for(const value of values){
+  if(!value?.trim())continue;
+  const k=key(value);counts.set(k,(counts.get(k)??0)+1);
+  const localId=stockOptionPrefix+value;
+  if(!merged.has(k)||localId===activeId)merged.set(k,{id:localId,nom:value});
+ }
+ return [...merged].map(([k,row])=>({...row,count:counts.get(k)})).sort((a,b)=>Number(Boolean(b.count))-Number(Boolean(a.count))||a.nom.localeCompare(b.nom,"fr",{numeric:true,sensitivity:"base"}));
+}
+const optionName=(id:string)=>id.startsWith(stockOptionPrefix)?id.slice(stockOptionPrefix.length):"";
+
 function LegacyCategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
 const params=useParams();const slug=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
 const tabsScrollRef=useRef<HTMLElement|null>(null);
@@ -164,18 +179,18 @@ setMarques(m.data??[]);setAnnonces(a.data??[]);setLoading(false);
  }}
 void load();return()=>{mounted=false;};},[slug]);
 useEffect(()=>{let mounted=true;setModeles([]);setModeleId("");setFinitions([]);setFinitionId("");if(!marqueId)return;
-async function loadModels(){let data:Option[]=[];let error:Error|null=null;try{data=await loadVehicleCatalogue(catalogueKind,"modele",marqueId);}catch(e){error=e instanceof Error?e:new Error("Chargement des modèles impossible");}
+async function loadModels(){let data:Option[]=[];let error:Error|null=null;const id=optionName(marqueId)?marques.find(row=>sameBrand(row.nom,optionName(marqueId)))?.id:marqueId;try{if(id)data=await loadVehicleCatalogue(catalogueKind,"modele",id);}catch(e){error=e instanceof Error?e:new Error("Chargement des modèles impossible");}
 if(!mounted)return;if(error)setError("Impossible de charger les modèles.");else {setModeles(data??[]);if(restoreModelId.current){setModeleId(restoreModelId.current);restoreModelId.current="";}
  else if(freeQuery.current){const q=" "+freeQuery.current.toLocaleLowerCase("fr")+" ";
  const found=[...(data??[])].sort((x,y)=>y.nom.length-x.nom.length).find(m=>q.includes(" "+m.nom.toLocaleLowerCase("fr")+" "));if(found)setModeleId(found.id);}
  }}
 void loadModels();return()=>{mounted=false;};},[marqueId,catalogueKind]);
 useEffect(()=>{let mounted=true;setFinitions([]);setFinitionId("");if(!modeleId)return;
-async function loadFinitions(){let data:Option[]=[];let error:Error|null=null;try{data=await loadVehicleCatalogue(catalogueKind,"finition",modeleId);}catch(e){error=e instanceof Error?e:new Error("Chargement des finitions impossible");}if(!mounted)return;if(error)setError("Impossible de charger les finitions.");else {setFinitions(data??[]);if(restoreFinitionId.current){setFinitionId(restoreFinitionId.current);restoreFinitionId.current="";}}}
+async function loadFinitions(){let data:Option[]=[];let error:Error|null=null;try{if(!optionName(modeleId))data=await loadVehicleCatalogue(catalogueKind,"finition",modeleId);}catch(e){error=e instanceof Error?e:new Error("Chargement des finitions impossible");}if(!mounted)return;if(error)setError("Impossible de charger les finitions.");else {setFinitions(data??[]);if(restoreFinitionId.current){setFinitionId(restoreFinitionId.current);restoreFinitionId.current="";}}}
 void loadFinitions();return()=>{mounted=false;};},[modeleId,catalogueKind]);
 const finition=finitions.find(x=>x.id===finitionId)?.nom.toLocaleLowerCase("fr")??"";
-const marque=marques.find(x=>x.id===marqueId)?.nom.toLocaleLowerCase("fr")??"";
-const modele=modeles.find(x=>x.id===modeleId)?.nom.toLocaleLowerCase("fr")??"";
+const marque=marques.find(x=>x.id===marqueId)?.nom??optionName(marqueId);
+const modele=modeles.find(x=>x.id===modeleId)?.nom??optionName(modeleId);
 const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune]);
 
 const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
@@ -184,11 +199,14 @@ const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  const official=colmarReference(r.id);
  return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
 });
-const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:[...regionalAds.filter(a=>a.category===slug),...annonces.filter(a=>a.id!==oldTestId)]).filter(a=>
+const stock=useMemo(()=>slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:[...regionalAds.filter(a=>a.category===slug),...annonces.filter(a=>a.id!==oldTestId)],[slug,annonces]);
+const stockBrands=searchOptions(marques,stock.map(a=>a.marque),brandKey,marqueId);
+const stockModels=searchOptions(modeles,marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
+const filtered=useMemo(()=>stock.filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
 (rayon==="france"||((myPosition??commune)!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm((myPosition??commune)!.latitude,(myPosition??commune)!.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
-(!marque||a.marque?.toLocaleLowerCase("fr")===marque)&&
-(!modele||a.modele?.toLocaleLowerCase("fr")===modele)&&
+(!marque||sameBrand(a.marque,marque))&&
+(!modele||matchesModel(a.modele,modele))&&
 (!finition||a.finition?.toLocaleLowerCase("fr")===finition)&&
 (!prixMin||(a.prix!==null&&a.prix>=Number(prixMin)))&&
 (!prixMax||(a.prix!==null&&a.prix<=Number(prixMax)))&&
@@ -209,7 +227,7 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 (!boite||a.boite===boite)&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
-[annonces,slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
+[stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
 const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)||isRegionalVehicle(a.id)).length;
 const displayCount=exactCount===null?filtered.length:exactCount+demoCount;
 useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
@@ -243,8 +261,8 @@ useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
 },[slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,puissanceMin,puissanceMax,typeVendeur,rayon,commune]);
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
 const selectedCriteria=[
- {label:"Marque",value:marques.find(x=>x.id===marqueId)?.nom||""},
- {label:"Modèle",value:modeles.find(x=>x.id===modeleId)?.nom||""},
+ {label:"Marque",value:marque},
+ {label:"Modèle",value:modele},
  {label:"Finition",value:finitions.find(x=>x.id===finitionId)?.nom||""},
  {label:"Prix (€)",value:[prixMin?"De "+prixMin:"",prixMax?"À "+prixMax:""].filter(Boolean).join(" ")},
  {label:"Année",value:[anneeMin?"De "+anneeMin:"",anneeMax?"À "+anneeMax:""].filter(Boolean).join(" ")},
@@ -644,8 +662,8 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 <label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
 </div></details>
 </>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:displayCount}>
-<label>Marque<BrandAutocomplete brands={marques} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
-<label>Modèle<BrandAutocomplete brands={modeles} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
+<label>Marque<BrandAutocomplete commitExact brands={stockBrands} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
+<label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
 <div className="tim-quick-field"><label>Prix (€)</label><div className="tim-quick-range"><input aria-label="Prix minimum" type="number" min="0" placeholder="Prix minimum" value={prixMin} onChange={e=>setPrixMin(e.target.value)}/><input aria-label="Prix maximum" type="number" min="0" placeholder="Prix maximum" value={prixMax} onChange={e=>setPrixMax(e.target.value)}/></div></div>
 <div className="tim-quick-field"><label>Année</label><div className="tim-quick-range"><input aria-label="Année minimum" type="number" min="1900" max="2100" placeholder="Année min." value={anneeMin} onChange={e=>setAnneeMin(e.target.value)}/><input aria-label="Année maximum" type="number" min="1900" max="2100" placeholder="Année max." value={anneeMax} onChange={e=>setAnneeMax(e.target.value)}/></div></div>
 <div className="tim-quick-field"><label>Kilométrage (km)</label><div className="tim-quick-range"><input aria-label="Kilométrage minimum" type="number" min="0" placeholder="Km minimum" value={kmMin} onChange={e=>setKmMin(e.target.value)}/><input aria-label="Kilométrage maximum" type="number" min="0" placeholder="Km maximum" value={kmMax} onChange={e=>setKmMax(e.target.value)}/></div></div>

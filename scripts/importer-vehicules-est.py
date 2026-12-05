@@ -97,10 +97,12 @@ def bicycle(item):
         value = ', '.join(term['name'] for term in attr.get('terms', []))
         if value:
             specs[clean(attr['name'])] = clean(value)
-    brand = specs.get('Marque')
+    brand = specs.get('Marque') or next((label for label in ('Gazelle', 'Cube', 'Koga', 'Batavus', 'Kalkhoff')
+                                       if re.search(rf'\b{label}\b', title, re.I)), '')
+    model = re.split(rf'\b{re.escape(brand)}\b\s*', title, maxsplit=1, flags=re.I)[-1] if brand else title
     prices = item['prices']
     price = int(prices['price']) / 10 ** prices['currency_minor_unit'] if prices['price'] else None
-    return dict(id=f'regional-moulin-{item["id"]}', category='velos', title=title, brand=brand or '', model=title,
+    return dict(id=f'regional-moulin-{item["id"]}', category='velos', title=title, brand=brand, model=model or title,
                 year=None, km=None, price=price, city='Strasbourg', postalCode='67000', seller='Le Moulin à Vélos',
                 address='Réseau du vendeur · retrait à confirmer', source=item['permalink'],
                 sellerHref=MOULIN + '/categorie-produit/velos-occasion-strasbourg/', photos=images, specs=specs, equipment=[])

@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useId,useMemo,useRef,useState,type KeyboardEvent} from "react";
 
-type Option={id:string;nom:string};
+type Option={id:string;nom:string;count?:number};
 type Props={
  brands:Option[];
  value:string;
@@ -10,8 +10,11 @@ type Props={
  label?:string;
  allLabel?:string;
  disabled?:boolean;
+ id?:string;
+ commitExact?:boolean;
 };
 const normalize=(text:string)=>text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").trim();
+const compact=(value:string)=>value.replace(/[^a-z0-9]/g,"");
 
 /** Recherche intuitive et liste complète, directement alimentée par Supabase. */
 export default function BrandAutocomplete({
@@ -19,7 +22,7 @@ export default function BrandAutocomplete({
  placeholder="Peugeot, Renault, BMW, BYD…",
  label="Saisir une marque",
  allLabel="Toutes les marques",
- disabled=false
+ disabled=false,id,commitExact=false
 }:Props){
  const listId=useId();
  const [query,setQuery]=useState("");
@@ -38,15 +41,18 @@ export default function BrandAutocomplete({
  const items=useMemo(()=>{
   const term=normalize(query);
   if(!term)return brands;
+  const compactTerm=compact(term);
   const starts:Option[]=[];
   const contains:Option[]=[];
   for(const item of brands){
    const name=normalize(item.nom);
-   if(name.startsWith(term))starts.push(item);
-   else if(name.includes(term))contains.push(item);
+   if(name.startsWith(term)||(compactTerm&&compact(name).startsWith(compactTerm)))starts.push(item);
+   else if(name.includes(term)||(compactTerm&&compact(name).includes(compactTerm)))contains.push(item);
   }
   return [...starts,...contains];
  },[brands,query]);
+
+ useEffect(()=>{if(open&&active>=0)listRef.current?.querySelector(`[data-option-index="${active}"]`)?.scrollIntoView?.({block:"nearest"});},[open,active]);
 
  const choose=(item:Option|null)=>{
   setEditing(false);
@@ -78,11 +84,13 @@ export default function BrandAutocomplete({
   <div style={{position:"relative"}}>
    <input
     ref={inputRef}
+    id={id}
     type="text"
     role="combobox"
     aria-label={label}
     aria-expanded={open&&!disabled}
     aria-autocomplete="list"
+    aria-activedescendant={open&&active>=0?`${listId}-${active}`:undefined}
     aria-controls={open?listId:undefined}
     autoComplete="off"
     disabled={disabled}
@@ -91,7 +99,11 @@ export default function BrandAutocomplete({
     onFocus={()=>{if(closeTimer.current)clearTimeout(closeTimer.current);setOpen(true);setActive(-1);}}
     onBlur={onInputBlur}
     onChange={event=>{
-     setEditing(true);setQuery(event.target.value);setOpen(true);setActive(-1);
+     const next=event.target.value;
+     const term=normalize(next);
+     const exact=commitExact&&term?brands.find(item=>normalize(item.nom)===term):undefined;
+     if(exact){choose(exact);return;}
+     setEditing(true);setQuery(next);setOpen(true);setActive(-1);
      if(value)onChange("");
     }}
     onKeyDown={onInputKeyDown}
@@ -102,7 +114,7 @@ export default function BrandAutocomplete({
     aria-label={disabled?"Choisissez d'abord une marque":"Afficher toute la liste"}
     disabled={disabled}
     onMouseDown={event=>event.preventDefault()}
-    onClick={()=>{if(closeTimer.current)clearTimeout(closeTimer.current);inputRef.current?.focus();setEditing(false);setQuery("");setActive(-1);setOpen(true);}}
+    onClick={()=>{if(closeTimer.current)clearTimeout(closeTimer.current);inputRef.current?.focus();setEditing(true);setQuery("");setActive(-1);setOpen(true);}}
     style={{position:"absolute",right:1,top:1,bottom:1,width:34,border:0,borderLeft:"1px solid #e1e8f2",background:"#f7faff",borderRadius:"0 9px 9px 0",cursor:disabled?"not-allowed":"pointer",fontSize:18,color:"#0a3570"}}
    >▾</button>
   </div>
@@ -116,13 +128,12 @@ export default function BrandAutocomplete({
    <button type="button" onMouseDown={event=>event.preventDefault()} onClick={()=>choose(null)}
     style={{display:"block",width:"100%",padding:"12px 10px",textAlign:"left",background:"#f4f8ff",color:"#10336e",fontWeight:800,border:"none",borderBottom:"1px solid #dae4f1",cursor:"pointer"}}>{allLabel}</button>
    {items.map((item,index)=><button
-    type="button" role="option" aria-selected={item.id===value} key={item.id}
+    type="button" role="option" id={`${listId}-${index}`} data-option-index={index} aria-selected={item.id===value} key={item.id}
     onMouseDown={event=>event.preventDefault()}
-    onMouseEnter={()=>setActive(index)}
     onClick={()=>choose(item)}
     style={{display:"block",width:"100%",padding:"10px 12px",textAlign:"left",border:0,borderBottom:"1px solid #eef2f8",background:item.id===value?"#fff1c1":index===active?"#eaf3ff":"#fff",color:"#09295e",fontSize:15,cursor:"pointer"}}
-   >{item.nom}</button>)}
-   {items.length===0?<div style={{padding:12,color:"#57677b"}}>Aucun résultat dans la base automobile.</div>:
+   >{item.nom}{item.count!==undefined&&<span style={{float:"right",fontSize:12,color:"#345272"}}>{item.count} {item.count===1?"annonce":"annonces"}</span>}</button>)}
+   {items.length===0?<div style={{padding:12,color:"#57677b"}}>Aucune option correspondante.</div>:
     <div style={{position:"sticky",bottom:0,background:"#f4f8ff",padding:"7px 10px",fontSize:12,color:"#345272",borderTop:"1px solid #dfe9f3"}}>
      {items.length} {items.length===1?"résultat":"résultats"} — faites défiler pour parcourir la liste complète
     </div>}

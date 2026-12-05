@@ -22,6 +22,18 @@ export const configs:Record<string,VehiclePageConfig>={
  nautisme:{title:'Nautisme',subtitle:'Bateaux, jet-skis, voiliers et remorques bateau',icon:'⛵',types:['nautisme','bateau','bateaux','jet-ski','voilier'],fields:[select('type','Type',['Bateau à moteur','Voilier','Jet-ski','Semi-rigide','Yacht','Catamaran','Remorque bateau']),brand,model,finish,motor,length,select('moteur','Motorisation',['Hors-bord','In-bord','Z-drive','Jet','Électrique','Voile','Sans moteur','Autre']),power,range('heures','Heures moteur','h'),year,price,condition,seller]}
 };
 export function norm(v:unknown){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
+const brandAliases:Record<string,string>={bmwmotorrad:'bmw',mercedes:'mercedesbenz',volkswagenutilitaires:'volkswagen',vw:'volkswagen',vwutilitaires:'volkswagen'};
+export function brandKey(value:unknown){
+ const key=norm(value).replace(/[^a-z0-9]/g,'');
+ return brandAliases[key]??key;
+}
+export function sameBrand(a:unknown,b:unknown){return brandKey(a)===brandKey(b);}
+export function matchesModel(value:unknown,selected:unknown){
+ const model=norm(value).replace(/[^a-z0-9]/g,'');
+ const wanted=norm(selected).replace(/[^a-z0-9]/g,'');
+ return wanted?model.includes(wanted):norm(value).includes(norm(selected));
+}
+
 const aliases:Record<string,string[]>={motorisation:['Motorisation','Moteur','Nom du moteur'],type:['Type de véhicule','Type de moto','Type'],cylindree:['Cylindrée (cm³)','Cylindrée'],permis:['Permis nécessaire','Permis'],longueur:['Longueur (m)','Longueur utile (m)','Longueur'],largeur:['Largeur utile (m)','Largeur (m)','Largeur'],couchages:['Nombre de couchages','Couchages'],ptac:['PTAC (kg)','PTAC'],charge:['Charge utile (kg)','Charge utile'],volume:['Volume utile (m³)','Volume utile'],nombre_places:['Nombre de places','Places'],taille:['Taille du cadre','Taille'],assistance:['Assistance électrique'],suspension:['Suspension'],materiau:['Matériau'],moteur:['Type de moteur','Motorisation'],heures:['Heures moteur'],essieux:['Nombre d’essieux','Nombre d\'essieux'],freinee:['Freinage','Remorque freinée']};
 export function fieldValue(a:Listing,key:string):string|number|null{
  const desc=new Map<string,string>();for(const line of (a.description??'').split(/\r?\n/)){const i=line.indexOf(':');if(i>0)desc.set(norm(line.slice(0,i)),line.slice(i+1).trim());}
@@ -34,7 +46,7 @@ export function numeric(v:unknown){if(v===null||v===undefined||v==='')return nul
 export type Criteria=Record<string,string>;
 const typeAliases:Record<string,string[]>={moto:['motos'],scooter:['scooters'],quad:['quads'],'camping-car':['camping-cars','caravaning'],'van amenage':['van'],'fourgon amenage':['fourgon-amenage'],'velo electrique':['vae'],'bateau a moteur':['bateau','bateaux'],'jet-ski':['jet ski'],'autre remorque':['remorques']};
 export function matches(a:Listing,fields:Filter[],f:Criteria){
- for(const x of fields){const val=fieldValue(a,x.key);if(x.kind==='range'){const min=f[x.key+'Min'],max=f[x.key+'Max'];if(min||max){const n=numeric(val);if(n===null||(min&&n<Number(min))||(max&&n>Number(max)))return false;}}else if(f[x.key]){const wanted=norm(f[x.key]),actual=norm(val);if(x.kind==='text'){if(x.key==='marque'){const normalizeBrand=(s:string)=>s==='bmw motorrad'?'bmw':s==='mercedes'?'mercedes-benz':s==='font vendome'?'font-vendome':s;if(normalizeBrand(actual)!==normalizeBrand(wanted))return false;}else if(!actual.includes(wanted))return false;}else if(x.key==='type'){if(actual!==wanted&&!(typeAliases[wanted]??[]).includes(actual)&&!(wanted==='camping-car'&&actual.startsWith('camping-car ')))return false;}else if(actual!==wanted)return false;}}
+ for(const x of fields){const val=fieldValue(a,x.key);if(x.kind==='range'){const min=f[x.key+'Min'],max=f[x.key+'Max'];if(min||max){const n=numeric(val);if(n===null||(min&&n<Number(min))||(max&&n>Number(max)))return false;}}else if(f[x.key]){const wanted=norm(f[x.key]),actual=norm(val);if(x.kind==='text'){if(x.key==='marque'){if(!sameBrand(actual,wanted))return false;}else if(x.key==='modele'?!matchesModel(actual,wanted):!actual.includes(wanted))return false;}else if(x.key==='type'){if(actual!==wanted&&!(typeAliases[wanted]??[]).includes(actual)&&!(wanted==='camping-car'&&actual.startsWith('camping-car ')))return false;}else if(actual!==wanted)return false;}}
  const wantedEquipment=readEquipment(f.equipements);if(wantedEquipment.length&&!wantedEquipment.every(e=>a.options?.some(o=>norm(o)===norm(e))))return false;
  const q=norm(f.q);if(q&&!norm([a.titre,a.marque,a.modele,a.finition,a.description].join(' ')).includes(q))return false;
  const city=norm(f.ville);if(city&&!norm([a.ville,a.code_postal,a.departement].join(' ')).includes(city))return false;

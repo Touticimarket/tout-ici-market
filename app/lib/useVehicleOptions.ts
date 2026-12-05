@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {supabase} from "./supabaseClient";
 import {loadVehicleCatalogue,type VehicleOption} from "./vehicleCatalogue";
-import {norm} from "./vehicleSearchFilters";
+import {norm,sameBrand} from "./vehicleSearchFilters";
 
 export const catalogueTypes:Record<string,string[]>={
  motos:[],utilitaires:["utilitaire","fourgon","camionnette"],"vans-amenages":["van-amenage","fourgon-amenage","van"],caravaning:["camping-car","caravane","cellule-camping"],remorques:["remorque","remorque-bateau","remorque-moto","porte-voiture"],velos:["velo","vae","velo-route","vtt"],nautisme:["nautisme"]
@@ -22,7 +22,6 @@ export function sortedNames(values:(string|null|undefined)[]):string[]{
  const unique=new Map<string,string>();for(const value of values){const v=value?.trim();if(v&&!unique.has(norm(v)))unique.set(norm(v),v);}
  return [...unique.values()].sort((a,b)=>a.localeCompare(b,"fr",{numeric:true,sensitivity:"base"}));
 }
-export function sameBrand(a:unknown,b:unknown){const clean=(x:unknown)=>{const n=norm(x);return n==="bmw motorrad"?"bmw":n==="mercedes"?"mercedes-benz":n==="font vendome"?"font-vendome":n==="poss l"?"possl":n;};return clean(a)===clean(b);}
 async function brandsFor(slug:string):Promise<Brand[]>{
  if(!Object.prototype.hasOwnProperty.call(catalogueTypes,slug))return [];
  if(slug==="motos")return cached("motos:brands",()=>loadVehicleCatalogue("moto","marque"));
