@@ -22,13 +22,15 @@ import {CircleDot, Caravan, Sailboat, Bike, Wrench, Disc3, Armchair, Droplet, Ca
 import {loadVehicleCatalogue,type VehicleOption} from "../../lib/vehicleCatalogue";
 type Option=VehicleOption;
 import {autoSpecimens,specimenHref,specimenPrefix,specimenGroupHref} from "../../lib/autoSpecimens";
-import {SpecimenVisual} from "../../components/SpecimenGallery";
-import {specimenVisual} from "../../lib/specimenVisuals";
+import SpecimenCover from "../../components/SpecimenCover";
+import VehicleCover from "../../components/VehicleCover";
 import {colmarReference,colmarShowroomHref} from "../../lib/colmarStock";
 import {dealerMatch} from "../../lib/dealerMatches";
+import {isRegionalVehicle, regionalVehicleHref, regionalVehicles} from "../../lib/regionalVehicles";
+
 const oldTestId="f5e52f36-abef-41ce-b0ee-db277bd6da06";
 const isSpecimen=(id:string)=>id.startsWith(specimenPrefix);
-const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):"/annonce/"+id;
+const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):isRegionalVehicle(id)?regionalVehicleHref(id):"/annonce/"+id;
 type Annonce={id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
 const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "voitures":{title:"Automobile",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
@@ -80,6 +82,15 @@ const tabPhotoPositions={
  velos:"25% 100%",nautisme:"50% 100%",
  "vans-amenages":"75% 100%"
 } as const;
+const regionalAds: (Annonce & {category:string;regionalTitle:string;sourcePrice?:string})[]=regionalVehicles.map(vehicle=>({
+ id:vehicle.id,category:vehicle.category,regionalTitle:vehicle.title,sourcePrice:vehicle.specs["Prix affiché par le vendeur"],
+ marque:vehicle.brand,modele:vehicle.model,finition:null,prix:vehicle.price,annee:vehicle.year,kilometrage:vehicle.km,
+ ville:vehicle.city,code_postal:vehicle.postalCode,departement:vehicle.postalCode.slice(0,2),carburant:null,
+ boite:vehicle.specs["Boîte de vitesses"]??null,puissance_ch:null,options:vehicle.equipment,
+ description:`${vehicle.seller} · Catalogue du vendeur`,photos:vehicle.photos,type_vendeur:"professionnel",
+}));
+const regionalAdsById=new Map(regionalAds.map(record=>[record.id,record]));
+
 export default function CategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
  const params=useParams();const requested=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
  const dedicated=requested==="camping-cars"?"caravaning":requested;
@@ -173,7 +184,7 @@ const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  const official=colmarReference(r.id);
  return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
 });
-const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:annonces.filter(a=>a.id!==oldTestId)).filter(a=>
+const filtered=useMemo(()=>(slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:[...regionalAds.filter(a=>a.category===slug),...annonces.filter(a=>a.id!==oldTestId)]).filter(a=>
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
 (rayon==="france"||((myPosition??commune)!=null&&a.latitude!=null&&a.longitude!=null&&distanceKm((myPosition??commune)!.latitude,(myPosition??commune)!.longitude,a.latitude,a.longitude)<=Number(rayon)))&&
 (!marque||a.marque?.toLocaleLowerCase("fr")===marque)&&
@@ -199,7 +210,7 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
 [annonces,slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
-const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)).length;
+const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)||isRegionalVehicle(a.id)).length;
 const displayCount=exactCount===null?filtered.length:exactCount+demoCount;
 useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
  const timeout=setTimeout(async()=>{
@@ -421,6 +432,7 @@ html body:has(.vehicles-sub) .tim-shell>.tim-content{
 /* Photo, pictogramme et libellé : cartes d'équipement de style homogène. */
 .vehicles-sub .vehicle-equipment-tabs{align-items:stretch}
 .vehicles-sub .vehicle-equipment-tab{justify-content:flex-start;min-height:170px!important;padding:7px 7px 12px!important;gap:7px!important;overflow:hidden}
+.vehicles-sub .cars-ad-card .specimen-cover-label{display:inline-block;background:#ffcf06;color:#052764;font-weight:800;font-size:12px;padding:5px 9px;border-radius:6px}.vehicles-sub .cars-photo-frame .specimen-cover-label{position:absolute;top:8px;left:8px;z-index:1}
 .vehicles-sub .vehicle-equipment-tab .vehicle-equipment-photo{display:block;width:100%;height:89px;flex:0 0 89px;object-fit:cover;border-radius:9px;background:#e9f2fb}
 .vehicles-sub .vehicle-equipment-tab svg{height:25px;width:25px}
 .vehicles-sub .vehicle-equipment-tab span{font-size:13px;line-height:1.18;font-weight:850}
@@ -677,12 +689,12 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
    {filtered.map(a=><article className="cars-ad-card" key={a.id}>
     <div className="cars-photo-frame">
      <a href={adHref(a.id)} onClick={()=>{if(a.id===bmwDemoId||isSpecimen(a.id))return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} aria-label={"Voir l'annonce "+[a.marque,a.modele,a.finition].filter(Boolean).join(" ")}>
-      {a.photos?.[0]?<img src={a.photos[0]} alt={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")}/>:specimenVisual(a.id)?<SpecimenVisual id={a.id} title={[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="placeholder-photo" role="img" aria-label="Photo non disponible">{isSpecimen(a.id)?"Photo exacte à obtenir":"🚘"}</div>}
+      {isSpecimen(a.id) ? <SpecimenCover id={a.id} title={[a.marque,a.modele].filter(Boolean).join(" ")} labelClass="specimen-cover-label"/> : <VehicleCover photos={a.photos??[]} title={"Photo de "+[a.marque,a.modele].filter(Boolean).join(" ")} fallback={<div className="placeholder-photo" role="img" aria-label="Photo non disponible">🚘</div>}/>}
      </a>
      {a.id!==bmwDemoId&&!isSpecimen(a.id)&&<div className="cars-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div>}
     </div>
     <div className="cars-ad-body">
-     {(a.id===bmwDemoId||isSpecimen(a.id))&&<span style={{display:"inline-block",alignSelf:"flex-start",background:"#ffcf06",color:"#052764",fontWeight:800,fontSize:12,padding:"5px 9px",borderRadius:6,marginBottom:6}}>{(colmarReference(a.id)||dealerMatch(a.id)?.photos.length)?"CATALOGUE DU VENDEUR":specimenVisual(a.id)?"SPÉCIMEN · VISUEL ILLUSTRATIF":"SPÉCIMEN — NON À VENDRE"}</span>}
+     {a.id===bmwDemoId&&<span className="specimen-cover-label">SPÉCIMEN</span>}
      <h3><a href={adHref(a.id)}>{[a.marque,a.modele,a.finition].filter(Boolean).join(" ")||"Annonce automobile"}</a></h3>
      <strong className="price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</strong>
      <div className="cars-facts">
@@ -706,8 +718,28 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
    </article>)}
   </div>
   :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
- </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":exactCount===null?filtered.length:exactCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
-{loading?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=><article key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt={"Photo du véhicule "+(a.marque??"")+" "+(a.modele??"")} style={{width:"100%",height:145,objectFit:"contain",objectPosition:"center",background:"#f4f6f9",borderRadius:12}}/>:<div className="placeholder-photo" aria-label="Photo non disponible">🚘</div>}<h3>{a.marque} {a.modele}</h3><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p><p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p><div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",justifyContent:"space-between",marginTop:14}}><a href={adHref(a.id)} onClick={()=>{try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}} style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a><FavoriteAnnonceButton annonceId={a.id}/><ShareLinks compact url={"/annonce/"+a.id} title={[a.marque,a.modele,a.finition].filter(Boolean).join(" ")+" — TOUT ICI ANNONCES"} label="Partager"/></div></article>)}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
+ </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":displayCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
+{loading&&!filtered.length?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=>{
+ const regional=isRegionalVehicle(a.id) ? regionalAdsById.get(a.id) : undefined;
+ const title=regional?.regionalTitle??[a.marque,a.modele].filter(Boolean).join(" ");
+ const href=adHref(a.id);
+ return <article key={a.id}>
+  <a href={href} aria-label={`Voir la fiche ${title}`}><VehicleCover photos={a.photos??[]} title={`Photo de ${title}`}
+    style={{width:"100%",height:145,objectFit:"contain",objectPosition:"center",background:"#f4f6f9",borderRadius:12}}
+    fallback={<div className="placeholder-photo" aria-label="Photo non disponible">{regional?"Voir le catalogue du vendeur":"🚘"}</div>}/></a>
+  <h3><a href={href}>{title}</a></h3>
+  <div className="price">{regional?.sourcePrice??(a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €")}</div>
+  <p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p>
+  <p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p>
+  {regional&&<p>{regional.description}</p>}
+  <div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",marginTop:14}}>
+    <a href={href} onClick={()=>{if(regional)return;try{sessionStorage.setItem("tim_pending_click",a.id)}catch{}void recordAutoEvent(a.id,"clic")}}
+      style={{display:"inline-block",borderRadius:10,background:"#e1ecfd",color:"#07417b",padding:"9px 12px",fontWeight:800,textDecoration:"none",fontSize:13}}>Voir l’annonce →</a>
+    {!regional&&<FavoriteAnnonceButton annonceId={a.id}/>}
+    <ShareLinks compact url={href} title={title+" — TOUT ICI ANNONCES"} label="Partager"/>
+  </div>
+ </article>;
+})}</div>:<div className="notice">Aucune annonce publiée dans cette catégorie pour le moment. Modifiez vos filtres ou revenez plus tard.</div>}</>}
 </section></div>}</VehicleResultsLayout>
 <p style={{textAlign:"right",fontSize:11,color:"#627489",margin:"15px 8px 0"}}>
  Données véhicules complémentaires : <a href="https://vehiclesdb.com" target="_blank" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
