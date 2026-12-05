@@ -1,13 +1,75 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
+import PremiumAutoAnnonce from "../../../../components/PremiumAutoAnnonce";
 import SpecimenStock from "../../../../components/SpecimenStock";
-import SpecimenGallery from "../../../../components/SpecimenGallery";
-import MarketplacePhotoGallery from "../../../../components/MarketplacePhotoGallery";
-import {colmarShowroomHref,colmarAddress,colmarPhone} from "../../../../lib/colmarStock";
+import {autoSpecimens, specimenGroupHref, specimenGroups} from "../../../../lib/autoSpecimens";
+import {colmarAddress, colmarPhone, colmarShowroomHref} from "../../../../lib/colmarStock";
 import {colmarDetail} from "../../../../lib/colmarDetails";
 import {dealerMatch} from "../../../../lib/dealerMatches";
-import {specimenVisual} from "../../../../lib/specimenVisuals";
-import {autoSpecimens,specimenGroupHref} from "../../../../lib/autoSpecimens";
-export const metadata:Metadata={title:"Spécimen automobile | TOUT ICI ANNONCES",robots:{index:false,follow:false}};
-export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;const r=autoSpecimens.find(x=>x.id===id);if(!r)notFound();const official=colmarDetail(id);const matched=dealerMatch(id);const source=official??matched;return <main style={{maxWidth:1300,margin:"auto",padding:16,color:"#082b60"}}><style>{`.spec-detail{display:grid;grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);gap:20px}.spec-detail section{border:1px solid #d5e0ec;padding:22px;border-radius:14px;background:white}.spec-detail dt{color:#526781;font-size:15px}.spec-detail dd{margin:0 0 15px;font-size:18px;font-weight:700}@media(max-width:750px){.spec-detail{grid-template-columns:1fr}}`}</style><a href="/automobile/voitures">← Retour aux annonces automobiles</a><p style={{background:"#ffcf06",padding:12,fontWeight:900}}>{source?"ANNONCE RETROUVÉE CHEZ LE VENDEUR":"SPÉCIMEN — ANNONCE DE TEST — NON À VENDRE"}</p><h1>{r.title}</h1><div className="spec-detail"><section>{source?.photos.length ? <MarketplacePhotoGallery photos={source.photos} title={r.title}/> : <SpecimenGallery id={r.id} title={r.title}/>}
-{source?.photos.length && source.photos.length < 5 && specimenVisual(id) ? <><h2>Vues illustratives du modèle</h2><SpecimenGallery id={r.id} title={r.title}/></> : null}<h2>Caractéristiques relevées</h2><dl>{[["Marque",r.marque],["Modèle",r.modele],["Finition",r.finition],["Année",r.annee],["Kilométrage",r.kilometrage===null?null:r.kilometrage.toLocaleString("fr-FR")+" km"],["Énergie",r.carburant],["Boîte",r.boite]].map(([k,v])=><div key={String(k)}><dt>{k}</dt><dd>{v??"Non renseigné"}</dd></div>)}{source&&Object.entries(source.specs).filter(([key])=>!["Marque","Modèle","Finition","Année","Kilométrage","Energie","Boite"].includes(key)).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>{source&&<><h2>Équipements renseignés par le vendeur</h2>{source.equipment.length?<ul>{source.equipment.map(item=><li key={item}>{item}</li>)}</ul>:<p>Voir la liste sur l’annonce d’origine.</p>}</>}</section><section><h2>Prix relevé</h2><p style={{fontSize:42,fontWeight:900,color:"#164caa"}}>{r.price.toLocaleString("fr-FR")} €</p><h2>Concession de référence</h2><a href={official?colmarShowroomHref:specimenGroupHref(r.g)} style={{display:"inline-block",background:"#ffcf06",color:"#082b60",padding:12,borderRadius:8,fontWeight:800}}>{official?"Voir le showroom de Colmar":"Voir la vitrine de test du groupe"} →</a><p>{r.g}<br/>{r.shop}<br/>{r.city}</p><p>Référence externe du 4 décembre 2026. Prix et disponibilité à vérifier sur l’annonce source.</p>{official&&<><address>{colmarAddress}</address><p><a href={`tel:${colmarPhone}`}>Appeler la concession : 03 89 21 99 70</a></p>{official.warranty&&<p>{official.warranty} · Conditions auprès du vendeur.</p>}</>}{Boolean(source?.photos.length)&&<p>{source?.photos.length} photos du vendeur.</p>}<a href={source?.source??r.url} target="_blank" rel="noopener noreferrer" style={{display:"block",background:"#ffcf06",padding:15,borderRadius:8,fontWeight:800,color:"#082b60"}}>{source?"Consulter l’annonce du vendeur":"Consulter le catalogue source"} ↗</a></section></div><SpecimenStock group={r.g} exclude={r.id} dealership={official?r.shop:undefined} compact/></main>}
+
+export const metadata: Metadata = {
+  title: "Fiche automobile de démonstration | TOUT ICI ANNONCES",
+  robots: {index: false, follow: false},
+};
+
+const labels: Record<string, string> = {
+  "Energie": "Énergie",
+  "Boite": "Boîte de vitesses",
+  "Emission de CO2": "Émissions de CO₂",
+  "Localisation": "Localisation",
+};
+
+export default async function Page({params}: {params: Promise<{id: string}>}) {
+  const {id} = await params;
+  const record = autoSpecimens.find(vehicle => vehicle.id === id);
+  if (!record) notFound();
+
+  const colmar = colmarDetail(id);
+  const source = colmar ?? dealerMatch(id);
+  const photos = [...new Set(source?.photos ?? [])];
+  const group = specimenGroups.find(item => item.name === record.g);
+  const showroomSlug = colmar ? "seat-skoda-cupra-colmar" : group?.slug;
+  const primary: [string, string][] = [
+    ["Année", record.annee?.toString() ?? "Non renseignée"],
+    ["Kilométrage", record.kilometrage == null ? "Non renseigné" : record.kilometrage.toLocaleString("fr-FR") + " km"],
+    ["Énergie", record.carburant ?? "Non renseignée"],
+    ["Boîte de vitesses", record.boite ?? "Non renseignée"],
+  ];
+  const details = new Map<string, string>([
+    ["Marque", record.marque],
+    ["Modèle", record.modele],
+    ["Finition", record.finition || "Non renseignée"],
+    ...primary,
+  ]);
+  for (const [label, value] of Object.entries(source?.specs ?? {})) {
+    const key = labels[label] ?? label;
+    if (!details.has(key) || details.get(key)?.startsWith("Non renseigné")) details.set(key, value);
+  }
+
+  return <>
+    <PremiumAutoAnnonce
+      key={id}
+      id={id} ownerId="" title={record.title} price={record.price}
+      location={record.city} photos={photos} category={{slug: "voitures", title: "Voitures"}}
+      primary={primary} details={[...details]}
+      options={source?.equipment ?? []}
+      description={`${record.title} · ${record.shop}, ${record.city}.${record.details ? "\n" + record.details : ""}\nFiche de démonstration. Prix relevé et disponibilité à vérifier auprès du vendeur.`}
+      videoUrl={null} history={colmar?.warranty ? [["Garantie annoncée", colmar.warranty]] : []}
+      sellerType="Professionnel" createdAt={null} reference={source?.specs["Référence"] ?? null}
+      battery={[]} tax={{confirmed: false, rate: null, recuperable: null}}
+      catalogue={{
+        name: record.shop,
+        group: record.g,
+        address: colmar ? colmarAddress : record.city,
+        phone: colmar ? colmarPhone : null,
+        showroom: showroomSlug ? `/vitrines-auto/${showroomSlug}.webp` : null,
+        showroomHref: colmar ? colmarShowroomHref : specimenGroupHref(record.g),
+        sourceHref: source?.source ?? record.url,
+        sourceLabel: source ? "Voir l’annonce chez le vendeur" : "Voir le catalogue du vendeur",
+      }}
+    />
+    <div style={{maxWidth: 1200, margin: "0 auto", padding: "0 16px"}}>
+      <SpecimenStock group={record.g} exclude={id} dealership={colmar ? record.shop : undefined} compact/>
+    </div>
+  </>;
+}
