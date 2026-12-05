@@ -1,6 +1,7 @@
 "use client";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
+import {acceptsPropertyTour,propertyTourUrl} from "../../lib/propertyTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
 import {useEffect,useMemo,useState} from "react";
 import {useParams,usePathname,useRouter} from "next/navigation";
@@ -25,12 +26,14 @@ export default function DeposerCategorie(){
  const [photos,setPhotos]=useState<File[]>([]);
  const [video,setVideo]=useState<File|null>(null);
  const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
+ const [tourLink,setTourLink]=useState("");
  const [titre,setTitre]=useState("");const [description,setDescription]=useState("");
  const [prix,setPrix]=useState("");const [sousCategorie,setSousCategorie]=useState("");
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
  const [fields,setFields]=useState<Record<string,string>>({});
  const [stay,setStay]=useState<StaySettings>(emptyStay);
+ const propertyTour=acceptsPropertyTour(slug,sousCategorie);
  const seasonal=isStay(slug,sousCategorie,fields.transaction);
  const travel=slug==="loisirs-voyages"&&sousCategorie==="Voyages";
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
@@ -47,6 +50,8 @@ export default function DeposerCategorie(){
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
   if(seasonal){if(prix.trim()===""||!Number.isFinite(Number(prix))||Number(prix)<0){setMessage("Renseignez le tarif de la location ou du voyage.");return}const stayError=validateStay(stay);if(stayError){setMessage(stayError);return}}
   if(nature&&!natureConfirmed){setMessage("Acceptez le règlement Pêche & Nature avant publication.");return}
+  const virtualTourUrl=propertyTour?propertyTourUrl(tourLink):null;
+  if(propertyTour&&tourLink.trim()&&!virtualTourUrl){setMessage("Saisissez un lien public de visite virtuelle commençant par https://.");return;}
   if(!confirmed){setMessage("Veuillez confirmer les informations avant de publier.");return}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
@@ -57,7 +62,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...fields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -78,9 +83,9 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
-  setPublishedId(ad.id);setMessage("Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
+  setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
  if(!category)return <main style={{padding:28}}><h1>Catégorie non trouvée</h1><a href="/deposer">Voir toutes les catégories</a></main>;
  if(slug==="automobile"){router.replace("/automobile/deposer");return <p>Redirection vers le dépôt automobile…</p>}
@@ -115,7 +120,12 @@ export default function DeposerCategorie(){
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
- <OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/>
+ <OrderedPhotos files={photos} onChange={setPhotos}/>
+ <TourInputs value={tourInputs} onChange={setTourInputs}/>
+ {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
+  <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
+  <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
+ </label>}
  <div className="video-drop"><label>🎥 Ajouter une vidéo (facultatif)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const f=e.target.files?.[0]||null;setVideo(f);if(f&&f.size>100*1024*1024)setMessage("Vidéo trop volumineuse : maximum 100 Mo.")}}/></label>
  <p className="caption">Une vidéo MP4, WEBM ou MOV, jusqu'à 100 Mo. {video?"Sélectionnée : "+video.name:"Aucune vidéo sélectionnée."}</p></div>
  </section>

@@ -401,9 +401,10 @@ export default function RootLayout({children}:{children:ReactNode}){
         background:#fff!important;
         box-sizing:border-box!important;
       }
-      html body .tim-home-search .search-symbol{font-size:29px!important;padding-left:14px!important}
-      html body .tim-home-search input{font-size:clamp(16px,1.15vw,19px)!important;padding:10px 12px!important}
-      html body .tim-home-search button{font-size:16px!important;padding:12px 20px!important;border-radius:11px!important}
+      html body .tim-home-search .search-symbol{font-size:21px!important;padding-left:7px!important;flex:none}
+      html body .tim-home-search input{font-size:15px!important;padding:8px 6px!important}
+      html body .tim-home-search input::placeholder{font-size:14px;opacity:1}
+      html body .tim-home-search button{font-size:14px!important;padding:10px 14px!important;border-radius:11px!important;flex:none}
       html body .tim-header{column-gap:clamp(12px,1.1vw,24px)!important}
       @media(max-width:1300px){
         html body .tim-home-search,
@@ -413,8 +414,8 @@ export default function RootLayout({children}:{children:ReactNode}){
       @media(max-width:760px){
         html body .tim-home-search,
         html body:has(.tim-home) .tim-home-search{height:55px!important;min-width:0!important}
-        html body .tim-home-search input{font-size:15px!important}
-        html body .tim-home-search button{font-size:13px!important;padding:10px 13px!important}
+        html body .tim-home-search .search-symbol{font-size:18px!important;padding-left:4px!important}
+        html body .tim-home-search button{font-size:13px!important;padding:8px 9px!important}
       }
 
 
@@ -786,6 +787,7 @@ html body .tim-header,html body:has(.tim-home) .tim-header,html body:has(.tim-ac
 html body .tim-header .tim-logo,html body:has(.tim-home) .tim-header .tim-logo,html body:has(.tim-account-dashboard) .tim-header .tim-logo{width:clamp(135px,43vw,205px)!important;max-width:100%!important}
 html body .tim-header .tim-logo img{max-height:80px!important;object-fit:contain!important}
 html body .tim-header .tim-home-search,html body:has(.tim-home) .tim-home-search,html body:has(.tim-account-dashboard) .tim-home-search{order:3;flex:1 1 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;height:48px!important}
+html body .tim-header .tim-home-search{gap:4px;padding:4px!important}
 html body .tim-home-search input{font-size:16px!important;min-width:0!important}
 html body .tim-header-links{flex:1 1 145px!important;justify-content:flex-end!important;min-width:0!important;gap:7px!important}
 html body .tim-header-links .tim-post,html body:has(.tim-home) .tim-header-links .tim-post,html body:has(.tim-account-dashboard) .tim-header-links .tim-post{min-height:44px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important;padding:8px 10px!important}

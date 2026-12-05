@@ -4,7 +4,7 @@ import {supabase} from "../lib/supabaseClient";
 import CommuneSelect,{type CommuneOption} from "../components/CommuneSelect";
 import type {SearchCenter} from "../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
-import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, TreePine, X} from "lucide-react";
+import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, X} from "lucide-react";
 
 type Property={id:string;title:string;city:string;postal:string;transaction:string;type:string;price:number|null;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];created:string;code:string};
 const transactions=["Tous","Achat","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
@@ -17,7 +17,7 @@ const optionGroups=[
 {title:"Extérieurs & confort",choices:["Balcon","Terrasse","Jardin","Piscine","Garage","Parking privé","Ascenseur","Climatisation","Cheminée / poêle","Dépendance","Suite parentale","Dressing","Buanderie","Cellier","Cuisine équipée","Cuisine ouverte","Salle de bains supplémentaire","WC séparés","Sous-sol","Cave","Combles aménagés","Véranda","Pergola","Jardin clôturé","Terrain arboré","Piscine chauffée","Fibre optique","Borne de recharge","Plain-pied","Accessible PMR"]},
 {title:"Énergie & construction",choices:["DPE A","DPE B","DPE C","DPE D","DPE E","DPE F","DPE G","Rénové","Travaux à prévoir","Neuf","Double vitrage","Chauffage électrique","Pompe à chaleur","Gaz","Exposition sud","Exposition est-ouest","Isolation renforcée","Chauffage au sol","Panneaux solaires","Logement BBC","RE2020"]},
 {title:"Location & investissement",choices:["Meublé","Non meublé","Colocation acceptée","Disponible immédiatement","Charges comprises","Copropriété","Vendu loué","Taxe foncière précisée","Rentabilité affichée","Location saisonnière autorisée","Investissement locatif","Sans vis-à-vis","Faibles charges"]},
-{title:"Annonces & vendeur",choices:["Particulier","Professionnel","Avec photos","Avec vidéo","Visite virtuelle","Annonce vérifiée","Baisse de prix","Publiée cette semaine"]}
+{title:"Annonces & vendeur",choices:["Particulier","Professionnel","Avec photos","Avec vidéo","Annonce vérifiée","Baisse de prix","Publiée cette semaine"]}
 ];
 function eur(n:number){return new Intl.NumberFormat("fr-FR").format(n)+" €";}
 function normalize(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
@@ -91,7 +91,7 @@ export default function ImmobilierPage(){
  const apply=()=>{setApplied(x=>x+1);setAdvanced(false)};
  const reset=()=>{setTransaction("Tous");setPropertyType("Tous les biens");setLocation("");setRayon("france");setCommune(null);setMyPosition(null);setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setApplied(x=>x+1)};
  return <main className="immo-v2">
- <a href="/immobilier/dossier" style={{display:"block",textAlign:"right",color:"#082b60",fontWeight:800,padding:"9px 0",textDecoration:"underline"}}>Dossier immobilier gratuit · données publiques →</a><a href="/visite-360/apercu" style={{display:"block",textAlign:"right",color:"#082b60",fontWeight:800,padding:"8px 0"}}>Découvrir la visite virtuelle 360° →</a>
+
  <style>{`
  .immo-v2{font-family:Arial,Helvetica,sans-serif;color:#061e56;background:#fff;min-width:0;padding:0 12px 40px}
  .immo-v2 *{box-sizing:border-box}
@@ -151,7 +151,7 @@ export default function ImmobilierPage(){
  .immo-v2 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
  .immo-v2 .tags span{font-size:10px;border-radius:6px;background:#eef4fc;color:#244a86;padding:4px 6px}
  .immo-v2 .empty{background:#f8fbff;border:1px dashed #c9d8ea;border-radius:12px;padding:30px;text-align:center}
- .immo-v2 .benefits{margin-top:20px;background:#edf5ff;border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+ .immo-v2 .benefits{margin-top:20px;background:#edf5ff;border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .immo-v2 .benefits>div{display:flex;gap:9px;align-items:center;font-size:11px;font-weight:750}
  .immo-v2 .benefits strong{font-size:12px;display:block}
  .immo-v2 .mia-cta{position:fixed;right:22px;bottom:22px;background:#fff;z-index:9;border:1px solid #dbe5f1;border-radius:15px;padding:11px;max-width:225px;box-shadow:0 4px 22px #1c3e6e2c}
@@ -264,7 +264,7 @@ export default function ImmobilierPage(){
  {rayon!=="france"&&geoLoading&&<p role="status" style={{fontSize:12,color:"#496080"}}>Localisation des biens en cours…</p>}
  {rayon!=="france"&&(commune||myPosition)&&<p style={{fontSize:12,color:"#496080"}}>Recherche à {rayon} km autour de {myPosition?"votre position":commune?.nom} — distance à vol d’oiseau calculée depuis le centre des communes pour les biens.</p>}
  {loadError?<div className="empty" role="alert">{loadError}<button onClick={()=>window.location.reload()}>Réessayer</button></div>:loading?<p role="status">Chargement des annonces immobilières…</p>:visible.length?<section className="result-cards" aria-label="Annonces immobilières">{visible.map(p=><article className="property" key={p.id}><a href={"/annonces/"+p.id} style={{display:"block",color:"inherit",textDecoration:"none"}}><div className="photo">{p.photo?<img alt={p.title} src={p.photo} loading="lazy"/>:<div style={{display:"grid",placeItems:"center",height:"100%",color:"#526781"}}>Photo non disponible</div>}</div><div className="property-body"><h3>{p.title}</h3><span className="location"><MapPin size={13}/>{p.city} ({p.postal}) · {p.transaction}</span><div className="property-bottom"><div className="details">{p.area>0&&<span><House size={13}/>{p.area} m²</span>}{p.rooms>0&&<span><Building2 size={13}/>{p.rooms} pièces</span>}{p.beds>0&&<span><BedDouble size={13}/>{p.beds} ch.</span>}</div><span className="price">{p.price===null?"Prix sur demande":eur(p.price)}{p.transaction==="Location"&&p.price!==null?" / mois":""}</span></div><div className="tags">{p.dpe!=="—"&&<span>DPE {p.dpe}</span>}{p.tags.slice(0,3).map(t=><span key={t}>{t}</span>)}</div><p style={{fontWeight:800,color:"#164caa"}}>Voir le bien →</p></div></a></article>)}</section>:<div className="empty"><strong>Aucune annonce publiée ne correspond à ces critères.</strong><p>Les résultats affichent uniquement les véritables annonces.</p><button type="button" onClick={reset} style={{padding:10,borderRadius:8,border:"1px solid #c9d8ee",background:"white"}}>Réinitialiser la recherche</button> <a href="/deposer/immobilier" style={{display:"inline-block",padding:10,background:"#ffcf06",color:"#082b60",borderRadius:8,fontWeight:800}}>Déposer une annonce immobilière</a></div>}
- <div className="benefits"><div><House size={29}/><span><strong>ESTIMATION</strong><a href="/immobilier/dossier">Consulter les références publiques</a></span></div><div><Sparkles size={29}/><span><strong>CONSEILS PERSONNALISÉS</strong>Parcours MIA à développer</span></div><div><TreePine size={29}/><span><strong>MARCHÉ LOCAL</strong>Comparer votre secteur</span></div><div><ShieldCheck size={29}/><span><strong>SÉCURITÉ & CONFIANCE</strong>Informations à vérifier</span></div></div>
+ <div className="benefits"><div><Sparkles size={29}/><span><strong>CONSEILS PERSONNALISÉS</strong>Parcours MIA à développer</span></div><div><ShieldCheck size={29}/><span><strong>SÉCURITÉ & CONFIANCE</strong>Informations à vérifier</span></div></div>
  <aside className="mia-cta"><p><strong>MIA vous accompagne</strong><br/>Besoin d'aide pour trouver un bien ?</p><button type="button" onClick={()=>setHelp(v=>!v)}>Découvrir MIA</button>{help&&<small>La recherche guidée par MIA est prévue pour une étape ultérieure. Aucun assistant immobilier n'est actuellement connecté à cette recherche.</small>}</aside>
  </main>;
 }
