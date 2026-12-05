@@ -3,6 +3,7 @@ import {useEffect,useState} from "react";
 import {supabase} from "./supabaseClient";
 import {loadVehicleCatalogue,type VehicleOption} from "./vehicleCatalogue";
 import {norm,sameBrand} from "./vehicleSearchFilters";
+import {utilityModelsByBrand,vehicleBrandSuggestions} from "./vehicleBrandSuggestions";
 
 export const catalogueTypes:Record<string,string[]>={
  motos:[],utilitaires:["utilitaire","fourgon","camionnette"],"vans-amenages":["van-amenage","fourgon-amenage","van"],caravaning:["camping-car","caravane","cellule-camping"],remorques:["remorque","remorque-bateau","remorque-moto","porte-voiture"],velos:["velo","vae","velo-route","vtt"],nautisme:["nautisme"]
@@ -55,5 +56,6 @@ export function useVehicleOptions(slug:string,brand:string,model:string,version:
  }
  if(slug!=="motos"){const ids=versionRows.filter(v=>!version||norm(v.nom)===norm(version)).map(v=>v.id);if(ids.length)pages<{nom:string}>((start,end)=>supabase.from("ref_vehicules_motorisations").select("nom").in("version_id",ids).eq("statut_validation","verifie").order("id").range(start,end)).then(v=>{if(active)setMotors(sortedNames([...confirmed,...v.map(x=>x.nom)]))}).catch(()=>{});}
  return()=>{active=false}},[slug,modelRows,brand,model,versionRows,version]);
- return {marque:sortedNames(brandRows.map(b=>b.nom)),modele:sortedNames(modelRows.map(m=>m.nom)),finition:sortedNames(versionRows.map(v=>v.nom)),motorisation:motors,loading,error,retry:()=>setRetry(x=>x+1)};
+ const localModels=slug==="utilitaires"?Object.entries(utilityModelsByBrand).find(([name])=>sameBrand(name,brand))?.[1]??[]:[];
+ return {marque:sortedNames([...brandRows.map(b=>b.nom),...(slug==="utilitaires"?vehicleBrandSuggestions.utilitaires:[])]),modele:sortedNames([...modelRows.map(m=>m.nom),...localModels]),finition:sortedNames(versionRows.map(v=>v.nom)),motorisation:motors,loading,error,retry:()=>setRetry(x=>x+1)};
 }

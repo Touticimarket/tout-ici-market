@@ -1,4 +1,5 @@
 "use client";
+import {vehicleColors} from "../../../lib/vehicleColors";
 import TourInputs from "../../../components/TourInputs";
 import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
@@ -194,7 +195,7 @@ export default function DeposerVehiculeSpecialise(){
  <label>Énergie / carburant<select value={f.energie||""} onChange={e=>field("energie",e.target.value)}><option value="">Non renseigné</option>{["Essence","Diesel","Hybride","Électrique","GPL","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  <label>Boîte / transmission<select value={f.boite||""} onChange={e=>field("boite",e.target.value)}><option value="">Non renseignée</option>{["Manuelle","Automatique","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  {renderField("puissance","Puissance (ch, si applicable)","","number")}
- {renderField("couleur","Couleur")}
+ <label>Couleur<select value={f.couleur||""} onChange={e=>field("couleur",e.target.value)}><option value="">Non renseignée</option>{vehicleColors.map(color=><option key={color}>{color}</option>)}</select></label>
  <label>État<select value={f.etat||"Occasion"} onChange={e=>field("etat",e.target.value)}>{["0 km","Neuf","Occasion","Reconditionné","À réparer","Non roulant","Pour pièces"].map(x=><option key={x}>{x}</option>)}</select></label>
  {vehicleEquipment(slug).length>0&&<div style={{gridColumn:"1 / -1"}}><h3>Équipements et options</h3><VehicleEquipmentPicker slug={slug} selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/></div>}
  {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}

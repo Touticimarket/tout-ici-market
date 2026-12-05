@@ -1,4 +1,5 @@
 "use client";
+import {vehicleColors} from "../../../lib/vehicleColors";
 import TourInputs from "../../../components/TourInputs";
 import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
@@ -338,7 +339,7 @@ html body .moto-deposit .moto-type .type-icon img{object-fit:contain!important;o
  }}>{modeleLibre?"Revenir au catalogue des modèles":"Modèle absent ? Saisie libre"}</button>}
  </label>
  {input("puissance","Puissance (ch) *","Ex. 73","number")}
- {select("couleur","Couleur *",["Noir","Blanc","Gris","Bleu","Rouge","Vert","Orange","Jaune","Autre"])}
+ {select("couleur","Couleur *",vehicleColors)}
  <label>Version / Finition
  {versionLibre?<input value={f.version||""} onChange={e=>field("version",e.target.value)} disabled={!f.modele?.trim()} placeholder="Version ou finition facultative"/>:
  <BrandAutocomplete brands={motoVersions} value={motoVersionId} onChange={choisirMotoVersion} label="Version ou finition moto" allLabel="Toutes les versions de ce modèle" placeholder={motoModeleId?"Tapez une version ou ouvrez la liste":"Choisissez d’abord un modèle"} disabled={!motoModeleId}/>}

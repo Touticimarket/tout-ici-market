@@ -1,4 +1,5 @@
 "use client";
+import {vehicleColors} from "../../lib/vehicleColors";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
@@ -440,7 +441,7 @@ export default function DeposerAutoPage() {
           </label>
           <label className="field">Couleur
             <select value={form.couleur} onChange={e=>setForm({...form,couleur:e.target.value})}>
-              <option value="">Choisir</option>{["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Orange","Marron","Beige","Autre"].map(v=><option key={v}>{v}</option>)}
+              <option value="">Choisir</option>{vehicleColors.map(v=><option key={v}>{v}</option>)}
             </select>
           </label>
           <label className="field">Nombre de portes

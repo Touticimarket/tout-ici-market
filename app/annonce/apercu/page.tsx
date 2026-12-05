@@ -11,7 +11,7 @@ export default function ApercuAnnonce(){
    "/specimen-auto/bmw-ix1-interieur.webp"]}
   photoCredit="Photo source en première position. Vues 2 à 5 illustratives."
   description="Démonstration visuelle de la fiche premium à partir de l’exemple BMW iX1 fourni. Ce véhicule n’est pas proposé à la vente sur notre site. La première photo provient de l’exemple source. Les quatre vues suivantes sont des illustrations du modèle générées pour la démonstration."
-  details={[["Marque","BMW"],["Modèle","iX1"],["Finition","xDrive30 xLine"],["Énergie","Électrique"],["Transmission","4 roues motrices"],["Carrosserie","SUV"]]}
+  details={[["Marque","BMW"],["Modèle","iX1"],["Finition","xDrive30 xLine"],["Énergie","Électrique"],["Transmission","4 roues motrices"],["Carrosserie","SUV"],["Couleur","Blanc"]]}
   options={[]} videoUrl={null} category={{slug:"voitures",title:"Voitures"}} primary={[["Marque","BMW"],["Modèle","iX1"],["Finition","xLine"],["Énergie","Électrique"],["Type","SUV"],["Transmission","4 roues motrices"],["Kilométrage","Non renseigné"],["Mise en circulation","Non renseignée"]]}
   history={[]} sellerType="Professionnel" createdAt={null} reference="174765" battery={[]} tax={{confirmed:true,rate:19,recuperable:true}}
   demo={{name:"HANKO Kraftfahrzeughandel GmbH",rating:4.6,reviews:187,years:23,count:209,recommendation:81,conformity:85,address:"Moselring 27-29 · DE-56073 Koblenz",showroom:["https://img.classistatic.de/api/v1/mo-prod/images/26/2698875f-e30d-4407-a57d-1504632bc371?rule=mo-1600","https://img.classistatic.de/api/v1/mo-prod/images/ab/abdf7f79-e192-406a-bf48-a850d67c01c3?rule=mo-1600","https://img.classistatic.de/api/v1/mo-prod/images/f5/f50c8dca-2e1a-4082-ada8-4987975b0cfe?rule=mo-1600"]}}/>;

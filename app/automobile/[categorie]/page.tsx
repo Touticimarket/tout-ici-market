@@ -5,6 +5,7 @@ import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
 import {vehicleBrandSuggestions} from "../../lib/vehicleBrandSuggestions";
+import {matchesVehicleColor,recordedVehicleColor,vehicleColors} from "../../lib/vehicleColors";
 import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
 import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../../lib/searchRadius";
@@ -87,7 +88,7 @@ const regionalAds: (Annonce & {category:string;regionalTitle:string;sourcePrice?
  id:vehicle.id,category:vehicle.category,regionalTitle:vehicle.title,sourcePrice:vehicle.specs["Prix affiché par le vendeur"],
  marque:vehicle.brand,modele:vehicle.model,finition:null,prix:vehicle.price,annee:vehicle.year,kilometrage:vehicle.km,
  ville:vehicle.city,code_postal:vehicle.postalCode,departement:vehicle.postalCode.slice(0,2),carburant:null,
- boite:vehicle.specs["Boîte de vitesses"]??null,puissance_ch:null,options:vehicle.equipment,
+ boite:vehicle.specs["Boîte de vitesses"]??null,couleur:vehicle.specs.Couleur??null,puissance_ch:null,options:vehicle.equipment,
  description:`${vehicle.seller} · Catalogue du vendeur`,photos:vehicle.photos,type_vendeur:"professionnel",
 }));
 const regionalAdsById=new Map(regionalAds.map(record=>[record.id,record]));
@@ -132,7 +133,6 @@ const [departement,setDepartement]=useState("");const [motCle,setMotCle]=useStat
 const [equipements,setEquipements]=useState<string[]>([]);
 const [couleur,setCouleur]=useState("");const [portes,setPortes]=useState("");const [places,setPlaces]=useState("");const [carrosserie,setCarrosserie]=useState("");
 const carrosseries=["Citadine","Berline","Break","SUV","Crossover","Coupé","Cabriolet","Monospace","4x4","Pick-up","Collection","Autre"];
-const couleurs=["Blanc","Noir","Gris","Argent","Bleu","Rouge","Vert","Jaune","Orange","Marron","Beige","Autre"];
 const listeEquipements=["GPS","Apple CarPlay","Android Auto","Caméra recul","Caméra 360","Radar arrière","Sièges chauffants","Toit panoramique","Régulateur adaptatif","Attelage","Feux LED","Jantes alu"];
 const toggleEquipement=(item:string)=>setEquipements(old=>old.includes(item)?old.filter(x=>x!==item):[...old,item]);
 const [boite,setBoite]=useState("");const [ville,setVille]=useState("");const [tri,setTri]=useState("recent");
@@ -147,6 +147,7 @@ const [countLoading,setCountLoading]=useState(true);
 useEffect(()=>{
  const params=new URLSearchParams(window.location.search);const search=params.get("f");
  const plain=(params.get("q")||"").trim();
+ const requestedColor=params.get("couleur")||"";if(vehicleColors.includes(requestedColor))setCouleur(requestedColor);
  if(plain){freeQuery.current=plain;const q=plain.toLocaleLowerCase("fr");
  if(/diesel|gazole/.test(q))setCarburant("Diesel");else if(/hybride rechargeable|phev/.test(q))setCarburant("Hybride rechargeable");else if(/hybride/.test(q))setCarburant("Hybride");else if(/electrique|électrique/.test(q))setCarburant("Électrique");else if(/essence/.test(q))setCarburant("Essence");
  if(/automatique|\bauto\b|\beat8\b|\bdsg\b/.test(q))setBoite("Automatique");else if(/manuelle|\bbvm\b/.test(q))setBoite("Manuelle");
@@ -160,7 +161,7 @@ useEffect(()=>{
  setAnneeMin(read("anneeMin"));setAnneeMax(read("anneeMax"));setKmMin(read("kmMin"));setKmMax(read("kmMax"));
  setCarburant(read("carburant"));setBoite(read("boite"));setVille(read("ville"));setDepartement(read("departement"));
  setPuissanceMin(read("puissanceMin"));setPuissanceMax(read("puissanceMax"));setMotCle(read("motCle"));
- setCouleur(read("couleur"));setPortes(read("portes"));setPlaces(read("places"));setCarrosserie(read("carrosserie"));
+ setCouleur(requestedColor||read("couleur"));setPortes(read("portes"));setPlaces(read("places"));setCarrosserie(read("carrosserie"));
  setTypeVendeur(read("typeVendeur"));setRayon(read("rayon")||"france");
  if(x.commune&&typeof x.commune==="object"){const c=x.commune as CommuneOption;if(typeof c.latitude==="number"&&typeof c.longitude==="number")setCommune(c);}
  if(Array.isArray(x.equipements))setEquipements(x.equipements.filter((e):e is string=>typeof e==="string"));
@@ -168,9 +169,18 @@ useEffect(()=>{
 },[]);
 
 useEffect(()=>{if(!category){setLoading(false);return;}let mounted=true;
+async function loadListings(){
+ const rows:Annonce[]=[]; const pageSize=200;
+ for(let start=0;;start+=pageSize){
+  const {data,error}=await supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur").eq("statut","publiee").neq("id",oldTestId).in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).order("id").range(start,start+pageSize-1);
+  if(error||!mounted)return {data:rows,error};
+  rows.push(...(data??[]));
+  if((data?.length??0)<pageSize)return {data:rows,error:null};
+ }
+}
 async function load(){setLoading(true);const [m,a]=await Promise.all([
 loadVehicleCatalogue(catalogueKind,"marque").then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
-supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur").eq("statut","publiee").neq("id",oldTestId).in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).limit(200)
+loadListings()
 ]);if(!mounted)return;
 if(m.error||a.error)setError("Impossible de récupérer toutes les données. Vérifiez la connexion et les autorisations de lecture Supabase.");
 setMarques(m.data??[]);setAnnonces(a.data??[]);setLoading(false);
@@ -195,7 +205,7 @@ const modele=modeles.find(x=>x.id===modeleId)?.nom??optionName(modeleId);
 const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune]);
 
 const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
-const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:null,nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
+const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:"Blanc",nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
 const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  const official=colmarReference(r.id);
  return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
@@ -221,7 +231,7 @@ const filtered=useMemo(()=>stock.filter(a=>
 (!departement||a.departement?.toLocaleLowerCase("fr").includes(departement.toLocaleLowerCase("fr")))&&
 (!motCle||[a.marque,a.modele,a.finition,a.description].filter(Boolean).join(" ").toLocaleLowerCase("fr").includes(motCle.toLocaleLowerCase("fr")))&&
 equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLowerCase("fr")))&&
-(!couleur||a.couleur?.toLocaleLowerCase("fr")===couleur.toLocaleLowerCase("fr"))&&
+matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (!portes||a.nombre_portes===Number(portes))&&
 (!places||a.nombre_places===Number(places))&&
 (!carrosserie||a.carrosserie?.toLocaleLowerCase("fr")===carrosserie.toLocaleLowerCase("fr"))&&
@@ -231,8 +241,8 @@ equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLo
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
 [stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
 const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)||isRegionalVehicle(a.id)).length;
-const displayCount=exactCount===null?filtered.length:exactCount+demoCount;
-useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
+const displayCount=couleur||exactCount===null?filtered.length:exactCount+demoCount;
+useEffect(()=>{if(!category)return;if(couleur){setCountLoading(false);return;}let cancelled=false;setCountLoading(true);
  const timeout=setTimeout(async()=>{
   if(rayon!=="france"){
     if(!commune){if(!cancelled){setExactCount(0);setCountLoading(false)}return;}
@@ -252,7 +262,7 @@ useEffect(()=>{if(!category)return;let cancelled=false;setCountLoading(true);
   if(anneeMin)q=q.gte("annee",Number(anneeMin));if(anneeMax)q=q.lte("annee",Number(anneeMax));
   if(kmMin)q=q.gte("kilometrage",Number(kmMin));if(kmMax)q=q.lte("kilometrage",Number(kmMax));
   if(puissanceMin)q=q.gte("puissance_ch",Number(puissanceMin));if(puissanceMax)q=q.lte("puissance_ch",Number(puissanceMax));
-  if(couleur)q=q.ilike("couleur",couleur);if(carrosserie)q=q.ilike("carrosserie",carrosserie);
+  if(carrosserie)q=q.ilike("carrosserie",carrosserie);
   if(portes)q=q.eq("nombre_portes",Number(portes));if(places)q=q.eq("nombre_places",Number(places));
   if(equipements.length)q=q.contains("options",equipements);
   if(motCle)q=q.or("marque.ilike.%"+motCle+"%,modele.ilike.%"+motCle+"%,finition.ilike.%"+motCle+"%,description.ilike.%"+motCle+"%");
@@ -642,7 +652,6 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 
 <details className="filter-group"><summary>Carrosserie et caractéristiques</summary><div className="filters">
 <label>Type de carrosserie<select value={carrosserie} onChange={e=>setCarrosserie(e.target.value)}><option value="">Toutes les carrosseries</option>{carrosseries.map(x=><option key={x}>{x}</option>)}</select></label>
-<label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{couleurs.map(x=><option key={x}>{x}</option>)}</select></label>
 <label>Nombre de portes<select value={portes} onChange={e=>setPortes(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
 <label>Nombre de places<select value={places} onChange={e=>setPlaces(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6,7,8,9].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
 </div></details>
@@ -666,6 +675,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 </>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:displayCount}>
 <label>Marque<BrandAutocomplete commitExact brands={stockBrands} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
+<label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{vehicleColors.map(x=><option key={x}>{x}</option>)}</select></label>
 <div className="tim-quick-field"><label>Prix (€)</label><div className="tim-quick-range"><input aria-label="Prix minimum" type="number" min="0" placeholder="Prix minimum" value={prixMin} onChange={e=>setPrixMin(e.target.value)}/><input aria-label="Prix maximum" type="number" min="0" placeholder="Prix maximum" value={prixMax} onChange={e=>setPrixMax(e.target.value)}/></div></div>
 <div className="tim-quick-field"><label>Année</label><div className="tim-quick-range"><input aria-label="Année minimum" type="number" min="1900" max="2100" placeholder="Année min." value={anneeMin} onChange={e=>setAnneeMin(e.target.value)}/><input aria-label="Année maximum" type="number" min="1900" max="2100" placeholder="Année max." value={anneeMax} onChange={e=>setAnneeMax(e.target.value)}/></div></div>
 <div className="tim-quick-field"><label>Kilométrage (km)</label><div className="tim-quick-range"><input aria-label="Kilométrage minimum" type="number" min="0" placeholder="Km minimum" value={kmMin} onChange={e=>setKmMin(e.target.value)}/><input aria-label="Kilométrage maximum" type="number" min="0" placeholder="Km maximum" value={kmMax} onChange={e=>setKmMax(e.target.value)}/></div></div>
@@ -723,6 +733,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
       {a.annee!==null&&<span><CalendarDays aria-hidden="true"/>{a.annee}</span>}
       {a.kilometrage!==null&&<span><Gauge aria-hidden="true"/>{a.kilometrage.toLocaleString("fr-FR")} km</span>}
       {a.carrosserie&&<span><CarFront aria-hidden="true"/>{a.carrosserie}</span>}
+      {recordedVehicleColor(a.couleur,a.description)&&<span>{recordedVehicleColor(a.couleur,a.description)}</span>}
       {a.puissance_ch!==null&&<span><CarFront aria-hidden="true"/>{a.puissance_ch} ch</span>}
      </div>
      <div className="cars-location">
@@ -749,7 +760,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
     fallback={<div className="placeholder-photo" aria-label="Photo non disponible">{regional?"Voir le catalogue du vendeur":"🚘"}</div>}/></a>
   <h3><a href={href}>{title}</a></h3>
   <div className="price">{regional?.sourcePrice??(a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €")}</div>
-  <p>{[a.finition,a.annee,a.carburant,a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p>
+  <p>{[a.finition,a.annee,a.carburant,recordedVehicleColor(a.couleur,a.description),a.kilometrage==null?null:a.kilometrage.toLocaleString("fr-FR")+" km"].filter(Boolean).join(" · ")}</p>
   <p>📍 {a.ville??"Lieu non renseigné"} {a.code_postal??""}</p>
   {regional&&<p>{regional.description}</p>}
   <div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",marginTop:14}}>
