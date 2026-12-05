@@ -4,8 +4,13 @@ export const metadata:Metadata={title:"Aperçu fiche automobile premium | TOUT I
 export default function ApercuAnnonce(){
  return <PremiumAutoAnnonce
   id="apercu" ownerId="" title="BMW iX1 xDrive30 xLine" price={35450} location="DE-56073 Koblenz (Allemagne)"
-  photos={["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"]}
-  description="Démonstration visuelle de la fiche premium à partir de l’exemple BMW iX1 fourni. Ce véhicule n’est pas proposé à la vente sur notre site. Les données et images d’exemple ne constituent pas une annonce vérifiée."
+  photos={["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600",
+   "/specimen-auto/bmw-ix1-arriere.webp",
+   "/specimen-auto/bmw-ix1-profil.webp",
+   "/specimen-auto/bmw-ix1-poste.webp",
+   "/specimen-auto/bmw-ix1-interieur.webp"]}
+  photoCredit="Photo source en première position. Vues 2 à 5 illustratives."
+  description="Démonstration visuelle de la fiche premium à partir de l’exemple BMW iX1 fourni. Ce véhicule n’est pas proposé à la vente sur notre site. La première photo provient de l’exemple source. Les quatre vues suivantes sont des illustrations du modèle générées pour la démonstration."
   details={[["Marque","BMW"],["Modèle","iX1"],["Finition","xDrive30 xLine"],["Énergie","Électrique"],["Transmission","4 roues motrices"],["Carrosserie","SUV"]]}
   options={[]} videoUrl={null} category={{slug:"voitures",title:"Voitures"}} primary={[["Marque","BMW"],["Modèle","iX1"],["Finition","xLine"],["Énergie","Électrique"],["Type","SUV"],["Transmission","4 roues motrices"],["Kilométrage","Non renseigné"],["Mise en circulation","Non renseignée"]]}
   history={[]} sellerType="Professionnel" createdAt={null} reference="174765" battery={[]} tax={{confirmed:true,rate:19,recuperable:true}}

@@ -1,0 +1,513 @@
+{
+  "specimen-10": {
+    "src": "/specimen-auto/modeles-1.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-11": {
+    "src": "/specimen-auto/modeles-1.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-12": {
+    "src": "/specimen-auto/modeles-1.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-13": {
+    "src": "/specimen-auto/modeles-1.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-14": {
+    "src": "/specimen-auto/modeles-1.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-15": {
+    "src": "/specimen-auto/modeles-2.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-16": {
+    "src": "/specimen-auto/modeles-2.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-17": {
+    "src": "/specimen-auto/modeles-2.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-18": {
+    "src": "/specimen-auto/modeles-2.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-19": {
+    "src": "/specimen-auto/modeles-2.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-20": {
+    "src": "/specimen-auto/modeles-3.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-21": {
+    "src": "/specimen-auto/modeles-3.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-22": {
+    "src": "/specimen-auto/modeles-3.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-23": {
+    "src": "/specimen-auto/modeles-3.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-24": {
+    "src": "/specimen-auto/modeles-3.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-25": {
+    "src": "/specimen-auto/modeles-4.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-26": {
+    "src": "/specimen-auto/modeles-4.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-28": {
+    "src": "/specimen-auto/modeles-4.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-29": {
+    "src": "/specimen-auto/modeles-4.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-45": {
+    "src": "/specimen-auto/modeles-4.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-49": {
+    "src": "/specimen-auto/modeles-5.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-52": {
+    "src": "/specimen-auto/modeles-5.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-59": {
+    "src": "/specimen-auto/modeles-5.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-60": {
+    "src": "/specimen-auto/modeles-5.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-61": {
+    "src": "/specimen-auto/modeles-5.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-62": {
+    "src": "/specimen-auto/modeles-6.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-63": {
+    "src": "/specimen-auto/modeles-6.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-64": {
+    "src": "/specimen-auto/modeles-6.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-65": {
+    "src": "/specimen-auto/modeles-6.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-66": {
+    "src": "/specimen-auto/modeles-6.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-67": {
+    "src": "/specimen-auto/modeles-7.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-68": {
+    "src": "/specimen-auto/modeles-7.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-69": {
+    "src": "/specimen-auto/modeles-7.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-70": {
+    "src": "/specimen-auto/modeles-7.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-71": {
+    "src": "/specimen-auto/modeles-7.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-72": {
+    "src": "/specimen-auto/modeles-8.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-73": {
+    "src": "/specimen-auto/modeles-8.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-74": {
+    "src": "/specimen-auto/modeles-8.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-75": {
+    "src": "/specimen-auto/modeles-8.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-76": {
+    "src": "/specimen-auto/modeles-8.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-77": {
+    "src": "/specimen-auto/modeles-9.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-78": {
+    "src": "/specimen-auto/modeles-9.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-79": {
+    "src": "/specimen-auto/modeles-9.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-80": {
+    "src": "/specimen-auto/modeles-9.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-81": {
+    "src": "/specimen-auto/modeles-9.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-82": {
+    "src": "/specimen-auto/modeles-10.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-83": {
+    "src": "/specimen-auto/modeles-10.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-84": {
+    "src": "/specimen-auto/modeles-10.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-85": {
+    "src": "/specimen-auto/modeles-10.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-86": {
+    "src": "/specimen-auto/modeles-10.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-87": {
+    "src": "/specimen-auto/modeles-11.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-89": {
+    "src": "/specimen-auto/modeles-11.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-90": {
+    "src": "/specimen-auto/modeles-11.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-91": {
+    "src": "/specimen-auto/modeles-11.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-93": {
+    "src": "/specimen-auto/modeles-11.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-94": {
+    "src": "/specimen-auto/modeles-12.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-95": {
+    "src": "/specimen-auto/modeles-12.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-96": {
+    "src": "/specimen-auto/modeles-12.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-97": {
+    "src": "/specimen-auto/modeles-12.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-98": {
+    "src": "/specimen-auto/modeles-12.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-100": {
+    "src": "/specimen-auto/modeles-13.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-101": {
+    "src": "/specimen-auto/modeles-13.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-102": {
+    "src": "/specimen-auto/modeles-13.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-103": {
+    "src": "/specimen-auto/modeles-13.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-105": {
+    "src": "/specimen-auto/modeles-13.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-107": {
+    "src": "/specimen-auto/modeles-14.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 0,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-108": {
+    "src": "/specimen-auto/modeles-14.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 1,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-110": {
+    "src": "/specimen-auto/modeles-14.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 2,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-111": {
+    "src": "/specimen-auto/modeles-14.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 3,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-112": {
+    "src": "/specimen-auto/modeles-14.webp",
+    "columns": 5,
+    "rows": 5,
+    "row": 4,
+    "aspectRatio": "16 / 9"
+  },
+  "specimen-113": {
+    "src": "/specimen-auto/modeles-15.webp",
+    "columns": 5,
+    "rows": 3,
+    "row": 0,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-114": {
+    "src": "/specimen-auto/modeles-15.webp",
+    "columns": 5,
+    "rows": 3,
+    "row": 1,
+    "aspectRatio": "4 / 3"
+  },
+  "specimen-115": {
+    "src": "/specimen-auto/modeles-15.webp",
+    "columns": 5,
+    "rows": 3,
+    "row": 2,
+    "aspectRatio": "4 / 3"
+  }
+}
