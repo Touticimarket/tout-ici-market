@@ -74,7 +74,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  }
  @media(min-width:1233px){
    html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner{
-     width:min(1700px,calc(100vw - 32px))!important;
+     width:calc(100vw - 16px)!important;
      max-width:none!important;
      left:50%!important;
      transform:translateX(-50%)!important;

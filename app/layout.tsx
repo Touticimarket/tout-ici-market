@@ -820,6 +820,10 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
           font-size:13px!important;
         }
       }
+      html body nav.tim-navbar.tim-navbar>a.tim-home-icon{min-width:42px!important;flex-shrink:0!important}
+      html body nav.tim-navbar.tim-navbar>a.tim-home-icon svg{display:block;flex-shrink:0;filter:drop-shadow(0 1px 1px #08245380)}
+      html body nav.tim-navbar.tim-navbar>a.tim-home-icon:is(:hover,:focus-visible) svg{fill:#082453}
+
 `}</style>
     <ProfessionalOfferBanner/>
     <header className="tim-header">
@@ -838,7 +842,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       </nav>
     </header>
     <nav className="tim-navbar" aria-label="Navigation principale">
-      <a href="/">Accueil</a>
+      <a href="/" className="tim-home-icon" aria-label="Accueil" title="Accueil"><svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" focusable="false"><path d="M12 2.5 1.5 11h3v10h5.3v-6.5h4.4V21h5.3V11h3L12 2.5Z"/></svg></a>
       <a href="/automobile">Véhicules</a>
       <a href="/immobilier">Immobilier</a>
       <a href="/emploi">Emploi</a>
