@@ -1,9 +1,4 @@
-"use client";
-
-import {useState} from "react";
-
 export default function ProfessionalOfferBanner() {
-  const [paused, setPaused] = useState(false);
   const message = <>
     <span className="tim-pro-offer-label">OFFRE DE LANCEMENT</span>
     <strong>Professionnels&nbsp;: <b>Gratuit 100 jours*</b></strong>
@@ -19,7 +14,6 @@ export default function ProfessionalOfferBanner() {
       .tim-pro-offer-bar {
         display: flex;
         align-items: center;
-        gap: 16px;
         min-height: 92px;
         max-width: 1776px;
         margin: 0 auto;
@@ -58,34 +52,8 @@ export default function ProfessionalOfferBanner() {
         border-radius: 4px;
         padding: 5px 8px;
       }
-      .tim-pro-offer-track[data-paused="true"] {animation-play-state: paused}
       @media (hover: hover) {
         .tim-pro-offer-window:hover .tim-pro-offer-track {animation-play-state: paused}
-      }
-      .tim-pro-offer-controls {display: flex; align-items: center; gap: 8px}
-      .tim-pro-offer-action, .tim-pro-offer-pause {border-radius: 6px}
-      .tim-pro-offer-action {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 28px;
-        padding: 0 8px;
-        background: #ffcf06;
-        color: #082b60;
-        text-decoration: none;
-        white-space: nowrap;
-        font-size: 11px;
-        font-weight: 800;
-      }
-      .tim-pro-offer-pause {
-        width: 44px;
-        min-height: 44px;
-        padding: 0;
-        background: transparent;
-        color: #fff;
-        border: 1px solid #ffffff60;
-        cursor: pointer;
-        font-size: 14px;
       }
       .tim-pro-offer-note {
         max-width: 1776px;
@@ -97,17 +65,12 @@ export default function ProfessionalOfferBanner() {
         text-align: center;
         box-sizing: border-box;
       }
-      .tim-pro-offer-action:focus-visible, .tim-pro-offer-pause:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 2px;
-      }
       @keyframes timProfessionalOfferScroll {
         to {transform: translateX(-50%)}
       }
       @media (max-width: 900px) {.tim-pro-offer-label {display: none}}
       @media (max-width: 600px) {
-        .tim-pro-offer-bar {flex-wrap: wrap; justify-content: center; gap: 2px; padding: 3px 4px 5px}
-        .tim-pro-offer-window {flex: 1 0 100%}
+        .tim-pro-offer-bar {padding: 3px 4px 5px}
         .tim-pro-offer-track {animation-duration: 9s}
         .tim-pro-offer-item {font-size: clamp(20px, 5.3vw, 28px); padding: 6px 12px}
       }
@@ -121,25 +84,16 @@ export default function ProfessionalOfferBanner() {
           text-align: center;
           padding: 8px 4px;
         }
-        .tim-pro-offer-item[aria-hidden="true"], .tim-pro-offer-pause {display: none}
+        .tim-pro-offer-item[aria-hidden="true"] {display: none}
       }
       @media print {.tim-pro-offer {display: none}}
     `}</style>
     <div className="tim-pro-offer-bar">
       <div className="tim-pro-offer-window">
-        <div className="tim-pro-offer-track" data-paused={paused}>
+        <div className="tim-pro-offer-track">
           <div className="tim-pro-offer-item">{message}</div>
           <div className="tim-pro-offer-item" aria-hidden="true">{message}</div>
         </div>
-      </div>
-      <div className="tim-pro-offer-controls">
-        <button
-          className="tim-pro-offer-pause"
-          type="button"
-          aria-label={paused ? "Reprendre le défilement" : "Mettre le défilement en pause"}
-          onClick={() => setPaused(value => !value)}
-        >{paused ? "▶" : "Ⅱ"}</button>
-        <a className="tim-pro-offer-action" href="/compte/professionnel">Espace pro →</a>
       </div>
     </div>
     <p className="tim-pro-offer-note">* Offre de lancement annoncée : date d’activation et conditions d’éligibilité à confirmer. Offre non activée à ce stade.</p>
