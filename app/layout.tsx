@@ -796,6 +796,30 @@ html body .tim-navbar{max-width:100%!important;overflow-x:auto!important;min-hei
 html body .tim-navbar a{flex-shrink:0!important;min-height:44px!important}
 html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 }
+      /* Navigation principale compacte : taille réduite sans changer les liens. */
+      html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]{
+        min-height:40px!important;
+        height:auto!important;
+        gap:2px!important;
+        padding:0 10px!important;
+      }
+      html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a{
+        box-sizing:border-box!important;
+        min-height:40px!important;
+        padding:7px clamp(6px,.65vw,11px)!important;
+        font-size:clamp(12px,.85vw,14px)!important;
+        line-height:1.2!important;
+      }
+      @media(max-width:760px){
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"],
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a{
+          min-height:44px!important;
+        }
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a{
+          padding:7px 9px!important;
+          font-size:13px!important;
+        }
+      }
 `}</style>
     <ProfessionalOfferBanner/>
     <header className="tim-header">

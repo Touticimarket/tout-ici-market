@@ -61,6 +61,26 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
   html body #tim-category-shell.tim-shell{padding:8px!important}
   html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:4px!important}
  }
+ /* Immobilier uniquement : panorama plus large et image originale intégralement visible. */
+ html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner{
+   width:100%!important;
+   max-width:none!important;
+   aspect-ratio:75/16!important;
+   background:#c9e6f4!important;
+ }
+ html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner>img.immo-reference-banner{
+   object-fit:contain!important;
+   object-position:center!important;
+ }
+ @media(min-width:1233px){
+   html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner{
+     width:min(1700px,calc(100vw - 32px))!important;
+     max-width:none!important;
+     left:50%!important;
+     transform:translateX(-50%)!important;
+   }
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;

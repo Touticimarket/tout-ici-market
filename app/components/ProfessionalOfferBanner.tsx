@@ -14,7 +14,7 @@ export default function ProfessionalOfferBanner() {
       .tim-pro-offer-bar {
         display: flex;
         align-items: center;
-        min-height: 92px;
+        min-height: 70px;
         max-width: 1776px;
         margin: 0 auto;
         padding: 0 clamp(12px, 2.5vw, 36px);
@@ -38,10 +38,10 @@ export default function ProfessionalOfferBanner() {
         flex: 0 0 auto;
         min-width: 50%;
         gap: 18px;
-        padding: 8px 18px;
+        padding: 6px 18px;
         white-space: nowrap;
         box-sizing: border-box;
-        font-size: clamp(26px, 3.2vw, 44px);
+        font-size: clamp(22px, 2.6vw, 36px);
       }
       .tim-pro-offer-item b {color: #ffcf06; font-weight: 900}
       .tim-pro-offer-label {
@@ -75,7 +75,7 @@ export default function ProfessionalOfferBanner() {
           flex-direction: column;
           gap: 5px;
           padding: 6px 10px;
-          font-size: clamp(19px, 4.7vw, 25px);
+          font-size: clamp(17px, 4.3vw, 22px);
           text-align: center;
         }
         .tim-pro-offer-item strong {max-width: min(calc(100vw - 32px), 420px); white-space: normal}
