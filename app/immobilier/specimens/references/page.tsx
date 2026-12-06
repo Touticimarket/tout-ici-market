@@ -1,0 +1,13 @@
+import ImmoFinance from "../../../components/ImmoFinance";
+export const dynamic="force-dynamic";
+export const metadata={title:"Références immobilières de test",robots:{index:false,follow:false}};
+const rows=[
+{agency:"TOPIMMO",city:"Colmar",title:"Maison individuelle",area:128,price:null,source:"https://www.topimmo.fr/annonce/vente/maison/colmar/maison-colmar/"},
+{agency:"TOPIMMO",city:"Colmar",title:"Maison",area:170,price:null,source:"https://www.topimmo.fr/annonce/vente/maison/colmar/maison-colmar-170-m2-2/"},
+{agency:"TOPIMMO",city:"Colmar",title:"Appartement",area:77,price:null,source:"https://www.topimmo.fr/annonce/vente/appartement/colmar/206131/"},
+{agency:"TOPIMMO",city:"Colmar",title:"Appartement atypique",area:134.55,price:null,source:"https://www.topimmo.fr/annonce/vente/appartement/colmar/un-bien-atypique-au-charme-dune-maison-aux-avantages-dun-appartement-2/"},
+{agency:"L’Effet Immo",city:"Guebwiller",title:"Duplex 3 pièces — réf. 724",area:70,price:152000,source:"https://www.effet-immo.fr/type_bien/3-33/contact_us.php"},
+{agency:"L’Effet Immo",city:"Guebwiller",title:"Appartement 3 pièces — réf. 1374",area:80,price:164000,source:"https://www.effet-immo.fr/type_bien/3-33/contact_us.php"},
+{agency:"L’Effet Immo",city:"Hartmannswiller",title:"Maison — réf. 721",area:99,price:232000,source:"https://www.effet-immo.fr/catalog/annonce.php/?page=2"}
+];
+export default function Page(){return <main style={{maxWidth:1200,margin:"auto",padding:20,color:"#082b60"}}><a href="/immobilier/specimens">← Laboratoire immobilier</a><h1>Références réelles — SPÉCIMEN TEST</h1><p style={{background:"#fff6d2",padding:16,borderRadius:10}}>Références de prospection relevées le 6 décembre 2026 dans les résultats indexés. Disponibilité non confirmée. Aucun mandat ni partenariat. Les photographies et descriptions originales restent sur les sites sources ; aucune photo fictive associée à un bien réel.</p>{["TOPIMMO","L’Effet Immo"].map(agency=><section key={agency}><h2>{agency} — références de test</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16}}>{rows.filter(x=>x.agency===agency).map(x=><article key={x.title+"-"+x.area} style={{border:"1px solid #d5e0ec",borderRadius:12,padding:16,background:"white"}}><strong style={{background:"#ffcf06",padding:6}}>SPÉCIMEN TEST</strong><h3>{x.title}</h3><p>{x.city} · {x.area} m²</p><p style={{fontWeight:800,fontSize:23}}>{x.price===null?"Prix à vérifier":x.price.toLocaleString("fr-FR")+" €"}</p><p>Galerie non importée.</p><a href={x.source} target="_blank" rel="noopener noreferrer">Consulter la source originale et ses photos ↗</a></article>)}</div></section>)}<ImmoFinance/></main>}
