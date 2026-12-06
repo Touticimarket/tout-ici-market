@@ -1,3 +1,4 @@
+import PublicLocationMap from "../../components/PublicLocationMap";
 import ImmoFinance from "../../components/ImmoFinance";
 import VirtualTour from "../../components/VirtualTour";
 import {acceptsPropertyTour,propertyTourUrl} from "../../lib/propertyTour";
@@ -90,7 +91,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
- <MarketplaceProCard ownerId={a.user_id}/>{a.categorie==="immobilier"&&a.prix!==null&&a.prix>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<ImmoFinance initialPrice={a.prix}/>}{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
+ <MarketplaceProCard ownerId={a.user_id}/><PublicLocationMap locality={[a.ville,a.code_postal].filter(Boolean).join(" · ")} ownerId={a.user_id}/>{a.categorie==="immobilier"&&a.prix!==null&&a.prix>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<ImmoFinance initialPrice={a.prix}/>}{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
  {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
  <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#506886"}}>La prise de contact directe avec le vendeur sera disponible prochainement pour cette rubrique.</p>
