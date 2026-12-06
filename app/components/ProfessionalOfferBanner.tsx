@@ -63,21 +63,23 @@ export default function ProfessionalOfferBanner() {
         .tim-pro-offer-window:hover .tim-pro-offer-track {animation-play-state: paused}
       }
       .tim-pro-offer-controls {display: flex; align-items: center; gap: 8px}
-      .tim-pro-offer-action, .tim-pro-offer-pause {min-height: 44px; border-radius: 6px}
+      .tim-pro-offer-action, .tim-pro-offer-pause {border-radius: 6px}
       .tim-pro-offer-action {
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0 16px;
+        min-height: 28px;
+        padding: 0 8px;
         background: #ffcf06;
         color: #082b60;
         text-decoration: none;
         white-space: nowrap;
-        font-size: 15px;
+        font-size: 11px;
         font-weight: 800;
       }
       .tim-pro-offer-pause {
         width: 44px;
+        min-height: 44px;
         padding: 0;
         background: transparent;
         color: #fff;
@@ -108,7 +110,6 @@ export default function ProfessionalOfferBanner() {
         .tim-pro-offer-window {flex: 1 0 100%}
         .tim-pro-offer-track {animation-duration: 9s}
         .tim-pro-offer-item {font-size: clamp(20px, 5.3vw, 28px); padding: 6px 12px}
-        .tim-pro-offer-action {font-size: 13px}
       }
       @media (prefers-reduced-motion: reduce) {
         .tim-pro-offer-track {animation: none; min-width: 0; width: 100%}
