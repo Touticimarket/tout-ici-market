@@ -1,3 +1,4 @@
+import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
 import type {ReactNode} from "react";
@@ -796,6 +797,7 @@ html body .tim-navbar a{flex-shrink:0!important;min-height:44px!important}
 html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 }
 `}</style>
+    <ProfessionalOfferBanner/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
       <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>

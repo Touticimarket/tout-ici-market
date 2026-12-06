@@ -1,4 +1,3 @@
-import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import {createClient} from "@supabase/supabase-js";
 import FavoriteAnnonceButton from "./components/FavoriteAnnonceButton";
 export const dynamic="force-dynamic";
@@ -105,7 +104,6 @@ export default async function Home(){
       }
 
     `}</style>
-    <ProfessionalOfferBanner/>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout acheter, tout vendre, tout trouver"><img src="/accueil-reel/bandeau.svg" alt="Tout acheter, tout vendre, tout trouver — catégories de petites annonces" /></div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
