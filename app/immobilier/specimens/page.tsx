@@ -1,9 +1,10 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import ImmoFinance from "../../components/ImmoFinance";
 import {towns,specimens,agencyName} from "../../lib/immoSpecimens";
 export default function Page(){
  const [town,T]=useState(""),[selected,S]=useState(""),[agency,A]=useState(""),[limit,L]=useState(24);
+ useEffect(()=>{const id=new URLSearchParams(window.location.search).get("bien");if(id&&specimens.some(x=>x.id===id))S(id)},[]);
  const ad=specimens.find(x=>x.id===selected),items=specimens.filter(x=>(!town||x.city===town)&&(!agency||String(x.agency)===agency));
  const photo=(src:string,alt:string)=><div className="spec-photo"><img src={src} alt={alt} loading="lazy"/><span>SPÉCIMEN TEST</span></div>;
  return <main className="spec"><style>{`
