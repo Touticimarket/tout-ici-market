@@ -1,10 +1,10 @@
 export default function ProfessionalOfferBanner() {
   const message = <>
-    <span className="tim-pro-offer-label">OFFRE DE LANCEMENT</span>
-    <strong>Professionnels&nbsp;: <b>Gratuit 100 jours*</b></strong>
+    <span className="tim-pro-offer-label">OFFRE SPÉCIALE</span>
+    <strong><b>100 jours gratuits*</b> pour les professionnels</strong>
   </>;
 
-  return <section className="tim-pro-offer" aria-label="Offre de lancement pour les professionnels">
+  return <section className="tim-pro-offer" aria-label="Offre spéciale pour les professionnels">
     <style>{`
       .tim-pro-offer {
         background: #082b60;
@@ -68,11 +68,18 @@ export default function ProfessionalOfferBanner() {
       @keyframes timProfessionalOfferScroll {
         to {transform: translateX(-50%)}
       }
-      @media (max-width: 900px) {.tim-pro-offer-label {display: none}}
       @media (max-width: 600px) {
         .tim-pro-offer-bar {padding: 3px 4px 5px}
         .tim-pro-offer-track {animation-duration: 9s}
-        .tim-pro-offer-item {font-size: clamp(20px, 5.3vw, 28px); padding: 6px 12px}
+        .tim-pro-offer-item {
+          flex-direction: column;
+          gap: 5px;
+          padding: 6px 10px;
+          font-size: clamp(19px, 4.7vw, 25px);
+          text-align: center;
+        }
+        .tim-pro-offer-item strong {max-width: min(calc(100vw - 32px), 420px); white-space: normal}
+        .tim-pro-offer-label {font-size: 11px}
       }
       @media (prefers-reduced-motion: reduce) {
         .tim-pro-offer-track {animation: none; min-width: 0; width: 100%}
@@ -96,6 +103,6 @@ export default function ProfessionalOfferBanner() {
         </div>
       </div>
     </div>
-    <p className="tim-pro-offer-note">* Offre de lancement annoncée : date d’activation et conditions d’éligibilité à confirmer. Offre non activée à ce stade.</p>
+    <p className="tim-pro-offer-note">* Offre spéciale annoncée : date d’activation et conditions d’éligibilité à confirmer. Offre non activée à ce stade.</p>
   </section>;
 }
