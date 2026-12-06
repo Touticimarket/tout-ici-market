@@ -3,6 +3,7 @@ import PublicLocationMap from "./PublicLocationMap";
 import {useEffect,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
 import FavoriteAnnonceButton from "./FavoriteAnnonceButton";
+import GuidedPhotoTour from "./GuidedPhotoTour";
 import VirtualTour from "./VirtualTour";
 import ShareLinks from "./ShareLinks";
 import ContacterVendeur from "./ContacterVendeur";
@@ -526,6 +527,7 @@ export default function PremiumAutoAnnonce(p:Props){
   <div className="editor-cta"><label className="action">＋ Ajouter des photos<input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy||photos.length>=20} onChange={e=>{void addImages(e.target.files);e.currentTarget.value=""}}/></label><button type="button" className="save-btn" disabled={busy} onClick={()=>void savePhotos()}>{busy?"Enregistrement…":"Enregistrer les photos"}</button><button type="button" className="action" onClick={()=>{setPhotos(p.photos);setEditor(false)}} disabled={busy}>Annuler</button></div>
   <p style={{fontSize:13,color:"#64748b"}}>Jusqu'à 20 photos JPG, PNG ou WebP (10 Mo par image). Les photos retirées ne sont plus affichées après l'enregistrement.</p>
  </section>}
+ {!usesDemo&&<GuidedPhotoTour photos={p.photos} title={p.title}/>}
  {!usesDemo&&<VirtualTour type={p.marketplace?"market":"auto"} id={p.id} ownerId={p.ownerId||""} legacyUrls={p.panoramaUrls||[]}/>}
  <div className="tim-overview-pair">{p.primary.length>0&&<section className="panel primary-panel"><h2>Caractéristiques principales</h2><div className="details">{p.primary.map(([label,value])=>{const Symbol=primaryIcon(label);return <div className="detail" key={label}><Symbol size={20} strokeWidth={1.6}/><div><small>{label}</small><strong>{value}</strong></div></div>})}</div></section>}
 
