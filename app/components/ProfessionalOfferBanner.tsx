@@ -1,7 +1,7 @@
 export default function ProfessionalOfferBanner() {
   const message = <>
     <span className="tim-pro-offer-label">OFFRE SPÉCIALE</span>
-    <strong><b>100 jours gratuits*</b> pour les professionnels</strong>
+    <strong><b>90 jours offerts</b> pour les professionnels*</strong>
   </>;
 
   return <section className="tim-pro-offer" aria-label="Offre spéciale pour les professionnels">
