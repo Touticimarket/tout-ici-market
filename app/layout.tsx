@@ -824,7 +824,27 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body nav.tim-navbar.tim-navbar>a.tim-home-icon svg{display:block;flex-shrink:0;filter:drop-shadow(0 1px 1px #08245380)}
       html body nav.tim-navbar.tim-navbar>a.tim-home-icon:is(:hover,:focus-visible) svg{fill:#082453}
 
-`}</style>
+/* Bouton de dépôt : gabarit visuel comparable au logo, sur toutes les pages. */
+      html body .tim-header .tim-header-links a.tim-post.tim-post,
+      html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
+      html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
+      html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
+        box-sizing:border-box!important;width:clamp(225px,21vw,315px)!important;
+        min-height:102px!important;max-width:100%!important;
+        font-size:clamp(20px,1.65vw,27px)!important;font-weight:900!important;
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;
+        text-align:center!important;white-space:normal!important;padding:12px 16px!important;
+      }
+      @media(max-width:760px){
+        html body .tim-header .tim-header-links a.tim-post.tim-post,
+        html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
+        html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
+        html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
+          width:clamp(135px,43vw,205px)!important;min-height:80px!important;
+          font-size:clamp(14px,4vw,19px)!important;padding:8px!important;
+        }
+      }
+      `}</style>
     <ProfessionalOfferBanner/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
