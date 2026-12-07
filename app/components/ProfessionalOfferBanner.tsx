@@ -7,9 +7,9 @@ export default function ProfessionalOfferBanner() {
   return <section className="tim-pro-offer" aria-label="Offre de lancement pour les professionnels">
     <style>{`
       .tim-pro-offer {
-        background: #082b60;
-        color: #fff;
-        border-bottom: 3px solid #ffcf06;
+        background: #ffcf06;
+        color: #082b60;
+        border-bottom: 3px solid #082b60;
       }
       .tim-pro-offer-bar {
         display: flex;
@@ -43,12 +43,12 @@ export default function ProfessionalOfferBanner() {
         box-sizing: border-box;
         font-size: clamp(22px, 2.6vw, 36px);
       }
-      .tim-pro-offer-item b {color: #ffcf06; font-weight: 900}
+      .tim-pro-offer-item b {color: #082b60; font-weight: 900}
       .tim-pro-offer-label {
         font-size: 12px;
         letter-spacing: .08em;
         font-weight: 800;
-        border: 1px solid #ffffff80;
+        border: 1px solid #082b6080;
         border-radius: 4px;
         padding: 5px 8px;
       }
@@ -59,7 +59,7 @@ export default function ProfessionalOfferBanner() {
         max-width: 1776px;
         margin: 0 auto;
         padding: 0 12px 7px;
-        color: #e2eaf8;
+        color: #082b60;
         font-size: 11px;
         line-height: 1.4;
         text-align: center;
