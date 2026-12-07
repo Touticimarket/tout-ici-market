@@ -829,9 +829,9 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
       html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
       html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
-        box-sizing:border-box!important;width:clamp(225px,21vw,315px)!important;
-        min-height:102px!important;max-width:100%!important;
-        font-size:clamp(20px,1.65vw,27px)!important;font-weight:900!important;
+        box-sizing:border-box!important;width:clamp(210px,19.5vw,293px)!important;
+        min-height:94px!important;max-width:100%!important;
+        font-size:clamp(19px,1.55vw,25px)!important;font-weight:900!important;
         display:inline-flex!important;align-items:center!important;justify-content:center!important;
         text-align:center!important;white-space:normal!important;padding:12px 16px!important;
       }
@@ -840,8 +840,8 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
         html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
         html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
-          width:clamp(135px,43vw,205px)!important;min-height:80px!important;
-          font-size:clamp(14px,4vw,19px)!important;padding:8px!important;
+          width:clamp(125px,40vw,190px)!important;min-height:74px!important;
+          font-size:clamp(13px,3.8vw,18px)!important;padding:8px!important;
         }
       }
       `}</style>
