@@ -1,14 +1,5 @@
-import {createClient} from "@supabase/supabase-js";
-import FavoriteAnnonceButton from "./components/FavoriteAnnonceButton";
+import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
-type HomeAnnonce={id:string;marque:string|null;modele:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;photos:string[]|null;carburant:string|null};
-async function latestAds():Promise<HomeAnnonce[]>{
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
- if(!url||!key)return [];
- try{const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data,error}=await db.from("annonces_auto").select("id,marque,modele,prix,annee,kilometrage,ville,photos,carburant").eq("statut","publiee").order("created_at",{ascending:false}).limit(5);
- if(error)return [];return (data??[]) as HomeAnnonce[];}catch{return []}
-}
 const categories = [
   { name:"Véhicules", href:"/automobile", image:"automobile" },
   { name:"Immobilier", href:"/immobilier", image:"immobilier" },
@@ -23,7 +14,7 @@ const categories = [
 ];
 
 export default async function Home(){
-  const popularAds=await latestAds();
+
   return <main className="tim-home">
     <style>{`
       body:has(.tim-home){background:#f6f9fd!important}
@@ -113,18 +104,7 @@ export default async function Home(){
         </a>)}
       </div>
     </section>
+    <HomeDiscovery/>
     <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:19,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
-    <section className="popular" aria-labelledby="tim-popular-title">
-      <div className="popular-head"><h2 id="tim-popular-title">Annonces populaires</h2><a href="/automobile/voitures">Voir toutes les annonces →</a></div>
-      {popularAds.length?<div className="popular-grid">{popularAds.map(a=><article className="popular-item" key={a.id}>
-        <div style={{position:"relative"}}><a href={"/annonce/"+a.id} aria-label={"Voir l'annonce "+[a.marque,a.modele].filter(Boolean).join(" ")}>{a.photos?.[0]?<img className="popular-photo" src={a.photos[0]} alt={[a.marque,a.modele].filter(Boolean).join(" ")}/>:<div className="popular-photo" style={{display:"grid",placeItems:"center",fontSize:35}}>🚘</div>}</a>
-        <div className="popular-favorite"><FavoriteAnnonceButton annonceId={a.id}/></div></div>
-        <div className="popular-content">
-          <a href={"/annonce/"+a.id}><span className="popular-price">{a.prix===null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</span>
-          <div className="popular-title">{[a.marque,a.modele].filter(Boolean).join(" ")||"Annonce automobile"}</div>
-          <div>{[a.annee,a.carburant,a.kilometrage!==null?a.kilometrage.toLocaleString("fr-FR")+" km":null].filter(Boolean).join(" · ")}</div>
-          <div>📍 {a.ville||"Ville non renseignée"}</div></a>
-        </div></article>)}</div>:<p className="empty-popular">Les premières annonces publiées apparaîtront ici.</p>}
-    </section>
   </main>
 }

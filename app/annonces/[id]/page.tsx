@@ -13,6 +13,7 @@ import MarketplaceProCard from "../../components/MarketplaceProCard";
 import MarketplacePhotoGallery from "../../components/MarketplacePhotoGallery";
 import StayCalendar from "../../components/StayCalendar";
 import {isStay,parseStay,units} from "../../lib/stayAvailability";
+import {TrackMarketView} from "../../components/HomeDiscovery";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {norm} from "../../lib/vehicleSearchFilters";
 type Props={params:Promise<{id:string}>};
@@ -54,9 +55,9 @@ export default async function MarketplaceAnnoncePage({params}:Props){
   const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
   const labels=new Map(category?.champs.map(f=>[f.key,f.label])??[]);
   const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
-  return <PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/>;
+  return <><TrackMarketView id={a.id}/><PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/></>;
  }
- return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}>
+ return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}><TrackMarketView id={a.id}/>
  <style>{`
  .market-ad{font-family:Arial,Helvetica,sans-serif;color:#092451;padding:14px 0 35px}
  .market-ad *{box-sizing:border-box}

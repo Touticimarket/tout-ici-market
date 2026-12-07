@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
+import {rememberListing} from "../lib/recentListings";
 import {audienceAllowed} from "../lib/audience";
 export default function FavoriteAnnonceButton({annonceId}:{annonceId:string}){
  const [fav,setFav]=useState(false);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
@@ -10,7 +11,7 @@ export default function FavoriteAnnonceButton({annonceId}:{annonceId:string}){
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setMessage("Connectez-vous pour ajouter cette annonce aux favoris.");setBusy(false);return;}
   const {error}=fav?await supabase.from("favoris").delete().eq("user_id",user.id).eq("annonce_id",annonceId):await supabase.from("favoris").insert({user_id:user.id,annonce_id:annonceId});
-  if(error)setMessage("Impossible de modifier vos favoris.");else setFav(!fav);
+  if(error)setMessage("Impossible de modifier vos favoris.");else {setFav(!fav);window.dispatchEvent(new Event("tim-favorites-changed"));}
   setBusy(false);
  }
  return <span style={{display:"inline-flex",flexDirection:"column",gap:4}}>
@@ -23,5 +24,5 @@ export async function recordAutoEvent(id:string,type:"vue"|"clic"){
  try{let visitor=sessionStorage.getItem("tim_visiteur");if(!visitor){visitor=crypto.randomUUID();sessionStorage.setItem("tim_visiteur",visitor);}await supabase.rpc("enregistrer_interaction_auto",{p_annonce_id:id,p_type:type,p_visiteur_id:visitor});}catch{}
 }
 export function TrackAutoView({annonceId}:{annonceId:string}){
- useEffect(()=>{try{if(sessionStorage.getItem("tim_pending_click")===annonceId){sessionStorage.removeItem("tim_pending_click");void recordAutoEvent(annonceId,"clic")}}catch{}void recordAutoEvent(annonceId,"vue")},[annonceId]);return null;
+ useEffect(()=>{rememberListing("auto",annonceId);try{if(sessionStorage.getItem("tim_pending_click")===annonceId){sessionStorage.removeItem("tim_pending_click");void recordAutoEvent(annonceId,"clic")}}catch{}void recordAutoEvent(annonceId,"vue")},[annonceId]);return null;
 }
