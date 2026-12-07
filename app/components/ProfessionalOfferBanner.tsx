@@ -1,10 +1,10 @@
 export default function ProfessionalOfferBanner() {
   const message = <>
-    <span className="tim-pro-offer-label">OFFRE SPÉCIALE</span>
+    <span className="tim-pro-offer-label">OFFRE DE LANCEMENT</span>
     <strong><b>90 jours offerts</b> pour les professionnels*</strong>
   </>;
 
-  return <section className="tim-pro-offer" aria-label="Offre spéciale pour les professionnels">
+  return <section className="tim-pro-offer" aria-label="Offre de lancement pour les professionnels">
     <style>{`
       .tim-pro-offer {
         background: #082b60;
@@ -103,6 +103,6 @@ export default function ProfessionalOfferBanner() {
         </div>
       </div>
     </div>
-    <p className="tim-pro-offer-note">* Offre spéciale annoncée : date d’activation et conditions d’éligibilité à confirmer. Offre non activée à ce stade.</p>
+    <p className="tim-pro-offer-note">* Offre de lancement annoncée : date d’activation et conditions d’éligibilité à confirmer. Offre non activée à ce stade.</p>
   </section>;
 }
