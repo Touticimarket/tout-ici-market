@@ -138,6 +138,31 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    }
  }
 
+ /* PC : proportions communes des filtres, sur le modèle Immobilier. */
+ @media(min-width:1051px){
+   html body #tim-category-shell :is(.tim-market-results .mc-search,.tim-vehicle-quick,.immo-v2 .immo-search){padding:22px!important}
+   html body #tim-category-shell :is(.tim-market-results .mc-fields,.tim-vehicle-quick .tim-quick-grid,.immo-v2 .search-grid){gap:18px 22px!important}
+   html body #tim-category-shell :is(.tim-market-results .mc-fields label,.tim-vehicle-quick label,.immo-v2 .field>label,.immo-v2 .field-title){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.35!important;font-weight:750!important}
+   html body #tim-category-shell :is(.tim-market-results .mc-search,.tim-vehicle-quick,.immo-v2 .immo-search,.emploi-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select){
+     box-sizing:border-box!important;min-height:54px!important;font-size:clamp(17px,1.2vw,19px)!important;padding:12px 13px!important;
+   }
+   html body #tim-category-shell .tim-market-results .mc-cats{gap:12px!important}
+   html body #tim-category-shell .tim-market-results .mc-cats button{min-height:60px!important;font-size:clamp(16px,1.15vw,18px)!important;font-weight:650!important;padding:13px 15px!important;overflow-wrap:anywhere}
+   html body #tim-category-shell .tim-market-results .mc-cats button svg{flex-shrink:0}
+   html body #tim-category-shell :is(.tim-market-results .mc-heading h2,.tim-market-results .mc-search h2,.tim-vehicle-quick h2){font-size:clamp(24px,1.9vw,30px)!important}
+   html body #tim-category-shell :is(.tim-market-results .mc-tools button,.tim-vehicle-quick .tim-quick-actions button,.immo-v2 .search-actions button,.immo-v2 .immo-more-filters-button,.emploi-form button){min-height:54px!important;font-size:17px!important}
+   html body #tim-category-shell .tim-vehicle-quick :is(.tim-quick-advanced>summary,.tim-advanced-groups>details>summary){min-height:50px!important;font-size:17px!important}
+   html body #tim-category-shell .immo-v2 .number-pills button{min-width:46px!important;min-height:46px!important;font-size:16px!important}
+   html body #tim-category-shell .immo-v2 .checklist label{font-size:16px!important}
+   html body #tim-category-shell .tim-vehicle-nav .tim-vehicle-select{max-width:440px!important}
+   html body #tim-category-shell .tim-vehicle-nav :is(.tim-vehicle-select select,.tim-vehicle-all){min-height:54px!important;font-size:18px!important}
+   html body #tim-category-shell .tim-search-summary :is(dt,dd,p){font-size:15px!important}
+   html body #tim-category-shell .tim-search-summary button{min-height:48px!important;font-size:15px!important}
+   html body #tim-category-shell .emploi-reel .emploi-left a{min-height:48px!important;font-size:16px!important}
+   html body #tim-category-shell .emploi-reel .emploi-card-title{min-height:54px!important;font-size:17px!important}
+   html body #tim-category-shell .emploi-reel .emploi-chips a{font-size:14px!important;padding:9px!important;white-space:normal!important}
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;
