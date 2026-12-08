@@ -17,7 +17,7 @@ type UniformCategoryBannerProps={
 export default function UniformCategoryBanner({
   imageSrc,alt,className="",children
 }:UniformCategoryBannerProps){
-  const featured=imageSrc.startsWith("/accueil-originales/")&&!["vehicules","immobilier","emploi"].some(x=>imageSrc.endsWith("/"+x+".webp"));
+  const featured=imageSrc.startsWith("/accueil-originales/")&&!["vehicules","immobilier","emploi","mode-famille"].some(x=>imageSrc.endsWith("/"+x+".webp"));
   return (
     <header className={("tim-uniform-banner "+(featured?"tim-photo-feature ":"")+className).trim()}>
       {featured&&<div className="tim-feature-copy"><strong>{alt.replace(/^Bannière\s+/i,"").split(" : ")[0]}</strong><i aria-hidden="true"/></div>}
