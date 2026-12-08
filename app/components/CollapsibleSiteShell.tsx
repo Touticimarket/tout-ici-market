@@ -12,8 +12,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  if(isCategory){
- const fullWidthBanner=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
- return <div data-full-width-banner={fullWidthBanner || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
+ return <div data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
@@ -62,19 +62,22 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
   html body #tim-category-shell.tim-shell{padding:8px!important}
   html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:4px!important}
  }
- /* Immobilier uniquement : panorama plus large et image originale intégralement visible. */
- html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner{
+ /* Cadre Immobilier partagé avec Voyages & Séjours et Loisirs & Culture. */
+ html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner,
+ html body #tim-category-shell[data-property-banner-size]>.tim-content>main.marketplace-category>.tim-uniform-banner{
    width:100%!important;
    max-width:none!important;
    aspect-ratio:75/16!important;
    background:#c9e6f4!important;
  }
- html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner>img.immo-reference-banner{
+ html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner>img.immo-reference-banner,
+ html body #tim-category-shell[data-property-banner-size]>.tim-content>main.marketplace-category>.tim-uniform-banner>img{
    object-fit:contain!important;
    object-position:center!important;
  }
  @media(min-width:1233px){
-   html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner{
+   html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner,
+ html body #tim-category-shell[data-property-banner-size]>.tim-content>main.marketplace-category>.tim-uniform-banner{
      width:calc(100vw - 16px)!important;
      max-width:none!important;
      left:50%!important;
@@ -164,26 +167,6 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    html body #tim-category-shell .emploi-reel .emploi-chips a{font-size:14px!important;padding:9px!important;white-space:normal!important}
  }
 
- html body #tim-category-shell.tim-shell[data-full-width-banner]{
-   max-width:none!important;
-   padding:0 0 25px!important;
-   container-type:inline-size;
- }
- html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category{
-   width:calc(100% - 32px)!important;
- }
- html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category>.tim-uniform-banner{
-   width:100cqw!important;
-   max-width:none!important;
-   margin-inline:calc(50% - 50cqw)!important;
-   aspect-ratio:auto!important;
-   border-radius:0!important;
- }
- html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category>.tim-uniform-banner>img{
-   position:static!important;
-   height:auto!important;
-   object-fit:contain!important;
- }
 
  `}</style>
  <div className="tim-content">{children}</div>
