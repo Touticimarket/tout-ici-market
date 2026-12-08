@@ -18,7 +18,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
     Les pages de dépôt et de compte ne sont pas concernées. */
- html body #tim-category-shell.tim-shell{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:1232px!important;margin:0 auto!important;padding:12px 16px 25px!important;grid-template-columns:none!important;grid-template-areas:none!important}
+ html body #tim-category-shell.tim-shell{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:1232px!important;margin:0 auto!important;padding:6px 16px 25px!important;grid-template-columns:none!important;grid-template-areas:none!important}
  html body #tim-category-shell>.tim-content{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
  html body #tim-category-shell>.tim-content>main{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:1200px!important;margin:0 auto!important;padding:0 0 28px!important}
  /* Toutes les bannières et leurs images occupent le même cadre, sans bandes vides. */
@@ -47,10 +47,10 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell .immo-v2 .immo-search{max-width:100%!important;width:100%!important;box-sizing:border-box!important;margin:0 0 15px!important}
  html body #tim-category-shell .auto-home .main-panel,html body #tim-category-shell .vs-page .vs-content{margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
  html body #tim-category-shell .tim-home .category-grid{max-width:100%!important;padding:0!important}
- html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:6px!important}
+ html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:3px!important}
  @media(min-width:1200px){
-  html body #tim-category-shell.tim-shell{padding-top:102px!important}
-  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:86px!important}
+  html body #tim-category-shell.tim-shell{padding-top:82px!important}
+  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:66px!important}
   html body #tim-category-shell .tim-home .category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  }
  @media(min-width:1051px){
@@ -59,8 +59,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
   html body:has(#tim-category-shell) .tim-header .tim-logo img{max-height:102px!important;width:100%!important;height:auto!important;object-fit:contain!important}
  }
  @media(max-width:760px){
-  html body #tim-category-shell.tim-shell{padding:8px!important}
-  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:4px!important}
+  html body #tim-category-shell.tim-shell{padding:4px 8px 8px!important}
+  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:2px!important}
  }
  /* Cadre Immobilier partagé avec Voyages & Séjours et Loisirs & Culture. */
  html body #tim-category-shell>.tim-content>main.immo-v2>.immo-hero.tim-uniform-banner,
