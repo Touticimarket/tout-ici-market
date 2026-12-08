@@ -125,6 +125,19 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    }
  }
 
+ /* PC : panneau de texte plus étroit, davantage de place pour la photo. */
+ @media(min-width:1051px){
+   html body #tim-category-shell>.tim-content>main>.tim-photo-feature.tim-uniform-banner>.tim-feature-copy{
+     box-sizing:border-box!important;width:24%!important;padding:clamp(12px,1.5vw,25px)!important;gap:10px!important;
+   }
+   html body #tim-category-shell>.tim-content>main>.tim-photo-feature.tim-uniform-banner>img{
+     width:76%!important;left:auto!important;right:0!important;
+   }
+   html body #tim-category-shell>.tim-content>main>.tim-photo-feature.tim-uniform-banner>.tim-feature-copy strong{
+     font-size:clamp(20px,1.85vw,29px)!important;line-height:1.2!important;
+   }
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;

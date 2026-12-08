@@ -852,6 +852,20 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       .tim-free-private small{font-size:10px;max-width:175px}
       @media(max-width:1150px){html body .tim-header{flex-wrap:wrap!important}}
       @media(max-width:760px){html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(145px,46vw,220px)!important}html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img{max-height:88px!important}html body .tim-header .tim-free-private{order:4;flex:1 1 100%;padding:7px;gap:2px}.tim-free-private small{max-width:none}}
+      
+      @media(min-width:1051px){
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]{
+          box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:54px!important;
+          justify-content:space-evenly!important;gap:0!important;padding:0 clamp(10px,1.3vw,24px)!important;
+          flex-wrap:nowrap!important;overflow-x:auto!important;
+        }
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a{
+          font-size:clamp(14px,1.08vw,18px)!important;min-height:54px!important;
+          padding:12px clamp(7px,.65vw,14px)!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;
+        }
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a.tim-home-icon{min-width:50px!important}
+        html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a.tim-home-icon svg{width:26px;height:26px}
+      }
       `}</style>
     <ProfessionalOfferBanner/>
     <header className="tim-header">
