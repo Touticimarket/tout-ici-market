@@ -38,7 +38,7 @@ export default function DeposerCategorie(){
  const travel=slug==="loisirs-voyages"&&sousCategorie==="Voyages";
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  const [natureConfirmed,setNatureConfirmed]=useState(false);
- const nature=slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie);
+ const nature=slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie);
  const [confirmed,setConfirmed]=useState(false);const [publishedId,setPublishedId]=useState("");
  const [email,setEmail]=useState("");
  const [auth,setAuth]=useState(false);
@@ -59,7 +59,7 @@ export default function DeposerCategorie(){
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
   setBusy(true);
   const {data:ad,error:insertError}=await supabase.from("annonces_marketplace").insert({
-   user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):category.slug,sous_categorie:sousCategorie,
+   user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
    caracteristiques:{etat,...fields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
@@ -114,8 +114,8 @@ export default function DeposerCategorie(){
  <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-voyages"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-voyages"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
- {slug==="loisirs-voyages"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#fff9df",border:"1px solid #e4b900",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#fff9df",border:"1px solid #e4b900",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>

@@ -1,7 +1,7 @@
 import AudiencePreferencesLink from "./AudiencePreferencesLink";
 import {publicationRules} from "../lib/publicationRules";
 const categories=[
-["Véhicules","/automobile"],["Immobilier","/immobilier"],["Emploi","/emploi"],["Matériel pro","/materiel-pro"],["Maison, Bricolage & Jardin","/maison-jardin"],["TV, Téléphonie & Informatique","/telephones"],["Loisirs, Voyages et Séjours","/vacances-loisirs"],["Mode & Famille","/mode-famille"],["Bons plans","/bon-plan"],["Autres","/autres"]
+["Véhicules","/automobile"],["Immobilier","/immobilier"],["Emploi","/emploi"],["Matériel pro","/materiel-pro"],["Maison, Bricolage & Jardin","/maison-jardin"],["TV, Téléphonie & Informatique","/telephones"],["Voyages & Séjours","/vacances-loisirs"],["Loisirs & Culture","/loisirs-culture"],["Mode & Famille","/mode-famille"],["Bons plans","/bon-plan"],["Autres","/autres"]
 ];
 const groups=[
 {title:"TOUT ICI ANNONCES",links:[["Accueil","/"],["Qui sommes-nous ?","/aide#presentation"],["Plan du site","#tim-footer-categories"],["Toutes nos catégories","#tim-footer-categories"]]},

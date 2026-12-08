@@ -9,7 +9,7 @@ import {usePathname} from "next/navigation";
 export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
- const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
+ const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  if(isCategory){
  return <div id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">

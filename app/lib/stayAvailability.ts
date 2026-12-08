@@ -4,7 +4,7 @@ export type StaySettings={unit:StayUnit;fees:string;capacity:string;periods:Stay
 export const units:Record<StayUnit,string>={nuit:"par nuit",semaine:"par semaine (au prorata)",sejour:"par séjour",voyageur:"par voyageur et par séjour"};
 export const emptyStay:StaySettings={unit:"nuit",fees:"",capacity:"",periods:[]};
 export function isStay(category:string,sub:string,transaction?:unknown){
- return (category==="loisirs-voyages"&&["Location saisonnière","Voyages","Vacances & Locations"].includes(sub))||(category==="immobilier"&&transaction==="Location saisonnière");
+ return (category==="loisirs-voyages"&&[...["Location saisonnière","Voyages","Camping","Maisons et villas de vacances","Appartements de vacances","Chalets","Gîtes et chambres d’hôtes","Hôtels et résidences de tourisme","Croisières","Locations de bateaux","Week-ends et courts séjours","Séjours insolites","Montagne et randonnée"],"Vacances & Locations"].includes(sub))||(category==="immobilier"&&transaction==="Location saisonnière");
 }
 export function localToday(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 export function dateNumber(s:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return NaN;const n=Date.parse(s+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s?n/86400000:NaN}

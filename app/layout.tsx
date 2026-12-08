@@ -892,7 +892,8 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/materiel-pro">Matériel pro</a>
       <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
       <a href="/telephones">TV, Téléphonie &amp; Informatique</a>
-      <a href="/vacances-loisirs">Loisirs, Voyages et Séjours</a>
+      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
+      <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bon plan</a>
       <a href="/autres">Autres</a>

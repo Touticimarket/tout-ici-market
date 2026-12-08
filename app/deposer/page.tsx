@@ -2,7 +2,7 @@ import Link from "next/link";
 import {depotCategories} from "./categories";
 export const metadata={title:"Déposer une annonce gratuite | TOUT ICI ANNONCES",description:"Découvrez les cinq étapes du dépôt gratuit et choisissez une catégorie pour publier votre annonce."};
 
-const depotOrder=["automobile","immobilier","emploi-services","maison-bricolage-jardin","tv-telephonie-informatique","mode-famille","materiel-pro","loisirs-voyages","bons-plans","autres"];
+const depotOrder=["automobile","immobilier","emploi-services","maison-bricolage-jardin","tv-telephonie-informatique","mode-famille","materiel-pro","loisirs-voyages","loisirs-culture","bons-plans","autres"];
 const principal=depotOrder.map(slug=>depotCategories.find(c=>c.slug===slug)).filter((c):c is (typeof depotCategories)[number]=>Boolean(c));
 const etapes=[
  {titre:"Choisissez votre catégorie",description:"Véhicules, immobilier, nautisme, bricolage…",icone:"▦"},
