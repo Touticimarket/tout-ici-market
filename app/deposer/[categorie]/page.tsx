@@ -35,7 +35,7 @@ export default function DeposerCategorie(){
  const [stay,setStay]=useState<StaySettings>(emptyStay);
  const propertyTour=acceptsPropertyTour(slug,sousCategorie);
  const seasonal=isStay(slug,sousCategorie,fields.transaction);
- const travel=slug==="loisirs-voyages"&&sousCategorie==="Voyages";
+ const travel=slug==="loisirs-voyages"&&["Voyages","Croisières","Week-ends et courts séjours"].includes(sousCategorie);
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  const [natureConfirmed,setNatureConfirmed]=useState(false);
  const nature=slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie);
@@ -137,7 +137,7 @@ export default function DeposerCategorie(){
  {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
  </div>
  {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
- <FranceLocation selected={localisation} onChange={setLocalisation}/>
+ {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
  </section>
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{slug==="loisirs-voyages"&&sousCategorie==="Location saisonnière"?"Location saisonnière et séjour":sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
