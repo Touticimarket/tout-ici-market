@@ -829,9 +829,9 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
       html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
       html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
-        box-sizing:border-box!important;width:clamp(210px,19.5vw,293px)!important;
-        min-height:94px!important;max-width:100%!important;
-        font-size:clamp(19px,1.55vw,25px)!important;font-weight:900!important;
+        box-sizing:border-box!important;width:clamp(190px,17.5vw,265px)!important;
+        min-height:80px!important;max-width:100%!important;
+        font-size:clamp(17px,1.45vw,23px)!important;font-weight:900!important;
         display:inline-flex!important;align-items:center!important;justify-content:center!important;
         text-align:center!important;white-space:normal!important;padding:12px 16px!important;
       }
@@ -840,16 +840,25 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body:has(.tim-home) .tim-header .tim-header-links a.tim-post.tim-post,
         html body:has(.tim-account-dashboard) .tim-header .tim-header-links a.tim-post.tim-post,
         html body:has(.depot-entry) .tim-header .tim-header-links a.tim-post.tim-post{
-          width:clamp(125px,40vw,190px)!important;min-height:74px!important;
+          width:clamp(115px,36vw,175px)!important;min-height:64px!important;
           font-size:clamp(13px,3.8vw,18px)!important;padding:8px!important;
         }
       }
+      html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(245px,23vw,345px)!important}
+      html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:114px!important}
+      html body .tim-header .tim-free-private{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;gap:3px;box-sizing:border-box;background:#ffcf06;color:#082b60;border:2px solid #082b60;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.15}
+      .tim-free-private strong{font-size:clamp(18px,1.7vw,25px);font-weight:900;text-transform:uppercase}
+      .tim-free-private span{font-size:12px;font-weight:800}
+      .tim-free-private small{font-size:10px;max-width:175px}
+      @media(max-width:1150px){html body .tim-header{flex-wrap:wrap!important}}
+      @media(max-width:760px){html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(145px,46vw,220px)!important}html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img{max-height:88px!important}html body .tim-header .tim-free-private{order:4;flex:1 1 100%;padding:7px;gap:2px}.tim-free-private small{max-width:none}}
       `}</style>
     <ProfessionalOfferBanner/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
       <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>
       
+      <div className="tim-free-private"><strong>Gratuit</strong><span>pour les particuliers*</span><small>* Véhicules et immobilier : 2 annonces gratuites, suivantes payantes.</small></div>
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
           <div className="tim-account-nav-top">
