@@ -81,6 +81,26 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    }
  }
 
+ /* PC : même panorama que la référence Immobilier, contenu élargi. */
+ @media(min-width:1051px){
+   html body #tim-category-shell.tim-shell{max-width:1392px!important}
+   html body #tim-category-shell>.tim-content>main{max-width:1360px!important}
+   html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){
+     aspect-ratio:75/16!important;width:100%!important;max-width:none!important;
+   }
+   html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner):not(.tim-photo-feature):not(.vs-banner-trailer)>img{
+     object-fit:contain!important;object-position:center!important;
+   }
+   html body:has(#tim-category-shell) .tim-header a.tim-logo.tim-logo{width:clamp(265px,25vw,375px)!important}
+   html body:has(#tim-category-shell) .tim-header a.tim-logo.tim-logo img{max-height:126px!important}
+ }
+ @media(min-width:1233px){
+   html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){
+     width:calc(100vw - 16px)!important;max-width:none!important;
+     left:50%!important;transform:translateX(-50%)!important;
+   }
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;

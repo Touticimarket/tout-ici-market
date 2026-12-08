@@ -844,8 +844,8 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
           font-size:clamp(13px,3.8vw,18px)!important;padding:8px!important;
         }
       }
-      html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(245px,23vw,345px)!important}
-      html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:114px!important}
+      html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(265px,25vw,375px)!important}
+      html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:126px!important}
       html body .tim-header .tim-free-private{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;gap:3px;box-sizing:border-box;background:#ffcf06;color:#082b60;border:2px solid #082b60;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.15}
       .tim-free-private strong{font-size:clamp(18px,1.7vw,25px);font-weight:900;text-transform:uppercase}
       .tim-free-private span{font-size:12px;font-weight:800}
