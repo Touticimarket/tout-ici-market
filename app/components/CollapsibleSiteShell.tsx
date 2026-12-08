@@ -101,6 +101,30 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    }
  }
 
+ /* Le composant VehicleBanner utilise une classe distincte : même largeur
+    et même hauteur explicite que le panorama immobilier, sur PC uniquement. */
+ @media(min-width:1051px){
+   html body #tim-category-shell>.tim-content>main>.tim-vehicle-banner-v4{
+     box-sizing:border-box!important;width:100%!important;max-width:none!important;
+     aspect-ratio:75/16!important;height:auto!important;min-height:0!important;
+     border:0!important;border-radius:12px!important;margin:0 0 15px!important;
+   }
+   html body #tim-category-shell>.tim-content>main.marketplace-category>h1.marketplace-category-title{
+     font-size:clamp(34px,3vw,44px)!important;font-weight:750!important;line-height:1.2!important;margin:24px 0 8px!important;
+   }
+   html body #tim-category-shell>.tim-content>main.marketplace-category>p.marketplace-category-intro{
+     font-size:clamp(19px,1.55vw,23px)!important;line-height:1.5!important;color:#37485e!important;margin:0 0 24px!important;
+   }
+ }
+ @media(min-width:1233px){
+   html body #tim-category-shell>.tim-content>main>.tim-vehicle-banner-v4,
+   html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){
+     box-sizing:border-box!important;width:calc(100vw - 16px)!important;
+     max-width:none!important;height:calc((100vw - 16px) * 16 / 75)!important;
+     min-height:0!important;max-height:none!important;left:50%!important;transform:translateX(-50%)!important;
+   }
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;
