@@ -12,7 +12,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  if(isCategory){
- return <div id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ const fullWidthBanner=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
+ return <div data-full-width-banner={fullWidthBanner || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
@@ -161,6 +162,27 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    html body #tim-category-shell .emploi-reel .emploi-left a{min-height:48px!important;font-size:16px!important}
    html body #tim-category-shell .emploi-reel .emploi-card-title{min-height:54px!important;font-size:17px!important}
    html body #tim-category-shell .emploi-reel .emploi-chips a{font-size:14px!important;padding:9px!important;white-space:normal!important}
+ }
+
+ html body #tim-category-shell.tim-shell[data-full-width-banner]{
+   max-width:none!important;
+   padding:0 0 25px!important;
+   container-type:inline-size;
+ }
+ html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category{
+   width:calc(100% - 32px)!important;
+ }
+ html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category>.tim-uniform-banner{
+   width:100cqw!important;
+   max-width:none!important;
+   margin-inline:calc(50% - 50cqw)!important;
+   aspect-ratio:auto!important;
+   border-radius:0!important;
+ }
+ html body #tim-category-shell[data-full-width-banner]>.tim-content>main.marketplace-category>.tim-uniform-banner>img{
+   position:static!important;
+   height:auto!important;
+   object-fit:contain!important;
  }
 
  `}</style>
