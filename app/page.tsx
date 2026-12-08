@@ -7,7 +7,7 @@ const categories = [
   { name:"Matériel pro", href:"/materiel-pro", image:"materiel-pro" },
   { name:"Maison, Bricolage & Jardin", href:"/maison-jardin", image:"maison-jardin" },
   { name:"TV, Téléphonie & Informatique", href:"/telephones", image:"telephones" },
-  { name:"Loisirs & Voyages", href:"/vacances-loisirs", image:"vacances-loisirs" },
+  { name:"Loisirs, Voyages et Séjours", href:"/vacances-loisirs", image:"vacances-loisirs" },
   { name:"Mode & Famille", href:"/mode-famille", image:"mode-famille" },
   { name:"Bon plan", href:"/bon-plan", image:"bon-plan" },
   { name:"Autres", href:"/autres", image:"autres" }

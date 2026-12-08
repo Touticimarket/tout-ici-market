@@ -20,7 +20,7 @@ export default function UniformCategoryBanner({
   const featured=imageSrc.startsWith("/accueil-originales/")&&!["vehicules","immobilier","emploi"].some(x=>imageSrc.endsWith("/"+x+".webp"));
   return (
     <header className={("tim-uniform-banner "+(featured?"tim-photo-feature ":"")+className).trim()}>
-      {featured&&<div className="tim-feature-copy"><span>TOUT ICI ANNONCES</span><strong>{alt.replace(/^Bannière\s+/i,"").split(" : ")[0]}</strong><i aria-hidden="true"/></div>}
+      {featured&&<div className="tim-feature-copy"><strong>{alt.replace(/^Bannière\s+/i,"").split(" : ")[0]}</strong><i aria-hidden="true"/></div>}
       <img src={imageSrc} alt={alt} />
       {children}
     </header>
