@@ -1,5 +1,6 @@
 "use client";
 import {vehicleColors} from "../../lib/vehicleColors";
+import ListingVideoInput from "../../components/ListingVideoInput";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
@@ -481,15 +482,7 @@ export default function DeposerAutoPage() {
       <section className="form-section" id="etape-3">
         <h2 className="section-title"><span className="section-number">3</span> Photos et vidéo du véhicule</h2>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
-        <TourInputs value={tourInputs} onChange={setTourInputs}/><div className="video-input"><strong>Ajouter une vidéo (facultatif, 1 maximum)</strong>
-          <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{
-            const f=e.target.files?.[0]??null;
-            if(f&&f.size>200*1024*1024){setMessage("La vidéo ne doit pas dépasser 200 Mo.");setVideo(null);return;}
-            setVideo(f);
-          }}/>
-          {video&&<p>Vidéo sélectionnée : {video.name} <button type="button" onClick={()=>setVideo(null)}>Retirer</button></p>}
-          <p>MP4, MOV ou WebM — 200 Mo maximum.</p>
-        </div>
+        <TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200}/>
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(2)}>← Précédent</button><button type="button" onClick={()=>aller(4)}>Suivant : description →</button></div>
       </section>
       <section className="form-section" id="etape-4">

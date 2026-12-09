@@ -1,3 +1,4 @@
+import ListingVideoEditor from "../../components/ListingVideoEditor";
 import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
 import ImmoFinance from "../../components/ImmoFinance";
@@ -18,14 +19,14 @@ import {TrackMarketView} from "../../components/HomeDiscovery";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {norm} from "../../lib/vehicleSearchFilters";
 type Props={params:Promise<{id:string}>};
-type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;prix_precedent:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
+type MarketplaceAd={id:string;video_url:string|null;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;prix_precedent:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function getAnnonce(id:string):Promise<MarketplaceAd|null>{
  if(!uuid.test(id))return null;
  const url=supabaseUrl,key=supabasePublicKey;
  if(!url||!key)return null;
  const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
- const {data,error}=await client.from("annonces_marketplace").select("id,user_id,categorie,sous_categorie,titre,description,prix,prix_precedent,ville,code_postal,caracteristiques,photos,statut,created_at").eq("id",id).eq("statut","publiee").maybeSingle();
+ const {data,error}=await client.from("annonces_marketplace").select("id,video_url,user_id,categorie,sous_categorie,titre,description,prix,prix_precedent,ville,code_postal,caracteristiques,photos,statut,created_at").eq("id",id).eq("statut","publiee").maybeSingle();
  return error?null:(data as MarketplaceAd|null);
 }
 export async function generateMetadata({params}:Props):Promise<Metadata>{
@@ -54,7 +55,8 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const seasonal=isStay(a.categorie,a.sous_categorie,special.transaction);
  const stay=parseStay(special.sejour);
  const travel=a.categorie==="loisirs-voyages"&&a.sous_categorie==="Voyages";
- const video=typeof special.video_url==="string"&&special.video_url.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?special.video_url:null;
+ const storedVideo=a.video_url||special.video_url;
+ const video=typeof storedVideo==="string"&&storedVideo.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?storedVideo:null;
  const propertyTour=acceptsPropertyTour(a.categorie,a.sous_categorie);
  const tourUrl=propertyTour?propertyTourUrl(special.visite_virtuelle_url):null;
  const virtualTour=<VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]}/>;
@@ -92,6 +94,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <div className="columns"><div>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}{tourUrl&&<a href={tourUrl} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:700,margin:"0 8px 12px 0",textDecoration:"none"}}>Ouvrir la visite virtuelle ↗</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
  <GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>{propertyTour&&virtualTour}
+ <ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/>
  {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
  {!propertyTour&&virtualTour}
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
