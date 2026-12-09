@@ -142,8 +142,7 @@ const reset=()=>{setMarqueId("");setModeleId("");setFinitionId("");setPrixMin(""
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
 const restoreModelId=useRef("");const restoreFinitionId=useRef("");
 const freeQuery=useRef("");
-const [exactCount,setExactCount]=useState<number|null>(null);
-const [countLoading,setCountLoading]=useState(true);
+const [listingsUnavailable,setListingsUnavailable]=useState(false);
 useEffect(()=>{
  const params=new URLSearchParams(window.location.search);const search=params.get("f");
  const plain=(params.get("q")||"").trim();
@@ -183,7 +182,7 @@ loadVehicleCatalogue(catalogueKind,"marque").then(data=>({data,error:null as Err
 loadListings()
 ]);if(!mounted)return;
 if(m.error||a.error)setError("Impossible de récupérer toutes les données. Vérifiez la connexion et les autorisations de lecture Supabase.");
-setMarques(m.data??[]);setAnnonces(a.data??[]);setLoading(false);
+setListingsUnavailable(Boolean(a.error));setMarques(m.data??[]);setAnnonces(a.error?[]:a.data??[]);setLoading(false);
  if(freeQuery.current&&m.data?.length){const q=" "+freeQuery.current.toLocaleLowerCase("fr")+" ";
  const found=[...m.data].sort((x,y)=>y.nom.length-x.nom.length).find(b=>q.includes(" "+b.nom.toLocaleLowerCase("fr")+" "));
  if(found)setMarqueId(found.id);else setMotCle(freeQuery.current);
@@ -210,7 +209,11 @@ const specimenAds:Annonce[]=autoSpecimens.map(r=>{
  const official=colmarReference(r.id);
  return {id:r.id,marque:r.marque,modele:r.modele,finition:r.finition,prix:r.price,annee:r.annee,kilometrage:r.kilometrage,ville:r.city,carburant:r.carburant,boite:r.boite,puissance_ch:official?.power??null,departement:official?"68":null,code_postal:official?"68180":null,couleur:official?.color??null,options:[],description:r.g+" · "+r.shop+(official?" · Catalogue vendeur":" · SPÉCIMEN non à vendre"),photos:official?[official.cover]:dealerMatch(r.id)?.photos.slice(0,1)??[],type_vendeur:"professionnel"};
 });
-const stock=useMemo(()=>slug==="voitures"?[bmwDemo,...specimenAds,...annonces.filter(a=>a.id!==bmwDemoId&&a.id!==oldTestId)]:[...regionalAds.filter(a=>a.category===slug),...annonces.filter(a=>a.id!==oldTestId)],[slug,annonces]);
+const publishedIds=useMemo(()=>new Set(annonces.map(a=>a.id)),[annonces]);
+const stock=useMemo(()=>{
+ const examples=slug==="voitures"?[bmwDemo,...specimenAds]:regionalAds.filter(a=>a.category===slug);
+ return [...examples.filter(a=>!publishedIds.has(a.id)),...annonces];
+},[slug,annonces,publishedIds]);
 const fallbackBrands=(vehicleBrandSuggestions[slug]??[]).map(nom=>({id:stockOptionPrefix+nom,nom}));
 const stockBrands=searchOptions([...marques,...fallbackBrands],stock.map(a=>a.marque),brandKey,marqueId);
 const stockModels=searchOptions(modeles,marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
@@ -235,42 +238,14 @@ matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (!portes||a.nombre_portes===Number(portes))&&
 (!places||a.nombre_places===Number(places))&&
 (!carrosserie||a.carrosserie?.toLocaleLowerCase("fr")===carrosserie.toLocaleLowerCase("fr"))&&
-(!carburant||a.carburant===carburant)&&
-(!boite||a.boite===boite)&&
+(!carburant||norm(a.carburant)===norm(carburant))&&
+(!boite||norm(a.boite)===norm(boite))&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
 [stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
-const demoCount=filtered.filter(a=>a.id===bmwDemoId||isSpecimen(a.id)||isRegionalVehicle(a.id)).length;
-const displayCount=couleur||exactCount===null?filtered.length:exactCount+demoCount;
-useEffect(()=>{if(!category)return;if(couleur){setCountLoading(false);return;}let cancelled=false;setCountLoading(true);
- const timeout=setTimeout(async()=>{
-  if(rayon!=="france"){
-    if(!commune){if(!cancelled){setExactCount(0);setCountLoading(false)}return;}
-    const {data,error:radiusError}=await supabase.rpc("compter_annonces_auto_rayon",{p_types:category.dbTypes,p_lat:commune.latitude,p_lon:commune.longitude,p_rayon:Number(rayon),p_filtre:{marque,modele,finition,type_vendeur:typeVendeur,carburant,boite,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,couleur,carrosserie,portes,places,equipements,motCle}});
-    if(!cancelled){setExactCount(radiusError?null:Number(data));setCountLoading(false);}return;
-  }
-  let q=supabase.from("annonces_auto").select("id",{head:true,count:"exact"}).eq("statut","publiee").in("type_vehicule",category.dbTypes);
-  if(typeVendeur)q=q.eq("type_vendeur",typeVendeur);
-  if(marque)q=q.ilike("marque",marque);
-  if(modele)q=q.ilike("modele",modele);
-  if(finition)q=q.ilike("finition",finition);
-  if(carburant)q=q.eq("carburant",carburant);
-  if(boite)q=q.eq("boite",boite);
-  if(ville)q=q.ilike("ville","%"+ville+"%");
-  if(departement)q=q.ilike("departement","%"+departement+"%");
-  if(prixMin)q=q.gte("prix",Number(prixMin));if(prixMax)q=q.lte("prix",Number(prixMax));
-  if(anneeMin)q=q.gte("annee",Number(anneeMin));if(anneeMax)q=q.lte("annee",Number(anneeMax));
-  if(kmMin)q=q.gte("kilometrage",Number(kmMin));if(kmMax)q=q.lte("kilometrage",Number(kmMax));
-  if(puissanceMin)q=q.gte("puissance_ch",Number(puissanceMin));if(puissanceMax)q=q.lte("puissance_ch",Number(puissanceMax));
-  if(carrosserie)q=q.ilike("carrosserie",carrosserie);
-  if(portes)q=q.eq("nombre_portes",Number(portes));if(places)q=q.eq("nombre_places",Number(places));
-  if(equipements.length)q=q.contains("options",equipements);
-  if(motCle)q=q.or("marque.ilike.%"+motCle+"%,modele.ilike.%"+motCle+"%,finition.ilike.%"+motCle+"%,description.ilike.%"+motCle+"%");
-  const {count,error:countError}=await q;
-  if(!cancelled){setExactCount(countError?null:count);setCountLoading(false);}
- },260);
- return()=>{cancelled=true;clearTimeout(timeout)};
-},[slug,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,puissanceMin,puissanceMax,typeVendeur,rayon,commune]);
+const displayCount=filtered.filter(a=>publishedIds.has(a.id)).length;
+const demoCount=filtered.length-displayCount;
+const countStatus=loading?"Chargement des véhicules…":listingsUnavailable?"Nombre de véhicules indisponible.":rayon!=="france"&&!myPosition&&!commune?"Choisissez une commune pour appliquer le rayon.":"";
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
 const selectedCriteria=[
  {label:"Marque",value:marque},
@@ -672,7 +647,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 <details className="filter-group"><summary>Recherche par mot-clé</summary><div className="filters">
 <label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
 </div></details>
-</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countLoading?null:displayCount}>
+</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countStatus?null:displayCount} total={publishedIds.size} specimens={demoCount} countStatus={countStatus}>
 <label>Marque<BrandAutocomplete commitExact brands={stockBrands} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
 <label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{vehicleColors.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -712,7 +687,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
  </div>
  
  <p className="cars-results-count" aria-live="polite">
-  {loading?"Chargement des annonces…" : <><strong>{countLoading?"…":displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · dont {demoCount} spécimen(s) non à vendre</span>}</>}
+  {countStatus || <><strong>{displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · {demoCount} spécimen(s) de démonstration en supplément</span>}</>}
  </p>
  {loading?<p>Chargement des annonces…</p>:filtered.length?
   <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
@@ -749,7 +724,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
    </article>)}
   </div>
   :<div className="notice">Aucune annonce publiée correspondant à vos critères pour le moment. Modifiez les filtres pour élargir votre recherche.</div>}
- </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countLoading?"…":displayCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
+ </> : <><div className="results-bar"><h2>Annonces — {category.title} ({countStatus?"…":displayCount})</h2><label>Trier par <select value={tri} onChange={e=>setTri(e.target.value)}><option value="recent">Ordre d'affichage</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="annee-desc">Année récente</option></select></label><div style={{display:"flex",gap:6}}><button type="button" aria-label="Afficher les annonces en grille" aria-pressed={displayMode==="grid"} onClick={()=>setDisplayMode("grid")}><LayoutGrid size={18}/></button><button type="button" aria-label="Afficher les annonces en liste" aria-pressed={displayMode==="list"} onClick={()=>setDisplayMode("list")}><ListIcon size={18}/></button></div></div>
 {loading&&!filtered.length?<p>Chargement des annonces…</p>:filtered.length? <div className={"ads"+(displayMode==="list"?" tim-legacy-list":"")}>{filtered.map(a=>{
  const regional=isRegionalVehicle(a.id) ? regionalAdsById.get(a.id) : undefined;
  const title=regional?.regionalTitle??[a.marque,a.modele].filter(Boolean).join(" ");

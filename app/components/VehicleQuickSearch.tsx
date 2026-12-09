@@ -1,7 +1,7 @@
 "use client";
 import type {ReactNode,FormEvent} from "react";
 import {Search,RotateCcw} from "lucide-react";
-export default function VehicleQuickSearch({children,onSearch,onReset,count,notice,advanced,footer}:{children:ReactNode;onSearch:()=>void;onReset?:()=>void;count?:number|null;notice?:ReactNode;advanced?:ReactNode;footer?:ReactNode}){
+export default function VehicleQuickSearch({children,onSearch,onReset,count,total,specimens=0,countStatus,notice,advanced,footer}:{children:ReactNode;onSearch:()=>void;onReset?:()=>void;count?:number|null;total?:number;specimens?:number;countStatus?:string;notice?:ReactNode;advanced?:ReactNode;footer?:ReactNode}){
  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();onSearch();}
  return <section id="tim-vehicle-search" className="tim-vehicle-quick" aria-label="Recherche rapide">
  <style>{`
@@ -34,6 +34,9 @@ export default function VehicleQuickSearch({children,onSearch,onReset,count,noti
  
 @media(max-width:760px){html body .tim-vehicle-quick{padding:14px!important;border-radius:12px}html body .tim-vehicle-quick input:not([type=checkbox]),html body .tim-vehicle-quick select{font-size:16px!important;min-height:46px!important}html body .tim-vehicle-quick label{font-size:15px!important}html body .tim-vehicle-quick .tim-quick-actions button{min-height:48px;width:100%}html body .tim-vehicle-quick .tim-quick-actions .tim-quick-submit{min-width:0}}
 `}</style>
- <h2>Recherche rapide</h2>{notice&&<div className="tim-quick-notice" role="status">{notice}</div>}
+ <h2>Recherche rapide</h2>
+ {(total!==undefined||countStatus)&&<p role="status" aria-live="polite" aria-atomic="true" style={{margin:"0 0 16px",fontWeight:700}}>
+   {countStatus || <>{(count??0).toLocaleString("fr-FR")} sur {total?.toLocaleString("fr-FR")} véhicule{total===1?"":"s"} publié{total===1?"":"s"} dans cette rubrique{specimens>0&&<small style={{display:"block",fontWeight:400}}>{specimens.toLocaleString("fr-FR")} spécimen{specimens===1?"":"s"} de démonstration correspondant{specimens===1?"":"s"} aux critères</small>}</>}
+ </p>{notice&&<div className="tim-quick-notice" role="status">{notice}</div>}
  <form onSubmit={submit}><div className="tim-quick-grid">{children}</div>{advanced&&<details id="tim-vehicle-more-filters" className="tim-quick-advanced"><summary>Plus de filtres — Affiner votre recherche</summary><div className="tim-advanced-groups">{advanced}</div></details>}<div className="tim-quick-actions"><button type="submit" className="tim-quick-submit"><Search size={19}/> Rechercher{typeof count==="number"?" ("+count.toLocaleString("fr-FR")+")":""}</button>{onReset&&<button type="button" onClick={onReset}><RotateCcw size={17}/> Réinitialiser</button>}</div></form>{footer&&<div className="tim-quick-footer">{footer}</div>}</section>;
 }
