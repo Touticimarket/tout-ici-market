@@ -49,8 +49,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell .tim-home .category-grid{max-width:100%!important;padding:0!important}
  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:3px!important}
  @media(min-width:1200px){
-  html body #tim-category-shell.tim-shell{padding-top:82px!important}
-  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:66px!important}
+  html body #tim-category-shell.tim-shell{padding-top:8px!important}
+  html body #tim-category-shell.tim-shell:has(.tim-home){padding-top:6px!important}
   html body #tim-category-shell .tim-home .category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  }
  @media(min-width:1051px){
