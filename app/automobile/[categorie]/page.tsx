@@ -243,8 +243,8 @@ matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
 [stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,equipements,couleur,portes,places,carrosserie,typeVendeur,rayon,commune,myPosition]);
-const displayCount=filtered.filter(a=>publishedIds.has(a.id)).length;
-const demoCount=filtered.length-displayCount;
+const displayCount=filtered.length;
+const demoCount=filtered.filter(a=>!publishedIds.has(a.id)).length;
 const countStatus=loading?"Chargement des véhicules…":listingsUnavailable?"Nombre de véhicules indisponible.":rayon!=="france"&&!myPosition&&!commune?"Choisissez une commune pour appliquer le rayon.":"";
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
 const selectedCriteria=[
@@ -647,7 +647,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 <details className="filter-group"><summary>Recherche par mot-clé</summary><div className="filters">
 <label>Mot-clé<input value={motCle} onChange={e=>setMotCle(e.target.value)} placeholder="Ex. GT, sport, première main"/></label>
 </div></details>
-</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countStatus?null:displayCount} total={publishedIds.size} specimens={demoCount} countStatus={countStatus}>
+</>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countStatus?null:displayCount} total={stock.length} specimens={demoCount} countStatus={countStatus}>
 <label>Marque<BrandAutocomplete commitExact brands={stockBrands} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
 <label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
 <label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{vehicleColors.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -687,7 +687,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
  </div>
  
  <p className="cars-results-count" aria-live="polite">
-  {countStatus || <><strong>{displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · {demoCount} spécimen(s) de démonstration en supplément</span>}</>}
+  {countStatus || <><strong>{displayCount.toLocaleString("fr-FR")}</strong> annonce{displayCount===1?"":"s"} correspondant à votre recherche{demoCount>0&&<span> · dont {demoCount} spécimen(s) de démonstration</span>}</>}
  </p>
  {loading?<p>Chargement des annonces…</p>:filtered.length?
   <div className={"ads cars-ads"+(displayMode==="list"?" cars-list-mode":"")}>
