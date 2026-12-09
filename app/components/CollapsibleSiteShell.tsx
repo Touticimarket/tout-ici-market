@@ -13,7 +13,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  if(isCategory){
  const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
- return <div data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ return <div data-banner-standard={cleanPath!=="/" || undefined} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
@@ -182,6 +182,41 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    }
  }
 
+
+ /* Nouveau gabarit commun des rubriques publiques : 3:1, comme Voyages
+    & Séjours et Mode & Famille. Accueil, dépôt et compte inchangés.
+    Les visuels plus panoramiques restent entiers, sans étirement. */
+ html body #tim-category-shell[data-banner-standard]>.tim-content :is(main.marketplace-category,main.immo-v2,main.emploi-reel,main.auto-home,main.vehicles-sub,.vs-page)>:is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+   box-sizing:border-box!important;width:100%!important;max-width:none!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   aspect-ratio:3/1!important;margin:0 auto 15px!important;
+   left:auto!important;right:auto!important;transform:none!important;
+   overflow:hidden!important;
+ }
+ html body #tim-category-shell[data-banner-standard]>.tim-content :is(main.marketplace-category,main.immo-v2,main.emploi-reel,main.auto-home,main.vehicles-sub,.vs-page)>:is(.tim-uniform-banner,.vs-banner):not(.tim-photo-feature):not(.vs-banner-trailer)>img{
+   width:100%!important;height:100%!important;object-fit:contain!important;
+   object-position:center!important;transform:none!important;filter:none!important;
+ }
+ /* Les deux anciens formats mixtes conservent leur panneau de texte. */
+ html body #tim-category-shell[data-banner-standard]>.tim-content main.marketplace-category>.tim-photo-feature.tim-uniform-banner>img{
+   object-fit:contain!important;
+ }
+ @media(max-width:760px){
+   /* Le titre des sous-rubriques véhicules reste lisible sur smartphone. */
+   html body #tim-category-shell[data-banner-standard]>.tim-content main.vehicles-sub>.tim-vehicle-banner-v4{
+     aspect-ratio:auto!important;
+   }
+   html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-photo{
+     position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;
+   }
+   html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading{
+     position:absolute!important;z-index:2;left:8px;top:8px;padding:5px 8px;background:#ffcf00;border-radius:6px;max-width:calc(100% - 16px);
+   }
+   html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading strong{
+     font-size:clamp(12px,3vw,20px);border:0;padding:0;
+   }
+   html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading span{display:none}
+ }
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;
