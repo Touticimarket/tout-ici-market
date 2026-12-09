@@ -28,7 +28,7 @@ export default function MarketplaceCategoryResults({slug,hideFilters=false,secto
  if(slug==="loisirs-voyages"||slug==="loisirs-culture")query=query.in("sous_categorie",slug==="loisirs-voyages"?[...cat.sousCategories,"Vacances & Locations"]:cat.sousCategories);
  if(travelPage&&stayTypes.length)query=query.in("sous_categorie",stayTypes.flatMap(x=>x==="Location saisonnière"?[x,"Vacances & Locations"]:[x]));
  if(travelPage&&environments.length)query=query.in("caracteristiques->>environnement",environments);
- if(slug==="autres"&&sub==="Animaux"){query=query.in("sous_categorie",["Accessoires pour animaux","Services animaliers"]);}else if(sub)query=slug==="loisirs-culture"&&sub===natureGroup?query.in("sous_categorie",[natureGroup,...natureSubcategories]):slug==="loisirs-voyages"&&sub==="Location saisonnière"?query.in("sous_categorie",["Location saisonnière","Vacances & Locations"]):query.eq("sous_categorie",sub);
+ if(slug==="autres"&&sub==="Animaux"){query=query.in("sous_categorie",["Accessoires pour animaux","Services animaliers"]);}else if(sub)query=slug==="loisirs-culture"&&sub==="Événements"?query.in("sous_categorie",["Événements","Billetterie"]):slug==="loisirs-culture"&&sub===natureGroup?query.in("sous_categorie",[natureGroup,...natureSubcategories]):slug==="loisirs-voyages"&&sub==="Location saisonnière"?query.in("sous_categorie",["Location saisonnière","Vacances & Locations"]):query.eq("sous_categorie",sub);
  if(species&&(slug==="animaux"||slug==="autres"&&sub==="Animaux"))query=query.ilike("caracteristiques->>espece",species);
  if(q.trim())query=query.ilike("titre","%"+q.trim().replace(/[%_]/g,"")+"%");
  if(ville.trim())query=query.ilike(/^\d+$/.test(ville.trim())?"code_postal":"ville","%"+ville.trim().replace(/[%_]/g,"")+"%");
