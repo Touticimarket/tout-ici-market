@@ -1,4 +1,3 @@
-import SiteBackLink from "./components/SiteBackLink";
 import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
@@ -901,7 +900,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/autres">Autres</a>
     </nav>
     <CollapsibleSiteShell>
-      <SiteBackLink/>
+
       {children}
     </CollapsibleSiteShell>
     <PublicationFooter/>
