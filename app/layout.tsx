@@ -1,3 +1,4 @@
+import SiteBackLink from "./components/SiteBackLink";
 import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
@@ -886,6 +887,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       </nav>
     </header>
     <nav className="tim-navbar" aria-label="Navigation principale">
+      <SiteBackLink/>
       <a href="/" className="tim-home-icon" aria-label="Accueil" title="Accueil"><svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" focusable="false"><path d="M12 2.5 1.5 11h3v10h5.3v-6.5h4.4V21h5.3V11h3L12 2.5Z"/></svg></a>
       <a href="/automobile">Véhicules</a>
       <a href="/immobilier">Immobilier</a>
