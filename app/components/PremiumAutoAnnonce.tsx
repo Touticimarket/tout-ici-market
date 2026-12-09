@@ -15,7 +15,6 @@ import {checkPhotos,photoQuality,type PhotoDimensions} from "../lib/photoQuality
 import VehicleIdentityFields,{registerVehicleIdentity} from "./VehicleIdentityFields";
 import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
-import {specimenIllustration, specimenIllustrationStyle, specimenViews} from "../lib/specimenVisuals";
 import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check,BatteryCharging,Gauge,CalendarDays,Fuel,Settings2,Zap,CarFront,UsersRound,ChevronDown} from "lucide-react";
 
 function CreditSimulator({price}:{price:number|null}){
@@ -69,8 +68,7 @@ type Props={
 export default function PremiumAutoAnnonce(p:Props){
  const [photos,setPhotos]=useState(p.photos);
  const catalogue=p.catalogue;
- const illustration=catalogue&&photos.length<5?specimenIllustration(p.id):null;
- const photoCount=photos.length+(illustration?specimenViews.length:0);
+ const photoCount=photos.length;
  const photoIndices=Array.from({length:photoCount},(_,index)=>index);
  const usesDemo=Boolean(p.demo||catalogue);
  const primaryIcon=(label:string)=>label.includes("Kilométrage")?Gauge:label.includes("Année")||label.includes("immatriculation")?CalendarDays:label.includes("Énergie")?Fuel:label.includes("Boîte")?Settings2:label.includes("Puissance")?Zap:label.includes("propriétaires")?UsersRound:CarFront;
@@ -88,16 +86,8 @@ export default function PremiumAutoAnnonce(p:Props){
  const priceNote=<ListingPriceInfo price={p.price} previous={p.previousPrice} tax={p.tax}/>;
  useEffect(()=>{if(catalogue)return;let active=true;void supabase.auth.getUser().then(({data})=>{if(active)setIsOwner(!p.marketplace&&Boolean(data.user&&data.user.id===p.ownerId))});return()=>{active=false}},[p.ownerId,p.marketplace,catalogue]);
  const cover=photos[selected];
- function renderIllustration(index:number,onClick?:React.MouseEventHandler<HTMLDivElement>){
-  const view=index-photos.length;
-  const wide=illustration?.aspectRatio==="16 / 9";
-  return <div className="tim-atlas-slot" onClick={onClick}><div
-   className={"tim-atlas-image"+(wide?" tim-atlas-wide":"")} role="img"
-   aria-label={`${p.title} · ${specimenViews[view]} · Illustration`}
-   style={specimenIllustrationStyle(p.id,view)}/></div>;
- }
  function renderPhoto(index:number,alt:string,lazy=false){
-  return photos[index]?<img src={photos[index]} alt={alt} loading={lazy?"lazy":undefined}/>:renderIllustration(index);
+  return photos[index]?<img src={photos[index]} alt={alt} loading={lazy?"lazy":undefined}/>:null;
  }
  const step=(delta:number)=>setSelected(i=>photoCount?(i+delta+photoCount)%photoCount:0);
  useEffect(()=>{if(!zoom)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape")setZoom(false);if(e.key==="ArrowLeft")setSelected(i=>photoCount?(i-1+photoCount)%photoCount:0);if(e.key==="ArrowRight")setSelected(i=>photoCount?(i+1)%photoCount:0)};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)},[zoom,photoCount]);
@@ -516,7 +506,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <div className="content">
  <div className="tim-feature-grid" id="ad-apercu"><section className="gallery-card" aria-label="Photos et vidéo de l’annonce">
   <div className={"media-tabs"+(!videoUrl?" photo-only":"")}><button type="button" aria-pressed={media==="photo"} onClick={()=>setMedia("photo")}><ImageIcon size={18}/> Photos ({photoCount})</button>{videoUrl&&<button type="button" aria-pressed={media==="video"} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={18} fill="currentColor"/> Voir la vidéo</button>}</div>
-  {(p.photoCredit||illustration)&&<p className="tim-demo-note">{p.photoCredit??(photos.length?`Photos du vendeur en premier. Vues ${photos.length+1} à ${photoCount} illustratives.`:"Illustrations du modèle. Photos de l’exemplaire à vérifier auprès du vendeur.")}</p>}
+  {p.photoCredit&&<p className="tim-demo-note">{p.photoCredit}</p>}
   <div className={"tim-gallery-stage"+(media==="photo"&&photoCount>=2?" has-photo-rail":"")}><div className="hero-frame">{media==="video"&&videoUrl?<><video className="gallery-video" controls preload="metadata" playsInline src={videoUrl} onError={()=>setVideoError(true)}>Vidéo non disponible dans ce navigateur.</video>{videoError&&<p className="video-error">Impossible de lire la vidéo. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Ouvrir le fichier vidéo</a></p>}</>:photoCount>0?<>{cover?<img src={cover} alt={p.title+" — photo "+(selected+1)} decoding="async" onLoad={e=>{const width=e.currentTarget.naturalWidth,height=e.currentTarget.naturalHeight;setPhotoDimensions(old=>old[cover]?.width===width&&old[cover]?.height===height?old:{...old,[cover]:{width,height}})}} onClick={()=>setZoom(true)} style={{cursor:"zoom-in",maxWidth:photoDimensions[cover]?.width||undefined,maxHeight:photoDimensions[cover]?.height||undefined}}/>:renderPhoto(selected,p.title)}{videoUrl&&<button type="button" className="video-launch" onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={20} fill="currentColor"/> Voir la vidéo</button>}<button type="button" className="zoom-button" onClick={()=>setZoom(true)}><Maximize2 size={16} strokeWidth={1.7}/> Agrandir</button><span className="photo-count">{selected+1} / {photoCount} photos</span>{photoCount>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={()=>step(-1)}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={()=>step(1)}><ChevronRight/></button></>}</>:<div><Camera size={28}/> Aucune photo ajoutée</div>}</div>
   {media==="photo"&&photoCount>=2&&<div className="tim-photo-rail">{photoIndices.filter(index=>index!==selected).slice(0,2).map((index,i)=><button type="button" className="tim-rail-photo" key={index} aria-label="Agrandir cette photo" onClick={()=>{setSelected(index);setZoom(true)}}>{renderPhoto(index,p.title+" — vue supplémentaire")}{i===1&&photoCount>3&&<span>Voir les {photoCount} photos <Maximize2 size={15}/></span>}</button>)}</div>}</div>
   {(photoCount>1||videoUrl)&&<div className="thumbs">{photoIndices.map(i=><button key={i} type="button" aria-label={"Afficher la photo "+(i+1)} className={"thumb "+(media==="photo"&&selected===i?"active":"")} onClick={()=>{setMedia("photo");setSelected(i)}}>{renderPhoto(i,"Miniature "+(i+1),true)}</button>)}{videoUrl&&<button type="button" className={"thumb video-thumb "+(media==="video"?"active":"")} onClick={()=>{setMedia("video");setVideoError(false)}}><Play size={23}/> Vidéo</button>}</div>}
@@ -555,6 +545,6 @@ export default function PremiumAutoAnnonce(p:Props){
  <a className="demo-contact" href={catalogue.showroomHref}>Voir la vitrine du concessionnaire</a>
  </section></>:<DealerShowcase ownerId={p.ownerId} adId={p.id}/>}<CreditSimulator key={p.id} price={p.price}/></div>
  </div>
- {zoom&&photoCount>0&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button>{cover?<img src={cover} alt={p.title} decoding="async" onClick={e=>e.stopPropagation()}/>:renderIllustration(selected,e=>e.stopPropagation())}{photoCount>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photoCount}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photoIndices.map(i=><button type="button" key={i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{renderPhoto(i,"")}</button>)}</div></div>}
+ {zoom&&photoCount>0&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photographie agrandie" onClick={()=>setZoom(false)}><button type="button" className="lightbox-close" onClick={()=>setZoom(false)}>✕ Fermer</button>{cover?<img src={cover} alt={p.title} decoding="async" onClick={e=>e.stopPropagation()}/>:null}{photoCount>1&&<><button type="button" className="gallery-arrow previous" aria-label="Photo précédente" onClick={e=>{e.stopPropagation();step(-1)}}><ChevronLeft/></button><button type="button" className="gallery-arrow next" aria-label="Photo suivante" onClick={e=>{e.stopPropagation();step(1)}}><ChevronRight/></button></>}<span className="lightbox-count">{selected+1} / {photoCount}</span><div className="lightbox-thumbs" onClick={e=>e.stopPropagation()}>{photoIndices.map(i=><button type="button" key={i} aria-label={"Agrandir la photo "+(i+1)} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{renderPhoto(i,"")}</button>)}</div></div>}
  </main>
 }

@@ -1,35 +1,21 @@
 "use client";
-
 import {useState} from "react";
-import {specimenViews, specimenVisual, specimenIllustrationStyle} from "../lib/specimenVisuals";
+import {specimenPhotos} from "../lib/specimenPhotos";
+import PhotoCredits from "./PhotoCredits";
 
-export function SpecimenVisual({id, index = 0, title}: {id: string; index?: number; title?: string}) {
-  return <div className="specimen-visual"
-    role={title ? "img" : undefined}
-    aria-label={title ? `${title}, ${specimenViews[index].toLowerCase()}, illustration` : undefined}
-    aria-hidden={title ? undefined : true}
-    style={{
-      ...specimenIllustrationStyle(id, index),
-      backgroundColor: "#edf4fc",
-    }}/>;
+export function SpecimenVisual({id,index=0,title}:{id:string;index?:number;title?:string}){
+ const gallery=specimenPhotos(id);
+ const url=gallery.photos[index]??gallery.photos[0];
+ return url?<img src={url} alt={title??""} loading="lazy" style={{width:"100%",height:"auto",objectFit:"contain"}}/>:null;
 }
-
-export default function SpecimenGallery({id, title}: {id: string; title: string}) {
-  const [selected, setSelected] = useState(0);
-  if (!specimenVisual(id)) return <p>Photographie exacte disponible auprès du vendeur ou sur le catalogue d’origine lorsqu’elle y figure.</p>;
-
-  return <figure style={{margin: 0}}>
-    <SpecimenVisual id={id} index={selected} title={title}/>
-    <figcaption style={{padding: "8px 0", color: "#3d5573"}} aria-live="polite">
-      {specimenViews[selected]} · {selected + 1} / {specimenViews.length} · Illustration du modèle
-    </figcaption>
-    <div role="group" aria-label="Choisir une vue" style={{display:"grid",gridTemplateColumns:"repeat(5,minmax(0,1fr))",gap:6}}>
-      {specimenViews.map((label, index) => <button key={label} type="button" aria-label={label}
-        aria-pressed={selected === index} onClick={() => setSelected(index)}
-        style={{minWidth:0,minHeight:44,padding:2,cursor:"pointer",background:"white",borderRadius:6,border:selected === index ? "3px solid #9a7300" : "1px solid #c6d6e8"}}>
-        <SpecimenVisual id={id} index={index}/>
-      </button>)}
-    </div>
-    <p style={{fontSize:14}}>Visuels générés à titre illustratif. Les photos de l’exemplaire se vérifient auprès du vendeur.</p>
-  </figure>;
+export default function SpecimenGallery({id,title}:{id:string;title:string}){
+ const [selected,setSelected]=useState(0);
+ const gallery=specimenPhotos(id);
+ if(!gallery.photos.length)return null;
+ return <figure style={{margin:0}}>
+  <SpecimenVisual id={id} index={selected} title={title}/>
+  <figcaption>{gallery.specimen?"Photo spécimen du modèle":"Photo du vendeur"} · {selected+1} / {gallery.photos.length}</figcaption>
+  <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{gallery.photos.map((src,i)=><button key={src} type="button" aria-pressed={i===selected} aria-label={"Voir la photo "+(i+1)} onClick={()=>setSelected(i)} style={{width:75}}><img src={src} alt="" loading="lazy" style={{width:"100%"}}/></button>)}</div>
+  <PhotoCredits credits={gallery.credits}/>
+ </figure>;
 }

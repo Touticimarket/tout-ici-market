@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import PremiumAutoAnnonce from "../../../../components/PremiumAutoAnnonce";
+import PhotoCredits from "../../../../components/PhotoCredits";
+import {specimenPhotos} from "../../../../lib/specimenPhotos";
 import SpecimenStock from "../../../../components/SpecimenStock";
 import {autoSpecimens, specimenGroupHref, specimenGroups} from "../../../../lib/autoSpecimens";
 import {colmarAddress, colmarPhone, colmarShowroomHref} from "../../../../lib/colmarStock";
@@ -26,7 +28,8 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
 
   const colmar = colmarDetail(id);
   const source = colmar ?? dealerMatch(id);
-  const photos = [...new Set(source?.photos ?? [])];
+  const gallery = specimenPhotos(id);
+  const photos = gallery.photos;
   const group = specimenGroups.find(item => item.name === record.g);
   const showroomSlug = colmar ? "seat-skoda-cupra-colmar" : group?.slug;
   const primary: [string, string][] = [
@@ -50,7 +53,7 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
     <PremiumAutoAnnonce
       key={id}
       id={id} ownerId="" title={record.title} price={record.price}
-      location={record.city} photos={photos} category={{slug: "voitures", title: "Voitures"}}
+      location={record.city} photos={photos} photoCredit={gallery.specimen?"Photos spécimens du même modèle. La couleur, la finition et les équipements peuvent varier.":undefined} category={{slug: "voitures", title: "Voitures"}}
       primary={primary} details={[...details]}
       options={source?.equipment ?? []}
       description={`${record.title} · ${record.shop}, ${record.city}.${record.details ? "\n" + record.details : ""}\nFiche de démonstration. Prix relevé et disponibilité à vérifier auprès du vendeur.`}
@@ -69,6 +72,7 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
       }}
     />
     <div style={{maxWidth: 1200, margin: "0 auto", padding: "0 16px"}}>
+      <PhotoCredits credits={gallery.credits}/>
       <SpecimenStock group={record.g} exclude={id} dealership={colmar ? record.shop : undefined} compact/>
     </div>
   </>;
