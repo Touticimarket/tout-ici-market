@@ -168,6 +168,20 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  }
 
 
+ @media(max-width:760px){
+   html body #tim-category-shell>.tim-content>main:not(.tim-home) :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+     width:100%!important;
+     max-width:100%!important;
+     margin-inline:auto!important;
+     margin-top:0!important;
+     left:auto!important;
+     transform:none!important;
+   }
+   html body #tim-category-shell>.tim-content>main:not(.tim-home) :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4) img{
+     object-position:center top!important;
+   }
+ }
+
  `}</style>
  <div className="tim-content">{children}</div>
  </div>;
