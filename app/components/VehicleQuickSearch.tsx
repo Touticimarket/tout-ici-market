@@ -37,6 +37,6 @@ export default function VehicleQuickSearch({children,onSearch,onReset,count,tota
  <h2>Recherche rapide</h2>
  {(total!==undefined||countStatus)&&<p role="status" aria-live="polite" aria-atomic="true" style={{margin:"0 0 16px",fontWeight:700}}>
    {countStatus || <>{(count??0).toLocaleString("fr-FR")} sur {total?.toLocaleString("fr-FR")} véhicule{total===1?"":"s"} publié{total===1?"":"s"} dans cette rubrique{specimens>0&&<small style={{display:"block",fontWeight:400}}>{specimens.toLocaleString("fr-FR")} spécimen{specimens===1?"":"s"} de démonstration correspondant{specimens===1?"":"s"} aux critères</small>}</>}
- </p>{notice&&<div className="tim-quick-notice" role="status">{notice}</div>}
+ </p>}{notice&&<div className="tim-quick-notice" role="status">{notice}</div>}
  <form onSubmit={submit}><div className="tim-quick-grid">{children}</div>{advanced&&<details id="tim-vehicle-more-filters" className="tim-quick-advanced"><summary>Plus de filtres — Affiner votre recherche</summary><div className="tim-advanced-groups">{advanced}</div></details>}<div className="tim-quick-actions"><button type="submit" className="tim-quick-submit"><Search size={19}/> Rechercher{typeof count==="number"?" ("+count.toLocaleString("fr-FR")+")":""}</button>{onReset&&<button type="button" onClick={onReset}><RotateCcw size={17}/> Réinitialiser</button>}</div></form>{footer&&<div className="tim-quick-footer">{footer}</div>}</section>;
 }
