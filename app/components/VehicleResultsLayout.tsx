@@ -2,7 +2,7 @@
 import type {ReactNode} from "react";
 import {SlidersHorizontal,RotateCcw} from "lucide-react";
 export type SelectedCriterion={label:string;value:string};
-export default function VehicleResultsLayout({children,criteria,onReset}:{children:ReactNode;criteria:SelectedCriterion[];onReset:()=>void}){
+export default function VehicleResultsLayout({children,criteria,onReset,filters}:{children:ReactNode;filters?:ReactNode;criteria:SelectedCriterion[];onReset:()=>void}){
  function showFilters(advanced=false){
   const target=document.getElementById(advanced?"tim-vehicle-more-filters":"tim-vehicle-search");
   if(target instanceof HTMLDetailsElement)target.open=true;
@@ -10,7 +10,7 @@ export default function VehicleResultsLayout({children,criteria,onReset}:{childr
   if(advanced)target?.querySelector("summary")?.focus({preventScroll:true});
   else target?.querySelector<HTMLElement>("input,select,button")?.focus({preventScroll:true});
  }
- return <div className="tim-vehicle-results-frame">
+ return <div className={"tim-vehicle-results-frame"+(filters?" cars-filter-layout":"")}>
  <style>{`
  html body #tim-category-shell .tim-vehicle-results-frame{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;align-items:start;gap:14px;width:100%;min-width:0}
  html body #tim-category-shell .tim-vehicle-results-frame>.tim-results-main{width:100%;min-width:0}
@@ -37,7 +37,20 @@ export default function VehicleResultsLayout({children,criteria,onReset}:{childr
  @media(max-width:540px){html body #tim-category-shell .tim-results-main .vs-grid:not(.vs-list),html body #tim-category-shell .tim-results-main .cars-ads:not(.cars-list-mode){grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .vs-list .vs-card,html body #tim-category-shell .tim-results-main .tim-legacy-list article{grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .tim-legacy-list article>img,html body #tim-category-shell .tim-results-main .tim-legacy-list article>.placeholder-photo{grid-row:auto}}
  
 @media(max-width:760px){html body #tim-category-shell .tim-results-main{min-width:0!important;width:100%!important}html body #tim-category-shell .tim-results-main .vs-content{padding:10px!important}html body #tim-category-shell .tim-results-main .vs-grid,html body #tim-category-shell .tim-results-main .cars-ads{grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .vs-list .vs-card,html body #tim-category-shell .tim-results-main .cars-ad-card{min-width:0!important;grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .vs-photo img,html body #tim-category-shell .tim-results-main .cars-photo-frame img{object-fit:contain!important;object-position:center!important}html body #tim-category-shell .tim-results-main .vs-toolbar,html body #tim-category-shell .tim-results-main .vs-tools{flex-wrap:wrap!important;gap:8px}html body #tim-category-shell .tim-search-summary button{min-height:44px;font-size:15px!important}}
+
+ html body #tim-category-shell .cars-filter-layout .cars-filter-panel{min-width:0}
+ html body #tim-category-shell .cars-filter-panel>summary{cursor:pointer;background:#09285a;color:white;font-weight:750;padding:12px 16px;border-radius:10px}
+ html body #tim-category-shell .cars-filter-panel .tim-quick-grid,
+ html body #tim-category-shell .cars-filter-panel .tim-advanced-groups,
+ html body #tim-category-shell .cars-filter-panel .tim-advanced-groups>details>.filters{grid-template-columns:minmax(0,1fr)!important}
+ html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick{padding:14px!important;margin:6px 0 0!important}
+ html body #tim-category-shell .cars-filter-panel .tim-quick-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ html body #tim-category-shell .cars-filter-panel .tim-quick-actions button{width:100%;min-width:0!important}
+ @media(min-width:851px){
+   html body #tim-category-shell .tim-vehicle-results-frame.cars-filter-layout{grid-template-columns:clamp(280px,25vw,340px) minmax(0,1fr)!important;gap:18px}
+   html body #tim-category-shell .cars-filter-panel{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-gutter:stable}
+ }
 `}</style>
- <aside className="tim-search-summary" aria-label="Votre recherche"><h2>Votre recherche</h2>{criteria.length?<dl>{criteria.map((c,i)=><div key={c.label+":"+i}><dt>{c.label}</dt><dd>{c.value}</dd></div>)}</dl>:<p>Tous les véhicules de cette catégorie, sans filtre supplémentaire.</p>}<button type="button" onClick={()=>showFilters()}>Modifier ma recherche</button><button type="button" className="tim-more-filter" onClick={()=>showFilters(true)}><SlidersHorizontal size={17}/> Plus de filtres</button><button type="button" onClick={onReset}><RotateCcw size={15}/> Réinitialiser</button></aside>
+ {filters?<details open className="cars-filter-panel"><summary>Filtres de recherche</summary>{filters}</details>:<aside className="tim-search-summary" aria-label="Votre recherche"><h2>Votre recherche</h2>{criteria.length?<dl>{criteria.map((c,i)=><div key={c.label+":"+i}><dt>{c.label}</dt><dd>{c.value}</dd></div>)}</dl>:<p>Tous les véhicules de cette catégorie, sans filtre supplémentaire.</p>}<button type="button" onClick={()=>showFilters()}>Modifier ma recherche</button><button type="button" className="tim-more-filter" onClick={()=>showFilters(true)}><SlidersHorizontal size={17}/> Plus de filtres</button><button type="button" onClick={onReset}><RotateCcw size={15}/> Réinitialiser</button></aside>}
  <div className="tim-results-main">{children}</div></div>;
 }
