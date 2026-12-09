@@ -1,6 +1,23 @@
 import {readEquipment} from "./vehicleEquipment";
 import {matchesVehicleColor,recordedVehicleColor,vehicleColors} from "./vehicleColors";
-export type Listing = {
+export type VehicleHistory = {
+ vehicule_importe?:boolean|null;
+ premiere_main?:boolean|null;
+ details_complementaires?:unknown;
+};
+export const origins=['National (France)','Importé'];
+export const ownerCounts=['0','1','2','3','4','5 ou plus'];
+export function historyValue(a:VehicleHistory,key:'origineVehicule'|'proprietaires'){
+ const details=(a.details_complementaires??{}) as Record<string,unknown>;
+ if(key==='origineVehicule'){
+  if(a.vehicule_importe===true)return origins[1];
+  return details.origine_vehicule===origins[0]||details.origine_vehicule===origins[1]?String(details.origine_vehicule):null;
+ }
+ const count=details.nombre_proprietaires;
+ if(typeof count==='string'&&/^\d+$/.test(count))return Number(count)>=5?'5 ou plus':String(Number(count));
+ return a.premiere_main===true?'1':null;
+}
+export type Listing = VehicleHistory & {
  id:string; type_vehicule:string|null; titre:string|null; marque:string|null; modele:string|null; finition:string|null; prix:number|null; annee:number|null; kilometrage:number|null; ville:string|null; departement:string|null; code_postal:string|null; carburant:string|null; boite:string|null; puissance_ch:number|null; nombre_places:number|null; etat_vehicule:string|null; carrosserie:string|null; description:string|null; photos:string[]|null; latitude:number|null; longitude:number|null; created_at:string; type_vendeur:string|null; couleur?:string|null; options?:string[]|null;
 };
 export type Filter = {key:string;label:string;kind:'text'|'select'|'range';options?:string[];unit?:string};
@@ -14,14 +31,15 @@ const gearbox=select('boite','Boîte',['Manuelle','Automatique','Autre','Sans ob
 const condition=select('etat_vehicule','État',['0 km','Neuf','Occasion','Reconditionné','À réparer','Non roulant','Pour pièces','Très bon état','Bon état','Excellent état']);
 const color=select('couleur','Couleur',vehicleColors);
 const seller=select('type_vendeur','Vendeur',['Particulier','Professionnel']);
+const historyFilters=[select('origineVehicule','Origine du véhicule',origins),select('proprietaires','Nombre de propriétaires',ownerCounts)];
 export const configs:Record<string,VehiclePageConfig>={
- motos:{title:'Motos & Scooters',subtitle:'Motos, scooters, trois-roues et quads',icon:'🏍️',types:['moto','motos','scooter','scooters','quad','quads'],fields:[brand,model,finish,motor,range('cylindree','Cylindrée','cm³'),select('type','Type',['Roadster','Sportive','Trail / Adventure','Custom','GT / Routière','Enduro','Cross','Trike','Trois-roues','Scooter','Quad','Moto','Autre']),select('permis','Permis',['AM','A1','A2','A','B','Sans permis']),{...energy,label:'Énergie'},year,km,price,condition,power,color,seller]},
- utilitaires:{title:'Utilitaires',subtitle:'Fourgons, fourgonnettes, camionnettes, pick-up',icon:'🚐',types:['utilitaire','utilitaires'],fields:[brand,model,finish,motor,select('type','Type',['Fourgon','Fourgonnette','Pick-up','Camionnette','Benne','Châssis cabine','Autre utilitaire']),year,km,price,energy,gearbox,length,range('volume','Volume utile','m³'),range('nombre_places','Places'),load,condition,color,seller]},
- 'vans-amenages':{title:'Vans aménagés',subtitle:'Vans, fourgons aménagés, minibus et loisirs',icon:'🚐',types:['van','van-amenage','vans-amenages','fourgon-amenage'],fields:[select('type','Type',['Van aménagé','Fourgon aménagé','Minibus aménagé']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,color,seller]},
- caravaning:{title:'Caravaning & Camping-car',subtitle:'Camping-cars, caravanes, profilés, intégraux et capucines',icon:'🚍',types:['caravaning','camping-car','camping-cars','caravane'],fields:[select('type','Type',['Camping-car','Camping-car profilé','Camping-car intégral','Camping-car capucine','Caravane','Caravane pliante','Cellule']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,ptac,color,seller]},
- remorques:{title:'Remorques',subtitle:'Bagagères, plateaux, porte-voitures, bennes et remorques spécialisées',icon:'🛻',types:['remorque','remorques'],fields:[select('type','Type',['Bagagère','Plateau','Porte-voiture','Porte-moto','Porte-bateau','Benne','Fourgon fermé','Van à chevaux','Remorque frigorifique','Autre remorque']),brand,model,finish,year,price,ptac,load,length,range('largeur','Largeur utile','m'),range('essieux','Nombre d’essieux'),select('freinee','Freinage',['Freinée','Non freinée']),condition,color,seller]},
- velos:{title:'Vélos & Trottinettes',subtitle:'Vélos, VAE, VTT, route, enfants et accessoires',icon:'🚲',types:['velo','velos','vélo','vélos','vae'],fields:[select('type','Type',['Vélo de route','VTT','Vélo électrique','Vélo de ville','VTC','Gravel','Vélo enfant','Vélo pliant','BMX','Vélo cargo','Autre vélo']),brand,model,finish,{...motor,label:'Moteur électrique (VAE)'},text('taille','Taille du cadre'),select('assistance','Assistance électrique',['Oui','Non']),select('suspension','Suspension',['Rigide','Semi-rigide','Tout-suspendu']),select('materiau','Matériau',['Aluminium','Carbone','Acier','Titane','Autre']),price,condition,color,seller]},
- nautisme:{title:'Nautisme',subtitle:'Bateaux, jet-skis, voiliers et remorques bateau',icon:'⛵',types:['nautisme','bateau','bateaux','jet-ski','voilier'],fields:[select('type','Type',['Bateau à moteur','Voilier','Jet-ski','Semi-rigide','Yacht','Catamaran','Remorque bateau']),brand,model,finish,motor,length,select('moteur','Motorisation',['Hors-bord','In-bord','Z-drive','Jet','Électrique','Voile','Sans moteur','Autre']),power,range('heures','Heures moteur','h'),year,price,condition,color,seller]}
+ motos:{title:'Motos & Scooters',subtitle:'Motos, scooters, trois-roues et quads',icon:'🏍️',types:['moto','motos','scooter','scooters','quad','quads'],fields:[brand,model,finish,motor,range('cylindree','Cylindrée','cm³'),select('type','Type',['Roadster','Sportive','Trail / Adventure','Custom','GT / Routière','Enduro','Cross','Trike','Trois-roues','Scooter','Quad','Moto','Autre']),select('permis','Permis',['AM','A1','A2','A','B','Sans permis']),{...energy,label:'Énergie'},year,km,price,condition,power,color,seller,...historyFilters]},
+ utilitaires:{title:'Utilitaires',subtitle:'Fourgons, fourgonnettes, camionnettes, pick-up',icon:'🚐',types:['utilitaire','utilitaires'],fields:[brand,model,finish,motor,select('type','Type',['Fourgon','Fourgonnette','Pick-up','Camionnette','Benne','Châssis cabine','Autre utilitaire']),year,km,price,energy,gearbox,length,range('volume','Volume utile','m³'),range('nombre_places','Places'),load,condition,color,seller,...historyFilters]},
+ 'vans-amenages':{title:'Vans aménagés',subtitle:'Vans, fourgons aménagés, minibus et loisirs',icon:'🚐',types:['van','van-amenage','vans-amenages','fourgon-amenage'],fields:[select('type','Type',['Van aménagé','Fourgon aménagé','Minibus aménagé']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,color,seller,...historyFilters]},
+ caravaning:{title:'Caravaning & Camping-car',subtitle:'Camping-cars, caravanes, profilés, intégraux et capucines',icon:'🚍',types:['caravaning','camping-car','camping-cars','caravane'],fields:[select('type','Type',['Camping-car','Camping-car profilé','Camping-car intégral','Camping-car capucine','Caravane','Caravane pliante','Cellule']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,ptac,color,seller,...historyFilters]},
+ remorques:{title:'Remorques',subtitle:'Bagagères, plateaux, porte-voitures, bennes et remorques spécialisées',icon:'🛻',types:['remorque','remorques'],fields:[select('type','Type',['Bagagère','Plateau','Porte-voiture','Porte-moto','Porte-bateau','Benne','Fourgon fermé','Van à chevaux','Remorque frigorifique','Autre remorque']),brand,model,finish,year,price,ptac,load,length,range('largeur','Largeur utile','m'),range('essieux','Nombre d’essieux'),select('freinee','Freinage',['Freinée','Non freinée']),condition,color,seller,...historyFilters]},
+ velos:{title:'Vélos & Trottinettes',subtitle:'Vélos, VAE, VTT, route, enfants et accessoires',icon:'🚲',types:['velo','velos','vélo','vélos','vae'],fields:[select('type','Type',['Vélo de route','VTT','Vélo électrique','Vélo de ville','VTC','Gravel','Vélo enfant','Vélo pliant','BMX','Vélo cargo','Autre vélo']),brand,model,finish,{...motor,label:'Moteur électrique (VAE)'},text('taille','Taille du cadre'),select('assistance','Assistance électrique',['Oui','Non']),select('suspension','Suspension',['Rigide','Semi-rigide','Tout-suspendu']),select('materiau','Matériau',['Aluminium','Carbone','Acier','Titane','Autre']),price,condition,color,seller,...historyFilters]},
+ nautisme:{title:'Nautisme',subtitle:'Bateaux, jet-skis, voiliers et remorques bateau',icon:'⛵',types:['nautisme','bateau','bateaux','jet-ski','voilier'],fields:[select('type','Type',['Bateau à moteur','Voilier','Jet-ski','Semi-rigide','Yacht','Catamaran','Remorque bateau']),brand,model,finish,motor,length,select('moteur','Motorisation',['Hors-bord','In-bord','Z-drive','Jet','Électrique','Voile','Sans moteur','Autre']),power,range('heures','Heures moteur','h'),year,price,condition,color,seller,...historyFilters]}
 };
 export function norm(v:unknown){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
 const brandAliases:Record<string,string>={bmwmotorrad:'bmw',mercedes:'mercedesbenz',volkswagenutilitaires:'volkswagen',vw:'volkswagen',vwutilitaires:'volkswagen'};
@@ -38,6 +56,7 @@ export function matchesModel(value:unknown,selected:unknown){
 
 const aliases:Record<string,string[]>={motorisation:['Motorisation','Moteur','Nom du moteur'],type:['Type de véhicule','Type de moto','Type'],cylindree:['Cylindrée (cm³)','Cylindrée'],permis:['Permis nécessaire','Permis'],longueur:['Longueur (m)','Longueur utile (m)','Longueur'],largeur:['Largeur utile (m)','Largeur (m)','Largeur'],couchages:['Nombre de couchages','Couchages'],ptac:['PTAC (kg)','PTAC'],charge:['Charge utile (kg)','Charge utile'],volume:['Volume utile (m³)','Volume utile'],nombre_places:['Nombre de places','Places'],taille:['Taille du cadre','Taille'],assistance:['Assistance électrique'],suspension:['Suspension'],materiau:['Matériau'],moteur:['Type de moteur','Motorisation'],heures:['Heures moteur'],essieux:['Nombre d’essieux','Nombre d\'essieux'],freinee:['Freinage','Remorque freinée']};
 export function fieldValue(a:Listing,key:string):string|number|null{
+ if(key==='origineVehicule'||key==='proprietaires')return historyValue(a,key);
  if(key==='couleur')return recordedVehicleColor(a.couleur,a.description)||null;
  const desc=new Map<string,string>();for(const line of (a.description??'').split(/\r?\n/)){const i=line.indexOf(':');if(i>0)desc.set(norm(line.slice(0,i)),line.slice(i+1).trim());}
  if(key==='type'){for(const k of aliases.type){const v=desc.get(norm(k));if(v)return v;}return a.carrosserie||a.type_vehicule;}

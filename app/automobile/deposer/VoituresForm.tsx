@@ -47,7 +47,6 @@ export default function DeposerAutoPage() {
   const [tva,setTva]=useState("non");
   const [carnet,setCarnet]=useState(false);
   const [factures,setFactures]=useState(false);
-  const [importe,setImporte]=useState(false);
   const [ct,setCt]=useState(false);
   const [telephone,setTelephone]=useState("");
   const [email,setEmail]=useState("");
@@ -182,7 +181,6 @@ export default function DeposerAutoPage() {
       type_vendeur:sellerType,
       carnet_entretien:carnet,
       factures_entretien:factures,
-      vehicule_importe:importe,
       controle_technique_ok:ct,
       email_contact:email||null,
       telephone_contact:telephone||null,
@@ -470,7 +468,7 @@ export default function DeposerAutoPage() {
         <div className="checkbox-row">
           <label><input type="checkbox" checked={carnet} onChange={e=>setCarnet(e.target.checked)}/> Carnet d’entretien</label>
           <label><input type="checkbox" checked={factures} onChange={e=>setFactures(e.target.checked)}/> Factures d’entretien</label>
-          <label><input type="checkbox" checked={importe} onChange={e=>setImporte(e.target.checked)}/> Véhicule importé</label>
+
           <label><input type="checkbox" checked={ct} onChange={e=>setCt(e.target.checked)}/> Contrôle technique OK</label>
         </div>
         <div className="step-actions"><span/><button type="button" onClick={()=>aller(2)}>Suivant : équipements →</button></div>
