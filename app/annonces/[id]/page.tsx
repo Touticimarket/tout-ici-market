@@ -1,3 +1,4 @@
+import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
 import ImmoFinance from "../../components/ImmoFinance";
 import GuidedPhotoTour from "../../components/GuidedPhotoTour";
@@ -17,14 +18,14 @@ import {TrackMarketView} from "../../components/HomeDiscovery";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {norm} from "../../lib/vehicleSearchFilters";
 type Props={params:Promise<{id:string}>};
-type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
+type MarketplaceAd={id:string;user_id:string;categorie:string;sous_categorie:string;titre:string;description:string;prix:number|null;prix_precedent:number|null;ville:string;code_postal:string|null;caracteristiques:Record<string,unknown>|null;photos:string[]|null;statut:string;created_at:string};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function getAnnonce(id:string):Promise<MarketplaceAd|null>{
  if(!uuid.test(id))return null;
  const url=supabaseUrl,key=supabasePublicKey;
  if(!url||!key)return null;
  const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
- const {data,error}=await client.from("annonces_marketplace").select("id,user_id,categorie,sous_categorie,titre,description,prix,ville,code_postal,caracteristiques,photos,statut,created_at").eq("id",id).eq("statut","publiee").maybeSingle();
+ const {data,error}=await client.from("annonces_marketplace").select("id,user_id,categorie,sous_categorie,titre,description,prix,prix_precedent,ville,code_postal,caracteristiques,photos,statut,created_at").eq("id",id).eq("statut","publiee").maybeSingle();
  return error?null:(data as MarketplaceAd|null);
 }
 export async function generateMetadata({params}:Props):Promise<Metadata>{
@@ -49,6 +50,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
   animaux:"/autres","bons-plans":"/bon-plan",autres:"/autres"
  };
  const special=a.caracteristiques??{};
+ const tax=typeof special.taux_tva==="number"&&special.taux_tva>=0&&special.taux_tva<=100?{confirmed:true,rate:special.taux_tva,recuperable:typeof special.tva_recuperable==="boolean"?special.tva_recuperable:null}:undefined;
  const seasonal=isStay(a.categorie,a.sous_categorie,special.transaction);
  const stay=parseStay(special.sejour);
  const travel=a.categorie==="loisirs-voyages"&&a.sous_categorie==="Voyages";
@@ -56,13 +58,13 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const propertyTour=acceptsPropertyTour(a.categorie,a.sous_categorie);
  const tourUrl=propertyTour?propertyTourUrl(special.visite_virtuelle_url):null;
  const virtualTour=<VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]}/>;
- const details=Object.entries(special).filter(([k,v])=>!["video_url","localisation","sejour","panorama_urls","visite_virtuelle_url"].includes(k)&&displayDetail(v)!=="");
+ const details=Object.entries(special).filter(([k,v])=>!["taux_tva","tva_recuperable","video_url","localisation","sejour","panorama_urls","visite_virtuelle_url"].includes(k)&&displayDetail(v)!=="");
  if(a.categorie==="automobile"||a.categorie==="nautisme"){
   const key=norm(a.sous_categorie);
   const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
   const labels=new Map(category?.champs.map(f=>[f.key,f.label])??[]);
   const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
-  return <><TrackMarketView id={a.id}/><PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={{confirmed:false,rate:null,recuperable:null}}/></>;
+  return <><TrackMarketView id={a.id}/><PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} previousPrice={a.prix_precedent} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={tax??{confirmed:false,rate:null,recuperable:null}}/></>;
  }
  return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}><TrackMarketView id={a.id}/>
  <style>{`
@@ -96,7 +98,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{category?.champs.find(f=>f.key===k)?.label??k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  {a.categorie==="immobilier"&&<ImmoPublicDossier code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")} propertyType={a.sous_categorie}/>}
  </div><aside>
- <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
+ <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><ListingPriceInfo price={a.prix} previous={a.prix_precedent} tax={tax}/>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>

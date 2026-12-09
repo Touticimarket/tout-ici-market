@@ -1,6 +1,6 @@
 "use client";
 import {usePathname} from "next/navigation";
-import {CarFront,ChevronDown,LayoutGrid} from "lucide-react";
+import {CarFront,ChevronDown} from "lucide-react";
 const vehicles=[["voitures","Automobile"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["vans-amenages","Vans aménagés"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos & Trottinettes"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
 const equipment=[["equipement-auto","Équipement auto"],["equipement-caravaning","Équipement caravaning"],["equipement-nautisme","Équipement nautisme"],["equipement-velos","Équipements vélos"],["pneus-jantes","Pneus & Jantes"],["pieces-accessoires","Pièces & Accessoires auto"],["entretien-consommables","Entretien & Consommables"],["services-mecaniques","Services de réparation mécanique"]];
 export default function VehicleCategoryNav(){
@@ -22,5 +22,5 @@ export default function VehicleCategoryNav(){
  @media(max-width:650px){.tim-vehicle-nav{padding:10px;gap:9px}.tim-vehicle-nav .tim-vehicle-picker{flex:1 1 100%;gap:8px}.tim-vehicle-nav .tim-vehicle-label{white-space:normal;width:100%;font-size:17px}.tim-vehicle-nav .tim-vehicle-select{min-width:0;max-width:none;flex:1 1 100%}.tim-vehicle-nav .tim-vehicle-all{width:100%;white-space:normal}}
  `}</style>
  <div className="tim-vehicle-picker"><label className="tim-vehicle-label" htmlFor="tim-vehicle-choice"><CarFront size={24} aria-hidden="true"/>Automobile &amp; Véhicules</label><div className="tim-vehicle-select"><select id="tim-vehicle-choice" value={current} onChange={e=>{window.location.assign(e.target.value?"/automobile/"+e.target.value:"/automobile")}}><option value="">Choisir une catégorie</option><optgroup label="Véhicules">{vehicles.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup><optgroup label="Équipements et services">{equipment.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup></select><ChevronDown size={20} aria-hidden="true"/></div></div>
- <a className="tim-vehicle-all" href="/automobile"><LayoutGrid size={20} aria-hidden="true"/>Voir toutes les catégories</a></nav>;
+ </nav>;
 }

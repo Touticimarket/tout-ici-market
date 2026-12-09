@@ -28,6 +28,8 @@ export default function DeposerCategorie(){
  const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
  const [tourLink,setTourLink]=useState("");
  const [titre,setTitre]=useState("");const [description,setDescription]=useState("");
+ const [vat,setVat]=useState(false),[rate,setRate]=useState("20"),[recover,setRecover]=useState("");
+ const taxFields=vat?{taux_tva:Number(rate),tva_recuperable:recover===""?null:recover==="oui"}:{};
  const [prix,setPrix]=useState("");const [sousCategorie,setSousCategorie]=useState("");
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
@@ -48,6 +50,7 @@ export default function DeposerCategorie(){
   setMessage("");if(!category||busy)return;
   if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
+  if(vat&&(prix===""||!rate.trim()||!Number.isFinite(Number(rate))||Number(rate)<0||Number(rate)>100)){setMessage("Indiquez le prix TTC et le taux de TVA applicable.");return}
   if(seasonal){if(prix.trim()===""||!Number.isFinite(Number(prix))||Number(prix)<0){setMessage("Renseignez le tarif de la location ou du voyage.");return}const stayError=validateStay(stay);if(stayError){setMessage(stayError);return}}
   if(nature&&!natureConfirmed){setMessage("Acceptez le règlement Pêche & Nature avant publication.");return}
   const virtualTourUrl=propertyTour?propertyTourUrl(tourLink):null;
@@ -62,7 +65,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...fields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -83,7 +86,7 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,caracteristiques:{etat,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -132,6 +135,7 @@ export default function DeposerCategorie(){
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
  <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
+ <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
  <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>
  {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}

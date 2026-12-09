@@ -267,6 +267,6 @@ export default function Messages(){
  </div>
  {status&&<p role="status" style={{fontSize:12,color:"#af412d",padding:"5px 12px"}}>{status}</p>}
  <div className="trust"><div><Gift size={27}/><span><strong>100% GRATUIT</strong><small>pour les particuliers</small></span></div><div><ShieldCheck size={27}/><span><strong>ANNONCES À VÉRIFIER</strong><small>avant toute transaction</small></span></div><div><LockKeyhole size={27}/><span><strong>MESSAGERIE PRIVÉE</strong><small>dans votre compte</small></span></div><div><UsersRound size={27}/><span><strong>COMMUNAUTÉ TOUT ICI</strong><small>acheteurs et vendeurs</small></span></div><div><Headset size={27}/><span><strong>CONSEILS SÉCURITÉ</strong><small>à votre disposition</small></span></div></div>
- <a href="/compte" className="mia-float" aria-label="MIA - Retour à mon compte"><img src="/compte/mia-robot-reference.svg" alt="MIA"/><span>MIA</span></a>
+ 
  </main>;
 }

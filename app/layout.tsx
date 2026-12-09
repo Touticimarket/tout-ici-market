@@ -1,3 +1,4 @@
+import MiaChat from "./components/MiaChat";
 import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
@@ -899,6 +900,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       {children}
     </CollapsibleSiteShell>
     <PublicationFooter/>
+    <MiaChat/>
     <AudienceMeasurement/>
   </body></html>
 }
