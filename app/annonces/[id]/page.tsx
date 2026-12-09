@@ -41,6 +41,13 @@ function displayDetail(value:unknown){
 export default async function MarketplaceAnnoncePage({params}:Props){
  const {id}=await params;const a=await getAnnonce(id);if(!a)notFound();
  const category=depotCategories.find(c=>c.slug===a.categorie);
+ const categoryPages:Record<string,string>={
+  immobilier:"/immobilier","emploi-services":"/emploi","materiel-pro":"/materiel-pro",
+  "maison-bricolage-jardin":"/maison-jardin","tv-telephonie-informatique":"/telephones",
+  "loisirs-voyages":"/vacances-loisirs","loisirs-culture":"/loisirs-culture",
+  "mode-famille":"/mode-famille",famille:"/famille","mode-accessoires":"/mode",
+  animaux:"/autres","bons-plans":"/bon-plan",autres:"/autres"
+ };
  const special=a.caracteristiques??{};
  const seasonal=isStay(a.categorie,a.sous_categorie,special.transaction);
  const stay=parseStay(special.sejour);
@@ -78,7 +85,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  .market-ad .actions a{padding:12px 15px;border-radius:9px;background:#ffcf06;color:#0a1f4d;font-weight:800;text-decoration:none;text-align:center}
  @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}.market-ad .columns>div,.market-ad .columns>aside{min-width:0}.market-ad .panel{padding:12px}.market-ad .columns:has(.tim-stay-calendar)>aside{display:flex;flex-direction:column}.market-ad .columns:has(.tim-stay-calendar) .tim-stay-calendar{order:0}}
  `}</style>
- <a href={a.categorie==="immobilier"?"/immobilier":seasonal?"/vacances-loisirs":"/deposer"} style={{color:"#164caa"}}>← {seasonal?"Retour aux annonces":"Toutes les catégories"}</a>
+ <a href={categoryPages[a.categorie]??"/"} style={{color:"#52637a",fontSize:13,textDecoration:"none"}}>‹ Retour aux annonces{category?" · "+category.nom:""}</a>
  <h1>{a.titre}</h1>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
  <div className="columns"><div>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}{tourUrl&&<a href={tourUrl} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:700,margin:"0 8px 12px 0",textDecoration:"none"}}>Ouvrir la visite virtuelle ↗</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
