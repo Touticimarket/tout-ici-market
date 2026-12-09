@@ -34,10 +34,16 @@ export const utilityModelsByBrand:Record<string,string[]>={
  Volkswagen:["Caddy", "Caddy Cargo", "Caddy Van", "Transporter", "e-Transporter", "Multivan", "Crafter", "e-Crafter", "ID. Buzz Cargo", "Amarok", "LT"],
 };
 
+export const truckModelsByBrand:Record<string,string[]>={
+ DAF:["XB","XD","XF","XG","XG+"], Fuso:["Canter","eCanter"],
+ Iveco:["Eurocargo","S-Way","T-Way","X-Way"], MAN:["TGL","TGM","TGS","TGX"],
+ "Mercedes-Benz":["Actros","Actros L","Arocs","Atego"], "Renault Trucks":["C","D","D Wide","K","T","T High"],
+ Scania:["G","L","P","R","S"], Volvo:["FE","FH","FH Aero","FM","FMX"]
+};
 export const vehicleBrandSuggestions:Record<string,string[]>={
  motos:["Aprilia","Benelli","Beta","Bimota","BMW","Honda","Kawasaki","KTM","Suzuki","Triumph","Yamaha"],
  utilitaires:Object.keys(utilityModelsByBrand),
- camions:["DAF","Fuso","Iveco","MAN","Mercedes-Benz","Renault Trucks","Scania","Volvo"],
+ camions:Object.keys(truckModelsByBrand),
  caravaning:caravans,
  "vans-amenages":["Adria","Bavaria","Campérêve","Font Vendôme","Mercedes-Benz","Volkswagen"],
  remorques:["Anssems","Brenderup","Eduard","Humbaur","Ifor Williams","Lider","Mécanorem","Trigano"],

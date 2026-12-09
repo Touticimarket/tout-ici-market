@@ -39,6 +39,10 @@ export default function VehicleResultsLayout({children,criteria,onReset,filters}
 @media(max-width:760px){html body #tim-category-shell .tim-results-main{min-width:0!important;width:100%!important}html body #tim-category-shell .tim-results-main .vs-content{padding:10px!important}html body #tim-category-shell .tim-results-main .vs-grid,html body #tim-category-shell .tim-results-main .cars-ads{grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .vs-list .vs-card,html body #tim-category-shell .tim-results-main .cars-ad-card{min-width:0!important;grid-template-columns:1fr!important}html body #tim-category-shell .tim-results-main .vs-photo img,html body #tim-category-shell .tim-results-main .cars-photo-frame img{object-fit:contain!important;object-position:center!important}html body #tim-category-shell .tim-results-main .vs-toolbar,html body #tim-category-shell .tim-results-main .vs-tools{flex-wrap:wrap!important;gap:8px}html body #tim-category-shell .tim-search-summary button{min-height:44px;font-size:15px!important}}
 
  html body #tim-category-shell .cars-filter-layout .cars-filter-panel{min-width:0}
+ html body #tim-category-shell .tim-model-finish{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+ html body #tim-category-shell .tim-model-finish>label{display:grid;gap:6px;min-width:0}
+ html body #tim-category-shell .tim-model-finish input,html body #tim-category-shell .tim-model-finish select{width:100%;min-width:0;box-sizing:border-box}
+ html body #tim-category-shell .cars-filter-panel .tim-advanced-groups>details>.vs-advanced-body{grid-template-columns:minmax(0,1fr)!important}
  html body #tim-category-shell .cars-filter-panel>summary{cursor:pointer;background:#09285a;color:white;font-weight:750;padding:12px 16px;border-radius:10px}
  html body #tim-category-shell .cars-filter-panel .tim-quick-grid,
  html body #tim-category-shell .cars-filter-panel .tim-advanced-groups,

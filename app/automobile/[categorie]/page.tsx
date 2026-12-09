@@ -4,7 +4,7 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
-import {vehicleBrandSuggestions} from "../../lib/vehicleBrandSuggestions";
+import {truckModelsByBrand,vehicleBrandSuggestions} from "../../lib/vehicleBrandSuggestions";
 import {matchesVehicleColor,recordedVehicleColor,vehicleColors} from "../../lib/vehicleColors";
 import CommuneSelect,{type CommuneOption} from "../../components/CommuneSelect";
 import AroundMeButton,{type SearchCenter} from "../../components/AroundMeButton";
@@ -181,7 +181,7 @@ async function loadListings(){
  }
 }
 async function load(){setLoading(true);const [m,a]=await Promise.all([
-loadVehicleCatalogue(catalogueKind,"marque").then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
+(slug==="voitures"?loadVehicleCatalogue(catalogueKind,"marque"):Promise.resolve([] as Option[])).then(data=>({data,error:null as Error|null})).catch((error:Error)=>({data:[] as Option[],error})),
 loadListings()
 ]);if(!mounted)return;
 if(m.error||a.error)setError("Impossible de récupérer toutes les données. Vérifiez la connexion et les autorisations de lecture Supabase.");
@@ -201,7 +201,7 @@ void loadModels();return()=>{mounted=false;};},[marqueId,catalogueKind]);
 useEffect(()=>{let mounted=true;setFinitions([]);setFinitionId("");if(!modeleId)return;
 async function loadFinitions(){let data:Option[]=[];let error:Error|null=null;try{if(!optionName(modeleId))data=await loadVehicleCatalogue(catalogueKind,"finition",modeleId);}catch(e){error=e instanceof Error?e:new Error("Chargement des finitions impossible");}if(!mounted)return;if(error)setError("Impossible de charger les finitions.");else {setFinitions(data??[]);if(restoreFinitionId.current){setFinitionId(restoreFinitionId.current);restoreFinitionId.current="";}}}
 void loadFinitions();return()=>{mounted=false;};},[modeleId,catalogueKind]);
-const finition=finitions.find(x=>x.id===finitionId)?.nom.toLocaleLowerCase("fr")??"";
+const finition=(finitions.find(x=>x.id===finitionId)?.nom||optionName(finitionId)).toLocaleLowerCase("fr");
 const marque=marques.find(x=>x.id===marqueId)?.nom??optionName(marqueId);
 const modele=modeles.find(x=>x.id===modeleId)?.nom??optionName(modeleId);
 const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune]);
@@ -219,7 +219,9 @@ const stock=useMemo(()=>{
 },[slug,annonces,publishedIds]);
 const fallbackBrands=(vehicleBrandSuggestions[slug]??[]).map(nom=>({id:stockOptionPrefix+nom,nom}));
 const stockBrands=searchOptions([...marques,...fallbackBrands],stock.map(a=>a.marque),brandKey,marqueId);
-const stockModels=searchOptions(modeles,marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
+const truckModels=slug==="camions"?(Object.entries(truckModelsByBrand).find(([name])=>sameBrand(name,marque))?.[1]??[]):[];
+const stockModels=searchOptions([...modeles,...truckModels.map(nom=>({id:stockOptionPrefix+nom,nom}))],marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
+const stockFinitions=searchOptions(finitions,modele?stock.filter(a=>sameBrand(a.marque,marque)&&norm(a.modele)===norm(modele)).map(a=>a.finition):[],norm,finitionId);
 const filtered=useMemo(()=>stock.filter(a=>
 (!origineVehicule||historyValue(a,"origineVehicule")===origineVehicule)&&
 (!proprietaires||historyValue(a,"proprietaires")===proprietaires)&&
@@ -256,7 +258,7 @@ const selectedCriteria=[
  {label:"Origine du véhicule",value:origineVehicule},{label:"Nombre de propriétaires",value:proprietaires},
  {label:"Marque",value:marque},
  {label:"Modèle",value:modele},
- {label:"Finition",value:finitions.find(x=>x.id===finitionId)?.nom||""},
+ {label:"Finition",value:finitions.find(x=>x.id===finitionId)?.nom||optionName(finitionId)},
  {label:"Prix (€)",value:[prixMin?"De "+prixMin:"",prixMax?"À "+prixMax:""].filter(Boolean).join(" ")},
  {label:"Année",value:[anneeMin?"De "+anneeMin:"",anneeMax?"À "+anneeMax:""].filter(Boolean).join(" ")},
  {label:"Kilométrage (km)",value:[kmMin?"De "+kmMin:"",kmMax?"À "+kmMax:""].filter(Boolean).join(" ")},
@@ -264,7 +266,7 @@ const selectedCriteria=[
  {label:"Énergie",value:carburant},{label:"Boîte",value:boite},{label:"Carrosserie",value:carrosserie},{label:"Couleur",value:couleur},{label:"Portes",value:portes},{label:"Places",value:places},{label:"Vendeur",value:typeVendeur},{label:"Localisation",value:[ville,departement].filter(Boolean).join(" · ")},{label:"Rayon",value:rayon==="france"?"":rayon+" km"+(myPosition?" · Autour de moi":commune?" · "+commune.nom:"")},{label:"Mot-clé",value:motCle},{label:"Équipements",value:equipements.join(", ")}
 ].filter(c=>Boolean(c.value));
 const searchForm=(
-<div id="filtres-vehicules"><VehicleQuickSearch advanced={<><details className="filter-group"><summary>Finition / version</summary><div className="filters"><label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete brands={finitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label></div></details>
+<div id="filtres-vehicules"><VehicleQuickSearch advanced={<>
 
 <details className="filter-group"><summary>Carrosserie et caractéristiques</summary><div className="filters">
 <label>Type de carrosserie<select value={carrosserie} onChange={e=>setCarrosserie(e.target.value)}><option value="">Toutes les carrosseries</option>{carrosseries.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -290,7 +292,8 @@ const searchForm=(
 </div></details>
 </>} footer={<SaveSearchButton categorie={slug} criteres={criteres} titre={[category.title,marques.find(x=>x.id===marqueId)?.nom,modeles.find(x=>x.id===modeleId)?.nom,carburant,boite,ville||departement].filter(Boolean).join(" · ")}/>} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({behavior:"smooth",block:"start"})} onReset={reset} count={countStatus?null:displayCount} total={stock.length} specimens={demoCount} countStatus={countStatus}>
 <label>Marque<BrandAutocomplete commitExact brands={stockBrands} value={marqueId} onChange={setMarqueId} label="Saisir ou choisir une marque" allLabel="Toutes les marques" placeholder="Écrivez une lettre ou ouvrez la liste complète"/></label>
-<label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
+<div className="tim-model-finish"><label>Modèle<BrandAutocomplete commitExact brands={stockModels} value={modeleId} onChange={setModeleId} label="Saisir ou choisir un modèle" allLabel="Tous les modèles" placeholder={marqueId?"Écrivez un modèle ou ouvrez la liste complète":"Choisissez d’abord une marque"} disabled={!marqueId}/></label>
+<label>{catalogueKind==="moto"?"Version / finition":"Finition"}<BrandAutocomplete commitExact brands={stockFinitions} value={finitionId} onChange={setFinitionId} label={catalogueKind==="moto"?"Saisir ou choisir une version moto":"Saisir ou choisir une finition"} allLabel={catalogueKind==="moto"?"Toutes les versions":"Toutes les finitions"} placeholder={modeleId?"Saisir quelques lettres ou voir toute la liste":"Choisissez d’abord un modèle"} disabled={!modeleId}/></label></div>
 {!slug.includes("equipement")&&<><label>Origine du véhicule<select value={origineVehicule} onChange={e=>setOrigineVehicule(e.target.value)}><option value="">Toutes les origines</option>{origins.map(o=><option key={o}>{o}</option>)}</select></label>
 <label>Nombre de propriétaires<select value={proprietaires} onChange={e=>setProprietaires(e.target.value)}><option value="">Tous</option>{ownerCounts.map(n=><option key={n}>{n}</option>)}</select></label></>}
 <label>Couleur<select value={couleur} onChange={e=>setCouleur(e.target.value)}><option value="">Toutes les couleurs</option>{vehicleColors.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -673,9 +676,9 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 `}</style>
 <VehicleBanner slug={slug} title={category.title}/>
 <VehicleCategoryNav/>
-{slug!=="voitures"&&searchForm}
+
 <div className="inner">
-<VehicleResultsLayout filters={slug==="voitures"?searchForm:undefined} criteria={selectedCriteria} onReset={reset}>{<div className="search-layout">
+<VehicleResultsLayout filters={searchForm} criteria={selectedCriteria} onReset={reset}>{<div className="search-layout">
 
 <section id="tim-vehicle-results" className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
