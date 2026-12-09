@@ -10,7 +10,7 @@ export default function VehicleCover({photos, title, fallback, style, sellerLabe
   sellerLabel?: ReactNode;
 }) {
   const [unavailable, setUnavailable] = useState<string[]>([]);
-  const photo = photos.find(url => !unavailable.includes(url));
+  const photo = photos.find(url => typeof url === "string" && url.trim().length > 0 && !unavailable.includes(url));
   if (!photo) return fallback;
   return <>
     {sellerLabel}

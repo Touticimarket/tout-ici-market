@@ -1,4 +1,5 @@
 "use client";
+import VehicleCover from "../../components/VehicleCover";
 import {useEffect,useMemo,useState} from "react";
 import {supabase} from "../../lib/supabaseClient";
 type Ad={id:string;titre:string;prix:number|null;statut:string;photos:string[];created_at:string;origine:"auto"|"marketplace"|"annonces"};
@@ -59,7 +60,7 @@ export default function MesAnnonces(){
  <div className="tabs">{[{key:"en_ligne",label:"✓ En ligne"},{key:"terminees",label:"◉ Terminées"},{key:"archivees",label:"▣ Archivées"},{key:"brouillons",label:"▤ Brouillons"}].map(x=><button key={x.key} className={tab===x.key?"chosen":""} onClick={()=>{setTab(x.key);setSelected("")}}>{x.label} ({ads.filter(a=>statusTab(a.statut)===x.key).length})</button>)}</div>
  <div className="panel">{msg&&<p role="status">{msg}</p>}
  {!visible.length?<p>Aucune annonce dans cette rubrique.</p>:visible.map(ad=><div className="adrow" key={ad.origine+ad.id}>
- {ad.photos?.[0]?<img src={ad.photos[0]} alt="Photo de l'annonce"/>:<span style={{width:120,height:75,display:"grid",placeItems:"center",background:"#edf4fc",borderRadius:8}}>📷</span>}
+ <VehicleCover photos={ad.photos??[]} title={ad.titre} fallback={<span style={{width:120,height:75,display:"grid",placeItems:"center",background:"#edf4fc",borderRadius:8}}>📷</span>}/>
  <div style={{flex:1,minWidth:170}}><strong>{ad.titre}</strong><p style={{margin:"5px 0",fontSize:13}}>{ad.prix==null?"Prix non renseigné":ad.prix.toLocaleString("fr-FR")+" €"} · {new Date(ad.created_at).toLocaleDateString("fr-FR")}</p></div>
  <span className="status">{ad.statut}</span>
  {ad.origine==="auto"&&<button type="button" onClick={()=>setSelected(ad.id)}>▥ Statistiques</button>}

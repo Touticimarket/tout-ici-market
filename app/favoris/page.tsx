@@ -1,4 +1,5 @@
 "use client";
+import VehicleCover from "../components/VehicleCover";
 import {useEffect,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
 type Favorite={id:string;annonce_id:string;created_at:string};
@@ -24,7 +25,7 @@ export default function MesFavoris(){
  {!status&&items.length===0&&<p>Vous n’avez pas encore ajouté d’annonce à vos favoris.</p>}
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(230px,1fr))",gap:16}}>
  {items.map(({favori,annonce})=><article key={favori.id} style={{border:"1px solid #dce5f0",background:"white",borderRadius:15,overflow:"hidden"}}>
- {annonce?.photos?.[0]&&<img alt="Photo de l'annonce" src={annonce.photos[0]} style={{width:"100%",height:140,objectFit:"cover"}}/>}
+ <VehicleCover photos={annonce?.photos??[]} title={[annonce?.marque,annonce?.modele].filter(Boolean).join(" ")||"Photo du véhicule"} style={{width:"100%",height:140,objectFit:"contain"}} fallback={null}/>
  <div style={{padding:16}}><strong>{annonce?[annonce.marque,annonce.modele].filter(Boolean).join(" "):"Annonce indisponible"}</strong>
  {annonce&&<><p>{annonce.prix?.toLocaleString("fr-FR")??"Prix non renseigné"} € · {annonce.ville}</p><a href={"/annonce/"+annonce.id}>Voir l'annonce →</a></>}
  <div style={{marginTop:15}}><button type="button" onClick={()=>remove(favori.id)} style={{border:"1px solid #cbd7e5",padding:"9px 12px",borderRadius:9,background:"white",cursor:"pointer"}}>Retirer des favoris</button></div></div>
