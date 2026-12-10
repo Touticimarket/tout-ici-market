@@ -12,8 +12,9 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  if(isCategory){
+ const enlargeCategoryText=cleanPath!=="/" && !cleanPath.startsWith("/automobile");
  const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
- return <div data-banner-standard={cleanPath!=="/" || undefined} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ return <div data-readable-category={enlargeCategoryText || undefined} data-banner-standard={cleanPath!=="/" || undefined} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
@@ -228,6 +229,24 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
      font-size:clamp(12px,3vw,20px);border:0;padding:0;
    }
    html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading span{display:none}
+ }
+
+ /* Typographie des rubriques alignée sur Automobile, sans toucher aux bannières. */
+ html body #tim-category-shell[data-readable-category]>.tim-content>main{font-size:17px;line-height:1.5}
+ html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) :is(p,label,summary,dt,dd,li){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.45!important;overflow-wrap:anywhere}
+ html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) :is(h2,h3,h4){line-height:1.3!important;overflow-wrap:anywhere}
+ html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) h2{font-size:clamp(24px,2vw,32px)!important}
+ html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) h3{font-size:clamp(18px,1.4vw,22px)!important}
+ html body #tim-category-shell[data-readable-category] main :is(input:not([type=checkbox]):not([type=radio]),select,textarea,button):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *){font-size:clamp(16px,1.15vw,18px)!important}
+ html body #tim-category-shell[data-readable-category] .immo-v2 :is(.location,.details,.demo-pill,.tags span){font-size:14px!important;line-height:1.4!important}
+ html body #tim-category-shell[data-readable-category] .immo-v2 .price{font-size:clamp(20px,1.6vw,24px)!important;white-space:normal!important;text-align:right}
+ html body #tim-category-shell[data-readable-category] .immo-v2 .property-bottom{flex-wrap:wrap}
+ html body #tim-category-shell[data-readable-category] .immo-v2 .benefits :is(div,strong){font-size:16px!important}
+ html body #tim-category-shell[data-readable-category] .tim-market-results :is(.mc-card h3,.mc-card-title){font-size:clamp(18px,1.4vw,22px)!important}
+ html body #tim-category-shell[data-readable-category] .emploi-reel .emploi-card-title{font-size:19px!important;line-height:1.35!important}
+ @media(max-width:600px){
+ html body #tim-category-shell[data-readable-category]>.tim-content>main{font-size:16px}
+ html body #tim-category-shell[data-readable-category] .immo-v2 .price{font-size:20px!important}
  }
  `}</style>
  <div className="tim-content">{children}</div>
