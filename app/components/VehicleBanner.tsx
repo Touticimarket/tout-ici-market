@@ -2,7 +2,7 @@ const labels:Record<string,[string,string]>={"accueil":["Automobile & Véhicules
 export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  const canonical=slug==="camping-cars"?"caravaning":slug;
  const known=Object.prototype.hasOwnProperty.call(labels,canonical),[heading,subtitle]=labels[canonical]??[title??"Équipements et accessoires","Retrouvez les annonces de cette rubrique"];
- const customPhotos:Record<string,string>={camions:"/CAMIONS.png",remorques:"/REMORQUES.png",utilitaires:"/UTILITAIRES.png",velos:"/VELOS%202.png"};
+ const customPhotos:Record<string,string>={motos:"/e145a25f-1997-44c7-a69e-447406de830d.png",camions:"/CAMIONS.png",remorques:"/REMORQUES.png",utilitaires:"/UTILITAIRES.png",velos:"/VELOS%202.png"};
  const custom=customPhotos[canonical];
  const compact=!custom&&["camions","remorques","autres-vehicules"].includes(canonical);
  const main=canonical==="accueil";
