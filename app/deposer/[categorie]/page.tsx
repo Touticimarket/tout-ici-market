@@ -1,4 +1,7 @@
 "use client";
+import {ParcelFields} from "../../components/ParcelDelivery";
+import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../lib/parcelDelivery";
+
 import ListingVideoInput from "../../components/ListingVideoInput";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
@@ -32,6 +35,9 @@ export default function DeposerCategorie(){
  const [vat,setVat]=useState(false),[rate,setRate]=useState("20"),[recover,setRecover]=useState("");
  const taxFields=vat?{taux_tva:Number(rate),tva_recuperable:recover===""?null:recover==="oui"}:{};
  const [prix,setPrix]=useState("");const [sousCategorie,setSousCategorie]=useState("");
+ const [parcel,setParcel]=useState(emptyParcel);
+ const eligible=acceptsParcel(slug,sousCategorie);
+ const shipping=eligible&&readParcel(parcel)?{livraison_colis:parcel}:{};
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
  const [fields,setFields]=useState<Record<string,string>>({});
@@ -49,6 +55,7 @@ export default function DeposerCategorie(){
  const fileSummary=useMemo(()=>photos.map(p=>p.name).join(", "),[photos]);
  async function publish(){
   setMessage("");if(!category||busy)return;
+  if(eligible&&parcelError(parcel)){setMessage(parcelError(parcel));return}
   if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
   if(vat&&(prix===""||!rate.trim()||!Number.isFinite(Number(rate))||Number(rate)<0||Number(rate)>100)){setMessage("Indiquez le prix TTC et le taux de TVA applicable.");return}
@@ -66,7 +73,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...shipping,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -87,7 +94,7 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat,...shipping,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -118,7 +125,7 @@ export default function DeposerCategorie(){
  <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
  {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#fff9df",border:"1px solid #e4b900",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
@@ -135,6 +142,7 @@ export default function DeposerCategorie(){
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
  <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
+ {eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
  <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>

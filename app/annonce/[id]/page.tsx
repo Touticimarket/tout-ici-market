@@ -6,6 +6,8 @@ import {redirect} from "next/navigation";
 const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
 import PremiumAutoAnnonce from "../../components/PremiumAutoAnnonce";
 import {TrackAutoView} from "../../components/FavoriteAnnonceButton";
+import {ParcelOffer} from "../../components/ParcelDelivery";
+import {acceptsParcel} from "../../lib/parcelDelivery";
 import {autoAdSelect,buildAutoAdDetails,type AutoAd} from "../../lib/autoAdDetails";
 
 
@@ -44,6 +46,7 @@ export default async function AnnoncePage({params}:Props){
    description={a.description} {...info}
    options={Array.isArray(a.options)?a.options:[]}
    videoUrl={a.video_url||null}
-  />
+ />
+ {acceptsParcel("automobile",a.type_vehicule??"")&&<ParcelOffer value={a.details_complementaires?.livraison_colis} price={a.prix}/>}
  </>;
 }

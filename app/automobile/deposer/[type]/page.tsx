@@ -1,4 +1,7 @@
 "use client";
+import {ParcelFields} from "../../../components/ParcelDelivery";
+import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../../lib/parcelDelivery";
+
 import {vehicleColors} from "../../../lib/vehicleColors";
 import ListingVideoInput from "../../../components/ListingVideoInput";
 import TourInputs from "../../../components/TourInputs";
@@ -75,6 +78,7 @@ const stepLabels=["Type et caractéristiques","Équipements & détails","Photos 
 export default function DeposerVehiculeSpecialise(){
  const params=useParams();const slug=typeof params.type==="string"?params.type:"";
  const config=configs[slug];
+ const [parcel,setParcel]=useState(emptyParcel);
  const [stage,setStage]=useState(0);
  const [subtype,setSubtype]=useState("");
  const [f,setF]=useState<Record<string,string>>({});
@@ -95,10 +99,12 @@ export default function DeposerVehiculeSpecialise(){
  const field=(key:string,value:string)=>setF(o=>({...o,[key]:value}));
  if(!config)return <main style={{padding:30}}><h1>Catégorie de dépôt indisponible</h1><a href="/automobile/deposer">Choisir une catégorie</a></main>;
  const selected=config.choices.find(c=>c.name===subtype)||config.choices[0];
+ const eligible=acceptsParcel("automobile",selected.dbType);
  const isEquipment=["pieces-accessoires","equipement-caravaning","equipement-nautisme","equipement-velos","pneus-jantes","entretien-consommables","services-mecaniques"].includes(slug);
- const next=()=>{setNotice("");if(stage===0&&(!subtype||!f.marque?.trim()||!f.modele?.trim())){setNotice("Renseignez le type, la marque et le modèle ou la référence.");return;}if(stage===3&&(!f.prix||Number(f.prix)<0||!f.description?.trim())){setNotice("Indiquez un prix et une description.");return;}if(stage===4&&!location){setNotice("Sélectionnez une commune française.");return;}setStage(o=>Math.min(o+1,6));window.scrollTo({top:0,behavior:"smooth"});};
+ const next=()=>{setNotice("");if(stage===0&&(!subtype||!f.marque?.trim()||!f.modele?.trim())){setNotice("Renseignez le type, la marque et le modèle ou la référence.");return;}if(stage===3&&eligible&&parcelError(parcel)){setNotice(parcelError(parcel));return;}if(stage===3&&(!f.prix||Number(f.prix)<0||!f.description?.trim())){setNotice("Indiquez un prix et une description.");return;}if(stage===4&&!location){setNotice("Sélectionnez une commune française.");return;}setStage(o=>Math.min(o+1,6));window.scrollTo({top:0,behavior:"smooth"});};
  const previous=()=>{setNotice("");setStage(o=>Math.max(o-1,0));window.scrollTo({top:0,behavior:"smooth"});};
  async function publish(){
+  if(eligible&&parcelError(parcel)){setNotice(parcelError(parcel));setStage(3);return;}
   if(!subtype||!f.marque?.trim()||!f.modele?.trim()){setNotice("Choisissez le type et renseignez la marque et le modèle.");return;}
   if(!f.description?.trim()||!f.prix||Number(f.prix)<0){setNotice("Une description et un prix valide sont obligatoires.");return;}
   if(f.annee&&(Number(f.annee)<1900||Number(f.annee)>new Date().getFullYear()+1)){setNotice("Vérifiez l'année indiquée.");return;}
@@ -110,10 +116,11 @@ export default function DeposerVehiculeSpecialise(){
   const identification=(!isEquipment?identityError(immatriculation,chassis):"")||validateExtra(extraValues);if(identification){setNotice(identification);setStage(0);return;}
   if(sending)return;setSending(true);setNotice("");
   try{
+   const payload=vehicleExtraPayload(extraValues);
    const extraDescription=[["Type de véhicule",subtype],["Motorisation",f.motorisation||""],...Object.entries(extras)].filter(([,v])=>v.trim()).map(([key,value])=>key+" : "+value).join("\n");
    const {data:draft,error}=await supabase.from("annonces_auto").insert({
     user_id:user.id,statut:"brouillon",type_vehicule:selected.dbType,
-    ...vehicleExtraPayload(extraValues),type_vendeur:await sellerTypeFor(user.id),
+    ...payload,details_complementaires:{...payload.details_complementaires,...(eligible&&readParcel(parcel)?{livraison_colis:parcel}:{})},type_vendeur:await sellerTypeFor(user.id),
     marque:f.marque.trim(),modele:f.modele.trim(),finition:f.finition||null,
     titre:f.titre?.trim()||[f.marque,f.modele,f.annee].filter(Boolean).join(" "),
     annee:f.annee?Number(f.annee):null,kilometrage:f.km?Number(f.km):null,
@@ -203,6 +210,7 @@ export default function DeposerVehiculeSpecialise(){
  {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}
  </div></>}
  {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200}/></>}
+ {stage===3&&eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  {stage===3&&<><h2>4. Décrivez votre annonce</h2><div className="fields">{renderField("titre","Titre de l’annonce",config.title+" — marque et modèle")}{renderField("prix","Prix demandé (€)","","number")}</div><label style={{marginTop:16}}>Description<textarea value={f.description||""} placeholder="État, historique, équipements, précisions sur la vente..." onChange={e=>field("description",e.target.value)}/></label></>}
  {stage===4&&<><h2>5. Localisation et coordonnées</h2><p>Choisissez une commune française dans la liste.</p><FranceLocation selected={location} onChange={setLocation}/><div className="fields" style={{marginTop:18}}>{renderField("email","E-mail de contact","","email")}{renderField("telephone","Téléphone de contact","","tel")}</div></>}
  {stage===5&&<><h2>6. Récapitulatif</h2><div className="recap"><b>Catégorie</b><span>{config.title}</span><b>Type</b><span>{subtype||"À préciser"}</span><b>Marque / modèle</b><span>{f.marque} {f.modele}</span><b>Année / km</b><span>{f.annee||"—"} / {f.km||"—"}</span><b>Prix</b><span>{f.prix||"—"} €</span><b>Commune</b><span>{location?.nom||"—"}</span><b>Photos</b><span>{photos.length}</span><b>Description</b><span>{f.description||"—"}</span></div><p>Vous pouvez revenir aux étapes précédentes pour apporter des corrections.</p></>}

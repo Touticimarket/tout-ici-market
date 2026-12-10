@@ -3,6 +3,8 @@ import {useEffect,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
 import PremiumAutoAnnonce from "./PremiumAutoAnnonce";
 import {TrackAutoView} from "./FavoriteAnnonceButton";
+import {ParcelOffer} from "../components/ParcelDelivery";
+import {acceptsParcel} from "../lib/parcelDelivery";
 import {autoAdSelect,buildAutoAdDetails,type AutoAd} from "../lib/autoAdDetails";
 
 
@@ -35,5 +37,7 @@ export default function AutoAnnonceBrowserFallback({id}:{id:string}){
   photos={Array.isArray(ad.photos)?ad.photos:[]} description={ad.description}
   {...info} options={Array.isArray(ad.options)?ad.options:[]}
   videoUrl={ad.video_url||null}
- /></>;
+ />
+ {acceptsParcel("automobile",ad.type_vehicule??"")&&<ParcelOffer value={ad.details_complementaires?.livraison_colis} price={ad.prix}/>}
+ </>;
 }

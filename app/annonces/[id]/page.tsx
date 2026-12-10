@@ -1,3 +1,5 @@
+import {ParcelOffer} from "../../components/ParcelDelivery";
+import {acceptsParcel} from "../../lib/parcelDelivery";
 import ListingVideoEditor from "../../components/ListingVideoEditor";
 import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
@@ -51,6 +53,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
   animaux:"/autres","bons-plans":"/bon-plan",autres:"/autres"
  };
  const special=a.caracteristiques??{};
+ const delivery=acceptsParcel(a.categorie,a.sous_categorie)?<ParcelOffer value={special.livraison_colis} price={a.prix}/>:null;
  const tax=typeof special.taux_tva==="number"&&special.taux_tva>=0&&special.taux_tva<=100?{confirmed:true,rate:special.taux_tva,recuperable:typeof special.tva_recuperable==="boolean"?special.tva_recuperable:null}:undefined;
  const seasonal=isStay(a.categorie,a.sous_categorie,special.transaction);
  const stay=parseStay(special.sejour);
@@ -66,7 +69,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
   const slug=a.categorie==="nautisme"?"nautisme":key.includes("moto")?"motos":key.includes("velo")?"velos":key.includes("camion")?"camions":key.includes("camping")||key.includes("caravane")?"caravaning":key.includes("remorque")?"remorques":key.includes("utilitaire")?"utilitaires":key.includes("equipement")?"equipement-auto":"voitures";
   const labels=new Map(category?.champs.map(f=>[f.key,f.label])??[]);
   const vehicleDetails:[string,string][]=[["Type",a.sous_categorie],...details.map(([k,v]):[string,string]=>[labels.get(k)??k.replace(/_/g," "),displayDetail(v)])];
-  return <><TrackMarketView id={a.id}/><PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} previousPrice={a.prix_precedent} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={tax??{confirmed:false,rate:null,recuperable:null}}/></>;
+  return <><TrackMarketView id={a.id}/><PremiumAutoAnnonce marketplace id={a.id} ownerId={a.user_id||""} title={a.titre} price={a.prix} previousPrice={a.prix_precedent} location={[a.ville,a.code_postal].filter(Boolean).join(" · ")} photos={a.photos||[]} videoUrl={video} panoramaUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} description={a.description} category={{slug,title:a.sous_categorie}} primary={vehicleDetails.slice(0,8)} details={vehicleDetails} options={[]} history={[]} battery={[]} reference={null} sellerType={null} createdAt={a.created_at} tax={tax??{confirmed:false,rate:null,recuperable:null}}/>{delivery}</>;
  }
  return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}><TrackMarketView id={a.id}/>
  <style>{`
@@ -105,6 +108,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
+ {delivery}
  <MarketplaceProCard ownerId={a.user_id}/><PublicLocationMap locality={[a.ville,a.code_postal].filter(Boolean).join(" · ")} ownerId={a.user_id}/>{a.categorie==="immobilier"&&a.prix!==null&&a.prix>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<ImmoFinance initialPrice={a.prix}/>}{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
  {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
