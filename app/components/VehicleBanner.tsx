@@ -26,6 +26,6 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  html body #tim-category-shell[data-banner-standard] main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-photo{position:static!important;display:block;width:100%!important;height:auto!important;flex:none}
  `}</style>
  <div className="tim-banner-heading"><strong>{heading}</strong><span>{subtitle}</span></div>
- <img className="tim-banner-photo" src={source} alt={heading} decoding="async"/>
+ {!main && <img className="tim-banner-photo" src={source} alt={heading} decoding="async"/>}
  </section>;
 }
