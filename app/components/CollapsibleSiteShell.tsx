@@ -231,7 +231,22 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading span{display:none}
  }
 
- /* Typographie des rubriques alignée sur Automobile, sans toucher aux bannières. */
+ /* Référence unique 3:1 pour les bannières de toutes les rubriques, PC et mobile. */
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home)>:is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+   box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   aspect-ratio:3/1!important;margin:0 auto 15px!important;padding:0!important;
+   position:relative!important;left:auto!important;right:auto!important;transform:none!important;
+   border:0!important;border-radius:12px!important;overflow:hidden!important;
+ }
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home)>:is(.tim-uniform-banner,.vs-banner):not(.tim-photo-feature)>img,
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home)>.tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-photo{
+   position:absolute!important;inset:0!important;display:block!important;
+   width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;
+   object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;
+ }
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home)>.tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-heading{display:none!important}
+  /* Typographie des rubriques alignée sur Automobile, sans toucher aux bannières. */
  html body #tim-category-shell[data-readable-category]>.tim-content>main{font-size:17px;line-height:1.5}
  html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) :is(p,label,summary,dt,dd,li){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.45!important;overflow-wrap:anywhere}
  html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) :is(h2,h3,h4){line-height:1.3!important;overflow-wrap:anywhere}
