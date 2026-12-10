@@ -1,4 +1,5 @@
 import MiaChat from "./components/MiaChat";
+import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
 import type {ReactNode} from "react";
@@ -874,11 +875,11 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body header.tim-header.tim-header .tim-logo-caption {color:#09285a!important}
-      html body header.tim-header.tim-header a.tim-logo {background:#fff!important;border-radius:8px}
+      html body header.tim-header.tim-header a.tim-logo {background:transparent!important;border-radius:0}
       html body header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-home) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.depot-entry) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post{background:#09285a!important;color:#fff!important}
       `}</style>
     <header className="tim-header">
-      <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
+      <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
       <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
