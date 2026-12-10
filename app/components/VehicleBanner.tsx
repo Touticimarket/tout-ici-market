@@ -2,10 +2,12 @@ const labels:Record<string,[string,string]>={"accueil":["Automobile & Véhicules
 export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  const canonical=slug==="camping-cars"?"caravaning":slug;
  const known=Object.prototype.hasOwnProperty.call(labels,canonical),[heading,subtitle]=labels[canonical]??[title??"Équipements et accessoires","Retrouvez les annonces de cette rubrique"];
- const compact=["camions","remorques","autres-vehicules"].includes(canonical);
+ const customPhotos:Record<string,string>={camions:"/CAMIONS.png",remorques:"/REMORQUES.png",utilitaires:"/UTILITAIRES.png",velos:"/VELOS%202.png"};
+ const custom=customPhotos[canonical];
+ const compact=!custom&&["camions","remorques","autres-vehicules"].includes(canonical);
  const main=canonical==="accueil";
- const source=main?"/50c94326-6640-45a6-a388-93b1308a9d49.png":canonical==="voitures"?"/b3133f0d-cfc1-4309-995e-d598445db233.png":known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg";
- return <section className={"tim-vehicle-banner-v4"+(compact?" tim-banner-compact":"")+(main?" tim-banner-main":"")} aria-label={heading}>
+ const source=custom??(main?"/50c94326-6640-45a6-a388-93b1308a9d49.png":canonical==="voitures"?"/b3133f0d-cfc1-4309-995e-d598445db233.png":known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg");
+ return <section className={"tim-vehicle-banner-v4"+(compact?" tim-banner-compact":"")+(main?" tim-banner-main":"")+(custom?" tim-banner-custom":"")} aria-label={heading}>
  <style>{`
  html body .tim-vehicle-banner-v4{box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:space-between;width:100%!important;max-width:none!important;min-width:0!important;aspect-ratio:75/16;overflow:hidden;border:1px solid #d5e0ed;border-radius:12px;background:#fff;margin:0 0 14px!important;padding:0!important;position:relative}
  html body .tim-vehicle-banner-v4 .tim-banner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 auto;padding:10px 24px;color:#09285a;background:#fff;min-width:0}
@@ -29,6 +31,9 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading{position:absolute!important;z-index:2;top:8px;left:8px;right:auto;bottom:auto;display:block!important;align-self:auto!important;background:#ffcf00;padding:5px 10px;border-radius:6px;max-width:calc(100% - 16px)}
  html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading strong{border:0;padding:0;font-size:clamp(12px,2vw,26px)}
  html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading span{display:none!important}
+ html body #tim-category-shell .tim-vehicle-banner-v4.tim-banner-custom{position:relative!important;aspect-ratio:3/1!important;background:#fff!important;display:block!important;overflow:hidden!important}
+ html body #tim-category-shell .tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-heading{display:none!important}
+ html body #tim-category-shell .tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important}
  `}</style>
  <div className="tim-banner-heading"><strong>{heading}</strong><span>{subtitle}</span></div>
  <img className="tim-banner-photo" src={source} alt={heading} decoding="async"/>
