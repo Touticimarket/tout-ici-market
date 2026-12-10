@@ -900,7 +900,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/emploi">Emploi</a>
       <a href="/materiel-pro">Matériel pro</a>
       <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
-      <a href="/telephones">TV, Téléphonie &amp; Informatique</a>
+      <a href="/telephones">High-Tech &amp; Électro</a>
       <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
       <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
