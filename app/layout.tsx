@@ -1,3 +1,4 @@
+import GlobalSearch from "./components/GlobalSearch";
 import MiaChat from "./components/MiaChat";
 import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
 import AudienceMeasurement from "./components/AudienceMeasurement";
@@ -880,7 +881,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
-      <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>
+      <GlobalSearch/>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
