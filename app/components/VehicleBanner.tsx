@@ -4,7 +4,7 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  const known=Object.prototype.hasOwnProperty.call(labels,canonical),[heading,subtitle]=labels[canonical]??[title??"Équipements et accessoires","Retrouvez les annonces de cette rubrique"];
  const compact=["camions","remorques","autres-vehicules"].includes(canonical);
  const main=canonical==="accueil";
- const source=main?"/50c94326-6640-45a6-a388-93b1308a9d49.png":known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg";
+ const source=main?"/b3133f0d-cfc1-4309-995e-d598445db233.png":known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg";
  return <section className={"tim-vehicle-banner-v4"+(compact?" tim-banner-compact":"")+(main?" tim-banner-main":"")} aria-label={heading}>
  <style>{`
  html body .tim-vehicle-banner-v4{box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:space-between;width:100%!important;max-width:none!important;min-width:0!important;aspect-ratio:75/16;overflow:hidden;border:1px solid #d5e0ed;border-radius:12px;background:#fff;margin:0 0 14px!important;padding:0!important;position:relative}
