@@ -1,5 +1,4 @@
 import MiaChat from "./components/MiaChat";
-import ProfessionalOfferBanner from "./components/ProfessionalOfferBanner";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
 import type {ReactNode} from "react";
@@ -864,8 +863,19 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a.tim-home-icon{min-width:50px!important}
         html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a.tim-home-icon svg{width:26px;height:26px}
       }
+
+      /* En-tête bleu marine demandé le 10 décembre : conserver le logo et les boutons. */
+      html body header.tim-header.tim-header,
+      html body:has(.tim-home) header.tim-header.tim-header,
+      html body:has(.tim-account-dashboard) header.tim-header.tim-header,
+      html body:has(#tim-category-shell) header.tim-header.tim-header {
+        background:#041837!important;color:#fff!important;border-bottom-color:#041837!important;
+      }
+      html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
+      html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
+      html body header.tim-header.tim-header .tim-logo-caption {color:#fff!important}
+      html body header.tim-header.tim-header a.tim-logo {background:#fff!important;border-radius:8px}
       `}</style>
-    <ProfessionalOfferBanner/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
       <form className="tim-home-search" action="/automobile/voitures" role="search"><span className="search-symbol" aria-hidden="true">⌕</span><input type="search" name="q" aria-label="Que recherchez-vous ?" placeholder="Que recherchez-vous ?" /><button type="submit">Rechercher</button></form>
