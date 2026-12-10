@@ -864,17 +864,18 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]>a.tim-home-icon svg{width:26px;height:26px}
       }
 
-      /* En-tête bleu marine demandé le 10 décembre : conserver le logo et les boutons. */
+      /* En-tête jaune vif demandé le 10 décembre : conserver le logo et les boutons. */
       html body header.tim-header.tim-header,
       html body:has(.tim-home) header.tim-header.tim-header,
       html body:has(.tim-account-dashboard) header.tim-header.tim-header,
       html body:has(#tim-category-shell) header.tim-header.tim-header {
-        background:#041837!important;color:#fff!important;border-bottom-color:#041837!important;
+        background:#ffdf00!important;color:#09285a!important;border-bottom-color:#ffdf00!important;
       }
       html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
-      html body header.tim-header.tim-header .tim-logo-caption {color:#fff!important}
+      html body header.tim-header.tim-header .tim-logo-caption {color:#09285a!important}
       html body header.tim-header.tim-header a.tim-logo {background:#fff!important;border-radius:8px}
+      html body header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-home) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.depot-entry) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post{background:#09285a!important;color:#fff!important}
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
