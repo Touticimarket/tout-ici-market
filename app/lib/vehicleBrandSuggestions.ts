@@ -44,7 +44,7 @@ export const vehicleBrandSuggestions:Record<string,string[]>={
  motos:["Aprilia","Benelli","Beta","Bimota","BMW","Honda","Kawasaki","KTM","Suzuki","Triumph","Yamaha"],
  utilitaires:Object.keys(utilityModelsByBrand),
  camions:Object.keys(truckModelsByBrand),
- caravaning:caravans,
+ caravaning:[...new Set([...caravans,"Adria","Bavaria","Campérêve","Font Vendôme","Mercedes-Benz","Volkswagen"])],
  "vans-amenages":["Adria","Bavaria","Campérêve","Font Vendôme","Mercedes-Benz","Volkswagen"],
  remorques:["Anssems","Brenderup","Eduard","Humbaur","Ifor Williams","Lider","Mécanorem","Trigano"],
  velos:bicycle,
