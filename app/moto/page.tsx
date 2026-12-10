@@ -9,7 +9,7 @@ export default function MotoPage() {
         minHeight: "100vh",
       }}
     >
-<UniformCategoryBanner imageSrc="/vehicules-bannieres/motos.webp" alt="Bannière Motos" />
+<UniformCategoryBanner imageSrc="/e145a25f-1997-44c7-a69e-447406de830d.png" alt="Bannière Motos" />
 
       <h1
         style={{
