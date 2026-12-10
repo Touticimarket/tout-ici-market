@@ -248,7 +248,7 @@ html body .auto-home .category:last-child .exact-photo{background-size:contain!i
  <section className="auto-search-callout" aria-label="Recherche personnalisée de véhicule">
    <div className="auto-search-callout-heading"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div>
    <div className="auto-search-callout-copy"><strong>Vous recherchez un véhicule ?</strong><span>Décrivez ce que vous souhaitez, consultez les annonces et enregistrez vos critères.</span></div>
-   <a href="/automobile/voitures">◎ Créer ma recherche personnalisée</a>
+   <a href="/automobile/recherche-personnalisee">◎ Créer ma recherche personnalisée</a>
  </section>
  <div className="auto-search-steps" aria-label="Comment fonctionne la recherche"><span>◎ Décrivez votre recherche</span><span>⌕ Consultez les véhicules</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
  <section className="main-panel"><h1>Choisissez une sous-catégorie</h1>
