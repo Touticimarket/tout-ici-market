@@ -60,7 +60,6 @@ const vehiculeTabs=[
  {slug:"voitures",label:"Automobiles",image:"/auto-reel/voitures.svg"},
  {slug:"motos",label:"Motos, Scooters & Quads",image:"/auto-reel/motos.svg"},
  {slug:"caravaning",label:"Caravaning & Camping-car",image:"/auto-reel/caravaning.svg"},
- {slug:"vans-amenages",label:"Vans aménagés",image:"/auto-reel/vans-amenages.svg"},
  {slug:"utilitaires",label:"Utilitaires",image:"/auto-reel/utilitaires.svg"},
  {slug:"camions",label:"Camions",image:"/auto-reel/camions.svg"},
  {slug:"remorques",label:"Remorques",image:"/auto-reel/remorques.svg"},
@@ -95,7 +94,7 @@ const regionalAdsById=new Map(regionalAds.map(record=>[record.id,record]));
 
 export default function CategorieVehicules({forcedSlug}:{forcedSlug?:string}={}){
  const params=useParams();const requested=forcedSlug||(typeof params.categorie==="string"?params.categorie:"");
- const dedicated=requested==="camping-cars"?"caravaning":requested;
+ const dedicated=["camping-cars","vans-amenages"].includes(requested)?"caravaning":requested;
  if(Object.prototype.hasOwnProperty.call(dedicatedVehicleConfigs,dedicated))return <VehicleSearchPage key={dedicated} slug={dedicated}/>;
  return <LegacyCategorieVehicules key={requested} forcedSlug={requested}/>;
 }

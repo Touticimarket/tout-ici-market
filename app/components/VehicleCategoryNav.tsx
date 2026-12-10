@@ -1,11 +1,12 @@
 "use client";
 import {usePathname} from "next/navigation";
 import {CarFront,ChevronDown} from "lucide-react";
-const vehicles=[["voitures","Automobile"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["vans-amenages","Vans aménagés"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos & Trottinettes"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
+const vehicles=[["voitures","Automobile"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos & Trottinettes"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
 const equipment=[["equipement-auto","Équipement auto"],["equipement-caravaning","Équipement caravaning"],["equipement-nautisme","Équipement nautisme"],["equipement-velos","Équipements vélos"],["pneus-jantes","Pneus & Jantes"],["pieces-accessoires","Pièces & Accessoires auto"],["entretien-consommables","Entretien & Consommables"],["services-mecaniques","Services de réparation mécanique"]];
 export default function VehicleCategoryNav(){
  const pathname=usePathname()||"";
- const slug=pathname.split("/")[2]||"";
+ const rawSlug=pathname.split("/")[2]||"";
+ const slug=rawSlug==="vans-amenages"?"caravaning":rawSlug;
  const current=[...vehicles,...equipment].some(x=>x[0]===slug)?slug:"";
  return <nav className="tim-vehicle-nav" aria-label="Navigation Automobile et Véhicules">
  <style>{`

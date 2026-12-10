@@ -28,9 +28,9 @@ const configs:Record<string,Config>={
  motos:{title:"Motos, scooters & quads",description:"Déposez votre moto, scooter, trois-roues ou quad.",image:"/auto-reel/motos.svg",
   choices:[{name:"Moto",dbType:"moto"},{name:"Scooter",dbType:"scooter"},{name:"Trois-roues",dbType:"moto"},{name:"Quad",dbType:"quad"}],
   extras:[{name:"cylindree",label:"Cylindrée (cm³)"},{name:"permis",label:"Permis nécessaire"},{name:"transmission",label:"Transmission"}]},
- caravaning:{title:"Caravaning & Camping-car",description:"Pour camping-cars, caravanes, cellules et véhicules de loisirs.",image:"/auto-reel/caravaning.svg",
-  choices:[{name:"Camping-car",dbType:"camping-car"},{name:"Camping-car profilé",dbType:"camping-car"},{name:"Camping-car intégral",dbType:"camping-car"},{name:"Camping-car capucine",dbType:"camping-car"},{name:"Caravane",dbType:"caravane"},{name:"Caravane pliante",dbType:"caravane"},{name:"Cellule",dbType:"caravaning"}],
-  extras:[{name:"longueur",label:"Longueur (m)"},{name:"couchages",label:"Nombre de couchages"},{name:"ptac",label:"PTAC (kg)"},{name:"etancheite",label:"Contrôle d’étanchéité"}]},
+ caravaning:{title:"Caravaning & Camping-car",description:"Pour camping-cars, caravanes, cellules, vans et fourgons aménagés.",image:"/auto-reel/caravaning.svg",
+  choices:[{name:"Camping-car",dbType:"camping-car"},{name:"Camping-car profilé",dbType:"camping-car"},{name:"Camping-car intégral",dbType:"camping-car"},{name:"Camping-car capucine",dbType:"camping-car"},{name:"Caravane",dbType:"caravane"},{name:"Caravane pliante",dbType:"caravane"},{name:"Cellule",dbType:"caravaning"},{name:"Van aménagé",dbType:"van"},{name:"Fourgon aménagé",dbType:"fourgon-amenage"},{name:"Minibus aménagé",dbType:"vans-amenages"}],
+  extras:[{name:"longueur",label:"Longueur (m)"},{name:"couchages",label:"Nombre de couchages"},{name:"ptac",label:"PTAC (kg)"},{name:"etancheite",label:"Contrôle d’étanchéité"},{name:"homologation",label:"Homologation VASP"}]},
  "vans-amenages":{title:"Vans aménagés",description:"Vans, fourgons aménagés et minibus de loisirs.",image:"/auto-reel/vans-amenages.svg",
   choices:[{name:"Van aménagé",dbType:"van"},{name:"Fourgon aménagé",dbType:"fourgon-amenage"},{name:"Minibus aménagé",dbType:"vans-amenages"}],
   extras:[{name:"couchages",label:"Nombre de couchages"},{name:"longueur",label:"Longueur (m)"},{name:"homologation",label:"Homologation VASP"}]},
@@ -76,7 +76,7 @@ const configs:Record<string,Config>={
 };
 const stepLabels=["Type et caractéristiques","Équipements & détails","Photos et vidéo","Description et prix","Localisation","Récapitulatif","Publication"];
 export default function DeposerVehiculeSpecialise(){
- const params=useParams();const slug=typeof params.type==="string"?params.type:"";
+ const params=useParams();const rawSlug=typeof params.type==="string"?params.type:"";const slug=rawSlug==="vans-amenages"?"caravaning":rawSlug;
  const config=configs[slug];
  const [parcel,setParcel]=useState(emptyParcel);
  const [stage,setStage]=useState(0);

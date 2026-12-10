@@ -10,7 +10,6 @@ const categories=[
  {name:"Motos, Scooters & Quads",description:"Motos, scooters, trois-roues et quads.",slug:"motos",image:"https://images.unsplash.com/photo-1662788019557-443ef532cccd?auto=format&fit=crop&w=1200&q=85"},
  {name:"Vélos & Trottinettes",description:"Vélos, VAE, VTT, route, enfants, accessoires...",slug:"velos",image:"https://images.unsplash.com/photo-1760892471867-d50bb945c13d?auto=format&fit=crop&w=1200&q=85"},
  {name:"Nautisme",description:"Bateaux, jet-skis, voiliers, remorques bateau...",slug:"nautisme",image:"https://images.unsplash.com/photo-1768740615503-52872b6707b1?auto=format&fit=crop&w=1200&q=85"},
- {name:"Vans aménagés",description:"Vans, fourgons aménagés, minibus, loisirs...",slug:"vans-amenages",image:"https://images.unsplash.com/photo-1792525233093-229dd8252f2b?auto=format&fit=crop&w=1200&q=85"},
  {name:"Autres véhicules",description:"Tracteurs, engins agricoles et véhicules spécifiques...",slug:"autres-vehicules",image:"https://images.unsplash.com/photo-1689791649990-03f270b73ce3?auto=format&fit=crop&w=1200&q=85"},
 ];
 const equipements=[

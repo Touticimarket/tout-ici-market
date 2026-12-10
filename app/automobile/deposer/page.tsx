@@ -2,8 +2,7 @@ import {CarFront, Bike, Caravan, Truck, Sailboat, Wrench, ChevronRight} from "lu
 const groups=[
  {slug:"voitures",name:"Automobiles & voitures de collection",details:"Voitures, SUV, berlines, citadines, collection",photo:0},
  {slug:"motos",name:"Motos, scooters & quads",details:"Motos, scooters, trois-roues et quads",photo:5},
- {slug:"caravaning",name:"Camping-cars & caravanes",details:"Camping-cars, caravanes, cellules",photo:3},
- {slug:"vans-amenages",name:"Vans aménagés",details:"Fourgons et vans aménagés",photo:8},
+ {slug:"caravaning",name:"Caravaning & Camping-car",details:"Camping-cars, caravanes, cellules, vans et fourgons aménagés",photo:3},
  {slug:"utilitaires",name:"Utilitaires",details:"Fourgons, camionnettes et pick-up",photo:1},
  {slug:"camions",name:"Camions",details:"Poids lourds et véhicules professionnels",photo:2},
  {slug:"remorques",name:"Remorques",details:"Plateaux, bagagères et porte-véhicules",photo:4},

@@ -6,7 +6,7 @@ import {norm,sameBrand} from "./vehicleSearchFilters";
 import {utilityModelsByBrand,vehicleBrandSuggestions} from "./vehicleBrandSuggestions";
 
 export const catalogueTypes:Record<string,string[]>={
- motos:[],utilitaires:["utilitaire","fourgon","camionnette"],"vans-amenages":["van-amenage","fourgon-amenage","van"],caravaning:["camping-car","caravane","cellule-camping"],remorques:["remorque","remorque-bateau","remorque-moto","porte-voiture"],velos:["velo","vae","velo-route","vtt"],nautisme:["nautisme"]
+ motos:[],utilitaires:["utilitaire","fourgon","camionnette"],"vans-amenages":["van-amenage","fourgon-amenage","van"],caravaning:["camping-car","caravane","cellule-camping","van-amenage","fourgon-amenage","van"],remorques:["remorque","remorque-bateau","remorque-moto","porte-voiture"],velos:["velo","vae","velo-route","vtt"],nautisme:["nautisme"]
 };
 type Model=VehicleOption&{attributs?:Record<string,unknown>};
 type Brand=VehicleOption;
