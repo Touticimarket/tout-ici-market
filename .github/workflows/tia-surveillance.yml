@@ -1,0 +1,32 @@
+name: Surveillance du site TOUT ICI ANNONCES
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/tia-surveillance.yml'
+permissions: {}
+concurrency:
+  group: tia-surveillance
+  cancel-in-progress: true
+jobs:
+  surveillance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Controle HTTP en lecture seule
+        shell: bash
+        run: |
+          set -u
+          failed=0
+          for path in / /automobile/utilitaires /automobile/pieces-accessoires /deposer/mode-famille; do
+            url="https://tout-ici-market.vercel.app${path}"
+            if code=$(curl --silent --show-error --location --max-redirs 5 --connect-timeout 5 --max-time 15 --retry 1 --retry-max-time 20 --output /dev/null --write-out '%{http_code}' "$url") && [[ "$code" == 200 ]]; then
+              echo "OK $path HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "ECHEC $path HTTP ${code:-inconnu}" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+            fi
+          done
+          exit "$failed"
