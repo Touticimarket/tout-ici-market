@@ -1,2 +1,2 @@
 import MarketplaceCategoryPage from "../components/MarketplaceCategoryPage";
-export default function Page(){return <MarketplaceCategoryPage slug="tv-telephonie-informatique" title="TV, Téléphonie & Informatique" image="/TV.png" intro="Retrouvez les téléviseurs, téléphones, ordinateurs et équipements électroniques."/>;}
+export default function Page(){return <><style>{`html body .marketplace-category .tim-uniform-banner.tim-uniform-banner.tim-uniform-banner > img[src="/TV.png"]{object-fit:cover!important;object-position:center center!important}`}</style><MarketplaceCategoryPage slug="tv-telephonie-informatique" title="TV, Téléphonie & Informatique" image="/TV.png" intro="Retrouvez les téléviseurs, téléphones, ordinateurs et équipements électroniques."/></>;}
