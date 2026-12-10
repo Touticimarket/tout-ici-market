@@ -847,7 +847,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       }
       html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(330px,31vw,470px)!important}
       html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:158px!important}
-      .tim-header a.tim-logo > img{object-view-box:inset(31% 0 5% 0)}
+      .tim-header a.tim-logo > img{object-view-box:none}
       @media(max-width:1150px){html body .tim-header{flex-wrap:wrap!important}}
       @media(max-width:760px){html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(155px,49vw,235px)!important}html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img{max-height:88px!important}}
       
