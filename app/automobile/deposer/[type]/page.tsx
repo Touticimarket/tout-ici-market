@@ -33,7 +33,7 @@ const configs:Record<string,Config>={
   extras:[{name:"couchages",label:"Nombre de couchages"},{name:"longueur",label:"Longueur (m)"},{name:"homologation",label:"Homologation VASP"}]},
  utilitaires:{title:"Utilitaires",description:"Fourgonnettes, fourgons, pick-up et utilitaires.",image:"/auto-reel/utilitaires.svg",
   choices:[{name:"Fourgon",dbType:"utilitaire"},{name:"Fourgonnette",dbType:"utilitaire"},{name:"Pick-up",dbType:"utilitaire"},{name:"Camionnette",dbType:"utilitaire"},{name:"Benne",dbType:"utilitaire"},{name:"Châssis cabine",dbType:"utilitaire"},{name:"Autre utilitaire",dbType:"utilitaires"}],
-  extras:[{name:"charge",label:"Charge utile (kg)"},{name:"volume",label:"Volume utile (m³)"},{name:"longueur",label:"Longueur (m)"},{name:"places",label:"Nombre de places"},{name:"tva",label:"TVA récupérable",options:["Oui","Non"]}]},
+  extras:[{name:"historique",label:"Historique accident",options:["Accidenté déclaré","Non accidenté déclaré"]},{name:"charge",label:"Charge utile (kg)"},{name:"volume",label:"Volume utile (m³)"},{name:"longueur",label:"Longueur (m)"},{name:"places",label:"Nombre de places"},{name:"tva",label:"TVA récupérable",options:["Oui","Non"]}]},
  camions:{title:"Camions",description:"Poids lourds, porteurs et tracteurs routiers.",image:"/auto-reel/camions.svg",
   choices:[{name:"Porteur",dbType:"camion"},{name:"Tracteur routier",dbType:"poids-lourd"},{name:"Camion benne",dbType:"camion"}],
   extras:[{name:"ptac",label:"PTAC (kg)"},{name:"essieux",label:"Nombre d’essieux"},{name:"charge",label:"Charge utile (kg)"}]},
@@ -51,7 +51,7 @@ const configs:Record<string,Config>={
   extras:[{name:"heures",label:"Heures d’utilisation"},{name:"usage",label:"Usage principal"}]},
  "pieces-accessoires":{title:"Pièces & accessoires auto",description:"Pièces détachées, accessoires automobiles et équipements.",image:"/auto-reel/equipement-auto-icone.svg",
   choices:[{name:"Pièce détachée",dbType:"pieces-accessoires"},{name:"Équipement auto",dbType:"equipement-auto"},{name:"Accessoire",dbType:"pieces-accessoires"}],
-  extras:[{name:"compatibilite",label:"Véhicules compatibles"},{name:"reference",label:"Référence de la pièce"}]},
+  extras:[{name:"compatibilite",label:"Véhicules compatibles"},{name:"reference",label:"Référence constructeur (OEM)"}]},
  "equipement-caravaning":{title:"Équipement caravaning",description:"Auvents, mobilier, panneaux solaires et équipement de camping.",image:"/auto-reel/caravaning.svg",
   choices:[{name:"Équipement caravaning",dbType:"equipement-caravaning"}],
   extras:[{name:"compatibilite",label:"Modèle compatible"}]},
@@ -66,7 +66,7 @@ const configs:Record<string,Config>={
   extras:[{name:"dimensions",label:"Dimensions des pneus ou jantes"},{name:"entraxe",label:"Entraxe et déport"}]},
  "entretien-consommables":{title:"Entretien & consommables",description:"Huiles, filtres et produits d’entretien.",image:"/auto-reel/equipement-auto-icone.svg",
   choices:[{name:"Produit d’entretien",dbType:"entretien-consommables"},{name:"Consommable",dbType:"entretien-consommables"}],
-  extras:[{name:"reference",label:"Référence du produit"}]},
+  extras:[{name:"reference",label:"Référence constructeur (OEM)"}]},
  "services-mecaniques":{title:"Services de réparation mécanique",description:"Prestations et services d'entretien ou réparation de véhicules.",image:"/auto-reel/services-mecaniques-icone.svg",
   choices:[{name:"Réparation",dbType:"services-mecaniques"},{name:"Entretien",dbType:"services-mecaniques"},{name:"Diagnostic",dbType:"services-mecaniques"}],
   extras:[{name:"service",label:"Prestation détaillée"},{name:"zone",label:"Zone d’intervention"}]}
@@ -123,6 +123,7 @@ export default function DeposerVehiculeSpecialise(){
     departement:location.departement,latitude:location.latitude,longitude:location.longitude,
     description:[f.description,extraDescription].filter(Boolean).join("\n\n"),
     options:(f.options||"").split(",").map(v=>v.trim()).filter(Boolean),
+    ...(slug==="utilitaires"&&extras["Historique accident"]?{non_accidente:extras["Historique accident"]==="Non accidenté déclaré"}:{}),
     etat_vehicule:f.etat||"Occasion",couleur:f.couleur||null,
     email_contact:f.email||null,telephone_contact:f.telephone||null,
     mia_verifie:false
@@ -192,7 +193,7 @@ export default function DeposerVehiculeSpecialise(){
  {renderField("km",isEquipment?"Utilisation (si applicable)":"Kilométrage (km)","","number")}
  </div></>}
  {stage===1&&<><h2>2. Caractéristiques spécifiques</h2><div className="fields">
- {config.extras.map(e=><label key={e.name}>{e.label}{e.options?<select value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))}><option value="">Non renseigné</option>{e.options.map(o=><option key={o}>{o}</option>)}</select>:<input value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))} placeholder={e.placeholder||e.label}/>}</label>)}
+ {(isEquipment && slug!=="services-mecaniques" && !config.extras.some(field=>field.name==="reference") ? [...config.extras,{name:"reference",label:"Référence constructeur (OEM)"} as Field] : config.extras).map(e=><label key={e.name}>{e.label}{e.options?<select value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))}><option value="">Non renseigné</option>{e.options.map(o=><option key={o}>{o}</option>)}</select>:<input value={extras[e.label]||""} onChange={ev=>setExtras(o=>({...o,[e.label]:ev.target.value}))} placeholder={e.placeholder||e.label}/>}</label>)}
  <label>Énergie / carburant<select value={f.energie||""} onChange={e=>field("energie",e.target.value)}><option value="">Non renseigné</option>{["Essence","Diesel","Hybride","Électrique","GPL","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  <label>Boîte / transmission<select value={f.boite||""} onChange={e=>field("boite",e.target.value)}><option value="">Non renseignée</option>{["Manuelle","Automatique","Autre","Sans objet"].map(x=><option key={x}>{x}</option>)}</select></label>
  {renderField("puissance","Puissance (ch, si applicable)","","number")}

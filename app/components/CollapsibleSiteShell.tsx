@@ -197,10 +197,22 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    width:100%!important;height:100%!important;object-fit:contain!important;
    object-position:center!important;transform:none!important;filter:none!important;
  }
- /* Les deux anciens formats mixtes conservent leur panneau de texte. */
- html body #tim-category-shell[data-banner-standard]>.tim-content main.marketplace-category>.tim-photo-feature.tim-uniform-banner>img{
-   object-fit:contain!important;
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature{
+   --photo-width:62%;
  }
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature:has(img:is([src$="/materiel-pro.webp"],[src$="/maison-jardin.webp"])){
+   --photo-width:100%;
+ }
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature.tim-uniform-banner>img{
+   width:var(--photo-width)!important;inset:0 0 0 auto!important;object-fit:contain!important;object-position:center!important;background:white!important;
+ }
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature.tim-uniform-banner>.tim-feature-copy{
+   width:calc(100% - var(--photo-width))!important;box-sizing:border-box;
+ }
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature:has(img:is([src$="/materiel-pro.webp"],[src$="/maison-jardin.webp"]))>.tim-feature-copy{
+   width:auto!important;height:auto;inset:auto auto 4% 2%;padding:5px 12px!important;border-radius:6px;
+ }
+ html body #tim-category-shell[data-banner-standard] main.marketplace-category>.tim-photo-feature:has(img:is([src$="/materiel-pro.webp"],[src$="/maison-jardin.webp"])) i{display:none}
  @media(max-width:760px){
    /* Le titre des sous-rubriques véhicules reste lisible sur smartphone. */
    html body #tim-category-shell[data-banner-standard]>.tim-content main.vehicles-sub>.tim-vehicle-banner-v4{

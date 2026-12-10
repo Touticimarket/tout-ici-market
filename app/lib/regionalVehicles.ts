@@ -1,3 +1,4 @@
+import iffland from "./ifflandUtilitaires.json";
 import data from "./regionalVehicles.json";
 
 export const regionalCategories = {
@@ -30,6 +31,6 @@ export type RegionalVehicle = {
 };
 
 export const regionalCheckedOn = data.checkedOn;
-export const regionalVehicles = data.vehicles as RegionalVehicle[];
+export const regionalVehicles = [...iffland,...data.vehicles] as RegionalVehicle[];
 export const regionalVehicleHref = (id: string) => `/demonstration/est/vehicules/${id}`;
 export const isRegionalVehicle = (id: string) => id.startsWith("regional-");

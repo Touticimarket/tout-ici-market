@@ -24,7 +24,18 @@ const modeSource=depotCategories.find(c=>c.slug==="mode-accessoires")!;
 const familleSource=depotCategories.find(c=>c.slug==="famille")!;
 const merged=depotCategories.find(c=>c.slug==="mode-famille")!;
 merged.nom="Mode & Famille";
-merged.sousCategories=Array.from(new Set([...modeSource.sousCategories,...familleSource.sousCategories,...merged.sousCategories]));
+const modeAliases:Record<string,string>={
+ "Vêtements femme":"Vêtements – Femme",
+ "Vêtements homme":"Vêtements – Homme",
+ "Vêtements enfants":"Vêtements – Enfant",
+ "Jouets":"Jeux & jouets",
+};
+export function modeCategory(label:string){return modeAliases[label]??label}
+export function modeCategoryVariants(label:string){
+ const name=modeCategory(label);
+ return [name,...Object.keys(modeAliases).filter(alias=>modeAliases[alias]===name)];
+}
+merged.sousCategories=Array.from(new Set([...modeSource.sousCategories,...familleSource.sousCategories,...merged.sousCategories].map(modeCategory)));
 merged.champs=Array.from(new Map([...modeSource.champs,...familleSource.champs].map(f=>[f.key,f])).values());
 export function getDepotCategory(slug:string){return depotCategories.find(c=>c.slug===slug)}
 export function modeFamilleStorageCategory(sub:string){return modeSource.sousCategories.includes(sub)?"mode-accessoires":familleSource.sousCategories.includes(sub)?"famille":"mode-famille";}

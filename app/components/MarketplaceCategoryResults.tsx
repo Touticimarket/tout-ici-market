@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {Search,ChevronRight,MapPin,Image as ImageIcon,Play} from "lucide-react";
 import {supabase} from "../lib/supabaseClient";
-import {getDepotCategory,natureGroup,natureSubcategories,animalSpecies} from "../deposer/categories";
+import {getDepotCategory,modeCategory,modeCategoryVariants,natureGroup,natureSubcategories,animalSpecies} from "../deposer/categories";
 import {isStay,parseStay,units,stayQuote,dateNumber,localToday} from "../lib/stayAvailability";
 import BrandAutocomplete from "./BrandAutocomplete";
 import {marketplaceBrandKey,useMarketplaceBrands} from "../lib/marketplaceBrands";
@@ -22,13 +22,13 @@ export default function MarketplaceCategoryResults({slug,hideFilters=false,secto
  const selectedBrand=brands.find(option=>option.id===brand)?.nom??brand;
  const [q,setQ]=useState(""),[ville,setVille]=useState(""),[sub,setSub]=useState(""),[min,setMin]=useState(""),[max,setMax]=useState(""),[sort,setSort]=useState("recent"),[contract,setContract]=useState(""),[ready,setReady]=useState(false),[limit,setLimit]=useState(24);
  const [ads,setAds]=useState<Listing[]>([]),[count,setCount]=useState<number|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
- useEffect(()=>{const p=new URLSearchParams(window.location.search);setQ(p.get("q")||p.get("metier")||"");setVille(p.get("ville")||"");setBrand(marketplaceBrandKey(p.get("marque")||""));const selected=sectorAliases[p.get("categorie")||""]||p.get("sous")||"";setSub(slug==="loisirs-voyages"&&["Vacances & Locations","Location saisonnière et séjour"].includes(selected)?"Location saisonnière":selected);setContract(p.get("contrat")||"");setReady(true)},[slug]);
+ useEffect(()=>{const p=new URLSearchParams(window.location.search);setQ(p.get("q")||p.get("metier")||"");setVille(p.get("ville")||"");setBrand(marketplaceBrandKey(p.get("marque")||""));const selected=sectorAliases[p.get("categorie")||""]||p.get("sous")||"";setSub(slug==="mode-famille"?modeCategory(selected):slug==="loisirs-voyages"&&["Vacances & Locations","Location saisonnière et séjour"].includes(selected)?"Location saisonnière":selected);setContract(p.get("contrat")||"");setReady(true)},[slug]);
  useEffect(()=>{if(!ready||!cat)return;let active=true;setLoading(true);setError("");let query=supabase.from("annonces_marketplace").select("id,titre,prix,ville,code_postal,sous_categorie,photos,created_at,caracteristiques",{count:"exact"}).eq("statut","publiee");
  query=slug==="autres"?query.in("categorie",["autres","animaux"]):slug==="mode-famille"?query.in("categorie",["mode-famille","mode-accessoires","famille"]):query.eq("categorie",slug==="loisirs-culture"?"loisirs-voyages":slug);
  if(slug==="loisirs-voyages"||slug==="loisirs-culture")query=query.in("sous_categorie",slug==="loisirs-voyages"?[...cat.sousCategories,"Vacances & Locations"]:cat.sousCategories);
  if(travelPage&&stayTypes.length)query=query.in("sous_categorie",stayTypes.flatMap(x=>x==="Location saisonnière"?[x,"Vacances & Locations"]:[x]));
  if(travelPage&&environments.length)query=query.in("caracteristiques->>environnement",environments);
- if(slug==="autres"&&sub==="Animaux"){query=query.in("sous_categorie",["Accessoires pour animaux","Services animaliers"]);}else if(sub)query=slug==="loisirs-culture"&&sub==="Événements"?query.in("sous_categorie",["Événements","Billetterie"]):slug==="loisirs-culture"&&sub===natureGroup?query.in("sous_categorie",[natureGroup,...natureSubcategories]):slug==="loisirs-voyages"&&sub==="Location saisonnière"?query.in("sous_categorie",["Location saisonnière","Vacances & Locations"]):query.eq("sous_categorie",sub);
+ if(slug==="autres"&&sub==="Animaux"){query=query.in("sous_categorie",["Accessoires pour animaux","Services animaliers"]);}else if(sub)query=slug==="mode-famille"?query.in("sous_categorie",modeCategoryVariants(sub)):slug==="loisirs-culture"&&sub==="Événements"?query.in("sous_categorie",["Événements","Billetterie"]):slug==="loisirs-culture"&&sub===natureGroup?query.in("sous_categorie",[natureGroup,...natureSubcategories]):slug==="loisirs-voyages"&&sub==="Location saisonnière"?query.in("sous_categorie",["Location saisonnière","Vacances & Locations"]):query.eq("sous_categorie",sub);
  if(species&&(slug==="animaux"||slug==="autres"&&sub==="Animaux"))query=query.ilike("caracteristiques->>espece",species);
  if(q.trim())query=query.ilike("titre","%"+q.trim().replace(/[%_]/g,"")+"%");
  if(ville.trim())query=query.ilike(/^\d+$/.test(ville.trim())?"code_postal":"ville","%"+ville.trim().replace(/[%_]/g,"")+"%");

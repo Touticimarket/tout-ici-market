@@ -27,7 +27,7 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
       price={vehicle.price} location={[vehicle.postalCode,vehicle.city].filter(Boolean).join(" ")} photos={vehicle.photos}
       category={{slug: vehicle.category, title: regionalCategories[vehicle.category]}}
       primary={primary} details={Object.entries(vehicle.specs)} options={vehicle.equipment}
-      description={`Véhicule présenté au catalogue de ${vehicle.seller}. Relevé du ${new Date(`${regionalCheckedOn}T12:00:00Z`).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris"})}. Prix et disponibilité à vérifier sur l’annonce source.`}
+      description={`Véhicule présenté au catalogue de ${vehicle.seller}. Relevé du ${vehicle.specs["Relevé vendeur"] || new Date(`${regionalCheckedOn}T12:00:00Z`).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris"})}. Prix et disponibilité à vérifier sur l’annonce source.`}
       photoCredit="Photos issues de l’annonce du vendeur."
       videoUrl={null} history={[]} sellerType="Professionnel" createdAt={null} reference={null}
       battery={[]} tax={{confirmed: false, rate: null, recuperable: null}}

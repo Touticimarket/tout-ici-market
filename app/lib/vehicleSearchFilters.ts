@@ -1,6 +1,15 @@
 import {readEquipment} from "./vehicleEquipment";
 import {matchesVehicleColor,recordedVehicleColor,vehicleColors} from "./vehicleColors";
+export const accidentLabels=["Accidenté déclaré","Non accidenté déclaré","Historique non renseigné"];
+export function accidentStatus(a:{titre?:string|null;description?:string|null;non_accidente?:boolean|null}){
+ if(/^Historique accident\s*:\s*Accidenté déclaré\s*$/im.test(a.description??""))return accidentLabels[0];
+ if(a.non_accidente===true)return accidentLabels[1];
+ if(/\bnon[- ]accident[ée]/i.test(a.titre??""))return accidentLabels[1];
+ if(/\baccident[ée]/i.test(a.titre??""))return accidentLabels[0];
+ return accidentLabels[2];
+}
 export type VehicleHistory = {
+ non_accidente?:boolean|null;
  vehicule_importe?:boolean|null;
  premiere_main?:boolean|null;
  details_complementaires?:unknown;
@@ -34,7 +43,7 @@ const seller=select('type_vendeur','Vendeur',['Particulier','Professionnel']);
 const historyFilters=[select('origineVehicule','Origine du véhicule',origins),select('proprietaires','Nombre de propriétaires',ownerCounts)];
 export const configs:Record<string,VehiclePageConfig>={
  motos:{title:'Motos & Scooters',subtitle:'Motos, scooters, trois-roues et quads',icon:'🏍️',types:['moto','motos','scooter','scooters','quad','quads'],fields:[brand,model,finish,motor,range('cylindree','Cylindrée','cm³'),select('type','Type',['Roadster','Sportive','Trail / Adventure','Custom','GT / Routière','Enduro','Cross','Trike','Trois-roues','Scooter','Quad','Moto','Autre']),select('permis','Permis',['AM','A1','A2','A','B','Sans permis']),{...energy,label:'Énergie'},year,km,price,condition,power,color,seller,...historyFilters]},
- utilitaires:{title:'Utilitaires',subtitle:'Fourgons, fourgonnettes, camionnettes, pick-up',icon:'🚐',types:['utilitaire','utilitaires'],fields:[brand,model,finish,motor,select('type','Type',['Fourgon','Fourgonnette','Pick-up','Camionnette','Benne','Châssis cabine','Autre utilitaire']),year,km,price,energy,gearbox,length,range('volume','Volume utile','m³'),range('nombre_places','Places'),load,condition,color,seller,...historyFilters]},
+ utilitaires:{title:'Utilitaires',subtitle:'Fourgons, fourgonnettes, camionnettes, pick-up',icon:'🚐',types:['utilitaire','utilitaires'],fields:[brand,model,finish,select('historiqueAccident','Historique accident',accidentLabels),motor,select('type','Type',['Fourgon','Fourgonnette','Pick-up','Camionnette','Benne','Châssis cabine','Autre utilitaire']),year,km,price,energy,gearbox,length,range('volume','Volume utile','m³'),range('nombre_places','Places'),load,condition,color,seller,...historyFilters]},
  'vans-amenages':{title:'Vans aménagés',subtitle:'Vans, fourgons aménagés, minibus et loisirs',icon:'🚐',types:['van','van-amenage','vans-amenages','fourgon-amenage'],fields:[select('type','Type',['Van aménagé','Fourgon aménagé','Minibus aménagé']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,color,seller,...historyFilters]},
  caravaning:{title:'Caravaning & Camping-car',subtitle:'Camping-cars, caravanes, profilés, intégraux et capucines',icon:'🚍',types:['caravaning','camping-car','camping-cars','caravane'],fields:[select('type','Type',['Camping-car','Camping-car profilé','Camping-car intégral','Camping-car capucine','Caravane','Caravane pliante','Cellule']),brand,model,finish,motor,beds,length,gearbox,energy,year,km,price,condition,ptac,color,seller,...historyFilters]},
  remorques:{title:'Remorques',subtitle:'Bagagères, plateaux, porte-voitures, bennes et remorques spécialisées',icon:'🛻',types:['remorque','remorques'],fields:[select('type','Type',['Bagagère','Plateau','Porte-voiture','Porte-moto','Porte-bateau','Benne','Fourgon fermé','Van à chevaux','Remorque frigorifique','Autre remorque']),brand,model,finish,year,price,ptac,load,length,range('largeur','Largeur utile','m'),range('essieux','Nombre d’essieux'),select('freinee','Freinage',['Freinée','Non freinée']),condition,color,seller,...historyFilters]},
@@ -57,6 +66,7 @@ export function matchesModel(value:unknown,selected:unknown){
 const aliases:Record<string,string[]>={motorisation:['Motorisation','Moteur','Nom du moteur'],type:['Type de véhicule','Type de moto','Type'],cylindree:['Cylindrée (cm³)','Cylindrée'],permis:['Permis nécessaire','Permis'],longueur:['Longueur (m)','Longueur utile (m)','Longueur'],largeur:['Largeur utile (m)','Largeur (m)','Largeur'],couchages:['Nombre de couchages','Couchages'],ptac:['PTAC (kg)','PTAC'],charge:['Charge utile (kg)','Charge utile'],volume:['Volume utile (m³)','Volume utile'],nombre_places:['Nombre de places','Places'],taille:['Taille du cadre','Taille'],assistance:['Assistance électrique'],suspension:['Suspension'],materiau:['Matériau'],moteur:['Type de moteur','Motorisation'],heures:['Heures moteur'],essieux:['Nombre d’essieux','Nombre d\'essieux'],freinee:['Freinage','Remorque freinée']};
 export function fieldValue(a:Listing,key:string):string|number|null{
  if(key==='origineVehicule'||key==='proprietaires')return historyValue(a,key);
+ if(key==='historiqueAccident')return accidentStatus(a);
  if(key==='couleur')return recordedVehicleColor(a.couleur,a.description)||null;
  const desc=new Map<string,string>();for(const line of (a.description??'').split(/\r?\n/)){const i=line.indexOf(':');if(i>0)desc.set(norm(line.slice(0,i)),line.slice(i+1).trim());}
  if(key==='type'){for(const k of aliases.type){const v=desc.get(norm(k));if(v)return v;}return a.carrosserie||a.type_vehicule;}
