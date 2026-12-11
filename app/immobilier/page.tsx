@@ -11,7 +11,7 @@ import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
 import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, X} from "lucide-react";
 
 type Property={demo?:boolean;href?:string;agency?:string;id:string;title:string;city:string;postal:string;transaction:string;type:string;price:number|null;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];created:string;code:string};
-const transactions=["Tous","Achat","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
+const transactions=["Tous","Achat","Vente","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
 const propertyTypes=["Tous les biens","Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux","Autres biens"];
 const positive=(v:unknown)=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:0};
 const record=(v:unknown):Record<string,unknown>=>v&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
@@ -25,6 +25,13 @@ const optionGroups=[
 ];
 function eur(n:number){return new Intl.NumberFormat("fr-FR").format(n)+" €";}
 function normalize(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+const referencePostals:Record<string,string>={"Ingersheim":"68040","Ungersheim":"68190","Biesheim":"68600","Wintzenheim":"68920","Bennwihr":"68630","Metzeral":"68380"};
+function classifyTransaction(raw:string){const s=normalize(raw.trim());if(s==="achat"||s==="vente"||s==="a vendre")return "Vente";return transactions.find(t=>normalize(t)===s)||"Autres transactions";}
+function matchesTransaction(value:string,selected:string){return selected==="Tous"||value===selected||(selected==="Achat"&&value==="Vente");}
+function classifyType(raw:string){const s=normalize(raw.trim());if(s==="bureau"||s==="bureaux")return "Bureaux";if(["parking","garage","parking / garage"].includes(s))return "Parking / garage";return propertyTypes.slice(1).find(t=>normalize(t)===s)||"Autres biens";}
+function matchesType(value:string,selected:string){return selected==="Tous les biens"||value===selected||(selected==="Appartement"&&["Studio","Duplex","Loft"].includes(value))||(selected==="Maison"&&value==="Villa");}
+function matchesPlace(p:Property,query:string){const q=normalize(query.trim());if(!q)return true;const dep=p.postal.startsWith("97")||p.postal.startsWith("98")?p.postal.slice(0,3):p.postal.slice(0,2);const names:Record<string,string>={"67":"bas-rhin","68":"haut-rhin","57":"moselle"};const clean=(s:string)=>normalize(s).replace(/[-–]/g," ");return clean(p.city+" "+p.postal+" "+(names[dep]||"")).includes(clean(q))||dep===q;}
+
 export default function ImmobilierPage(){
  const [transaction,setTransaction]=useState("Tous");
  const [propertyType,setPropertyType]=useState("Tous les biens");
@@ -41,10 +48,9 @@ export default function ImmobilierPage(){
  const [rooms,setRooms]=useState(0);const [beds,setBeds]=useState(0);
  const [advanced,setAdvanced]=useState(false);const [chosen,setChosen]=useState<string[]>([]);
  const [sort,setSort]=useState("recent");const [properties,setProperties]=useState<Property[]>([]);const [loading,setLoading]=useState(true);const [loadError,setLoadError]=useState("");const [truncated,setTruncated]=useState(false);
- useEffect(()=>{let active=true;async function load(){setLoading(true);setLoadError("");try{const result=await supabase.from("annonces_marketplace").select("id,titre,ville,code_postal,sous_categorie,prix,caracteristiques,photos,created_at").eq("categorie","immobilier").eq("statut","publiee").order("created_at",{ascending:false}).limit(1000);if(result.error)throw result.error;if(!active)return;setTruncated((result.data||[]).length===1000);setProperties((result.data||[]).map(a=>{const c=record(a.caracteristiques),loc=record(c.localisation);const raw=String(c.transaction||"Autres transactions");const transaction=raw==="Vente"?"Achat":raw;const type=a.sous_categorie==="Bureau"?"Bureaux":a.sous_categorie==="Parking"?"Parking / garage":a.sous_categorie;const tags=Array.isArray(c.equipements)?c.equipements.filter((x):x is string=>typeof x==="string"):[];if(typeof c.video_url==="string"&&c.video_url)tags.push("Avec vidéo");if(Date.now()-Date.parse(a.created_at)<7*86400000)tags.push("Publiée cette semaine");return {id:a.id,title:a.titre,city:a.ville||"",postal:a.code_postal||"",transaction,type,price:typeof a.prix==="number"?a.prix:null,area:positive(c.surface),rooms:positive(c.pieces),beds:positive(c.chambres),photo:Array.isArray(a.photos)?a.photos[0]||"":"",tags,dpe:String(c.classe_energie||"—"),outdoor:[],created:a.created_at,code:String(loc.code||"")}}));}catch{if(active)setLoadError("Impossible de charger les annonces. Réessayez dans quelques instants.")}finally{if(active)setLoading(false)}}void load();return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;async function load(){setLoading(true);setLoadError("");try{const result=await supabase.from("annonces_marketplace").select("id,titre,ville,code_postal,sous_categorie,prix,caracteristiques,photos,created_at").eq("categorie","immobilier").eq("statut","publiee").order("created_at",{ascending:false}).limit(1000);if(result.error)throw result.error;if(!active)return;setTruncated((result.data||[]).length===1000);setProperties((result.data||[]).map(a=>{const c=record(a.caracteristiques),loc=record(c.localisation);const raw=String(c.transaction||"Autres transactions");const transaction=classifyTransaction(raw);const type=classifyType(String(a.sous_categorie||""));const tags=Array.isArray(c.equipements)?c.equipements.filter((x):x is string=>typeof x==="string"):[];if(typeof c.video_url==="string"&&c.video_url)tags.push("Avec vidéo");if(Date.now()-Date.parse(a.created_at)<7*86400000)tags.push("Publiée cette semaine");return {id:a.id,title:a.titre,city:a.ville||"",postal:a.code_postal||"",transaction,type,price:typeof a.prix==="number"?a.prix:null,area:positive(c.surface),rooms:positive(c.pieces),beds:positive(c.chambres),photo:Array.isArray(a.photos)?a.photos[0]||"":"",tags,dpe:String(c.classe_energie||"—"),outdoor:[],created:a.created_at,code:String(loc.code||"")}}));}catch{if(active)setLoadError("Impossible de charger les annonces. Réessayez dans quelques instants.")}finally{if(active)setLoading(false)}}void load();return()=>{active=false}},[]);
  const [showDemo,setShowDemo]=useState(true);
- const [agencyFilter,setAgencyFilter]=useState("");
- const demoProperties=useMemo<Property[]>(()=>[...referenceRows.map((r,i)=>{const detail=verifiedDetails[i]?.fields??{};const tags=["Professionnel",...Object.entries(detail).filter(([k,v])=>v==="Oui"&&optionGroups.some(g=>g.choices.includes(k))).map(([k])=>k)];return {id:"ref-"+i,title:r.title,city:r.city,postal:towns.find(t=>t[0]===r.city)?.[1]||"",transaction:"Achat",type:r.title.startsWith("Maison")?"Maison":r.title.startsWith("Duplex")?"Duplex":"Appartement",price:r.price,area:r.area,rooms:r.rooms??0,beds:r.beds??positive(detail["Chambres"]),photo:referenceGallery(i)[0],tags,dpe:detail["DPE"]||"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens/references?bien="+i,agency:r.agency}}),...specimens.map(r=>({id:"demo-"+r.id,title:r.title,city:r.city,postal:r.postal,transaction:"Achat",type:r.type,price:r.price,area:r.area,rooms:r.rooms,beds:0,photo:r.photo,tags:[],dpe:"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens?bien="+encodeURIComponent(r.id),agency:agencyName(r.agency)}))],[]);
+ const demoProperties=useMemo<Property[]>(()=>[...referenceRows.map((r,i)=>{const detail=verifiedDetails[i]?.fields??{};const tags=["Professionnel",...Object.entries(detail).filter(([k,v])=>v==="Oui"&&optionGroups.some(g=>g.choices.includes(k))).map(([k])=>k)];return {id:"ref-"+i,title:r.title,city:r.city,postal:referencePostals[r.city]||towns.find(t=>t[0]===r.city)?.[1]||"",transaction:"Vente",type:r.title.startsWith("Maison")?"Maison":r.title.startsWith("Duplex")?"Duplex":"Appartement",price:r.price,area:r.area,rooms:r.rooms??0,beds:r.beds??positive(detail["Chambres"]),photo:referenceGallery(i)[0],tags,dpe:detail["DPE"]||"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens/references?bien="+i,agency:r.agency}}),...specimens.map(r=>({id:"demo-"+r.id,title:r.title,city:r.city,postal:r.postal,transaction:"Vente",type:classifyType(r.type),price:r.price,area:r.area,rooms:r.rooms,beds:0,photo:r.photo,tags:[],dpe:"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens?bien="+encodeURIComponent(r.id),agency:agencyName(r.agency)}))],[]);
  const stock=useMemo(()=>showDemo?[...properties,...demoProperties]:properties,[showDemo,properties,demoProperties]);
  const [applied,setApplied]=useState(0);
  const toggle=(s:string)=>setChosen(p=>p.includes(s)?p.filter(v=>v!==s):[...p,s]);
@@ -65,11 +71,10 @@ export default function ImmobilierPage(){
  },[rayon,stock]);
  const visible=useMemo(()=>{
    let items=stock.filter(p=>{
-     if(agencyFilter&&p.agency!==agencyFilter)return false;
-     if(transaction!=="Tous" && p.transaction!==transaction)return false;
-     if(propertyType!=="Tous les biens" && p.type!==propertyType)return false;
+     if(!matchesTransaction(p.transaction,transaction))return false;
+     if(!matchesType(p.type,propertyType))return false;
      if(rayon==="france"){
-       if(location && !normalize(p.city+" "+p.postal).includes(normalize(location.trim())))return false;
+       if(!matchesPlace(p,location))return false;
      }else{
        const coords=cityCoords[p.code||p.postal+"|"+p.city];
        const center=myPosition??commune;
@@ -83,9 +88,11 @@ export default function ImmobilierPage(){
      if(beds>0 && p.beds<beds)return false;
      const transactionOptions=transactions.slice(1);
      const typeOptions=propertyTypes.slice(1);
+     const selectedTransactions=chosen.filter(x=>transactionOptions.includes(x));const selectedTypes=chosen.filter(x=>typeOptions.includes(x));
+     if(selectedTransactions.length&&!selectedTransactions.some(x=>matchesTransaction(p.transaction,x)))return false;
+     if(selectedTypes.length&&!selectedTypes.some(x=>matchesType(p.type,x)))return false;
      if(!chosen.every(x=>{
-       if(transactionOptions.includes(x))return p.transaction===x;
-       if(typeOptions.includes(x))return p.type===x;
+       if(transactionOptions.includes(x)||typeOptions.includes(x))return true;
        if(x.startsWith("DPE "))return p.dpe===x.slice(4);
        if(x==="Avec photos")return Boolean(p.photo);
        return p.tags.includes(x);
@@ -96,9 +103,9 @@ export default function ImmobilierPage(){
    if(sort==="prix-decroissant")items=[...items].sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
    if(sort==="surface")items=[...items].sort((a,b)=>b.area-a.area);
    return items;
- },[stock,agencyFilter,transaction,propertyType,location,rayon,commune,myPosition,cityCoords,minPrice,maxPrice,minArea,maxArea,rooms,beds,chosen,sort,applied]);
+ },[stock,transaction,propertyType,location,rayon,commune,myPosition,cityCoords,minPrice,maxPrice,minArea,maxArea,rooms,beds,chosen,sort,applied]);
  const apply=()=>{setApplied(x=>x+1);setAdvanced(false)};
- const reset=()=>{setTransaction("Tous");setPropertyType("Tous les biens");setLocation("");setRayon("france");setCommune(null);setMyPosition(null);setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setAgencyFilter("");setApplied(x=>x+1)};
+ const reset=()=>{setTransaction("Tous");setPropertyType("Tous les biens");setLocation("");setRayon("france");setCommune(null);setMyPosition(null);setMinPrice("");setMaxPrice("");setMinArea("");setMaxArea("");setRooms(0);setBeds(0);setChosen([]);setApplied(x=>x+1)};
  return <main className="immo-v2">
 
  <style>{`
@@ -237,11 +244,11 @@ export default function ImmobilierPage(){
  </div><div className="mia-tag"><ShieldCheck size={20}/> MIA — Aide à la recherche</div></header>
  <section className="immo-search" aria-label="Recherche immobilière">
  <div className="search-grid">
- <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>setTransaction(e.target.value)}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x}</option>)}</select></div>
+ <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>setTransaction(e.target.value)}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}</select></div>
  <div className="field"><label htmlFor="immo-type"><House size={15}/> Type de bien</label><select id="immo-type" value={propertyType} onChange={e=>setPropertyType(e.target.value)}>{propertyTypes.map(t=><option key={t}>{t}</option>)}</select></div>
  <div className="field"><div className="field-title"><MapPin size={15}/> Ville / département</div>
  {rayon==="france"
- ?<input id="immo-location" aria-label="Ville ou code postal" placeholder="Ville ou code postal" value={location} onChange={e=>setLocation(e.target.value)}/>
+ ?<input id="immo-location" aria-label="Ville, code postal ou département" placeholder="Ville, code postal ou département" value={location} onChange={e=>setLocation(e.target.value)}/>
  :myPosition?<span style={{fontWeight:800,color:"#1a5a30",fontSize:15}}>Position actuelle utilisée</span>:<CommuneSelect value={commune} onChange={setCommune}/>}
  </div>
  <div className="field"><label htmlFor="immo-rayon"><MapPin size={15}/> Rayon de recherche</label>
@@ -266,7 +273,7 @@ export default function ImmobilierPage(){
  <div className="field"><div className="field-title">Chambres</div><div className="number-pills">{[0,1,2,3,4,5].map(x=><button type="button" className={beds===x?"active":""} aria-pressed={beds===x} key={x} onClick={()=>setBeds(x)}>{x===0?"Tous":x===5?"5+":x}</button>)}</div></div>
  <div className="field immo-more-filters"><div className="field-title">Filtres supplémentaires</div><button type="button" className="immo-more-filters-button" aria-expanded={advanced} aria-controls="immo-advanced-filters" onClick={()=>setAdvanced(v=>!v)}><SlidersHorizontal size={19}/> PLUS DE FILTRES {advanced?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button></div>
  </div>
- <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:16}}>{["Colmar","Sélestat","Mulhouse","Strasbourg"].map(city=><button type="button" key={city} onClick={()=>{setRayon("france");setMyPosition(null);setCommune(null);setLocation(city)}} style={{padding:"9px 14px",border:"1px solid #cbd9ee",borderRadius:8,background:location===city?"#ffcf00":"white",color:"#09285a",fontWeight:800}}>{city}</button>)}<label style={{display:"flex",alignItems:"center",gap:6}}><input type="checkbox" checked={showDemo} onChange={e=>setShowDemo(e.target.checked)} style={{width:18}}/> Inclure les spécimens test</label><select aria-label="Agence de démonstration" value={agencyFilter} onChange={e=>setAgencyFilter(e.target.value)} style={{width:"auto"}}><option value="">Toutes les agences</option>{[...new Set(demoProperties.map(p=>p.agency||"").filter(Boolean))].sort().map(a=><option key={a}>{a}</option>)}</select></div><div className="search-actions"><button type="button" className="primary" onClick={apply}><Search size={16}/> RECHERCHER</button><button type="button" onClick={reset}><X size={15}/> Effacer</button></div>
+ <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:16}}><label style={{display:"flex",alignItems:"center",gap:6}}><input type="checkbox" checked={showDemo} onChange={e=>setShowDemo(e.target.checked)} style={{width:18}}/> Inclure les spécimens test</label></div><div className="search-actions"><button type="button" className="primary" onClick={apply}><Search size={16}/> RECHERCHER</button><button type="button" onClick={reset}><X size={15}/> Effacer</button></div>
  {advanced&&<div className="advanced" id="immo-advanced-filters"><div className="advanced-header"><h2>Affinez votre recherche</h2><span style={{fontSize:12,color:"#486084"}}>{chosen.length} option(s) choisie(s)</span></div><div className="advanced-list">{optionGroups.map(g=><div key={g.title} className="advanced-group"><h3>{g.title}</h3><div className="checklist">{g.choices.map(x=><label key={x}><input type="checkbox" checked={chosen.includes(x)} onChange={()=>toggle(x)}/>{x}</label>)}</div></div>)}</div><div className="search-actions"><button type="button" className="primary" onClick={apply}>Afficher les résultats <ArrowRight size={16}/></button></div></div>}
  </section>
  <section style={{width:"100%",maxWidth:"100%",margin:"16px auto",borderRadius:12,overflow:"hidden",background:"#09285a",color:"white"}}><a href="/immobilier/estimation" aria-label="Estimez votre bien immobilier gratuitement" style={{display:"block",textDecoration:"none",color:"inherit"}}><ImmoEstimateBanner/><span style={{position:"absolute",width:1,height:1,padding:0,overflow:"hidden",clipPath:"inset(50%)"}}>Estimer gratuitement</span></a></section><p style={{margin:"16px 0"}}><a href="/immobilier/specimens">Espace privé de démonstration immobilière</a></p><div className="results-top"><div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><h2>ANNONCES IMMOBILIÈRES</h2><span className="demo-pill">{loading?"Chargement…":visible.filter(p=>!p.demo).length+" annonce(s) réelle(s) · "+visible.filter(p=>p.demo).length+" spécimen(s)"+(truncated?" parmi les 1 000 plus récentes":"")}</span></div><label style={{fontSize:12,color:"#466182"}}>Trier par : <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Trier les annonces"><option value="recent">Plus récents</option><option value="prix-croissant">Prix croissant</option><option value="prix-decroissant">Prix décroissant</option><option value="surface">Plus grande surface</option></select></label></div>
