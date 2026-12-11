@@ -236,7 +236,17 @@ export default function ImmobilierPage(){
  .immo-v2 .immo-hero:has(.immo-reference-banner:not([style*="display: none"])) .mia-tag{display:none!important}
  .immo-v2 .immo-reference-banner{display:block;width:94%;height:auto;margin:0 auto;object-fit:contain;object-position:center}
  
- `}</style>
+ /* Palette jaune : uniquement la page de recherche immobilière. */
+ .immo-v2 .immo-search{background:#fff8dc;border-color:#f0d477}
+ .immo-v2 .search-actions .primary,.immo-v2 .btn-primary{background:#ffcf06;color:#09285a;border-color:#e4b900}
+ .immo-v2 .search-actions .primary:hover,.immo-v2 .btn-primary:hover{background:#ffe04e;color:#09285a}
+ .immo-v2 .number-pills button.active{background:#ffcf06;color:#09285a;border-color:#e4b900}
+ .immo-v2 .immo-more-filters-button{background:#fff0b0;border-color:#e8c44e;color:#09285a}
+ .immo-v2 .advanced{border-top-color:#e8d18c}
+ .immo-v2 .advanced-group{background:#fffdf1;border-color:#efda9c}
+ .immo-v2 .checks input,.immo-v2 .checklist input,.immo-v2 input[type="checkbox"]{accent-color:#e5b900}
+ .immo-v2 .demo-pill{background:#ffdf4e;color:#09285a}
+  `}</style>
  <header className="immo-hero tim-uniform-banner"><img className="immo-reference-banner" src="/immobilier/bandeau-panorama-valide.webp" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
  <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
  <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
