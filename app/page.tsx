@@ -77,7 +77,21 @@ export default async function Home(){
       @media(max-width:390px){.tim-home .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-home .category-title{font-size:12px;min-height:38px}}
       .tim-home .tim-static-home-hero{width:100%;border-radius:16px;overflow:hidden;margin:1px 0 15px;border:1px solid #e0e8f3;box-shadow:0 3px 13px #071d4614;background:#edf6ff}
       .tim-home .tim-static-home-hero img{width:100%;height:100%;display:block;aspect-ratio:auto;object-fit:contain}
-      @media(max-width:760px){.tim-home .tim-static-home-hero img{aspect-ratio:3/1;object-fit:cover}}
+      /* Alignement accueil : mêmes bords visibles pour le bandeau et les catégories.
+         Le visuel original est en 3:1 ; aucun fond ajouté ni recadrage. */
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        width:calc(100% - 16px)!important;max-width:1070px!important;
+        aspect-ratio:3/1!important;background:transparent!important;
+        margin:0 auto 15px!important;box-shadow:none!important;border:0!important;
+      }
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img{
+        object-fit:contain!important;background:transparent!important;
+      }
+      html body .tim-home .category-grid{box-sizing:border-box;width:100%;max-width:1086px;padding:0 8px;margin:0 auto}
+      @media(max-width:760px){
+        html body .tim-home .category-grid{max-width:520px}
+        html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{max-width:504px!important}
+      }
       /* Accueil : rubriques plus grandes, en haut comme dans la colonne gauche. */
       body:has(.tim-home) .tim-shell{grid-template-columns:minmax(258px,286px) minmax(0,1fr);gap:14px}
       body:has(.tim-home) .tim-navbar{min-height:70px;justify-content:flex-start;gap:4px}
