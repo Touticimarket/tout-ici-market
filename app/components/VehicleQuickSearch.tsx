@@ -7,7 +7,7 @@ export default function VehicleQuickSearch({children,onSearch,onReset,count,tota
  <style>{`
  html body .tim-vehicle-quick{box-sizing:border-box;position:relative;width:100%;margin:0 0 15px;padding:clamp(14px,1.5vw,22px);border:1px solid #dce5f1;border-radius:16px;background:#fff;box-shadow:0 3px 14px #15365f12;color:#09285a}
  html body .tim-vehicle-quick *{box-sizing:border-box}
- html body .tim-vehicle-quick h2{margin:0 0 14px!important;padding:0!important;color:#09285a!important;font:850 clamp(19px,1.65vw,25px)/1.2 Arial,Helvetica,sans-serif}
+ html body .tim-vehicle-quick h2{margin:0 0 14px!important;padding:0!important;color:#ffcf06!important;font:850 clamp(19px,1.65vw,25px)/1.2 Arial,Helvetica,sans-serif}
  html body .tim-vehicle-quick .tim-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px 16px}
  html body .tim-vehicle-quick .tim-quick-grid>label,html body .tim-vehicle-quick .tim-quick-field,html body .tim-vehicle-quick .vs-filter,html body .tim-vehicle-quick .vs-local{display:grid!important;grid-template-columns:1fr!important;gap:6px;min-width:0;margin:0!important;padding:0!important;border:0!important}
  html body .tim-vehicle-quick label{font-size:14px!important;font-weight:800;color:#09285a}
