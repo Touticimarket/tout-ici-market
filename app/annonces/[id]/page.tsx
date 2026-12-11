@@ -3,6 +3,8 @@ import {acceptsParcel} from "../../lib/parcelDelivery";
 import ListingVideoEditor from "../../components/ListingVideoEditor";
 import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
+import ImmoListingNav from "../../components/ImmoListingNav";
+import ImmoListingTools from "../../components/ImmoListingTools";
 import ImmoFinance from "../../components/ImmoFinance";
 import GuidedPhotoTour from "../../components/GuidedPhotoTour";
 import VirtualTour from "../../components/VirtualTour";
@@ -74,7 +76,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  return <main className={"market-ad"+(a.categorie==="immobilier"?" immo-premium":"")}><TrackMarketView id={a.id}/>
  <style>{`
  .market-ad{font-family:Arial,Helvetica,sans-serif;color:#092451;padding:14px 0 35px}
- .market-ad *{box-sizing:border-box}
+ .market-ad *{box-sizing:border-box}.immo-premium [id^="immo-"]{scroll-margin-top:100px}.immo-premium .columns>aside{min-width:0}.immo-premium .columns>div{min-width:0}
  .market-ad h1{font-size:clamp(25px,3vw,37px);line-height:1.15;margin:15px 0}
  .market-ad .columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:17px}
  .market-ad .panel{border:1px solid #d5e0ec;background:#fff;border-radius:17px;padding:17px;margin-bottom:15px}
@@ -94,7 +96,8 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  `}</style>
  <a href={categoryPages[a.categorie]??"/"} style={{color:"#52637a",fontSize:13,textDecoration:"none"}}>‹ Retour aux annonces{category?" · "+category.nom:""}</a>
  <h1>{a.titre}</h1>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
- <div className="columns"><div>
+ {a.categorie==="immobilier"&&<><ImmoListingTools title={a.titre} id={a.id}/><ImmoListingNav/></>}
+ <div className="columns"><div id={a.categorie==="immobilier"?"immo-logement":undefined}>
  <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}{tourUrl&&<a href={tourUrl} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:"#ffcf06",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:700,margin:"0 8px 12px 0",textDecoration:"none"}}>Ouvrir la visite virtuelle ↗</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
  <GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>{propertyTour&&virtualTour}
  <ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/>
@@ -102,15 +105,15 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  {!propertyTour&&virtualTour}
  <section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>
  {details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{category?.champs.find(f=>f.key===k)?.label??k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
- {a.categorie==="immobilier"&&<ImmoPublicDossier code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")} propertyType={a.sous_categorie}/>}
+ {a.categorie==="immobilier"&&<ImmoPublicDossier compact code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} city={a.ville} price={a.prix} surface={Number(special.surface)||null} transaction={String(special.transaction??"")} dpe={String(special.classe_energie??"")} dpeNumber={String(special.numero_dpe??"")} propertyType={a.sous_categorie}/>}
  </div><aside>
  <section className="panel"><div className="price">{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><ListingPriceInfo price={a.prix} previous={a.prix_precedent} tax={tax}/>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>
  {delivery}
- <MarketplaceProCard ownerId={a.user_id}/><PublicLocationMap locality={[a.ville,a.code_postal].filter(Boolean).join(" · ")} ownerId={a.user_id}/>{a.categorie==="immobilier"&&a.prix!==null&&a.prix>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<ImmoFinance initialPrice={a.prix}/>}{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
- {seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
+ <MarketplaceProCard ownerId={a.user_id}/><div id={a.categorie==="immobilier"?"immo-quartier":undefined}><PublicLocationMap locality={[a.ville,a.code_postal].filter(Boolean).join(" · ")} ownerId={a.user_id}/></div>{a.categorie==="immobilier"&&a.prix!==null&&a.prix>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<div id="immo-financement"><ImmoFinance initialPrice={a.prix}/></div>}{a.categorie==="immobilier"&&a.prix!==null&&Number(special.surface)>0&&/^(vente|achat)$/i.test(String(special.transaction))&&<section className="panel"><h2>Prix au m²</h2><strong style={{fontSize:28,color:"#164caa"}}>{Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")} €/m²</strong><p>Prix demandé / surface déclarée.</p><a href="/immobilier/dossier">Comparer avec le marché local →</a></section>}
+ {a.categorie==="immobilier"&&!/^(vente|achat)$/i.test(String(special.transaction))&&<section id="immo-financement" className="panel"><h2>Budget du logement</h2><p>{a.prix===null?"Loyer non renseigné":a.prix.toLocaleString("fr-FR")+" € — montant déclaré"}</p><p>Consultez les références locatives dans le marché immobilier.</p></section>}{a.categorie==="immobilier"&&<section id="immo-mia" className="panel"><h2>MIA · Assistance immobilière</h2><p>Recherchez des biens similaires par la voix ou par écrit avec MIA, disponible en bas de page.</p><a href={"/recherche?q="+encodeURIComponent(a.sous_categorie+" "+a.ville)}>Rechercher des biens similaires →</a></section>}{seasonal&&<StayCalendar id={a.id} ownerId={a.user_id} price={a.prix} initial={stay} travel={travel}/>}
  <section className="panel actions"><h2 style={{margin:"0 0 4px"}}>Cette annonce vous intéresse ?</h2>
  <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#506886"}}>La prise de contact directe avec le vendeur sera disponible prochainement pour cette rubrique.</p>
  <div style={{background:"#f2f7ff",border:"1px solid #dbe7f5",borderRadius:13,padding:15,marginTop:15}}><strong>🔒 Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.55,color:"#506886"}}>Bientôt, un partenaire agréé pourra sécuriser le règlement et permettre aux deux parties de suivre la transaction. Aucun paiement actif actuellement.</p><a href="/paiement-confiance" style={{display:"block",background:"#ffcf06",padding:"11px 13px",borderRadius:9,color:"#092451",fontWeight:800,textDecoration:"none",textAlign:"center"}}>Découvrir le service →</a></div>
