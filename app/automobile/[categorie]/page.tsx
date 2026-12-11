@@ -349,7 +349,7 @@ return <main className={"vehicles-sub"+(slug==="voitures"?" cars-search":"")}>
 .vehicles-sub .filter-heading h2{font-size:24px;margin:0}
 .vehicles-sub .reset{padding:12px 18px;background:#e4eeff;border:1px solid #adc7ee;border-radius:25px;font-weight:800;color:#082454;cursor:pointer}
 .vehicles-sub .results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
-.vehicles-sub .results-bar h2{margin:0}
+.vehicles-sub .results-bar h2{margin:0;background:#ffcf06;color:#09285a;padding:12px 16px;border-radius:9px}
 .vehicles-sub .results-bar select{width:auto;min-width:200px}
 .vehicles-sub article{border:1px solid #d9e5f1}
 .vehicles-sub article h3{font-size:21px}
@@ -693,7 +693,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 {error&&<p role="alert">{error}</p>}
 {slug==="voitures"? <>
  <div className="results-bar cars-results-bar">
-  <h2><CarFront size={34} strokeWidth={2.2} aria-hidden="true"/> Annonces Automobiles</h2>
+  <h2>Annonces Automobiles</h2>
   <a href="/demonstration/concessionnaires" style={{fontWeight: 750, color: "#154d9f"}}>Vitrines des concessionnaires →</a>
   <div className="cars-controls">
    <label className="cars-sort-label">Trier par :
