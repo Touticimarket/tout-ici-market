@@ -846,11 +846,11 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
           font-size:clamp(13px,3.8vw,18px)!important;padding:8px!important;
         }
       }
-      html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(330px,31vw,470px)!important}
-      html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:158px!important}
+      html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(346px,32.5vw,494px)!important}
+      html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo img{max-height:166px!important}
       .tim-header a.tim-logo > img{object-view-box:none}
       @media(max-width:1150px){html body .tim-header{flex-wrap:wrap!important}}
-      @media(max-width:760px){html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(155px,49vw,235px)!important}html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img{max-height:88px!important}}
+      @media(max-width:760px){html body .tim-header a.tim-logo.tim-logo,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo,html body:has(.tim-account-dashboard) .tim-header a.tim-logo.tim-logo{width:clamp(163px,51vw,247px)!important}html body .tim-header a.tim-logo.tim-logo img,html body:has(.tim-home) .tim-header a.tim-logo.tim-logo img{max-height:92px!important}}
       
       @media(min-width:1051px){
         html body nav.tim-navbar.tim-navbar[aria-label="Navigation principale"]{
