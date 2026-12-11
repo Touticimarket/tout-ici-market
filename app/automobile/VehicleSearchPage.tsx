@@ -80,7 +80,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
  return <main className="vs-page">
   <style>{pageCss}</style>
   <VehicleBanner slug={slug} title={cfg.title}/>
-  <VehicleCategoryNav/>
+  <VehicleCategoryNav query={filters.q??''} onQueryChange={v=>set('q',v)} onSearch={()=>results.current?.scrollIntoView({block:'start',behavior:'smooth'})}/>
 
   <VehicleResultsLayout filters={<VehicleQuickSearch advanced={<>
       <details className="vs-advanced"><summary>Caractéristiques détaillées{cfg.fields.filter(f=>!quickKeys.has(f.key)&&(filters[f.key]||filters[f.key+'Min']||filters[f.key+'Max'])).length?' · critères actifs':''}</summary><div className="vs-advanced-body">{renderFields(cfg.fields.filter(f=>!quickKeys.has(f.key)))}</div></details>
@@ -94,7 +94,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
        <AroundMeButton active={position!==null} onLocate={p=>{setPosition(p);setCommune(null);setFilters(f=>({...f,ville:''}));if(radius==='france')setRadius('1');setShown(24)}} onClear={()=>{setPosition(null);setRadius('france')}}/>
       </div>
   </VehicleQuickSearch>} criteria={selectedCriteria} onReset={reset}><section className="vs-content">
-   <div className="vs-heading">{slug!=="motos"&&<span aria-hidden="true">{cfg.icon}</span>}<div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
+   <div className="vs-heading">{!["motos","utilitaires","remorques"].includes(slug)&&<span aria-hidden="true">{cfg.icon}</span>}<div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
    <div className="vs-layout">
 
     <section className="vs-results" ref={results} aria-label={'Annonces '+cfg.title}>

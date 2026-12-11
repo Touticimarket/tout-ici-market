@@ -1,13 +1,22 @@
 "use client";
 import {usePathname} from "next/navigation";
-import {CarFront,ChevronDown} from "lucide-react";
+import {CarFront,ChevronDown,Mic,Search} from "lucide-react";
+import {useEffect,useRef,useState} from "react";
+type Recognition={lang:string;interimResults:boolean;onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:((e:{error:string})=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void};
 const vehicles=[["voitures","Automobile"],["motos","Motos & Scooters"],["caravaning","Caravaning & Camping-car"],["utilitaires","Utilitaires"],["camions","Camions"],["remorques","Remorques"],["velos","Vélos & Trottinettes"],["nautisme","Nautisme"],["autres-vehicules","Autres véhicules"]];
 const equipment=[["equipement-auto","Équipement auto"],["equipement-caravaning","Équipement caravaning"],["equipement-nautisme","Équipement nautisme"],["equipement-velos","Équipements vélos"],["pneus-jantes","Pneus & Jantes"],["pieces-accessoires","Pièces & Accessoires auto"],["entretien-consommables","Entretien & Consommables"],["services-mecaniques","Services de réparation mécanique"]];
-export default function VehicleCategoryNav(){
+export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query?:string;onQueryChange?:(value:string)=>void;onSearch?:()=>void}={}){
  const pathname=usePathname()||"";
  const rawSlug=pathname.split("/")[2]||"";
  const slug=rawSlug==="vans-amenages"?"caravaning":rawSlug;
  const current=[...vehicles,...equipment].some(x=>x[0]===slug)?slug:"";
+ const [local,setLocal]=useState(""),[listening,setListening]=useState(false),[notice,setNotice]=useState("");
+ const recognition=useRef<Recognition|null>(null);
+ const value=query??local;
+ const change=onQueryChange??setLocal;
+ useEffect(()=>()=>{const r=recognition.current;if(r){r.onresult=null;r.onerror=null;r.onend=null;try{r.stop()}catch{}}},[]);
+ function voice(){if(listening){recognition.current?.stop();return}const w=window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};const C=w.SpeechRecognition||w.webkitSpeechRecognition;if(!C){setNotice("Recherche vocale indisponible sur ce navigateur. Utilisez le clavier.");return}try{const r=new C();recognition.current=r;r.lang="fr-FR";r.interimResults=false;r.onresult=e=>{change(Array.from(e.results).map(x=>x[0].transcript).join(" ").trim().slice(0,200));setNotice("Vérifiez votre texte puis cliquez sur Rechercher.")};r.onerror=e=>{setListening(false);setNotice(e.error==="not-allowed"?"Autorisez le microphone dans votre navigateur.":"Reconnaissance vocale indisponible. Réessayez ou écrivez votre recherche.")};r.onend=()=>setListening(false);r.start();setListening(true);setNotice("Écoute en cours…")}catch{setListening(false);setNotice("Microphone indisponible.")}}
+ function submit(){if(onSearch){onSearch();return}const q=value.trim();if(rawSlug){window.location.assign("/automobile/"+rawSlug+"?q="+encodeURIComponent(q));return}window.location.assign("/recherche?categorie=automobile&q="+encodeURIComponent(q))}
  return <nav className="tim-vehicle-nav" aria-label="Navigation Automobile et Véhicules">
  <style>{`
  .tim-vehicle-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;margin:0 0 14px;padding:12px 16px;background:#fff;border:1px solid #d5e0ed;border-radius:12px;color:#0b285a;box-shadow:0 2px 8px #1831520b;font-family:Arial,Helvetica,sans-serif}
@@ -19,9 +28,21 @@ export default function VehicleCategoryNav(){
  .tim-vehicle-nav .tim-vehicle-select>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
  .tim-vehicle-nav .tim-vehicle-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:#ffcf06;color:#09285a;border:1px solid #ebbd00;border-radius:9px;font-size:16px;font-weight:850;text-decoration:none;white-space:nowrap}
  .tim-vehicle-nav .tim-vehicle-all:hover{background:#ffe575}
+ .tim-vehicle-nav .tim-vehicle-text-search{display:flex;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap}
+ .tim-vehicle-nav .tim-vehicle-text-search input{flex:1;min-width:120px;min-height:48px;padding:12px;border:1px solid #aebfd8;border-radius:9px;color:#09285a;font:16px Arial,Helvetica,sans-serif;background:#fff}
+ .tim-vehicle-nav .tim-vehicle-text-search button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:1px solid #c9d8ec;border-radius:9px;padding:10px 14px;background:#eef4fc;color:#09285a;font-weight:800;cursor:pointer}
+ .tim-vehicle-nav .tim-vehicle-text-search button[type=submit]{background:#ffcf06;border-color:#efbd00}
+ .tim-vehicle-nav .tim-vehicle-text-search button[aria-pressed=true]{background:#b91c1c;color:white}
+ .tim-vehicle-nav .tim-vehicle-search-notice{flex-basis:100%;margin:0;font-size:13px}
  .tim-vehicle-nav :focus-visible{outline:2px solid #1c68b6;outline-offset:3px}
  @media(max-width:650px){.tim-vehicle-nav{padding:10px;gap:9px}.tim-vehicle-nav .tim-vehicle-picker{flex:1 1 100%;gap:8px}.tim-vehicle-nav .tim-vehicle-label{white-space:normal;width:100%;font-size:17px}.tim-vehicle-nav .tim-vehicle-select{min-width:0;max-width:none;flex:1 1 100%}.tim-vehicle-nav .tim-vehicle-all{width:100%;white-space:normal}}
  `}</style>
  <div className="tim-vehicle-picker"><label className="tim-vehicle-label" htmlFor="tim-vehicle-choice"><CarFront size={24} aria-hidden="true"/>Automobile &amp; Véhicules</label><div className="tim-vehicle-select"><select id="tim-vehicle-choice" value={current} onChange={e=>{window.location.assign(e.target.value?"/automobile/"+e.target.value:"/automobile")}}><option value="">Choisir une catégorie</option><optgroup label="Véhicules">{vehicles.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup><optgroup label="Équipements et services">{equipment.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup></select><ChevronDown size={20} aria-hidden="true"/></div></div>
+ <form className="tim-vehicle-text-search" role="search" aria-label="Recherche dans les véhicules" onSubmit={e=>{e.preventDefault();submit()}}>
+ <input type="search" aria-label="Que recherchez-vous dans cette catégorie ?" placeholder="Que recherchez-vous ? Écrivez ou parlez…" maxLength={200} value={value} onChange={e=>change(e.target.value)}/>
+ <button type="button" onClick={voice} aria-pressed={listening} aria-label={listening?"Arrêter le microphone":"Dicter votre recherche"} title="Recherche vocale"><Mic size={22}/></button>
+ <button type="submit"><Search size={19}/>Rechercher</button>
+ {notice&&<p className="tim-vehicle-search-notice" role="status">{notice}</p>}
+ </form>
  </nav>;
 }

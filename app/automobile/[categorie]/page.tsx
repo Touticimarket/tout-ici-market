@@ -247,7 +247,7 @@ const filtered=useMemo(()=>stock.filter(a=>
 (!puissanceMax||(a.puissance_ch!==null&&a.puissance_ch<=Number(puissanceMax)))&&
 (!departement||a.departement?.toLocaleLowerCase("fr").includes(departement.toLocaleLowerCase("fr")))&&
 (!reference.trim()||matchesPartReference(a.description,a.modele,reference))&&
-(!motCle||[a.marque,a.modele,a.finition,a.description].filter(Boolean).join(" ").toLocaleLowerCase("fr").includes(motCle.toLocaleLowerCase("fr")))&&
+(!motCle||norm(motCle).split(/\s+/).filter(Boolean).every(word=>norm([a.marque,a.modele,a.finition,a.description,a.carburant,a.boite,a.couleur].filter(Boolean).join(" ")).includes(word)))&&
 equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLowerCase("fr")))&&
 matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (!portes||a.nombre_portes===Number(portes))&&
@@ -684,7 +684,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo-exact{background-size:50
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-exact){background-size:contain!important;background-position:center!important}
 `}</style>
 <VehicleBanner slug={slug} title={category.title}/>
-<VehicleCategoryNav/>
+<VehicleCategoryNav query={motCle} onQueryChange={setMotCle} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({block:"start",behavior:"smooth"})}/>
 
 <div className="inner">
 <VehicleResultsLayout filters={searchForm} criteria={selectedCriteria} onReset={reset}>{<div className="search-layout">
