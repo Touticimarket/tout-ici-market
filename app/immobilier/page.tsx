@@ -256,7 +256,7 @@ export default function ImmobilierPage(){
  </div><div className="mia-tag"><ShieldCheck size={20}/> MIA — Aide à la recherche</div></header>
  <section className="immo-search" aria-label="Recherche immobilière">
  <div className="search-grid">
- <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>setTransaction(e.target.value)}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}</select></div>
+ <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>{if(e.target.value==="estimation"){window.location.assign("/immobilier/estimation");return}setTransaction(e.target.value)}}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}<option value="estimation">Estimation</option></select></div>
  <div className="field"><label htmlFor="immo-type"><House size={15}/> Type de bien</label><select id="immo-type" value={propertyType} onChange={e=>setPropertyType(e.target.value)}>{propertyTypes.map(t=><option key={t}>{t}</option>)}</select></div>
  <div className="field"><div className="field-title"><MapPin size={15}/> Ville / département</div>
  {rayon==="france"
