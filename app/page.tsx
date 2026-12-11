@@ -102,7 +102,7 @@ export default async function Home(){
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div className="category-grid">
         {categories.map(c=><a className="category-card" key={c.href} href={c.href} aria-label={c.name}>
-          <span className="category-photo"><img src={"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="category-title">{c.name}</span>
+          <span className="category-photo"><img src={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="category-title">{c.name}</span>
         </a>)}
       </div>
     </section>
