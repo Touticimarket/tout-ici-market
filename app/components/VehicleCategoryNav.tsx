@@ -33,7 +33,12 @@ export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query
  .tim-vehicle-nav .tim-vehicle-text-search button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:1px solid #c9d8ec;border-radius:8px;padding:9px 14px;background:#eef4fc;color:#09285a;font-weight:800;cursor:pointer}
  .tim-vehicle-nav .tim-vehicle-text-search button[type=submit]{background:#174a86;color:white;border-color:#174a86}
  .tim-vehicle-nav .tim-vehicle-text-search button[aria-pressed=true]{background:#b91c1c;color:white}
- .tim-vehicle-nav .tim-vehicle-search-notice{flex-basis:100%;margin:0;font-size:13px}
+ html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search{display:grid!important;grid-template-columns:minmax(0,1fr) 56px max-content!important;align-items:center!important;gap:7px!important;width:100%!important;max-width:740px!important}
+ html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>input{width:100%!important;min-width:0!important;min-height:54px!important;margin:0!important;font-size:17px!important}
+ html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>button{width:auto!important;min-width:0!important;min-height:54px!important;margin:0!important;white-space:nowrap!important;font-size:17px!important;padding:10px 15px!important}
+ html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>button[type=button]{width:56px!important;padding:8px!important}
+ .tim-vehicle-nav .tim-vehicle-search-notice{grid-column:1/-1;margin:0;font-size:13px}
+ @media(max-width:650px){html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search{grid-template-columns:minmax(0,1fr) 44px max-content!important;gap:5px!important}html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>button{font-size:14px!important;padding:8px!important}html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>button[type=button]{width:44px!important}html body #tim-category-shell .tim-vehicle-nav form.tim-vehicle-text-search>input{font-size:16px!important}}
  html body #tim-category-shell .tim-vehicle-nav .tim-vehicle-select{max-width:none!important}
  html body #tim-category-shell .tim-vehicle-nav .tim-vehicle-select select{min-height:48px!important}
  @media(max-width:650px){.tim-vehicle-nav .tim-vehicle-text-search input{font-size:16px}.tim-vehicle-nav .tim-vehicle-text-search button{padding:9px 10px}}
