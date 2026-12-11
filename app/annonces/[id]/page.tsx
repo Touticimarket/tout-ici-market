@@ -3,6 +3,7 @@ import {acceptsParcel} from "../../lib/parcelDelivery";
 import ListingVideoEditor from "../../components/ListingVideoEditor";
 import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
+import {RealAgencyIdentity} from "../../components/ImmoAgencyIdentity";
 import ImmoListingNav from "../../components/ImmoListingNav";
 import ImmoListingTools from "../../components/ImmoListingTools";
 import ImmoFinance from "../../components/ImmoFinance";
@@ -95,7 +96,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}.market-ad .columns>div,.market-ad .columns>aside{min-width:0}.market-ad .panel{padding:12px}.market-ad .columns:has(.tim-stay-calendar)>aside{display:flex;flex-direction:column}.market-ad .columns:has(.tim-stay-calendar) .tim-stay-calendar{order:0}}
  `}</style>
  <a href={categoryPages[a.categorie]??"/"} style={{color:"#52637a",fontSize:13,textDecoration:"none"}}>‹ Retour aux annonces{category?" · "+category.nom:""}</a>
- <h1>{a.titre}</h1>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
+ <div style={a.categorie==="immobilier"?{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,flexWrap:"wrap"}:undefined}><h1>{a.titre}</h1>{a.categorie==="immobilier"&&<RealAgencyIdentity ownerId={a.user_id}/>}</div>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
  {a.categorie==="immobilier"&&<><ImmoListingTools title={a.titre} id={a.id}/><ImmoListingNav/></>}
  {a.categorie==="immobilier"&&<section className="panel immo-media-top" id="immo-logement"><MarketplacePhotoGallery photos={a.photos||[]} title={a.titre} wide/><div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:12}}>{tourUrl&&<a href={tourUrl} target="_blank" rel="noopener noreferrer" style={{background:"#09285a",color:"white",padding:"12px 18px",borderRadius:8,fontWeight:700}}>◉ Visite virtuelle ↗</a>}{video&&<a href="#annonce-video" style={{background:"#09285a",color:"white",padding:"12px 18px",borderRadius:8,fontWeight:700}}>▶ Voir la vidéo</a>}</div>{virtualTour}{video&&<section id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}/></section>}<GuidedPhotoTour photos={a.photos||[]} title={a.titre}/><ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/></section>}
  <div className="columns"><div>
