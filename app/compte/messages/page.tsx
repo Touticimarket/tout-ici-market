@@ -61,7 +61,7 @@ export default function Messages(){
   if(favorites.includes(id)){const {error}=await supabase.from("favoris").delete().eq("user_id",userId).eq("annonce_id",id);if(!error)setFavorites(v=>v.filter(x=>x!==id));else setStatus("Impossible de modifier vos favoris.");}
   else{const {error}=await supabase.from("favoris").insert({user_id:userId,annonce_id:id});if(!error)setFavorites(v=>[...v,id]);else setStatus("Impossible d'ajouter aux favoris.");}
  }
- return <main className="tim-messages">
+ return <main className="tim-messages"><a href="/compte/messages/annonces" style={{display:"inline-block",padding:12,fontWeight:800}}>Messages de toutes les rubriques et demandes de rappel →</a>
  <style>{`
  body:has(.tim-messages){background:#f9fbff!important}
  body:has(.tim-messages) .tim-shell{display:block!important;max-width:1850px!important;width:100%!important;padding:8px!important}

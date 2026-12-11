@@ -2,18 +2,20 @@
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 import {supabase} from "../lib/supabaseClient";
-export default function ContacterVendeur({annonceId}:{annonceId:string}){
- const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const router=useRouter();
- async function start(){setBusy(true);setMessage("");
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user){setMessage("Connectez-vous pour contacter le vendeur.");setBusy(false);return;}
-  const {data,error}=await supabase.rpc("demarrer_conversation_auto",{p_annonce_id:annonceId});
-  if(error||!data)setMessage(error?.message||"Impossible de créer la conversation.");
-  else router.push("/compte/messages?conversation="+encodeURIComponent(data));
-  setBusy(false);
- }
- return <div style={{display:"flex",flexDirection:"column",gap:6}}>
- <button type="button" onClick={start} disabled={busy} style={{background:"#ffce08",border:0,borderRadius:12,padding:"13px 20px",fontWeight:900,color:"#092151",cursor:"pointer"}}>{busy?"Ouverture…":"✉ Contacter le vendeur"}</button>
- {message&&<small role="status">{message} <a href="/compte">Mon compte</a></small>}
- </div>;
+import {getPublicPro} from "../lib/professionalProfile";
+export default function ContacterVendeur({annonceId,marketplace=false,ownerId="",title="Annonce"}:{annonceId:string;marketplace?:boolean;ownerId?:string;title?:string}){
+ const [busy,B]=useState(false),[notice,N]=useState(""),[phone,P]=useState(""),[show,S]=useState(false),[day,D]=useState(""),[start,A]=useState("09:00"),[end,E]=useState("12:00"),[number,Q]=useState(""),[consent,C]=useState(false);const router=useRouter();
+ useEffect(()=>{let active=true;P("");if(ownerId)getPublicPro(ownerId).then(p=>{if(active&&p?.user_id===ownerId)P(p.telephone_public||"")}).catch(()=>{});return()=>{active=false}},[ownerId]);
+ async function open(callback=false){if(busy)return;B(true);N("");try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw Error("Connectez-vous pour contacter le vendeur.");if(!ownerId||ownerId===user.id)throw Error("Ce contact n’est pas disponible.");if(callback&&(!consent||!day||!/^\+?[0-9 .()-]{7,20}$/.test(number)||start>=end||new Date(day+"T"+end)<=new Date()))throw Error("Vérifiez le numéro, la date, les horaires et votre accord.");
+ const kind=marketplace?"market":"auto";
+ const {data:existing,error:readError}=await supabase.from("market_conversations").select("id,statut,seller_id").eq("listing_type",kind).eq("listing_id",annonceId).eq("buyer_id",user.id).maybeSingle();
+ if(readError)throw Error("Impossible de charger la conversation.");let id=existing?.id;
+ if(existing&&(existing.seller_id!==ownerId||existing.statut!=="ouverte"))throw Error("Cette conversation n’est plus disponible.");
+ if(!id){const {data,error}=await supabase.from("market_conversations").insert({listing_type:kind,listing_id:annonceId,buyer_id:user.id,seller_id:ownerId,titre_annonce:(title.trim()||"Annonce").slice(0,180),statut:"ouverte"}).select("id").single();if(error||!data)throw Error("Impossible d’ouvrir la conversation.");id=data.id}
+ if(callback){const {error}=await supabase.from("market_messages").insert({conversation_id:id,expediteur_id:user.id,contenu:"Demande de rappel : "+day+" entre "+start+" et "+end+" (heure de Paris). Téléphone communiqué volontairement : "+number.trim()});if(error)throw Error("La demande n’a pas été envoyée.");Q("");C(false);S(false);N("Demande de rappel envoyée dans votre messagerie.");}
+ router.push("/compte/messages/annonces?conversation="+encodeURIComponent(id));
+ }catch(e){N(e instanceof Error?e.message:"Contact momentanément indisponible.")}finally{B(false)}}
+ const style={display:"block",width:"100%",boxSizing:"border-box" as const,textAlign:"center" as const,padding:"12px",borderRadius:9,fontWeight:800,border:"1px solid #cbd9ee",textDecoration:"none",cursor:"pointer"};
+ if(!ownerId)return <p>Vendeur non associé à cette annonce.</p>;
+ return <div style={{display:"grid",gap:9}}>{phone?<a style={{...style,background:"#ffcf06",color:"#092451"}} href={"tel:"+phone.replace(/[^+0-9]/g,"")}>☎ Téléphoner au vendeur · {phone}</a>:<small>Numéro public non renseigné.</small>}<button type="button" disabled={busy} style={{...style,background:"#09285a",color:"white"}} onClick={()=>void open()}>Envoyer un message</button><button type="button" style={{...style,background:"white",color:"#09285a"}} onClick={()=>S(!show)}>Demander à être rappelé</button>{show&&<div style={{display:"grid",gap:8}}><label>Jour souhaité<input type="date" value={day} onChange={e=>D(e.target.value)}/></label><label>De (heure de Paris)<input type="time" value={start} onChange={e=>A(e.target.value)}/></label><label>À<input type="time" value={end} onChange={e=>E(e.target.value)}/></label><label>Votre téléphone<input type="tel" value={number} maxLength={20} onChange={e=>Q(e.target.value)}/></label><label><input type="checkbox" checked={consent} onChange={e=>C(e.target.checked)}/> Je souhaite transmettre mon numéro uniquement à ce vendeur dans la messagerie.</label><button type="button" style={{...style,background:"#ffcf06",color:"#092451"}} disabled={busy} onClick={()=>void open(true)}>Envoyer la demande de rappel</button></div>}{notice&&<p role="status">{notice} <a href="/compte">Mon compte</a></p>}</div>
 }
