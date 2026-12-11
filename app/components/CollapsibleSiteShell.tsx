@@ -249,6 +249,23 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
    object-fit:cover!important;object-position:center 42%!important;transform:none!important;filter:none!important;
  }
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home) .tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-heading{display:none!important}
+ /* Accueil uniquement : le bandeau suit exactement la largeur de la grille existante.
+    Neutralise les anciennes règles plein écran et la hauteur forcée. */
+ html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner{
+   box-sizing:border-box!important;display:block!important;position:relative!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   aspect-ratio:auto!important;margin:0 auto 15px!important;padding:0!important;
+   left:auto!important;right:auto!important;transform:none!important;
+   border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;
+   overflow:hidden!important;
+ }
+ html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner>img{
+   position:static!important;inset:auto!important;display:block!important;
+   width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;
+   aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;padding:0!important;
+   background:transparent!important;transform:none!important;filter:none!important;
+ }
    /* Typographie des rubriques alignée sur Automobile, sans toucher aux bannières. */
  html body #tim-category-shell[data-readable-category]>.tim-content>main{font-size:17px;line-height:1.5}
  html body #tim-category-shell[data-readable-category] main :is(section,article,aside,form):not(:is(.tim-uniform-banner,.vs-banner,.tim-photo-feature,.immo-hero) *) :is(p,label,summary,dt,dd,li){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.45!important;overflow-wrap:anywhere}
