@@ -671,6 +671,19 @@ export default function RootLayout({children}:{children:ReactNode}){
           aspect-ratio:75 / 16!important;
         }
       }
+      /* Accueil, Immobilier et Emploi : même cadre panoramique responsive.
+         La largeur reste limitée par la colonne disponible, sans modifier la navigation. */
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .immo-v2 .immo-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner,
+      html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{
+        width:100%!important;max-width:1086px!important;aspect-ratio:75/16!important;
+        height:auto!important;min-height:0!important;max-height:none!important;
+        margin:0 auto 15px!important;padding:0!important;border:0!important;border-radius:12px!important;
+        box-sizing:border-box!important;overflow:hidden!important;
+      }
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img{
+        width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+      }
       /* Bouton Déposer : à nouveau bien visible, sans revenir à l'ancien grand format. */
       html body .tim-header-links .tim-post,
       html body:has(.tim-home) .tim-header-links .tim-post{
