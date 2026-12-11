@@ -163,7 +163,7 @@ export default function ImmobilierPage(){
  .immo-v2 .property-bottom{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:12px}
  .immo-v2 .details{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:#37455f}
  .immo-v2 .details span{display:inline-flex;align-items:center;gap:3px}
- .immo-v2 .price{white-space:nowrap;font-size:17px;color:#092d90;font-weight:900}
+ .immo-v2 .price{display:inline-block;white-space:nowrap;font-size:clamp(19px,1.5vw,25px);color:#09285a;font-weight:950;background:#ffcf06;border-radius:8px;padding:6px 10px;line-height:1.2;font-variant-numeric:tabular-nums}
  .immo-v2 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
  .immo-v2 .tags span{font-size:10px;border-radius:6px;background:#eef4fc;color:#244a86;padding:4px 6px}
  .immo-v2 .empty{background:#f8fbff;border:1px dashed #c9d8ea;border-radius:12px;padding:30px;text-align:center}
