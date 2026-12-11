@@ -24,24 +24,25 @@ export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query
  .tim-vehicle-nav .tim-vehicle-picker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0;flex:1}
  .tim-vehicle-nav .tim-vehicle-label{display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.3vw,21px);font-weight:850;white-space:nowrap;background:#ffcf06;color:#09285a;border-radius:8px;padding:10px 14px}
  .tim-vehicle-nav .tim-vehicle-select{position:relative;min-width:210px;max-width:380px;flex:1}
- .tim-vehicle-nav .tim-vehicle-select select{display:block;width:100%;min-height:44px;padding:10px 38px 10px 12px;border:1px solid #aebfd8;border-radius:9px;background:#ffcf06;color:#09285a;font:700 16px Arial,Helvetica,sans-serif;appearance:none;cursor:pointer;text-overflow:ellipsis}
+ .tim-vehicle-nav .tim-vehicle-select select{display:block;width:100%;min-height:44px;padding:10px 38px 10px 12px;border:1px solid #aebfd8;border-radius:9px;background:#f8fbff;color:#09285a;font:700 16px Arial,Helvetica,sans-serif;appearance:none;cursor:pointer;text-overflow:ellipsis}
  .tim-vehicle-nav .tim-vehicle-select>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
  .tim-vehicle-nav .tim-vehicle-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:#ffcf06;color:#09285a;border:1px solid #ebbd00;border-radius:9px;font-size:16px;font-weight:850;text-decoration:none;white-space:nowrap}
  .tim-vehicle-nav .tim-vehicle-all:hover{background:#ffe575}
- .tim-vehicle-nav .tim-vehicle-text-search{display:flex;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap}
- .tim-vehicle-nav .tim-vehicle-text-search input{flex:1;min-width:120px;min-height:48px;padding:12px;border:1px solid #aebfd8;border-radius:9px;color:#09285a;font:16px Arial,Helvetica,sans-serif;background:#fff}
- .tim-vehicle-nav .tim-vehicle-text-search button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:1px solid #c9d8ec;border-radius:9px;padding:10px 14px;background:#eef4fc;color:#09285a;font-weight:800;cursor:pointer}
- .tim-vehicle-nav .tim-vehicle-text-search button[type=submit]{background:#ffcf06;border-color:#efbd00}
+ .tim-vehicle-nav .tim-vehicle-text-search{display:flex;flex:0 1 50%;width:50%;max-width:560px;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto;padding:5px;background:#dcebf9;border-radius:9px}
+ .tim-vehicle-nav .tim-vehicle-text-search input{flex:1;min-width:90px;min-height:36px;padding:7px 9px;border:1px solid #aebfd8;border-radius:9px;color:#09285a;font:14px Arial,Helvetica,sans-serif;background:#fff}
+ .tim-vehicle-nav .tim-vehicle-text-search button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border:1px solid #c9d8ec;border-radius:7px;padding:6px 9px;background:#eef4fc;color:#09285a;font-weight:800;cursor:pointer}
+ .tim-vehicle-nav .tim-vehicle-text-search button[type=submit]{background:#174a86;color:white;border-color:#174a86}
  .tim-vehicle-nav .tim-vehicle-text-search button[aria-pressed=true]{background:#b91c1c;color:white}
  .tim-vehicle-nav .tim-vehicle-search-notice{flex-basis:100%;margin:0;font-size:13px}
+ @media(max-width:950px){.tim-vehicle-nav .tim-vehicle-text-search{flex:0 1 100%;width:100%;margin-left:0}}
  .tim-vehicle-nav :focus-visible{outline:2px solid #1c68b6;outline-offset:3px}
  @media(max-width:650px){.tim-vehicle-nav{padding:10px;gap:9px}.tim-vehicle-nav .tim-vehicle-picker{flex:1 1 100%;gap:8px}.tim-vehicle-nav .tim-vehicle-label{white-space:normal;width:100%;font-size:17px}.tim-vehicle-nav .tim-vehicle-select{min-width:0;max-width:none;flex:1 1 100%}.tim-vehicle-nav .tim-vehicle-all{width:100%;white-space:normal}}
  `}</style>
  <div className="tim-vehicle-picker"><label className="tim-vehicle-label" htmlFor="tim-vehicle-choice">Automobile &amp; Véhicules</label><div className="tim-vehicle-select"><select id="tim-vehicle-choice" value={current} onChange={e=>{window.location.assign(e.target.value?"/automobile/"+e.target.value:"/automobile")}}><option value="">Choisir une catégorie</option><optgroup label="Véhicules">{vehicles.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup><optgroup label="Équipements et services">{equipment.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup></select><ChevronDown size={20} aria-hidden="true"/></div></div>
  <form className="tim-vehicle-text-search" role="search" aria-label="Recherche dans les véhicules" onSubmit={e=>{e.preventDefault();submit()}}>
- <input type="search" aria-label="Que recherchez-vous dans cette catégorie ?" placeholder="Que recherchez-vous ? Écrivez ou parlez…" maxLength={200} value={value} onChange={e=>change(e.target.value)}/>
- <button type="button" onClick={voice} aria-pressed={listening} aria-label={listening?"Arrêter le microphone":"Dicter votre recherche"} title="Recherche vocale"><Mic size={22}/></button>
- <button type="submit"><Search size={19}/>Rechercher</button>
+ <input type="search" aria-label="Que recherchez-vous dans cette catégorie ?" placeholder="Écrivez ou parlez…" maxLength={200} value={value} onChange={e=>change(e.target.value)}/>
+ <button type="button" onClick={voice} aria-pressed={listening} aria-label={listening?"Arrêter le microphone":"Dicter votre recherche"} title="Recherche vocale"><Mic size={18}/></button>
+ <button type="submit"><Search size={16}/>Rechercher</button>
  {notice&&<p className="tim-vehicle-search-notice" role="status">{notice}</p>}
  </form>
  </nav>;
