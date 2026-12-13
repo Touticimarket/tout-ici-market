@@ -896,7 +896,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body header.tim-header.tim-header a.tim-logo.tim-logo,
         html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo,
         html body:has(.tim-account-dashboard) header.tim-header.tim-header a.tim-logo.tim-logo{
-          flex:0 0 auto!important;width:clamp(185px,58vw,280px)!important;max-width:100%!important;
+          flex:0 0 auto!important;width:clamp(213px,66.7vw,322px)!important;max-width:100%!important;
           margin:0 auto 0 0!important;display:flex!important;justify-content:flex-start!important;
         }
         html body header.tim-header.tim-header a.tim-logo.tim-logo img,
