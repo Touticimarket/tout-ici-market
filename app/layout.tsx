@@ -891,6 +891,21 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body header.tim-header.tim-header .tim-logo-caption {color:#09285a!important}
       html body header.tim-header.tim-header a.tim-logo {background:transparent!important;border-radius:0}
       html body header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-home) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.depot-entry) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post{background:#09285a!important;color:#fff!important}
+      /* Mobile uniquement : logo centré sur une ligne indépendante. */
+      @media(max-width:760px){
+        html body header.tim-header.tim-header a.tim-logo.tim-logo,
+        html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo,
+        html body:has(.tim-account-dashboard) header.tim-header.tim-header a.tim-logo.tim-logo{
+          flex:0 0 100%!important;width:100%!important;max-width:100%!important;
+          margin:0 auto!important;display:flex!important;justify-content:center!important;
+        }
+        html body header.tim-header.tim-header a.tim-logo.tim-logo img,
+        html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo img,
+        html body:has(.tim-account-dashboard) header.tim-header.tim-header a.tim-logo.tim-logo img{
+          width:clamp(163px,51vw,247px)!important;max-width:100%!important;
+          margin:0 auto!important;object-position:center!important;
+        }
+      }
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
