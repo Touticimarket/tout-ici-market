@@ -96,6 +96,7 @@ export default async function Home(){
         body:has(.tim-home) .tim-sidebar-image{width:42px;height:33px}
       }
 
+      @media(max-width:760px){.tim-home #tim-categories-title{width:100%!important;text-align:center!important;justify-content:center!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}}
     `}</style>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/bandeau-accueil-final.png.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
     <section aria-labelledby="tim-categories-title">
