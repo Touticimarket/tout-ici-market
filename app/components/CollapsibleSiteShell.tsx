@@ -251,10 +251,10 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home) .tim-vehicle-banner-v4.tim-banner-custom>.tim-banner-heading{display:none!important}
  @media(max-width:760px){
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.auto-home.auto-home>.tim-vehicle-banner-v4.tim-banner-main{
- width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:3/1!important;
+ width:100cqw!important;max-width:100cqw!important;height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;aspect-ratio:3/1!important;background:transparent!important;
  }
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.auto-home.auto-home>.tim-vehicle-banner-v4.tim-banner-main>img.tim-banner-photo{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
  }
  }
  /* Accueil uniquement : le bandeau suit exactement la largeur de la grille existante.
