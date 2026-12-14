@@ -884,7 +884,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body:has(.tim-home) header.tim-header.tim-header,
       html body:has(.tim-account-dashboard) header.tim-header.tim-header,
       html body:has(#tim-category-shell) header.tim-header.tim-header {
-        background:#ffe65c!important;color:#09285a!important;border-bottom-color:#ffe65c!important;
+        background:#ffdf00!important;color:#09285a!important;border-bottom-color:#ffdf00!important;
       }
       html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
@@ -908,7 +908,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body header.tim-header.tim-header .tim-logo,
       html body header.tim-header.tim-header .tim-logo img {background:transparent!important;}
       html body header.tim-header.tim-header .tim-logo img {mix-blend-mode:multiply;}
-      html body header.tim-header.tim-header {background:#ffe65c!important;}
+      html body header.tim-header.tim-header {background:#ffdf00!important;}
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
