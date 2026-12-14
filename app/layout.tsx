@@ -909,6 +909,16 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body header.tim-header.tim-header .tim-logo img {background:transparent!important;}
       html body header.tim-header.tim-header .tim-logo img {mix-blend-mode:multiply;}
       html body header.tim-header.tim-header {background:#ffdf00!important;}
+      @media(max-width:760px){
+        html body header.tim-header.tim-header a.tim-logo.tim-logo,
+        html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo,
+        html body:has(.tim-account-dashboard) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(86vw,350px)!important;max-width:100%!important}
+        html body header.tim-header.tim-header a.tim-logo.tim-logo img,
+        html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo img,
+        html body:has(.tim-account-dashboard) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:150px!important;height:auto!important;width:100%!important}
+        html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important}
+        html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-photo{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;visibility:visible!important}
+      }
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
