@@ -884,7 +884,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body:has(.tim-home) header.tim-header.tim-header,
       html body:has(.tim-account-dashboard) header.tim-header.tim-header,
       html body:has(#tim-category-shell) header.tim-header.tim-header {
-        background:#fff3a6!important;color:#09285a!important;border-bottom-color:#fff3a6!important;
+        background:#ffed80!important;color:#09285a!important;border-bottom-color:#ffed80!important;
       }
       html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
