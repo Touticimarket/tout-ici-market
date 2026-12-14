@@ -903,6 +903,12 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
           justify-content:center!important;
         }
       }
+      
+      /* Fond uniforme du bandeau supérieur, logo inclus. */
+      html body header.tim-header.tim-header .tim-logo,
+      html body header.tim-header.tim-header .tim-logo img {background:transparent!important;}
+      html body header.tim-header.tim-header .tim-logo img {mix-blend-mode:multiply;}
+      html body header.tim-header.tim-header {background:#ffe65c!important;}
       `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
