@@ -19,8 +19,8 @@ export default function TransparentHeaderLogo(){
    ctx.putImageData(f,0,0);
    if(active)setSrc(c.toDataURL("image/png"));
   };
-  img.src="/logo.jpg";
+  img.src="/logo%20toutici%20annonces.png";
   return()=>{active=false;img.onload=null;};
  },[]);
- return <img src={src||"/logo.jpg"} alt="TOUT ICI ANNONCES" style={{visibility:src?"visible":"hidden"}}/>;
+ return <img src={src||"/logo%20toutici%20annonces.png"} alt="TOUT ICI ANNONCES" style={{visibility:"visible"}}/>;
 }
