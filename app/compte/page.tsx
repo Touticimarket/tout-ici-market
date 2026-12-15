@@ -159,7 +159,21 @@ export default function MonCompte(){
  return <main className="tim-account-dashboard">
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
-html body:has(.tim-account-dashboard)>.tim-header,
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;background:#ffdf00!important;min-height:0!important;
+ padding:16px clamp(10px,3vw,40px)!important;gap:6px!important;
+}
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header .tim-home-search{
+ width:100%!important;max-width:900px!important;min-width:0!important;flex:1 1 100%!important;order:0!important;
+}
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header [role=status]{text-align:center}
+@media(max-width:480px){
+ html body:has(.tim-account-dashboard)>header.tim-header .tim-home-search .search-symbol{display:none!important}
+ html body:has(.tim-account-dashboard)>header.tim-header .tim-home-search button{padding:8px 6px!important;font-size:12px!important}
+}
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header>a.tim-logo.tim-logo,
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header>nav.tim-header-links,
 html body:has(.tim-account-dashboard)>.tim-navbar{display:none!important}
 html body .tim-account-shell,
 html body:has(.tim-account-dashboard) .tim-shell.tim-account-shell{display:block!important;grid-template-columns:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
