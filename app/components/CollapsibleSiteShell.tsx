@@ -14,7 +14,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  if(isCategory){
  const enlargeCategoryText=cleanPath!=="/" && !cleanPath.startsWith("/automobile");
  const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
- return <div data-readable-category={enlargeCategoryText || undefined} data-banner-standard={cleanPath!=="/" || undefined} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ return <div data-readable-category={enlargeCategoryText || undefined} data-banner-standard={true} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
@@ -235,7 +235,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
     Une hauteur calculée, et non une hauteur intrinsèque de l'image,
     impose des dimensions identiques même pour les fichiers 16:9. */
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content{container-type:inline-size}
- html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main:not(.tim-home) :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
    box-sizing:border-box!important;display:block!important;
    width:100cqw!important;max-width:100cqw!important;min-width:0!important;
    height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;
@@ -257,20 +257,19 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
  }
  }
- /* Accueil uniquement : le bandeau suit exactement la largeur de la grille existante.
-    Neutralise les anciennes règles plein écran et la hauteur forcée. */
+ /* Accueil : gabarit commun 3:1, référence Immobilier. */
  html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner{
    box-sizing:border-box!important;display:block!important;position:relative!important;
-   width:100%!important;max-width:100%!important;min-width:0!important;
-   height:auto!important;min-height:0!important;max-height:none!important;
-   aspect-ratio:auto!important;margin:0 auto 15px!important;padding:0!important;
+   width:100cqw!important;max-width:100cqw!important;min-width:0!important;
+   height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;
+   aspect-ratio:3/1!important;margin:0 auto 15px!important;padding:0!important;
    left:auto!important;right:auto!important;transform:none!important;
    border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;
    overflow:hidden!important;
  }
  html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner>img{
-   position:static!important;inset:auto!important;display:block!important;
-   width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;
+   position:absolute!important;inset:0!important;display:block!important;
+   width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;
    aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;padding:0!important;
    background:transparent!important;transform:none!important;filter:none!important;
  }
