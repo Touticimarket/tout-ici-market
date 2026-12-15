@@ -486,7 +486,11 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .ac-preview{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:white;font:bold 29px Arial}
 .ac-content{max-height:65vh;overflow:auto;padding:8px}
 .tim-account-dashboard .ac-box a{color:#104bb2;font-weight:750;text-decoration:underline}
-.ac-garage{display:block;width:100%;max-height:310px;object-fit:contain;background:#f3f6fb;border-radius:10px}
+.tim-account-dashboard .ac-garage{
+ display:block;width:100%;height:auto;aspect-ratio:3/1;max-height:none;
+ object-fit:cover;object-position:center center;background:#f3f6fb;
+ border-radius:12px;margin:14px 0 0;
+}
 .ac-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
 .ac-info dt{font-size:13px;color:#536682}
 .ac-info dd{margin:4px 0;font-weight:700;white-space:pre-line}
@@ -530,8 +534,9 @@ html body:has(.tim-account-dashboard){background:#fff!important}
   </div>
  </header>
  {proPage&&!busy&&!isPro&&<ProSetup uid={userId}/>}
+ {isPro&&userId&&cover&&<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>}
  {isPro&&userId&&<section className="ac-box">
- {cover?<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>:<div className="pro-cover">Ajoutez la photo de votre garage ou établissement ci-dessous</div>}
+ {!cover&&<div className="pro-cover">Ajoutez la photo de votre garage ou établissement ci-dessous</div>}
  <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
  <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
  <Portrait uid={userId} change={setGarage} garage/>
