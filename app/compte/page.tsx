@@ -37,7 +37,7 @@ function Report({listings}:{listings:Listing[]}){
  <h3>Détail par annonce</h3>
  {!shown.length&&<p>{listings.length?"Aucune annonce ne correspond aux filtres.":"Les annonces publiées depuis ce compte apparaîtront ici."}</p>}
  {shown.map(a=><details key={a.source+a.id} className="pro-entry"><summary>{a.titre} · {a.ville} · {price(a.prix)}<span style={{display:"block",marginTop:8,color:"#274764",fontWeight:500}}>{a.categorie} · {a.statut} · {countMetric(a.mesures,"vue")} vues · {countMetric(a.mesures,"clic")} clics · {countMetric(a.mesures,"telephone")} clics téléphone · {a.recus} messages reçus · {a.favoris} favoris</span></summary>
- <p>Réf. {a.id} · Déposée le {new Date(a.created_at).toLocaleDateString("fr-FR")} {a.source!=="general"&&isLive(a.statut||"")&&<a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a>}</p>
+ <p>Réf. {a.id} · Déposée le {new Date(a.created_at).toLocaleDateString("fr-FR")} {a.source==="auto"&&a.statut==="brouillon"&&<a href={"/compte/annonces/"+a.id}>Fiche et photos →</a>} {a.source!=="general"&&isLive(a.statut||"")&&<a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a>}</p>
  <div className="pro-kpis">{Object.entries(metrics).map(([k,label])=><div key={k}><strong>{countMetric(a.mesures,k)}</strong>{label}</div>)}</div>
  <p>{a.conversations} conversations · {a.recus} messages reçus · {a.envoyes} réponses envoyées · {a.questions} questions · {a.favoris} favoris</p>
  {a.mesures.length?<>{breakdown(a.mesures,"jour")}{breakdown(a.mesures,"appareil")}{breakdown(a.mesures,"origine")}</>:<p>Aucune interaction mesurée sur cette période.</p>}
@@ -55,8 +55,8 @@ function ImportedStock({uid}:{uid:string}){
  const chosen=cars.find(c=>c.id===selected);
  const photos=(c:ImportedCar)=>[...(c.photos||[]),...(Array.isArray(c.details_complementaires.photos_supplementaires)?c.details_complementaires.photos_supplementaires:[])];
  const gallery=chosen?photos(chosen):[];
- return <details className="ac-box"><summary>Mon stock importé · {cars.length} véhicules · {cars.filter(c=>c.statut==="brouillon").length} brouillons</summary>
- {chosen?<article><button onClick={()=>select("")}>← Retour au stock</button><h2>{chosen.titre}</h2>
+ return <details id="stock" className="ac-box" open={typeof window!=="undefined"&&window.location.hash==="#stock"}><summary>Mon stock importé · {cars.length} véhicules · {cars.filter(c=>c.statut==="brouillon").length} brouillons</summary>
+ {chosen?<article><button onClick={()=>select("")}>← Retour au stock</button><h2>{chosen.titre}</h2><a href={"/compte/annonces/"+chosen.id}>Voir la fiche complète avec les photos →</a>
  <p>Réf. {chosen.details_complementaires.reference_pro} · {chosen.statut} · <strong>{price(chosen.prix)} {chosen.details_complementaires.prix_source_ht?"HT":""}</strong></p>
  {chosen.details_complementaires.controle_import&&<p style={{background:"#fff1b8",padding:14,borderRadius:8}}>{chosen.details_complementaires.controle_import}</p>}
  {gallery.length>0&&<><img style={{display:"block",width:"100%",height:"min(52vh,500px)",objectFit:"contain",background:"#f3f6fb"}} src={gallery[index]} referrerPolicy="no-referrer" alt={chosen.titre}/>
@@ -68,7 +68,7 @@ function ImportedStock({uid}:{uid:string}){
  <a href="/compte/annonces">Gérer mes annonces →</a></article>:<>
  <label>Rechercher dans le stock<input type="search" value={filter} placeholder="Marque, modèle, référence" onChange={e=>setFilter(e.target.value)}/></label>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(245px,100%),1fr))",gap:12,marginTop:16}}>
- {cars.filter(c=>(c.titre+" "+c.details_complementaires.reference_pro).toLowerCase().includes(filter.trim().toLowerCase())).map(c=><button key={c.id} style={{textAlign:"left"}} onClick={()=>{setIndex(0);select(c.id)}}>
+ {cars.filter(c=>(c.titre+" "+c.details_complementaires.reference_pro).toLowerCase().includes(filter.trim().toLowerCase())).map(c=><button key={c.id} style={{textAlign:"left"}} onClick={()=>{setIndex(0);select(c.id);document.getElementById("stock")?.scrollIntoView()}}>
  <img loading="lazy" referrerPolicy="no-referrer" src={c.photos[0]} alt="" style={{width:"100%",height:165,objectFit:"contain",display:"block",marginBottom:10}}/>
  {c.titre}<br/>{price(c.prix)} {c.details_complementaires.prix_source_ht?"HT":""} · {c.kilometrage.toLocaleString("fr-FR")} km<br/><small>Réf. {c.details_complementaires.reference_pro} · {photos(c).length} photos · {c.statut}</small>
  {c.details_complementaires.controle_import&&<div>À vérifier</div>}</button>)}</div></>}
@@ -561,7 +561,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {a.photos?.[0]?<img src={a.photos[0]} alt="Photographie de l'annonce" />:<span className="picture-empty">📷</span>}
  <div className="adtext"><strong title={a.titre}>{a.titre}</strong><b>{price(a.prix)}</b><small>{isLive(a.statut)?"🟢 En ligne":a.statut} · {a.ville}</small>{a.source==="auto"&&<small style={{display:"block",marginTop:4}}>◉ {adViews(a.id).toLocaleString("fr-FR")} vues suivies</small>}</div>
  <div className="account-admetrics"><span><Eye size={13}/> {adViews(a.id)} vues</span><span><Heart size={13}/> {metricFor(a.id)?.favoris??0} favoris</span><span><MessageSquare size={13}/> {metricFor(a.id)?.recus??0} messages reçus</span></div>
- <div className="ad-actions"><a href="/compte/annonces"><Pencil size={13}/> Modifier</a><a className={isLive(a.statut)?"boost-action":"reactivate-action"} href="/compte/annonces"><Rocket size={13}/>{isLive(a.statut)?"Booster":"Gérer"}</a><a className="more-action" href={a.source==="auto"?"/annonce/"+a.id:"/compte/annonces"} title="Consulter l’annonce"><MoreVertical size={14}/></a></div>
+ <div className="ad-actions">{a.source==="auto"&&a.statut==="brouillon"&&<a href={"/compte/annonces/"+a.id}>Fiche et photos</a>}<a href="/compte/annonces"><Pencil size={13}/> Modifier</a><a className={isLive(a.statut)?"boost-action":"reactivate-action"} href="/compte/annonces"><Rocket size={13}/>{isLive(a.statut)?"Booster":"Gérer"}</a><a className="more-action" href={a.source==="auto"?"/annonce/"+a.id:"/compte/annonces"} title="Consulter l’annonce"><MoreVertical size={14}/></a></div>
  </div>)}
  <div style={{textAlign:"center",paddingTop:13}}><a href="/compte/annonces" style={{color:"#1248b7",fontWeight:850,fontSize:15}}>Voir toutes mes annonces →</a></div>
  </section>
