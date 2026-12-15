@@ -10,7 +10,107 @@ type Daily={annonce_id:string;jour:string;vues:number;clics:number};
 type Profile={nom:string|null;prenom:string|null;type_compte:string|null;created_at:string|null};
 const isLive=(s:string)=>["publiee","publiée","en_ligne","en ligne","active","actif"].includes(s.toLowerCase());
 const price=(v:number|null)=>v==null?"Prix non renseigné":Number(v).toLocaleString("fr-FR")+" €";
+const bucket=supabase.storage.from("compte-medias");
+const localDay=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"});
+function Portrait({uid,change,garage=false}:{uid:string;change:(url:string)=>void;garage?:boolean}){
+ const [letters,setLetters]=useState(""),[color,setColor]=useState("#1248b7"),[icon,setIcon]=useState(""),[notice,setNotice]=useState(""),[working,setWorking]=useState(false);
+ const path=uid+(garage?"/garage.jpg":"/avatar.jpg");
+ useEffect(()=>{let active=true;bucket.list(uid,{search:garage?"garage.jpg":"avatar.jpg"}).then(async r=>{
+ if(!r.data?.some(o=>uid+"/"+o.name===path))return;
+ const {data}=await bucket.createSignedUrl(path,86400);if(active&&data)change(data.signedUrl);
+ });return()=>{active=false}},[path]);
+ async function save(file?:File){
+ if(working)return;
+ setWorking(true);setNotice("Enregistrement…");
+ try{
+ const c=document.createElement("canvas"),g=c.getContext("2d")!;
+ if(file){
+ if(file.size>12582912||!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error("Choisissez une image JPG, PNG ou WebP de 12 Mo maximum.");
+ const img=await createImageBitmap(file),size=Math.min(img.width,img.height);
+ const scale=Math.min(1,1800/Math.max(img.width,img.height));
+ c.width=garage?Math.round(img.width*scale):512;c.height=garage?Math.round(img.height*scale):512;
+ g.fillStyle="white";g.fillRect(0,0,c.width,c.height);
+ if(garage)g.drawImage(img,0,0,c.width,c.height);else g.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,512,512);
+ img.close();
+ }else{
+ c.width=c.height=512;g.fillStyle=color;g.fillRect(0,0,512,512);g.fillStyle="white";g.textAlign="center";g.textBaseline="middle";g.font="bold 210px Arial";g.fillText(icon||letters.trim().toUpperCase(),256,266,440);
+ }
+ const blob=await new Promise<Blob|null>(resolve=>c.toBlob(resolve,"image/jpeg",.92));
+ if(!blob)throw Error();
+ const result=await bucket.upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"0"});
+ if(result.error)throw Error();
+ const {data}=await bucket.createSignedUrl(path,86400);if(!data)throw Error();
+ change(data.signedUrl);setNotice("Image enregistrée dans votre compte.");
+ }catch(e){setNotice(e instanceof Error&&e.message.startsWith("Choisissez")?e.message:"Image non enregistrée. Vérifiez le format puis réessayez.")}finally{setWorking(false)}
+ }
+ return <details className="ac-editor"><summary>{garage?"Changer la photo de l’établissement":"Photo ou avatar"}</summary>
+ <label>{garage?"Photo privée du tableau de bord":"Photo de profil"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={working} onChange={e=>{const f=e.target.files?.[0];if(f)void save(f);e.target.value=""}}/></label>
+ {!garage&&<><h3>Créer mon avatar</h3><div className="ac-line">
+ <span className="ac-preview" style={{background:color}}>{icon||letters.toUpperCase()||"?"}</span>
+ <label>Initiales<input maxLength={2} placeholder="AB" value={letters} onChange={e=>{setLetters(e.target.value);setIcon("")}}/></label>
+ <label>Fond<input type="color" value={color} onChange={e=>setColor(e.target.value)}/></label>
+ {["🚙","🏠","🐱","🐶","🌻","😎"].map(x=><button type="button" aria-pressed={icon===x} key={x} onClick={()=>setIcon(x)}>{x}</button>)}
+ <button type="button" disabled={working||(!letters.trim()&&!icon)} onClick={()=>save()}>Enregistrer mon avatar</button></div></>}
+ <span role="status">{notice}</span></details>
+}
+type Operation={id:string;nature:string;titre:string;jour:string;montant:number;reference:string|null};
+type Bill={numero:string;lien:string;jour:string;montant:number;devise:string};
+type Thread={id:string;titre_annonce:string};
+function MarketThread({thread,uid}:{thread:Thread;uid:string}){
+ const [items,setItems]=useState<{id:string;expediteur_id:string;contenu:string;created_at:string}[]>([]),[error,setError]=useState(""),[pending,setPending]=useState(false);
+ async function read(){const r=await supabase.from("market_messages").select("id,expediteur_id,contenu,created_at").eq("conversation_id",thread.id).order("created_at");setItems(r.data??[]);setError(r.error?"Lecture impossible.":"")}
+ return <details onToggle={e=>{if(e.currentTarget.open)void read()}}><summary>{thread.titre_annonce||"Conversation"}</summary>
+ {items.map(m=><p key={m.id}><b>{m.expediteur_id===uid?"Vous":"Votre contact"}</b> · {new Date(m.created_at).toLocaleString("fr-FR")}<br/>{m.contenu}</p>)}
+ <form className="ac-line" onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,contenu=String(new FormData(f).get("message")).trim();if(!contenu||pending)return;setPending(true);const r=await supabase.from("market_messages").insert({conversation_id:thread.id,expediteur_id:uid,contenu});setPending(false);if(r.error)setError("Message non envoyé.");else{f.reset();await read()}}}><input name="message" aria-label="Votre réponse" required maxLength={2000}/><button disabled={pending}>Répondre</button></form>{error}</details>
+}
+function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:boolean;stats:Daily[];ads:Ad[]}){
+ const [tab,setTab]=useState(""),[ops,setOps]=useState<Operation[]>([]),[bills,setBills]=useState<Bill[]>([]),[docs,setDocs]=useState<string[]>([]),[warning,setWarning]=useState(""),[pending,setPending]=useState(false);
+ const folder=uid+"/factures";
+ async function refresh(){
+ const [a,b,c]=await Promise.all([supabase.from("compte_operations").select("id,nature,titre,jour,montant,reference").eq("user_id",uid).order("jour",{ascending:false}),supabase.rpc("compte_mes_factures"),bucket.list(folder,{limit:1000,sortBy:{column:"created_at",order:"desc"}})]);
+ setOps(a.data??[]);setBills(b.data??[]);setDocs((c.data??[]).map(d=>d.name));
+ setWarning(a.error||b.error||c.error?"Une partie de l’historique est indisponible.":"");
+ }
+ useEffect(()=>{if(uid)void refresh()},[uid]);
+ const kind=tab==="Achats"?"achat":"vente",rows=ops.filter(o=>o.nature===kind);
+ const sum=(records:Operation[])=>records.reduce((n,r)=>n+Number(r.montant),0);
+ const days=Array.from(new Set(stats.map(s=>s.jour))).sort().reverse();
+ const totals=(list:Daily[])=>[list.reduce((v,r)=>v+Number(r.vues),0),list.reduce((v,r)=>v+Number(r.clics),0)];
+ return <section className="ac-box" aria-label="Activité du compte">
+ <div className="ac-tabs">{["Achats","Ventes","Messages","Factures",...(pro?["Statistiques"]:[])].map(label=><button key={label} aria-expanded={tab===label} onClick={()=>setTab(tab===label?"":label)}>{label}</button>)}</div>
+ {warning&&<p role="alert">{warning}</p>}
+ {tab&&<div className="ac-content"><h2>Mes {tab.toLowerCase()}</h2>
+ {!uid?<a href="/compte/profil">Se connecter pour accéder à cet espace →</a>:<>
+ {["Achats","Ventes"].includes(tab)&&<>
+ <p>{rows.length} opération(s) enregistrée(s) · <b>{price(sum(rows))}</b></p>
+ <details key={kind}><summary>Enregistrer {kind==="achat"?"un achat":"une vente"}</summary>
+ <p>Cette saisie reste privée et ne déclenche aucun paiement.</p>
+ <form className="ac-line" onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f);setPending(true);
+ const r=await supabase.from("compte_operations").insert({user_id:uid,nature:kind,titre:String(d.get("titre")).trim(),montant:Number(d.get("montant")),jour:d.get("jour"),reference:d.get("reference")});
+ setPending(false);if(r.error)setWarning("Opération non enregistrée. Vérifiez les champs.");else{f.reset();await refresh()}}}>
+ <label>Article<input required name="titre" maxLength={150}/></label>
+ <label>Montant (€)<input required type="number" step=".01" min="0" name="montant"/></label>
+ <label>Date<input type="date" name="jour" required defaultValue={localDay()} max={localDay()}/></label>
+ <label>Référence ou facture<input name="reference" maxLength={80}/></label><button disabled={pending}>Enregistrer</button></form></details>
+ {rows.map(o=><div className="ac-row" key={o.id}><span>{o.jour.split("-").reverse().join("/")} · {o.titre} {o.reference&&" · "+o.reference}</span><b>{price(o.montant)}</b>
+ <button onClick={async()=>{if(!confirm("Retirer cette saisie de votre historique ?"))return;const r=await supabase.from("compte_operations").delete().eq("id",o.id).eq("user_id",uid);if(r.error)setWarning("Suppression impossible.");else await refresh()}}>Retirer</button></div>)}</>}
+ {tab==="Messages"&&<><a href="/compte/messages">Messagerie automobile →</a><h3>Autres rubriques</h3>{threads.length?threads.map(t=><MarketThread key={t.id} uid={uid} thread={t}/>):<p>Aucune conversation dans les autres rubriques.</p>}</>}
+ {tab==="Factures"&&<>
+ {bills.map((b,i)=><div className="ac-row" key={i}>{b.numero} · {new Date(b.jour).toLocaleDateString("fr-FR")} · {b.montant} {b.devise}{/^https:\/\//i.test(b.lien)&&<a target="_blank" rel="noopener noreferrer" href={b.lien}>Ouvrir</a>}</div>)}
+ {!bills.length&&!docs.length&&<p>Aucune facture enregistrée.</p>}
+ <label>Ajouter une facture PDF (5 Mo maximum)<input type="file" accept="application/pdf" disabled={pending} onChange={async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;if(f.type!=="application/pdf"||f.size>5242880){setWarning("Choisissez un PDF de 5 Mo maximum.");return}
+ setPending(true);const r=await bucket.upload(folder+"/"+Date.now()+"-"+f.name.replace(/[^A-Za-z0-9._-]/g,"_"),f);setPending(false);if(r.error)setWarning("Échec du dépôt.");else await refresh()}}/></label>
+ {docs.map(name=><div className="ac-row" key={name}>{name.slice(14)}<button onClick={async()=>{const {data}=await bucket.download(folder+"/"+name);if(!data){setWarning("Téléchargement impossible.");return}const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=name.slice(14);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}>Télécharger</button></div>)}</>}
+ {tab==="Statistiques"&&pro&&<>
+ <p>{ads.length} annonces chargées · {ads.filter(a=>isLive(a.statut)).length} en ligne · {ads.filter(a=>/^vendu/i.test(a.statut)).length} vendues · Ventes enregistrées manuellement : {price(sum(ops.filter(o=>o.nature==="vente")))}</p>
+ <h3>Audience automobile</h3><p>{totals(stats)[0]} vues · {totals(stats)[1]} clics</p>
+ {days.length?<><details open><summary>Par jour</summary>{days.map(day=>{const [v,c]=totals(stats.filter(s=>s.jour===day));return <div key={day} className="ac-row">{day.split("-").reverse().join("/")}<b>{v} vues · {c} clics</b></div>})}</details>
+ <details><summary>Par annonce automobile</summary>{ads.filter(a=>a.source==="auto").map(a=>{const [v,c]=totals(stats.filter(s=>s.annonce_id===a.id));return <div className="ac-row" key={a.id}><a href={"/annonce/"+a.id}>{a.titre}</a><b>{v} vues · {c} clics</b></div>})}</details></>:<p>Aucune visite enregistrée sur la période disponible.</p>}</>}
+ </>}</div>}</section>
+}
 export default function MonCompte(){
+ const [business,setBusiness]=useState<Record<string,unknown>|null>(null),[garage,setGarage]=useState(""),[threads,setThreads]=useState<Thread[]>([]);
+ const info:Record<string,string>={type_pro:"Activité",adresse:"Adresse",code_postal:"Code postal",ville:"Ville",pays:"Pays",telephone:"Téléphone",telephone_public:"Téléphone public",email:"E-mail",site_web:"Site internet",interlocuteur_public:"Interlocuteur",horaires:"Horaires",langues_parlees:"Langues",marques_distribuees:"Marques",siret:"SIRET",tva_intracom:"TVA intracommunautaire",nombre_avis:"Avis",note_moyenne:"Note moyenne",description:"Présentation"};
  const [userId,setUserId]=useState("");const [email,setEmail]=useState("");const [person,setPerson]=useState<Profile|null>(null);const [avatarUrl,setAvatarUrl]=useState("");
  const [ads,setAds]=useState<Ad[]>([]);const [favCount,setFavCount]=useState(0);const [favorites,setFavorites]=useState<FavAd[]>([]);const [conversationCount,setConversationCount]=useState(0);const [savedCount,setSavedCount]=useState(0);const [stats,setStats]=useState<Daily[]>([]);
  const [busy,setBusy]=useState(true);const [issue,setIssue]=useState("");const [signingOut,setSigningOut]=useState(false);
@@ -19,21 +119,25 @@ export default function MonCompte(){
     const {data:{user}}=await supabase.auth.getUser();if(!mounted)return;
     if(!user){setBusy(false);return}
     setUserId(user.id);setEmail(user.email??"");const avatar=user.user_metadata?.avatar_url;setAvatarUrl(typeof avatar==="string"&&avatar.startsWith("https://")?avatar:"");
-    const [profile,auto,market,favs,convos,saved,statistics]=await Promise.all([
+    const [profile,auto,market,favs,convos,saved,statistics,company,otherThreads]=await Promise.all([
       supabase.from("profiles").select("nom,prenom,type_compte,created_at").eq("id",user.id).maybeSingle(),
       supabase.from("annonces_auto").select("id,titre,marque,modele,prix,statut,photos,created_at,ville").eq("user_id",user.id).order("created_at",{ascending:false}).limit(150),
       supabase.from("annonces_marketplace").select("id,titre,prix,statut,photos,created_at,ville").eq("user_id",user.id).order("created_at",{ascending:false}).limit(150),
       supabase.from("favoris").select("id,annonce_id").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100),
       supabase.from("conversations_auto").select("id",{count:"exact",head:true}).or("acheteur_id.eq."+user.id+",vendeur_id.eq."+user.id),
       supabase.from("recherches_sauvegardees").select("id",{count:"exact",head:true}).eq("user_id",user.id),
-      supabase.rpc("mes_statistiques_annonces_auto")
+      supabase.rpc("mes_statistiques_annonces_auto"),
+      supabase.from("comptes_professionnels").select("*").eq("user_id",user.id).maybeSingle(),
+      supabase.from("market_conversations").select("id,titre_annonce").or("buyer_id.eq."+user.id+",seller_id.eq."+user.id).order("created_at",{ascending:false})
     ]);
     if(!mounted)return;
     setPerson((profile.data??null) as Profile|null);
     const vehicles=(auto.data??[]).map((a:{id:string;titre:string|null;marque:string|null;modele:string|null;prix:number|null;statut:string;photos:string[]|null;created_at:string;ville:string|null})=>({id:a.id,titre:a.titre||[a.marque,a.modele].filter(Boolean).join(" ")||"Annonce véhicule",prix:a.prix,statut:a.statut,photos:a.photos??[],created_at:a.created_at,ville:a.ville??"",source:"auto" as const}));
     const others=(market.data??[]).map((a:{id:string;titre:string;prix:number|null;statut:string;photos:string[]|null;created_at:string;ville:string|null})=>({id:a.id,titre:a.titre,prix:a.prix,statut:a.statut,photos:a.photos??[],created_at:a.created_at,ville:a.ville??"",source:"marketplace" as const}));
     setAds([...vehicles,...others].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
-    setFavCount((favs.data??[]).length);setConversationCount(convos.count??0);setSavedCount(saved.count??0);
+    setFavCount((favs.data??[]).length);setConversationCount((convos.count??0)+(otherThreads.data?.length??0));setSavedCount(saved.count??0);
+    setBusiness(company.data);setThreads(otherThreads.data??[]);
+    if(company.error||otherThreads.error||statistics.error||profile.error)setIssue("Certaines informations sont momentanément indisponibles.");
     setStats((statistics.data??[]) as Daily[]);
     const ids=(favs.data??[] as Favorite[]).map(x=>x.annonce_id).slice(0,8);
     if(ids.length){
@@ -50,7 +154,8 @@ export default function MonCompte(){
  const avgAge=ads.length?Math.round(ads.reduce((v,a)=>v+Math.max(0,Date.now()-new Date(a.created_at).getTime())/86400000,0)/ads.length):0;
  const displayName=[person?.prenom,person?.nom].filter(Boolean).join(" ")||email.split("@")[0]||"Mon compte";
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
- const isPro=["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
+ const isPro=!!business||["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
+ const cover=garage||(Array.isArray(business?.photos_showroom)&&String(business.photos_showroom[0]).startsWith("https://")?String(business.photos_showroom[0]):"");
  return <main className="tim-account-dashboard">
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
@@ -254,13 +359,52 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .workarea{display:block!important;width:100%!important}
 .tim-account-dashboard .work-content{display:block!important;max-width:none!important;width:100%!important;min-width:0!important}
 
+
+.tim-account-dashboard .account-topbar{flex-direction:column;align-items:stretch;gap:8px}
+.tim-account-dashboard .account-mainnav{order:0;flex:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;background:#082755;padding:7px;border-radius:12px;overflow:visible}
+.tim-account-dashboard .account-mainnav a{font-size:14px;color:#fff;padding:9px}
+.tim-account-dashboard .account-mainnav a:hover{color:#082755}
+.tim-account-dashboard .account-quick{justify-content:flex-end;flex-wrap:wrap}
+.tim-account-dashboard .ac-brand{display:flex;justify-content:center;background:#ffdb00;border-radius:14px;padding:12px;margin:18px 0}
+.ac-brand img{width:230px;max-width:85%;height:auto;object-fit:contain}
+.tim-account-dashboard .ac-mia{background:white url(/depot/mia-bandeau-valide.webp) 6.4% 12%/530% auto no-repeat;flex:none;width:clamp(72px,8vw,112px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px white}
+.tim-account-dashboard .ac-box,.tim-account-dashboard .ac-editor{margin:14px 0;background:white;border:1px solid #dce5f2;border-radius:14px;padding:15px;overflow-wrap:anywhere;color:#102852}
+.ac-tabs,.ac-line,.ac-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ac-line{align-items:flex-end;margin:12px 0}
+.ac-row{justify-content:space-between;border-top:1px solid #e1e9f4;padding:12px 0}
+.ac-tabs button{flex:1}
+.tim-account-dashboard :is(.ac-box,.ac-editor) button{font-size:15px;font-family:inherit;font-weight:750;border:0;border-radius:9px;background:#eef4fc;color:#09285a;cursor:pointer;padding:12px 16px}
+.tim-account-dashboard :is(.ac-box,.ac-editor) button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:#ffda00;color:#102852}
+.tim-account-dashboard :is(.ac-box,.ac-editor) button:disabled{opacity:.55}
+.tim-account-dashboard :is(.ac-box,.ac-editor) summary{cursor:pointer;color:#114eb1;font-weight:750;padding:6px 0}
+.tim-account-dashboard :is(.ac-box,.ac-editor) label{display:grid;gap:6px;max-width:100%;font-size:14px;font-weight:700;margin:10px 0 0}
+.tim-account-dashboard :is(.ac-box,.ac-editor) input{box-sizing:border-box;min-width:0;max-width:100%;border:1px solid #bccde1;border-radius:8px;padding:9px;font-size:16px;min-height:42px}
+.ac-preview{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:white;font:bold 29px Arial}
+.ac-content{max-height:65vh;overflow:auto;padding:8px}
+.tim-account-dashboard .ac-box a{color:#104bb2;font-weight:750;text-decoration:underline}
+.ac-garage{display:block;width:100%;max-height:310px;object-fit:contain;background:#f3f6fb;border-radius:10px}
+.ac-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
+.ac-info dt{font-size:13px;color:#536682}
+.ac-info dd{margin:4px 0;font-weight:700;white-space:pre-line}
+@media(max-width:600px){.tim-account-dashboard .account-mainnav a{font-size:13px;padding:6px}.tim-account-dashboard .account-quick{justify-content:center}.ac-tabs{display:grid;grid-template-columns:1fr 1fr}.ac-tabs button:last-child:nth-child(odd){grid-column:1/-1}.ac-line label{width:100%}}
 `}</style>
  <header className="account-topbar">
-  <a className="account-brand" href="/" aria-label="Retour à l’accueil TOUT ICI ANNONCES"><img src="/tout-ici-annonces-officiel.svg" alt="TOUT ICI ANNONCES"/></a>
+
   <nav className="account-mainnav" aria-label="Rubriques du site">
-   <a href="/immobilier">Immobilier</a><a href="/automobile">Automobile</a>
-   <a href="/vacances-loisirs">Nautisme &amp; Loisirs</a><a href="/emploi">Emploi &amp; Services</a>
-   <a href="/maison-jardin">Maison &amp; Loisirs</a><a href="/bon-plan">Bons plans</a>
+<a href="/">Accueil</a><a href="/automobile">Véhicules</a>
+      <a href="/immobilier">Immobilier</a>
+      <a href="/emploi">Emploi</a>
+      <a href="/materiel-pro">Matériel pro</a>
+      <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
+      <a href="/telephones">High-Tech &amp; Électro</a>
+      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
+      <a href="/loisirs-culture">Loisirs &amp; Culture</a>
+      <a href="/mode-famille">Mode & Famille</a>
+      <a href="/bon-plan">Bon plan</a>
+      <a href="/autres">Autres</a>
+    
+
+
   </nav>
   <div className="account-quick">
    <a className="account-quick-link" href="/favoris"><Heart size={20}/><span>Favoris</span></a>
@@ -269,17 +413,28 @@ html body:has(.tim-account-dashboard){background:#fff!important}
    <a href="/compte/profil" aria-label="Accéder à mon profil" className="tiny-avatar">{avatarUrl&&userId?<img src={avatarUrl} alt="Avatar du compte"/>:<UserRound size={20}/>}</a>
   </div>
  </header>
+ {isPro&&userId&&<section className="ac-box">
+ {cover&&<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>}
+ <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
+ <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
+ <Portrait uid={userId} change={setGarage} garage/>
+ {business&&<details><summary>Coordonnées, horaires et informations professionnelles</summary><dl className="ac-info">
+ {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
+ <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
+ </section>}
  <section className="dash-hero"><div><h1>Mon compte</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
  </section>
+ {userId&&<Portrait uid={userId} change={setAvatarUrl}/>} 
  {!userId&&!busy&&<section className="sign-in-notice"><div><strong>Connectez-vous à votre compte</strong><p style={{margin:"6px 0 0",fontSize:13}}>Le tableau de bord est prêt. Vos annonces, favoris et statistiques apparaîtront après connexion.</p></div><a href="/compte/profil">Se connecter →</a></section>}
+ <Activity key={userId} uid={userId} threads={threads} pro={isPro} stats={stats} ads={ads}/>
  <div className="workarea"><div className="work-content"><div className="overview">Vue d’ensemble {isPro?"— Espace professionnel":""}</div>
  {issue&&<p role="status" style={{color:"#a34113"}}>{issue}</p>}
  <div className="stats-grid">
- <div className="stat"><span className="stat-icon"><Eye size={25}/></span><div><b>{userId?totalViews.toLocaleString("fr-FR"):"—"}</b><small>Vues de vos annonces</small></div></div>
+ <div className="stat"><span className="stat-icon"><Eye size={25}/></span><div><b>{userId?totalViews.toLocaleString("fr-FR"):"—"}</b><small>Vues automobiles</small></div></div>
  <div className="stat"><span className="stat-icon"><Heart size={25}/></span><div><b>{userId?favCount:"—"}</b><small>Mes favoris enregistrés</small></div></div>
  <div className="stat"><span className="stat-icon"><MessageSquare size={24}/></span><div><b>{userId?conversationCount:"—"}</b><small>Conversations</small></div></div>
- <div className="stat"><span className="stat-icon"><ChartNoAxesCombined size={24}/></span><div><b>—</b><small>Taux de réponse</small><small style={{color:"#4b9460",marginTop:5}}>À calculer</small></div></div>
+ <div className="stat"><span className="stat-icon"><ChartNoAxesCombined size={24}/></span><div><b>{userId?stats.reduce((n,r)=>n+Number(r.clics),0):"—"}</b><small>Clics automobiles</small></div></div>
  <div className="stat"><span className="stat-icon"><CalendarDays size={24}/></span><div><b>{userId?avgAge:"—"}</b><small>Jours d’ancienneté moyenne</small></div></div>
  </div>
  <div className="dash-columns">
@@ -296,10 +451,11 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {favorites.length===0?<p className="empty">{busy?"Chargement des favoris…":userId?"Aucune annonce favorite disponible pour le moment.":"Connectez-vous pour retrouver vos favoris."}</p>:<div className="favgrid">{favorites.slice(0,3).map(a=><a className="fav-card" href={"/annonce/"+a.id} key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt="Annonce favorite" />:<div style={{height:94,background:"#e8eff9",display:"grid",placeItems:"center"}}>📷</div>}<div><strong>{a.titre||[a.marque,a.modele].filter(Boolean).join(" ")||"Véhicule"}</strong><b>{price(a.prix)}</b></div></a>)}</div>}
  </section>
  <section className="panel" id="mes-recherches" style={{marginBottom:15}}><div className="panel-header"><h2><Search size={20} style={{verticalAlign:"middle",marginRight:8}}/>Mes recherches enregistrées</h2><a href="/automobile/recherche-personnalisee">Gérer mes recherches véhicules →</a></div><p className="empty">{busy?"Chargement des recherches…":userId?savedCount+" recherche"+(savedCount===1?"":"s")+" enregistrée"+(savedCount===1?"":"s")+" dans votre compte.":"Connectez-vous pour retrouver vos recherches personnelles."}</p><p className="empty">Retrouvez vos critères de recherche de véhicules, modifiez-les ou supprimez-les à tout moment.</p><div className="ad-actions" style={{maxWidth:"none",flexWrap:"wrap"}}><a href={userId?"/automobile/recherche-personnalisee":"/compte/profil"} style={{background:"#ffcf00",color:"#09285a",borderColor:"#ffcf00"}}>{userId?"Ouvrir mes recherches":"Se connecter"} <ArrowRight size={14}/></a><a href="/automobile/recherche-personnalisee"><Plus size={14}/> Nouvelle recherche</a></div></section>
- <section className="mia" id="mia-conseil"><div style={{flex:1}}><strong><Lightbulb size={18} style={{verticalAlign:"middle",marginRight:8}}/> Conseil MIA</strong><p>Votre annonce peut attirer davantage de contacts avec trois photos supplémentaires et une description plus précise.</p><a href="/compte/annonces" style={{display:"inline-block",background:"#008b44",padding:"10px 16px",borderRadius:7,color:"white",fontSize:12,fontWeight:850}}>Améliorer mon annonce ✦</a></div><img className="mia-robot" src="/compte/mia-robot-reference.svg" alt="Mascotte MIA" /></section>
+ <section className="mia" id="mia-conseil"><div style={{flex:1}}><strong><Lightbulb size={18} style={{verticalAlign:"middle",marginRight:8}}/> Conseil de Mia</strong><p>Votre annonce peut attirer davantage de contacts avec trois photos supplémentaires et une description plus précise.</p><a href="/compte/annonces" style={{display:"inline-block",background:"#008b44",padding:"10px 16px",borderRadius:7,color:"white",fontSize:12,fontWeight:850}}>Améliorer mon annonce ✦</a></div><span className="ac-mia" role="img" aria-label="Mia"/></section>
  </div></div>
  <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Statistiques disponibles pour les annonces automobiles depuis l’activation du suivi. Aucune statistique n’est inventée.</p>
  </div></div>
  <div className="trust"><span><Gift size={25}/><span><strong>100% GRATUIT</strong><small>pour les particuliers</small></span></span><span><ShieldCheck size={25}/><span><strong>ANNONCES VÉRIFIABLES</strong><small>par les utilisateurs</small></span></span><span><LockKeyhole size={25}/><span><strong>ESPACE SÉCURISÉ</strong><small>Votre compte personnel</small></span></span><span><UsersRound size={25}/><span><strong>COMMUNAUTÉ TOUT ICI</strong><small>Acheteurs et vendeurs</small></span></span><span><Headset size={25}/><span><strong>AIDE & SUPPORT</strong><small>Informations et assistance</small></span></span></div>
+ <a href="/" className="ac-brand" aria-label="Retour à l’accueil"><img src="/logo%20toutici%20annonces4.png" alt="Tout ici Annonces"/></a>
  </main>;
 }
