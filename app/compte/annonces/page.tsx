@@ -10,7 +10,7 @@ export default function MesAnnonces(){
  const [ads,setAds]=useState<Ad[]>([]);const [stats,setStats]=useState<Daily[]>([]);
  const [tab,setTab]=useState("en_ligne");const [selected,setSelected]=useState("");
  const [msg,setMsg]=useState("Chargement…");const [authenticated,setAuthenticated]=useState(false);
- useEffect(()=>{let ok=true;void(async()=>{
+ useEffect(()=>{if(location.hash==="#brouillons")setTab("brouillons");let ok=true;void(async()=>{
  const {data:{user}}=await supabase.auth.getUser();if(!user){if(ok)setMsg("Connectez-vous pour consulter vos annonces.");return;}
  if(ok)setAuthenticated(true);
  const [a,m,g,st]=await Promise.all([
@@ -63,6 +63,7 @@ export default function MesAnnonces(){
  <VehicleCover photos={ad.photos??[]} title={ad.titre} fallback={<span style={{width:120,height:75,display:"grid",placeItems:"center",background:"#edf4fc",borderRadius:8}}>📷</span>}/>
  <div style={{flex:1,minWidth:170}}><strong>{ad.titre}</strong><p style={{margin:"5px 0",fontSize:13}}>{ad.prix==null?"Prix non renseigné":ad.prix.toLocaleString("fr-FR")+" €"} · {new Date(ad.created_at).toLocaleDateString("fr-FR")}</p></div>
  <span className="status">{ad.statut}</span>
+ {ad.origine==="auto"&&statusTab(ad.statut)==="brouillons"&&<a href={"/compte/annonces/"+ad.id} style={{padding:"9px 12px",background:"#ffdc00",borderRadius:9,color:"#092452",fontWeight:800}}>Voir la fiche et les photos →</a>}
  {ad.origine==="auto"&&<button type="button" onClick={()=>setSelected(ad.id)}>▥ Statistiques</button>}
  {ad.origine==="auto"&&statusTab(ad.statut)==="en_ligne"&&<><a href={"/annonce/"+ad.id}>Voir →</a><a href={"/annonce/"+ad.id+"#photos"} style={{display:"inline-flex",padding:"9px 12px",borderRadius:9,background:"#fff2c2",color:"#092452",fontWeight:800,textDecoration:"none"}}>📷 Gérer mes photos</a></>}
  {ad.origine==="marketplace"&&statusTab(ad.statut)==="en_ligne"&&<a href={"/annonces/"+ad.id}>Voir →</a>}
