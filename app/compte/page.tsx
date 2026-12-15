@@ -1,4 +1,5 @@
 "use client";
+import {usePathname} from "next/navigation";
 import {useEffect,useMemo,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
 import {Search,Heart,MessageSquare,UserRound,Plus,House,CarFront,Ship,BriefcaseBusiness,Sofa,Tag,Home,Eye,CalendarDays,Lightbulb,ChevronDown,ChartNoAxesCombined,Gift,ShieldCheck,LockKeyhole,UsersRound,Headset,LogOut,Settings,Star,Bell,CreditCard,HelpCircle,Pencil,Rocket,MoreVertical,CheckCircle2,ArrowRight} from "lucide-react";
@@ -6,7 +7,53 @@ import {Search,Heart,MessageSquare,UserRound,Plus,House,CarFront,Ship,BriefcaseB
 type Ad={id:string;titre:string;prix:number|null;statut:string;photos:string[];created_at:string;source:"auto"|"marketplace";ville:string};
 type Favorite={id:string;annonce_id:string};
 type FavAd={id:string;marque?:string|null;modele?:string|null;titre?:string|null;prix:number|null;photos:string[]|null;ville:string|null};
-type Daily={annonce_id:string;jour:string;vues:number;clics:number};
+type Measure={jour:string;action:string;appareil:string;origine:string;n:number};
+type Listing={id:string;source:string;titre:string;statut:string;categorie:string;ville:string;prix:number|null;created_at:string;mesures:Measure[];favoris:number;conversations:number;recus:number;envoyes:number;questions:number};
+const metrics:Record<string,string>={affichage:"Apparitions dans les listes",clic:"Clics vers la fiche",vue:"Vues de la fiche",telephone:"Clics téléphone",email:"Clics e-mail",photo:"Clics photos",video:"Clics vidéo",visite360:"Clics 360°",partage:"Clics partage",impression:"Impressions demandées",site:"Clics site web",itineraire:"Clics itinéraire"};
+function countMetric(rows:Measure[],key:string){return rows.reduce((v,r)=>v+(r.action===key?Number(r.n):0),0)}
+function Report({listings}:{listings:Listing[]}){
+ const [query,setQuery]=useState(""),[period,setPeriod]=useState(0),[category,setCategory]=useState(""),[state,setState]=useState("");
+ const start=new Date(localDay()+"T12:00:00Z");start.setUTCDate(start.getUTCDate()-period+1);
+ const since=period?start.toISOString().slice(0,10):"";
+ const shown=listings.filter(a=>(!category||category===a.categorie)&&(!state||state===a.statut)&&[a.titre,a.ville,a.id].join(" ").toLowerCase().includes(query.trim().toLowerCase())).map(a=>({...a,mesures:a.mesures.filter(m=>m.jour>=since)}));
+ const all=shown.flatMap(a=>a.mesures);
+ const highlights=["affichage","clic","vue","telephone"];
+ function breakdown(rows:Measure[],key:"jour"|"appareil"|"origine"){
+ const groups=new Map<string,Measure[]>();for(const r of rows){const k=r[key];if(!groups.has(k))groups.set(k,[]);groups.get(k)!.push(r)}
+ return <div style={{overflowX:"auto"}}><table className="pro-grid"><thead><tr><th>{key==="jour"?"Jour":key==="origine"?"Provenance":"Écran"}</th><th>Affichages</th><th>Clics</th><th>Vues</th><th>Tél.</th></tr></thead><tbody>
+ {Array.from(groups.entries()).sort(([a],[b])=>b.localeCompare(a)).map(([k,rs])=><tr key={k}><td>{key==="jour"?k.split("-").reverse().join("/"):k}</td>{highlights.map(h=><td key={h}>{countMetric(rs,h)}</td>)}</tr>)}</tbody></table></div>
+ }
+ return <div className="pro-stats">
+ <div className="ac-line">
+ <label>Rechercher une annonce<input type="search" placeholder="Titre, ville, référence" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+ <label>Rubrique<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">Toutes les rubriques</option>{Array.from(new Set(listings.map(a=>a.categorie))).filter(Boolean).map(c=><option key={c}>{c}</option>)}</select></label>
+ <label>Statut<select value={state} onChange={e=>setState(e.target.value)}><option value="">Tous les statuts</option>{Array.from(new Set(listings.map(a=>a.statut))).filter(Boolean).map(c=><option key={c}>{c}</option>)}</select></label>
+ <label>Audience<select value={period} onChange={e=>setPeriod(Number(e.target.value))}><option value={0}>Tout l’historique</option><option value={1}>Aujourd’hui</option>{[7,30,90,365].map(d=><option key={d} value={d}>{d} derniers jours</option>)}</select></label>
+ </div>
+ <p><b>{shown.length} annonce(s)</b> · {shown.filter(a=>isLive(a.statut||"")).length} en ligne · {shown.filter(a=>/^vendu/i.test(a.statut)).length} vendues</p>
+ <div className="pro-kpis">{highlights.map(k=><div key={k}><strong>{countMetric(all,k).toLocaleString("fr-FR")}</strong>{metrics[k]}</div>)}</div>
+ <p>Audience mesurée avec accord. Les clics téléphone indiquent une intention d’appel. Favoris actuels et échanges cumulés, indépendamment de la période choisie.</p>
+ {all.length>0&&<details><summary>Audience globale par jour, écran et provenance</summary>{breakdown(all,"jour")}{breakdown(all,"appareil")}{breakdown(all,"origine")}</details>}
+ <h3>Détail par annonce</h3>
+ {!shown.length&&<p>{listings.length?"Aucune annonce ne correspond aux filtres.":"Les annonces publiées depuis ce compte apparaîtront ici."}</p>}
+ {shown.map(a=><details key={a.source+a.id} className="pro-entry"><summary>{a.titre} · {a.ville} · {price(a.prix)}<span style={{display:"block",marginTop:8,color:"#274764",fontWeight:500}}>{a.categorie} · {a.statut} · {countMetric(a.mesures,"vue")} vues · {countMetric(a.mesures,"clic")} clics · {countMetric(a.mesures,"telephone")} clics téléphone · {a.recus} messages reçus · {a.favoris} favoris</span></summary>
+ <p>Réf. {a.id} · Déposée le {new Date(a.created_at).toLocaleDateString("fr-FR")} {a.source!=="general"&&isLive(a.statut||"")&&<a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a>}</p>
+ <div className="pro-kpis">{Object.entries(metrics).map(([k,label])=><div key={k}><strong>{countMetric(a.mesures,k)}</strong>{label}</div>)}</div>
+ <p>{a.conversations} conversations · {a.recus} messages reçus · {a.envoyes} réponses envoyées · {a.questions} questions · {a.favoris} favoris</p>
+ {a.mesures.length?<>{breakdown(a.mesures,"jour")}{breakdown(a.mesures,"appareil")}{breakdown(a.mesures,"origine")}</>:<p>Aucune interaction mesurée sur cette période.</p>}
+ </details>)}</div>
+}
+function ProSetup({uid}:{uid:string}){
+ const [message,setMessage]=useState(""),[pending,setPending]=useState(false);
+ return <section className="ac-box"><h2>Créer mon compte professionnel</h2>
+ {!uid?<><p>Connectez-vous avec votre compte Google, puis renseignez le nom de votre établissement. Votre vitrine restera privée.</p>
+ <button onClick={async()=>{const r=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/compte/pro"}});if(r.error)setMessage("Connexion indisponible.")}}>Continuer avec Google</button></>:<form className="ac-line" onSubmit={async e=>{
+ e.preventDefault();const name=String(new FormData(e.currentTarget).get("name")||"").trim();if(name.length<2||pending)return;
+ setPending(true);const r=await supabase.rpc("tim_creer_espace_pro",{p_nom:name});if(r.error){setMessage("Création impossible. Vérifiez votre connexion et le nom de votre établissement.");setPending(false)}else window.location.assign("/compte/pro")
+ }}><label>Nom de l’établissement<input name="name" required minLength={2} maxLength={150}/></label><button disabled={pending}>Créer mon espace professionnel privé</button></form>}
+ <p role="status">{message}</p></section>
+}
+
 type Profile={nom:string|null;prenom:string|null;type_compte:string|null;created_at:string|null};
 const isLive=(s:string)=>["publiee","publiée","en_ligne","en ligne","active","actif"].includes(s.toLowerCase());
 const price=(v:number|null)=>v==null?"Prix non renseigné":Number(v).toLocaleString("fr-FR")+" €";
@@ -43,7 +90,7 @@ function Portrait({uid,change,garage=false}:{uid:string;change:(url:string)=>voi
  change(data.signedUrl);setNotice("Image enregistrée dans votre compte.");
  }catch(e){setNotice(e instanceof Error&&e.message.startsWith("Choisissez")?e.message:"Image non enregistrée. Vérifiez le format puis réessayez.")}finally{setWorking(false)}
  }
- return <details className="ac-editor"><summary>{garage?"Changer la photo de l’établissement":"Photo ou avatar"}</summary>
+ return <details className="ac-editor" open={garage||undefined}><summary>{garage?"Photo du garage ou de l’établissement":"Photo ou avatar"}</summary>
  <label>{garage?"Photo privée du tableau de bord":"Photo de profil"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={working} onChange={e=>{const f=e.target.files?.[0];if(f)void save(f);e.target.value=""}}/></label>
  {!garage&&<><h3>Créer mon avatar</h3><div className="ac-line">
  <span className="ac-preview" style={{background:color}}>{icon||letters.toUpperCase()||"?"}</span>
@@ -63,8 +110,8 @@ function MarketThread({thread,uid}:{thread:Thread;uid:string}){
  {items.map(m=><p key={m.id}><b>{m.expediteur_id===uid?"Vous":"Votre contact"}</b> · {new Date(m.created_at).toLocaleString("fr-FR")}<br/>{m.contenu}</p>)}
  <form className="ac-line" onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,contenu=String(new FormData(f).get("message")).trim();if(!contenu||pending)return;setPending(true);const r=await supabase.from("market_messages").insert({conversation_id:thread.id,expediteur_id:uid,contenu});setPending(false);if(r.error)setError("Message non envoyé.");else{f.reset();await read()}}}><input name="message" aria-label="Votre réponse" required maxLength={2000}/><button disabled={pending}>Répondre</button></form>{error}</details>
 }
-function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:boolean;stats:Daily[];ads:Ad[]}){
- const [tab,setTab]=useState(""),[ops,setOps]=useState<Operation[]>([]),[bills,setBills]=useState<Bill[]>([]),[docs,setDocs]=useState<string[]>([]),[warning,setWarning]=useState(""),[pending,setPending]=useState(false);
+function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:boolean;stats:Listing[];ads:Ad[]}){
+ const [tab,setTab]=useState(pro?"Statistiques":""),[ops,setOps]=useState<Operation[]>([]),[bills,setBills]=useState<Bill[]>([]),[docs,setDocs]=useState<string[]>([]),[warning,setWarning]=useState(""),[pending,setPending]=useState(false);
  const folder=uid+"/factures";
  async function refresh(){
  const [a,b,c]=await Promise.all([supabase.from("compte_operations").select("id,nature,titre,jour,montant,reference").eq("user_id",uid).order("jour",{ascending:false}),supabase.rpc("compte_mes_factures"),bucket.list(folder,{limit:1000,sortBy:{column:"created_at",order:"desc"}})]);
@@ -74,8 +121,6 @@ function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:b
  useEffect(()=>{if(uid)void refresh()},[uid]);
  const kind=tab==="Achats"?"achat":"vente",rows=ops.filter(o=>o.nature===kind);
  const sum=(records:Operation[])=>records.reduce((n,r)=>n+Number(r.montant),0);
- const days=Array.from(new Set(stats.map(s=>s.jour))).sort().reverse();
- const totals=(list:Daily[])=>[list.reduce((v,r)=>v+Number(r.vues),0),list.reduce((v,r)=>v+Number(r.clics),0)];
  return <section className="ac-box" aria-label="Activité du compte">
  <div className="ac-tabs">{["Achats","Ventes","Messages","Factures",...(pro?["Statistiques"]:[])].map(label=><button key={label} aria-expanded={tab===label} onClick={()=>setTab(tab===label?"":label)}>{label}</button>)}</div>
  {warning&&<p role="alert">{warning}</p>}
@@ -101,18 +146,15 @@ function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:b
  <label>Ajouter une facture PDF (5 Mo maximum)<input type="file" accept="application/pdf" disabled={pending} onChange={async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;if(f.type!=="application/pdf"||f.size>5242880){setWarning("Choisissez un PDF de 5 Mo maximum.");return}
  setPending(true);const r=await bucket.upload(folder+"/"+Date.now()+"-"+f.name.replace(/[^A-Za-z0-9._-]/g,"_"),f);setPending(false);if(r.error)setWarning("Échec du dépôt.");else await refresh()}}/></label>
  {docs.map(name=><div className="ac-row" key={name}>{name.slice(14)}<button onClick={async()=>{const {data}=await bucket.download(folder+"/"+name);if(!data){setWarning("Téléchargement impossible.");return}const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=name.slice(14);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}>Télécharger</button></div>)}</>}
- {tab==="Statistiques"&&pro&&<>
- <p>{ads.length} annonces chargées · {ads.filter(a=>isLive(a.statut)).length} en ligne · {ads.filter(a=>/^vendu/i.test(a.statut)).length} vendues · Ventes enregistrées manuellement : {price(sum(ops.filter(o=>o.nature==="vente")))}</p>
- <h3>Audience automobile</h3><p>{totals(stats)[0]} vues · {totals(stats)[1]} clics</p>
- {days.length?<><details open><summary>Par jour</summary>{days.map(day=>{const [v,c]=totals(stats.filter(s=>s.jour===day));return <div key={day} className="ac-row">{day.split("-").reverse().join("/")}<b>{v} vues · {c} clics</b></div>})}</details>
- <details><summary>Par annonce automobile</summary>{ads.filter(a=>a.source==="auto").map(a=>{const [v,c]=totals(stats.filter(s=>s.annonce_id===a.id));return <div className="ac-row" key={a.id}><a href={"/annonce/"+a.id}>{a.titre}</a><b>{v} vues · {c} clics</b></div>})}</details></>:<p>Aucune visite enregistrée sur la période disponible.</p>}</>}
+ {tab==="Statistiques"&&pro&&<><p>Ventes saisies manuellement · {price(sum(ops.filter(o=>o.nature==="vente")))}</p><Report listings={stats}/></>}
  </>}</div>}</section>
 }
 export default function MonCompte(){
+ const proPage=usePathname()==="/compte/pro";
  const [business,setBusiness]=useState<Record<string,unknown>|null>(null),[garage,setGarage]=useState(""),[threads,setThreads]=useState<Thread[]>([]);
  const info:Record<string,string>={type_pro:"Activité",adresse:"Adresse",code_postal:"Code postal",ville:"Ville",pays:"Pays",telephone:"Téléphone",telephone_public:"Téléphone public",email:"E-mail",site_web:"Site internet",interlocuteur_public:"Interlocuteur",horaires:"Horaires",langues_parlees:"Langues",marques_distribuees:"Marques",siret:"SIRET",tva_intracom:"TVA intracommunautaire",nombre_avis:"Avis",note_moyenne:"Note moyenne",description:"Présentation"};
  const [userId,setUserId]=useState("");const [email,setEmail]=useState("");const [person,setPerson]=useState<Profile|null>(null);const [avatarUrl,setAvatarUrl]=useState("");
- const [ads,setAds]=useState<Ad[]>([]);const [favCount,setFavCount]=useState(0);const [favorites,setFavorites]=useState<FavAd[]>([]);const [conversationCount,setConversationCount]=useState(0);const [savedCount,setSavedCount]=useState(0);const [stats,setStats]=useState<Daily[]>([]);
+ const [ads,setAds]=useState<Ad[]>([]);const [favCount,setFavCount]=useState(0);const [favorites,setFavorites]=useState<FavAd[]>([]);const [conversationCount,setConversationCount]=useState(0);const [savedCount,setSavedCount]=useState(0);const [stats,setStats]=useState<Listing[]>([]);
  const [busy,setBusy]=useState(true);const [issue,setIssue]=useState("");const [signingOut,setSigningOut]=useState(false);
  useEffect(()=>{let mounted=true;async function load(){
    try{
@@ -126,7 +168,7 @@ export default function MonCompte(){
       supabase.from("favoris").select("id,annonce_id").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100),
       supabase.from("conversations_auto").select("id",{count:"exact",head:true}).or("acheteur_id.eq."+user.id+",vendeur_id.eq."+user.id),
       supabase.from("recherches_sauvegardees").select("id",{count:"exact",head:true}).eq("user_id",user.id),
-      supabase.rpc("mes_statistiques_annonces_auto"),
+      supabase.rpc("tim_mes_fiches"),
       supabase.from("comptes_professionnels").select("*").eq("user_id",user.id).maybeSingle(),
       supabase.from("market_conversations").select("id,titre_annonce").or("buyer_id.eq."+user.id+",seller_id.eq."+user.id).order("created_at",{ascending:false})
     ]);
@@ -138,7 +180,7 @@ export default function MonCompte(){
     setFavCount((favs.data??[]).length);setConversationCount((convos.count??0)+(otherThreads.data?.length??0));setSavedCount(saved.count??0);
     setBusiness(company.data);setThreads(otherThreads.data??[]);
     if(company.error||otherThreads.error||statistics.error||profile.error)setIssue("Certaines informations sont momentanément indisponibles.");
-    setStats((statistics.data??[]) as Daily[]);
+    setStats((statistics.data??[]) as Listing[]);
     const ids=(favs.data??[] as Favorite[]).map(x=>x.annonce_id).slice(0,8);
     if(ids.length){
       const {data}=await supabase.from("annonces_auto").select("id,marque,modele,titre,prix,photos,ville").eq("statut","publiee").in("id",ids);
@@ -149,8 +191,9 @@ export default function MonCompte(){
    finally{if(mounted)setBusy(false)}
   }void load();return()=>{mounted=false}},[]);
  const online=useMemo(()=>ads.filter(a=>isLive(a.statut)),[ads]);
- const totalViews=stats.reduce((v,s)=>v+Number(s.vues??0),0);
- const adViews=(id:string)=>stats.filter(s=>s.annonce_id===id).reduce((n,s)=>n+Number(s.vues??0),0);
+ const totalViews=stats.reduce((v,s)=>v+countMetric(s.mesures,"vue"),0);
+ const metricFor=(id:string)=>stats.find(s=>s.id===id);
+ const adViews=(id:string)=>countMetric(metricFor(id)?.mesures??[],"vue");
  const avgAge=ads.length?Math.round(ads.reduce((v,a)=>v+Math.max(0,Date.now()-new Date(a.created_at).getTime())/86400000,0)/ads.length):0;
  const displayName=[person?.prenom,person?.nom].filter(Boolean).join(" ")||email.split("@")[0]||"Mon compte";
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
@@ -412,6 +455,17 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .ac-info dt{font-size:13px;color:#536682}
 .ac-info dd{margin:4px 0;font-weight:700;white-space:pre-line}
 @media(max-width:600px){.tim-account-dashboard .account-mainnav a{font-size:13px;padding:6px}.tim-account-dashboard .account-quick{justify-content:center}.ac-tabs{display:grid;grid-template-columns:1fr 1fr}.ac-tabs button:last-child:nth-child(odd){grid-column:1/-1}.ac-line label{width:100%}}
+.pro-cover{background:#edf4ff;padding:32px 16px;text-align:center;border-radius:12px;font-weight:700}
+.ac-box .ac-content:has(.pro-stats){max-height:none;overflow:visible}
+.pro-stats select{min-height:42px;width:100%;border:1px solid #bccde1;border-radius:8px;padding:8px;background:white;color:#102852;font-size:16px}
+.pro-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.pro-kpis div{padding:14px;background:#edf4ff;color:#13376a;border-radius:10px;font-size:14px}
+.pro-kpis strong{display:block;font-size:24px;margin-bottom:4px}
+.pro-entry{border:1px solid #d6e0ef;padding:12px;border-radius:12px;margin:12px 0}
+.pro-grid{border-collapse:collapse;width:100%;margin:12px 0;text-align:right;font-size:14px}
+.pro-grid :is(td,th){padding:9px;white-space:nowrap;border-bottom:1px solid #d6e0ef}
+.pro-grid :is(td,th):first-child{text-align:left}
+.pro-grid th{background:#09285a;color:white}
 `}</style>
  <header className="account-topbar">
 
@@ -432,14 +486,16 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 
   </nav>
   <div className="account-quick">
+   <a className="profile-link" href={proPage?"/compte":"/compte/pro"}>{proPage?"Mon compte":"Mon compte professionnel"}</a>
    <a className="account-quick-link" href="/favoris"><Heart size={20}/><span>Favoris</span></a>
    <a className="account-quick-link" href="/compte/messages"><MessageSquare size={20}/><span>Messages</span>{conversationCount>0?<span className="count">{conversationCount}</span>:null}</a>
    <a className="account-post" href="/deposer"><Plus size={16}/>Déposer une annonce</a>
    <a href="/compte/profil" aria-label="Accéder à mon profil" className="tiny-avatar">{avatarUrl&&userId?<img src={avatarUrl} alt="Avatar du compte"/>:<UserRound size={20}/>}</a>
   </div>
  </header>
+ {proPage&&!busy&&!isPro&&<ProSetup uid={userId}/>}
  {isPro&&userId&&<section className="ac-box">
- {cover&&<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>}
+ {cover?<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>:<div className="pro-cover">Ajoutez la photo de votre garage ou établissement ci-dessous</div>}
  <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
  <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
  <Portrait uid={userId} change={setGarage} garage/>
@@ -447,19 +503,19 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
  <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
  </section>}
- <section className="dash-hero"><div><h1>Mon compte</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
+ <section className="dash-hero"><div><h1>{proPage||isPro?"Mon compte professionnel":"Mon compte"}</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
  </section>
  {userId&&<Portrait uid={userId} change={setAvatarUrl}/>} 
  {!userId&&!busy&&<section className="sign-in-notice"><div><strong>Connectez-vous à votre compte</strong><p style={{margin:"6px 0 0",fontSize:13}}>Le tableau de bord est prêt. Vos annonces, favoris et statistiques apparaîtront après connexion.</p></div><a href="/compte/profil">Se connecter →</a></section>}
- <Activity key={userId} uid={userId} threads={threads} pro={isPro} stats={stats} ads={ads}/>
+ <Activity key={userId+String(isPro)} uid={userId} threads={threads} pro={isPro} stats={stats} ads={ads}/>
  <div className="workarea"><div className="work-content"><div className="overview">Vue d’ensemble {isPro?"— Espace professionnel":""}</div>
  {issue&&<p role="status" style={{color:"#a34113"}}>{issue}</p>}
  <div className="stats-grid">
- <div className="stat"><span className="stat-icon"><Eye size={25}/></span><div><b>{userId?totalViews.toLocaleString("fr-FR"):"—"}</b><small>Vues automobiles</small></div></div>
+ <div className="stat"><span className="stat-icon"><Eye size={25}/></span><div><b>{userId?totalViews.toLocaleString("fr-FR"):"—"}</b><small>Vues des annonces</small></div></div>
  <div className="stat"><span className="stat-icon"><Heart size={25}/></span><div><b>{userId?favCount:"—"}</b><small>Mes favoris enregistrés</small></div></div>
  <div className="stat"><span className="stat-icon"><MessageSquare size={24}/></span><div><b>{userId?conversationCount:"—"}</b><small>Conversations</small></div></div>
- <div className="stat"><span className="stat-icon"><ChartNoAxesCombined size={24}/></span><div><b>{userId?stats.reduce((n,r)=>n+Number(r.clics),0):"—"}</b><small>Clics automobiles</small></div></div>
+ <div className="stat"><span className="stat-icon"><ChartNoAxesCombined size={24}/></span><div><b>{userId?stats.reduce((n,r)=>n+countMetric(r.mesures,"clic"),0):"—"}</b><small>Clics vers les annonces</small></div></div>
  <div className="stat"><span className="stat-icon"><CalendarDays size={24}/></span><div><b>{userId?avgAge:"—"}</b><small>Jours d’ancienneté moyenne</small></div></div>
  </div>
  <div className="dash-columns">
@@ -467,7 +523,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {ads.length===0?<p className="empty">{busy?"Chargement des annonces…":userId?"Vous n’avez pas encore déposé d’annonce.":"Connectez-vous pour retrouver les annonces que vous avez publiées."} <a href={userId?"/deposer":"/compte/profil"} style={{color:"#114bb9",fontWeight:900}}>{userId?"Déposer ma première annonce →":"Se connecter →"}</a></p>:ads.slice(0,4).map(a=><div className="adrow" key={a.source+a.id}>
  {a.photos?.[0]?<img src={a.photos[0]} alt="Photographie de l'annonce" />:<span className="picture-empty">📷</span>}
  <div className="adtext"><strong title={a.titre}>{a.titre}</strong><b>{price(a.prix)}</b><small>{isLive(a.statut)?"🟢 En ligne":a.statut} · {a.ville}</small>{a.source==="auto"&&<small style={{display:"block",marginTop:4}}>◉ {adViews(a.id).toLocaleString("fr-FR")} vues suivies</small>}</div>
- <div className="account-admetrics">{a.source==="auto"&&<span><Eye size={13}/> {adViews(a.id)} vues</span>}{a.source==="auto"&&<span><Heart size={13}/> Favoris : —</span>}<span><MessageSquare size={13}/> Contacts : —</span></div>
+ <div className="account-admetrics"><span><Eye size={13}/> {adViews(a.id)} vues</span><span><Heart size={13}/> {metricFor(a.id)?.favoris??0} favoris</span><span><MessageSquare size={13}/> {metricFor(a.id)?.recus??0} messages reçus</span></div>
  <div className="ad-actions"><a href="/compte/annonces"><Pencil size={13}/> Modifier</a><a className={isLive(a.statut)?"boost-action":"reactivate-action"} href="/compte/annonces"><Rocket size={13}/>{isLive(a.statut)?"Booster":"Gérer"}</a><a className="more-action" href={a.source==="auto"?"/annonce/"+a.id:"/compte/annonces"} title="Consulter l’annonce"><MoreVertical size={14}/></a></div>
  </div>)}
  <div style={{textAlign:"center",paddingTop:13}}><a href="/compte/annonces" style={{color:"#1248b7",fontWeight:850,fontSize:15}}>Voir toutes mes annonces →</a></div>
@@ -478,7 +534,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <section className="panel" id="mes-recherches" style={{marginBottom:15}}><div className="panel-header"><h2><Search size={20} style={{verticalAlign:"middle",marginRight:8}}/>Mes recherches enregistrées</h2><a href="/automobile/recherche-personnalisee">Gérer mes recherches véhicules →</a></div><p className="empty">{busy?"Chargement des recherches…":userId?savedCount+" recherche"+(savedCount===1?"":"s")+" enregistrée"+(savedCount===1?"":"s")+" dans votre compte.":"Connectez-vous pour retrouver vos recherches personnelles."}</p><p className="empty">Retrouvez vos critères de recherche de véhicules, modifiez-les ou supprimez-les à tout moment.</p><div className="ad-actions" style={{maxWidth:"none",flexWrap:"wrap"}}><a href={userId?"/automobile/recherche-personnalisee":"/compte/profil"} style={{background:"#ffcf00",color:"#09285a",borderColor:"#ffcf00"}}>{userId?"Ouvrir mes recherches":"Se connecter"} <ArrowRight size={14}/></a><a href="/automobile/recherche-personnalisee"><Plus size={14}/> Nouvelle recherche</a></div></section>
  <section className="mia" id="mia-conseil"><div style={{flex:1}}><strong><Lightbulb size={18} style={{verticalAlign:"middle",marginRight:8}}/> Conseil de Mia</strong><p>Votre annonce peut attirer davantage de contacts avec trois photos supplémentaires et une description plus précise.</p><a href="/compte/annonces" style={{display:"inline-block",background:"#008b44",padding:"10px 16px",borderRadius:7,color:"white",fontSize:12,fontWeight:850}}>Améliorer mon annonce ✦</a></div><span className="ac-mia" role="img" aria-label="Mia"/></section>
  </div></div>
- <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Statistiques disponibles pour les annonces automobiles depuis l’activation du suivi. Aucune statistique n’est inventée.</p>
+ <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Les statistiques d’audience couvrent les interactions mesurées depuis l’activation du suivi dans chaque rubrique.</p>
  </div></div>
  <div className="trust"><span><Gift size={25}/><span><strong>100% GRATUIT</strong><small>pour les particuliers</small></span></span><span><ShieldCheck size={25}/><span><strong>ANNONCES VÉRIFIABLES</strong><small>par les utilisateurs</small></span></span><span><LockKeyhole size={25}/><span><strong>ESPACE SÉCURISÉ</strong><small>Votre compte personnel</small></span></span><span><UsersRound size={25}/><span><strong>COMMUNAUTÉ TOUT ICI</strong><small>Acheteurs et vendeurs</small></span></span><span><Headset size={25}/><span><strong>AIDE & SUPPORT</strong><small>Informations et assistance</small></span></span></div>
  </main>;
