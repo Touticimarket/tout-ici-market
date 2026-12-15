@@ -10,7 +10,7 @@ const categories = [
   { name:"Voyages & Séjours", href:"/vacances-loisirs", image:"vacances-loisirs" },
   { name:"Loisirs & Culture", href:"/loisirs-culture", image:"vacances-loisirs" },
   { name:"Mode & Famille", href:"/mode-famille", image:"mode-famille" },
-  { name:"Bon plan", href:"/bon-plan", image:"bon-plan" },
+  { name:"Bons plans", href:"/bon-plan", image:"bon-plan" },
   { name:"Autres", href:"/autres", image:"autres" }
 ];
 
