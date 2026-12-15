@@ -27,7 +27,7 @@ export function historyValue(a:VehicleHistory,key:'origineVehicule'|'proprietair
  return a.premiere_main===true?'1':null;
 }
 export type Listing = VehicleHistory & {
- id:string; type_vehicule:string|null; titre:string|null; marque:string|null; modele:string|null; finition:string|null; prix:number|null; annee:number|null; kilometrage:number|null; ville:string|null; departement:string|null; code_postal:string|null; carburant:string|null; boite:string|null; puissance_ch:number|null; nombre_places:number|null; etat_vehicule:string|null; carrosserie:string|null; description:string|null; photos:string[]|null; latitude:number|null; longitude:number|null; created_at:string; type_vendeur:string|null; couleur?:string|null; options?:string[]|null;
+ statut?:string; id:string; type_vehicule:string|null; titre:string|null; marque:string|null; modele:string|null; finition:string|null; prix:number|null; annee:number|null; kilometrage:number|null; ville:string|null; departement:string|null; code_postal:string|null; carburant:string|null; boite:string|null; puissance_ch:number|null; nombre_places:number|null; etat_vehicule:string|null; carrosserie:string|null; description:string|null; photos:string[]|null; latitude:number|null; longitude:number|null; created_at:string; type_vendeur:string|null; couleur?:string|null; options?:string[]|null;
 };
 export type Filter = {key:string;label:string;kind:'text'|'select'|'range';options?:string[];unit?:string};
 export type VehiclePageConfig = {title:string;subtitle:string;icon:string;types:string[];fields:Filter[]};
@@ -80,7 +80,7 @@ const typeAliases:Record<string,string[]>={moto:['motos'],scooter:['scooters'],q
 export function matches(a:Listing,fields:Filter[],f:Criteria){
  for(const x of fields){const val=fieldValue(a,x.key);if(x.kind==='range'){const min=f[x.key+'Min'],max=f[x.key+'Max'];if(min||max){const n=numeric(val);if(n===null||(min&&n<Number(min))||(max&&n>Number(max)))return false;}}else if(f[x.key]){const wanted=norm(f[x.key]),actual=norm(val);if(x.kind==='text'){if(x.key==='marque'){if(!sameBrand(actual,wanted))return false;}else if(x.key==='modele'?!matchesModel(actual,wanted):!actual.includes(wanted))return false;}else if(x.key==='couleur'){if(!matchesVehicleColor(String(val??''),f.couleur))return false;}else if(x.key==='type'){if(actual!==wanted&&!(typeAliases[wanted]??[]).includes(actual)&&!(wanted==='camping-car'&&actual.startsWith('camping-car ')))return false;}else if(actual!==wanted)return false;}}
  const wantedEquipment=readEquipment(f.equipements);if(wantedEquipment.length&&!wantedEquipment.every(e=>a.options?.some(o=>norm(o)===norm(e))))return false;
- const q=norm(f.q);const words=q.split(/\s+/).filter(Boolean);const searchable=norm([a.titre,a.marque,a.modele,a.finition,a.description,...fields.map(field=>fieldValue(a,field.key))].join(' '));if(q&&!words.every(word=>searchable.includes(word)))return false;
+ const q=norm(f.q);const words=q.split(/\s+/).filter(Boolean);const searchable=norm([a.titre,a.marque,a.modele,a.finition,a.description,...(a.options??[]),...fields.map(field=>fieldValue(a,field.key))].join(' '));if(q&&!words.every(word=>searchable.includes(word)))return false;
  const city=norm(f.ville);if(city&&!norm([a.ville,a.code_postal,a.departement].join(' ')).includes(city))return false;
  return true;
 }
