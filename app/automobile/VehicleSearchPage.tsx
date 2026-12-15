@@ -22,7 +22,7 @@ import {recordedVehicleColor,vehicleColors} from '../lib/vehicleColors';
 import VehicleCover from '../components/VehicleCover';
 import {regionalVehicleHref, regionalVehicles} from '../lib/regionalVehicles';
 
-const regionalListings = regionalVehicles.map(vehicle => ({
+const regionalListings: Listing[] = regionalVehicles.map(vehicle => ({
   id: vehicle.id, type_vehicule: vehicle.category, titre: vehicle.title, marque: vehicle.brand || null,
   modele: vehicle.model, finition: null, prix: vehicle.price, annee: vehicle.year,
   kilometrage: vehicle.km, ville: vehicle.city, departement: vehicle.postalCode.slice(0, 2), code_postal: vehicle.postalCode,
