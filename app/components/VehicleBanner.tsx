@@ -38,6 +38,13 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.auto-home.auto-home>.tim-vehicle-banner-v4.tim-banner-main{width:100cqw!important;height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;aspect-ratio:3/1!important;background:#fff!important}
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.auto-home.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading{display:none!important}
  html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.auto-home.auto-home>.tim-vehicle-banner-v4.tim-banner-main>img.tim-banner-photo.tim-banner-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;transform:none!important}
+ /* La photo Automobile occupe tout le cadre mobile commun 3:1. */
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.vehicles-sub.cars-search>.tim-vehicle-banner-v4>.tim-banner-heading{display:none!important}
+ html body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content>main.vehicles-sub.cars-search>.tim-vehicle-banner-v4>img.tim-banner-photo{
+   position:absolute!important;inset:0!important;display:block!important;
+   width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+   object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;
+ }
  }
  `}</style>
  <div className="tim-banner-heading"><strong>{heading}</strong><span>{subtitle}</span></div>
