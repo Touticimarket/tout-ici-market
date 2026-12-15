@@ -687,7 +687,7 @@ html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-e
 <VehicleCategoryNav query={motCle} onQueryChange={setMotCle} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({block:"start",behavior:"smooth"})}/>
 
 <div className="inner">
-<VehicleResultsLayout filters={searchForm} criteria={selectedCriteria} onReset={reset}>{<div className="search-layout">
+<VehicleResultsLayout filters={searchForm} criteria={selectedCriteria} onReset={reset} onRemove={label=>{switch(label){case 'Origine du véhicule':setOrigineVehicule('');break;case 'Nombre de propriétaires':setProprietaires('');break;case 'Marque':setMarqueId('');setModeleId('');setFinitionId('');break;case 'Modèle':setModeleId('');setFinitionId('');break;case 'Finition':setFinitionId('');break;case 'Prix (€)':setPrixMin('');setPrixMax('');break;case 'Année':setAnneeMin('');setAnneeMax('');break;case 'Kilométrage (km)':setKmMin('');setKmMax('');break;case 'Puissance (ch)':setPuissanceMin('');setPuissanceMax('');break;case 'Énergie':setCarburant('');break;case 'Boîte':setBoite('');break;case 'Carrosserie':setCarrosserie('');break;case 'Couleur':setCouleur('');break;case 'Portes':setPortes('');break;case 'Places':setPlaces('');break;case 'Vendeur':setTypeVendeur('');break;case 'Localisation':setVille('');setDepartement('');break;case 'Rayon':setRayon('france');setCommune(null);setMyPosition(null);break;case 'Mot-clé':setMotCle('');break;case 'Équipements':setEquipements([]);break;}}}>{<div className="search-layout">
 
 <section id="tim-vehicle-results" className="search-results" aria-label={"Annonces "+category.title}>
 {error&&<p role="alert">{error}</p>}
