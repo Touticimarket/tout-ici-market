@@ -77,7 +77,8 @@ export default async function Home(){
       @media(max-width:390px){.tim-home .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-home .category-title{font-size:12px;min-height:38px}}
       .tim-home .tim-static-home-hero{width:100%;border-radius:16px;overflow:hidden;margin:1px 0 15px;border:1px solid #e0e8f3;box-shadow:0 3px 13px #071d4614;background:#edf6ff}
       .tim-home .tim-static-home-hero img{width:100%;height:100%;display:block;aspect-ratio:auto;object-fit:contain}
-      @media(max-width:760px){.tim-home .tim-static-home-hero img{aspect-ratio:3/1;object-fit:cover}}
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{aspect-ratio:auto!important;height:auto!important;background:transparent!important}
+      html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner>img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important}
       html body .tim-home .tim-static-home-hero.tim-uniform-banner.tim-uniform-banner.tim-uniform-banner{background:transparent!important}
       /* Accueil : rubriques plus grandes, en haut comme dans la colonne gauche. */
       body:has(.tim-home) .tim-shell{grid-template-columns:minmax(258px,286px) minmax(0,1fr);gap:14px}
@@ -98,7 +99,7 @@ export default async function Home(){
 
       @media(max-width:760px){.tim-home #tim-categories-title{width:100%!important;text-align:center!important;justify-content:center!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}}
     `}</style>
-    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/bandeau-accueil-final.png.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
+    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/accueil%20tout%20ici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div className="category-grid">
