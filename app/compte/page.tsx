@@ -392,8 +392,6 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .account-mainnav a{font-size:14px;color:#fff;padding:9px}
 .tim-account-dashboard .account-mainnav a:hover{color:#082755}
 .tim-account-dashboard .account-quick{justify-content:flex-end;flex-wrap:wrap}
-.tim-account-dashboard .ac-brand{display:flex;justify-content:center;background:#ffdb00;border-radius:14px;padding:12px;margin:18px 0}
-.ac-brand img{width:230px;max-width:85%;height:auto;object-fit:contain}
 .tim-account-dashboard .ac-mia{background:white url(/depot/mia-bandeau-valide.webp) 6.4% 12%/530% auto no-repeat;flex:none;width:clamp(72px,8vw,112px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px white}
 .tim-account-dashboard .ac-box,.tim-account-dashboard .ac-editor{margin:14px 0;background:white;border:1px solid #dce5f2;border-radius:14px;padding:15px;overflow-wrap:anywhere;color:#102852}
 .ac-tabs,.ac-line,.ac-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -483,6 +481,5 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Statistiques disponibles pour les annonces automobiles depuis l’activation du suivi. Aucune statistique n’est inventée.</p>
  </div></div>
  <div className="trust"><span><Gift size={25}/><span><strong>100% GRATUIT</strong><small>pour les particuliers</small></span></span><span><ShieldCheck size={25}/><span><strong>ANNONCES VÉRIFIABLES</strong><small>par les utilisateurs</small></span></span><span><LockKeyhole size={25}/><span><strong>ESPACE SÉCURISÉ</strong><small>Votre compte personnel</small></span></span><span><UsersRound size={25}/><span><strong>COMMUNAUTÉ TOUT ICI</strong><small>Acheteurs et vendeurs</small></span></span><span><Headset size={25}/><span><strong>AIDE & SUPPORT</strong><small>Informations et assistance</small></span></span></div>
- <a href="/" className="ac-brand" aria-label="Retour à l’accueil"><img src="/logo%20toutici%20annonces4.png" alt="Tout ici Annonces"/></a>
  </main>;
 }
