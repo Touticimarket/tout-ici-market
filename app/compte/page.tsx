@@ -172,7 +172,20 @@ html body:has(.tim-account-dashboard)>header.tim-header.tim-header [role=status]
  html body:has(.tim-account-dashboard)>header.tim-header .tim-home-search .search-symbol{display:none!important}
  html body:has(.tim-account-dashboard)>header.tim-header .tim-home-search button{padding:8px 6px!important;font-size:12px!important}
 }
-html body:has(.tim-account-dashboard)>header.tim-header.tim-header>a.tim-logo.tim-logo,
+html body:has(.tim-account-dashboard)>header.tim-header.tim-header>a.tim-logo.tim-logo{
+ display:block!important;order:-1!important;flex:none!important;margin:0!important;
+}
+@media(min-width:761px){
+ html body:has(.tim-account-dashboard)>header.tim-header.tim-header{
+  justify-content:flex-start!important;column-gap:clamp(18px,3vw,48px)!important;
+ }
+ html body:has(.tim-account-dashboard)>header.tim-header.tim-header>a.tim-logo.tim-logo{
+  width:clamp(230px,26vw,390px)!important;
+ }
+ html body:has(.tim-account-dashboard)>header.tim-header.tim-header .tim-home-search{
+  flex:1 1 0%!important;width:auto!important;
+ }
+}
 html body:has(.tim-account-dashboard)>header.tim-header.tim-header>nav.tim-header-links,
 html body:has(.tim-account-dashboard)>.tim-navbar{display:none!important}
 html body .tim-account-shell,
