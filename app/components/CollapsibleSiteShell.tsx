@@ -88,8 +88,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
 
  /* PC : même panorama que la référence Immobilier, contenu élargi. */
  @media(min-width:1051px){
-   html body #tim-category-shell.tim-shell{max-width:1392px!important}
-   html body #tim-category-shell>.tim-content>main{max-width:1360px!important}
+   html body #tim-category-shell.tim-shell{max-width:1596px!important}
+   html body #tim-category-shell>.tim-content>main{max-width:1564px!important}
    html body #tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner){
      aspect-ratio:75/16!important;width:100%!important;max-width:none!important;
    }
