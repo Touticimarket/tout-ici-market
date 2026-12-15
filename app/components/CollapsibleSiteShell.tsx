@@ -270,7 +270,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner>img{
    position:absolute!important;inset:0!important;display:block!important;
    width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;
-   aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;padding:0!important;
+   aspect-ratio:auto!important;object-fit:cover!important;object-position:center 30%!important;margin:0!important;padding:0!important;
    background:transparent!important;transform:none!important;filter:none!important;
  }
    /* Typographie des rubriques alignée sur Automobile, sans toucher aux bannières. */
