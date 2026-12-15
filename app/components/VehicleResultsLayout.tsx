@@ -12,14 +12,14 @@ export default function VehicleResultsLayout({children,criteria,onReset,filters,
  }
  return <div className={"tim-vehicle-results-frame"+(filters?" cars-filter-layout":"")}>
  <style>{`
- html body #tim-category-shell .tim-vehicle-results-frame{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;align-items:start;gap:14px;width:100%;min-width:0}
+ html body #tim-category-shell .tim-vehicle-results-frame{display:grid!important;grid-template-columns:245px minmax(0,1fr)!important;align-items:start;gap:14px;width:100%;min-width:0}
  html body #tim-category-shell .tim-vehicle-results-frame>.tim-results-main{width:100%;min-width:0}
  html body #tim-category-shell .tim-vehicle-results-frame .tim-search-summary{min-width:0;background:#fff;border:1px solid #d5e0ed;border-radius:12px;padding:12px;color:#09285a}
- html body #tim-category-shell .tim-search-summary h2{font-size:17px;font-weight:850;margin:0 0 12px;line-height:1.3}
+ html body #tim-category-shell .tim-search-summary h2{font-size:19px;font-weight:850;margin:0 0 12px;line-height:1.3}
  html body #tim-category-shell .tim-search-summary dl{margin:0 0 12px}
  html body #tim-category-shell .tim-search-summary dl>div{border-bottom:1px solid #e6edf5;padding:7px 0;overflow-wrap:anywhere}
- html body #tim-category-shell .tim-search-summary dt{font-size:12px;font-weight:600;color:#52637d}
- html body #tim-category-shell .tim-search-summary dd{font-size:13px;font-weight:800;margin:3px 0 0}
+ html body #tim-category-shell .tim-search-summary dt{font-size:14px;font-weight:700;color:#09285a}
+ html body #tim-category-shell .tim-search-summary dd{font-size:15px;font-weight:800;margin:3px 0 0}
  html body #tim-category-shell .tim-search-summary p{font-size:13px;color:#52637d;line-height:1.45}
  html body #tim-category-shell .tim-search-summary button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;width:100%;margin:7px 0 0;padding:8px 6px;border:1px solid #c7d5e7;border-radius:8px;background:#fff;color:#09285a;font:700 13px Arial,Helvetica,sans-serif;cursor:pointer}
  html body #tim-category-shell .tim-search-summary .tim-more-filter{background:#ffcf06;border-color:#efbd00}
@@ -50,11 +50,16 @@ export default function VehicleResultsLayout({children,criteria,onReset,filters,
  html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick{padding:14px!important;margin:6px 0 0!important}
  html body #tim-category-shell .cars-filter-panel .tim-quick-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
  html body #tim-category-shell .cars-filter-panel .tim-quick-actions button{width:100%;min-width:0!important}
+ html body #tim-category-shell .cars-filter-panel>summary{font-size:17px!important;font-weight:850!important}
+ html body #tim-category-shell .cars-filter-panel .tim-more-filter-link{font-size:16px!important;font-weight:800!important}
+ html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick label,html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick .vs-filter label{font-size:16px!important;font-weight:800!important;color:#09285a!important}
+ html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick input:not([type=checkbox]),html body #tim-category-shell .cars-filter-panel .tim-vehicle-quick select{font-size:15px!important;font-weight:600!important}
+ html body #tim-category-shell .cars-filter-panel .tim-advanced-groups>details>summary{font-size:16px!important;font-weight:800!important}
  @media(min-width:851px){
-   html body #tim-category-shell .tim-vehicle-results-frame.cars-filter-layout{grid-template-columns:clamp(280px,25vw,340px) minmax(0,1fr)!important;gap:18px}
+   html body #tim-category-shell .tim-vehicle-results-frame.cars-filter-layout{grid-template-columns:clamp(305px,27vw,370px) minmax(0,1fr)!important;gap:18px}
    html body #tim-category-shell .cars-filter-panel{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-gutter:stable}
  }
-`}</style><style>{`.tim-active-criteria{background:white;border:1px solid #d5e0ed;border-radius:12px;padding:14px;margin-bottom:12px;color:#09285a}.tim-active-criteria>div{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.tim-active-criteria button{font:600 14px Arial,sans-serif;color:#09285a;background:#edf2f9;border:1px solid #d5e0ed;border-radius:7px;padding:8px 10px;cursor:pointer;text-align:left}.tim-active-criteria button span{font-size:19px;margin-left:5px}.tim-active-criteria .tim-clear-criteria{background:none;border:0;text-decoration:underline;padding:4px 0}.tim-more-filter-link{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:8px 0;padding:10px;background:#ffcf06;color:#09285a;border:1px solid #efbd00;border-radius:8px;font-weight:800;cursor:pointer}`}</style>
+`}</style><style>{`.tim-active-criteria{background:white;border:1px solid #d5e0ed;border-radius:12px;padding:14px;margin-bottom:12px;color:#09285a}.tim-active-criteria>div{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.tim-active-criteria button{font:700 15px Arial,sans-serif;color:#09285a;background:#edf2f9;border:1px solid #d5e0ed;border-radius:7px;padding:8px 10px;cursor:pointer;text-align:left}.tim-active-criteria button span{font-size:19px;margin-left:5px}.tim-active-criteria .tim-clear-criteria{background:none;border:0;text-decoration:underline;padding:4px 0}.tim-more-filter-link{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:8px 0;padding:10px;background:#ffcf06;color:#09285a;border:1px solid #efbd00;border-radius:8px;font-weight:800;cursor:pointer}`}</style>
  {filters?<details open className="cars-filter-panel"><summary>Filtres de recherche</summary><button type="button" className="tim-more-filter-link" onClick={()=>showFilters(true)}><SlidersHorizontal size={17}/> Plus de filtres</button>{filters}</details>:<aside className="tim-search-summary" aria-label="Votre recherche"><h2>Votre recherche</h2>{criteria.length?<dl>{criteria.map((c,i)=><div key={c.label+":"+i}><dt>{c.label}</dt><dd>{c.value}</dd></div>)}</dl>:<p>Tous les véhicules de cette catégorie, sans filtre supplémentaire.</p>}<button type="button" onClick={()=>showFilters()}>Modifier ma recherche</button><button type="button" className="tim-more-filter" onClick={()=>showFilters(true)}><SlidersHorizontal size={17}/> Plus de filtres</button><button type="button" onClick={onReset}><RotateCcw size={15}/> Réinitialiser</button></aside>}
  <div className="tim-results-main">{onRemove&&criteria.length>0&&<section className="tim-active-criteria" aria-label="Critères actifs"><strong>Votre recherche</strong><div>{criteria.map((c,i)=><button type="button" key={c.label+":"+i} onClick={()=>onRemove(c.label)} aria-label={"Retirer "+c.label}>{c.label} : {c.value} <span aria-hidden="true">×</span></button>)}</div><button className="tim-clear-criteria" type="button" onClick={onReset}>Réinitialiser les filtres</button></section>}{children}</div></div>;
 }
