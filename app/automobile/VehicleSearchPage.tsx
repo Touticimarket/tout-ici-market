@@ -93,7 +93,7 @@ export default function VehicleSearchPage({slug}:{slug:string}){
        {radius==='france'?<input aria-label="Ville ou code postal" placeholder="Ville ou code postal" value={filters.ville??''} onChange={e=>set('ville',e.target.value)}/>:position?<small>Position actuelle utilisée</small>:<CommuneSelect value={commune} onChange={c=>{setCommune(c);setShown(24)}}/>}
        <AroundMeButton active={position!==null} onLocate={p=>{setPosition(p);setCommune(null);setFilters(f=>({...f,ville:''}));if(radius==='france')setRadius('1');setShown(24)}} onClear={()=>{setPosition(null);setRadius('france')}}/>
       </div>
-  </VehicleQuickSearch>} criteria={selectedCriteria} onReset={reset}><section className="vs-content">
+  </VehicleQuickSearch>} criteria={selectedCriteria} onReset={reset} onRemove={label=>{if(label==='Rayon'){changeRadius('france');return}if(label==='Localisation'){set('ville','');return}if(label==='Mot-clé'){set('q','');return}if(label==='Équipements'){set('equipements','');return}const f=cfg.fields.find(x=>x.label===label);if(!f)return;if(f.kind==='range'){setFilters(old=>({...old,[f.key+'Min']:'',[f.key+'Max']:''}));setShown(24)}else set(f.key,'')}}><section className="vs-content">
    <div className="vs-heading"><div><h1>{cfg.title}</h1><p>{cfg.subtitle}</p></div></div>
    <div className="vs-layout">
 
