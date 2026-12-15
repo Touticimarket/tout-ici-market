@@ -43,10 +43,41 @@ function Report({listings}:{listings:Listing[]}){
  {a.mesures.length?<>{breakdown(a.mesures,"jour")}{breakdown(a.mesures,"appareil")}{breakdown(a.mesures,"origine")}</>:<p>Aucune interaction mesurée sur cette période.</p>}
  </details>)}</div>
 }
+type ImportedCar={id:string;titre:string;prix:number;marque:string;modele:string;finition:string;kilometrage:number;annee:number;carburant:string;boite:string;photos:string[];options:string[];description:string;statut:string;details_complementaires:{reference_pro?:string;source_url?:string;prix_source_ht?:number;photos_supplementaires?:string[];controle_import?:string}};
+function ImportedStock({uid}:{uid:string}){
+ const [cars,setCars]=useState<ImportedCar[]>([]),[selected,select]=useState(""),[index,setIndex]=useState(0),[filter,setFilter]=useState(""),[failed,fail]=useState(false);
+ useEffect(()=>{let active=true;void (async()=>{
+ const r=await supabase.from("annonces_auto").select("id,titre,prix,marque,modele,finition,kilometrage,annee,carburant,boite,photos,options,description,statut,details_complementaires").eq("user_id",uid).not("details_complementaires->>reference_pro","is",null).order("marque");
+ if(active){fail(!!r.error);setCars((r.data??[]) as ImportedCar[])}
+ })();return()=>{active=false}},[uid]);
+ if(failed)return <p role="alert">Impossible de charger le stock importé.</p>;
+ if(!cars.length)return null;
+ const chosen=cars.find(c=>c.id===selected);
+ const photos=(c:ImportedCar)=>[...(c.photos||[]),...(Array.isArray(c.details_complementaires.photos_supplementaires)?c.details_complementaires.photos_supplementaires:[])];
+ const gallery=chosen?photos(chosen):[];
+ return <details className="ac-box"><summary>Mon stock importé · {cars.length} véhicules · {cars.filter(c=>c.statut==="brouillon").length} brouillons</summary>
+ {chosen?<article><button onClick={()=>select("")}>← Retour au stock</button><h2>{chosen.titre}</h2>
+ <p>Réf. {chosen.details_complementaires.reference_pro} · {chosen.statut} · <strong>{price(chosen.prix)} {chosen.details_complementaires.prix_source_ht?"HT":""}</strong></p>
+ {chosen.details_complementaires.controle_import&&<p style={{background:"#fff1b8",padding:14,borderRadius:8}}>{chosen.details_complementaires.controle_import}</p>}
+ {gallery.length>0&&<><img style={{display:"block",width:"100%",height:"min(52vh,500px)",objectFit:"contain",background:"#f3f6fb"}} src={gallery[index]} referrerPolicy="no-referrer" alt={chosen.titre}/>
+ <p>Photo {index+1} sur {gallery.length} {index>=20?"· Photo supplémentaire du dossier privé":""}</p>
+ <div style={{display:"flex",gap:6,overflowX:"auto"}}>{gallery.map((url,i)=><button key={i} style={{padding:3,flex:"none"}} onClick={()=>setIndex(i)} aria-pressed={i===index}><img src={url} alt={"Photo "+(i+1)} loading="lazy" referrerPolicy="no-referrer" style={{width:94,height:68,objectFit:"contain"}}/></button>)}</div></>}
+ <h3>{chosen.finition}</h3><p>{chosen.annee} · {chosen.kilometrage.toLocaleString("fr-FR")} km · {chosen.carburant} · {chosen.boite}</p>
+ <details><summary>Équipements et options ({chosen.options.length})</summary><ul>{chosen.options.map((o,i)=><li key={i}>{o}</li>)}</ul></details>
+ <details><summary>Description</summary><p style={{lineHeight:1.6}}>{chosen.description}</p></details>
+ <a href="/compte/annonces">Gérer mes annonces →</a></article>:<>
+ <label>Rechercher dans le stock<input type="search" value={filter} placeholder="Marque, modèle, référence" onChange={e=>setFilter(e.target.value)}/></label>
+ <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(245px,100%),1fr))",gap:12,marginTop:16}}>
+ {cars.filter(c=>(c.titre+" "+c.details_complementaires.reference_pro).toLowerCase().includes(filter.trim().toLowerCase())).map(c=><button key={c.id} style={{textAlign:"left"}} onClick={()=>{setIndex(0);select(c.id)}}>
+ <img loading="lazy" referrerPolicy="no-referrer" src={c.photos[0]} alt="" style={{width:"100%",height:165,objectFit:"contain",display:"block",marginBottom:10}}/>
+ {c.titre}<br/>{price(c.prix)} {c.details_complementaires.prix_source_ht?"HT":""} · {c.kilometrage.toLocaleString("fr-FR")} km<br/><small>Réf. {c.details_complementaires.reference_pro} · {photos(c).length} photos · {c.statut}</small>
+ {c.details_complementaires.controle_import&&<div>À vérifier</div>}</button>)}</div></>}
+ </details>
+}
 function ProSetup({uid}:{uid:string}){
  const [message,setMessage]=useState(""),[pending,setPending]=useState(false);
  return <section className="ac-box"><h2>Créer mon compte professionnel</h2>
- {!uid?<><p>Connectez-vous avec votre compte Google, puis renseignez le nom de votre établissement. Votre vitrine restera privée.</p>
+ {!uid?<><p>Utilisez le compte Google de votre établissement. Si un stock a été préparé pour cette adresse vérifiée, vous le retrouverez automatiquement ici. La vitrine reste privée.</p>
  <button onClick={async()=>{const r=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/compte/pro"}});if(r.error)setMessage("Connexion indisponible.")}}>Continuer avec Google</button></>:<form className="ac-line" onSubmit={async e=>{
  e.preventDefault();const name=String(new FormData(e.currentTarget).get("name")||"").trim();if(name.length<2||pending)return;
  setPending(true);const r=await supabase.rpc("tim_creer_espace_pro",{p_nom:name});if(r.error){setMessage("Création impossible. Vérifiez votre connexion et le nom de votre établissement.");setPending(false)}else window.location.assign("/compte/pro")
@@ -160,6 +191,11 @@ export default function MonCompte(){
    try{
     const {data:{user}}=await supabase.auth.getUser();if(!mounted)return;
     if(!user){setBusy(false);return}
+    if(window.location.pathname.replace(/\/$/,"")==="/compte/pro"){
+     const claim=await supabase.rpc("tim_activer_etablissement");
+     if(!mounted)return;
+     if(claim.error||Number(claim.data)<0)setIssue("Le rattachement du stock n’a pas abouti. Vérifiez le compte utilisé avant de créer une autre fiche.");
+    }
     setUserId(user.id);setEmail(user.email??"");const avatar=user.user_metadata?.avatar_url;setAvatarUrl(typeof avatar==="string"&&avatar.startsWith("https://")?avatar:"");
     const [profile,auto,market,favs,convos,saved,statistics,company,otherThreads]=await Promise.all([
       supabase.from("profiles").select("nom,prenom,type_compte,created_at").eq("id",user.id).maybeSingle(),
@@ -503,6 +539,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
  <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
  </section>}
+ {isPro&&userId&&<ImportedStock uid={userId}/>}
  <section className="dash-hero"><div><h1>{proPage||isPro?"Mon compte professionnel":"Mon compte"}</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
  </section>
