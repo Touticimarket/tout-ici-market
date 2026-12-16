@@ -952,6 +952,14 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
    html body:has(.tim-home) .tim-premium-nav-center{justify-content:flex-start;padding-left:clamp(16px,2.2vw,36px);gap:clamp(20px,2.2vw,36px)}
    html body:has(.tim-home) .tim-premium-nav-center>a,html body:has(.tim-home) .tim-premium-nav-center>details>summary{font-size:clamp(19px,1.65vw,27px)}
  }
+ 
+ html body:has(.tim-home) header.tim-header.tim-header{min-height:145px!important;padding-top:18px!important;padding-bottom:18px!important}
+ html body:has(.tim-home) header.tim-header .tim-logo img{max-height:125px!important;object-fit:contain}
+ html body:has(.tim-home) .tim-premium-home-nav .tim-premium-post{background:#09285a;color:white;border:2px solid #09285a;border-radius:20px;padding:15px 22px}
+ .tim-premium-home-nav details>div{width:min(560px,90vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:14px;border-top:4px solid #ffcf06;z-index:1000}
+ .tim-premium-home-nav details>div a{font-size:clamp(17px,1.4vw,21px);padding:14px 12px;border-radius:8px;line-height:1.35;background:#f4f7fc;display:flex;align-items:center}
+ .tim-premium-home-nav details>div a:hover{background:#ffefb0}
+ @media(max-width:600px){.tim-premium-home-nav details>div{grid-template-columns:1fr;max-height:65vh;overflow:auto;width:260px}}
  `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
@@ -967,7 +975,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
-    </div></details></div><div className="tim-premium-nav-right"><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
+    </div></details></div><div className="tim-premium-nav-right"><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
