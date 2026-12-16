@@ -18,36 +18,50 @@ import {vehicleEquipment} from "../lib/vehicleEquipment";
 import {norm} from "../lib/vehicleSearchFilters";
 import {ChevronLeft,ChevronRight,Play,Image as ImageIcon,Camera,ShieldCheck,ArrowLeft,MapPin,Printer,Link2,Pencil,LockKeyhole,Maximize2,Check,BatteryCharging,Gauge,CalendarDays,Fuel,Settings2,Zap,CarFront,UsersRound,ChevronDown} from "lucide-react";
 
+// Barème indicatif interne, non contractuel. Modifier uniquement dans le code administré.
+const AUTO_CREDIT_DURATIONS=[12,24,36,48,60,72,84] as const;
+const AUTO_CREDIT_GRID=[
+ {min:3000,max:5000,rates:[5.99,6.49,6.49,6.79,6.99,7.19,7.49]},
+ {min:5000,max:10000,rates:[5.99,6.49,6.49,6.79,6.99,7.19,7.49]},
+ {min:10000,max:15000,rates:[5.49,5.99,5.99,6.49,6.49,6.79,6.99]},
+ {min:15000,max:20000,rates:[5.49,5.79,5.79,5.49,5.99,6.49,6.79]},
+ {min:20000,max:30000,rates:[5.49,5.79,5.79,5.99,5.99,6.49,6.79]},
+ {min:30000,max:40000,rates:[5.49,5.79,5.79,5.99,5.99,6.49,6.79]},
+ {min:40000,max:50000,rates:[5.49,5.79,5.79,5.99,5.99,6.49,6.79]},
+ {min:50000,max:75000.01,rates:[5.49,5.79,5.79,5.99,5.99,6.49,6.79]}
+];
 function CreditSimulator({price}:{price:number|null}){
  const [amount,setAmount]=useState(price!=null&&price>0?String(price):"");
  const [deposit,setDeposit]=useState("0");
  const [months,setMonths]=useState(60);
- const [rate,setRate]=useState("8");
  const value=(v:string)=>v.trim()===""?NaN:Number(v);
- const purchase=value(amount),cash=value(deposit),annual=value(rate);
+ const purchase=value(amount),cash=value(deposit);
+ const capital=purchase-cash;
+ const band=AUTO_CREDIT_GRID.find(x=>capital>=x.min&&capital<x.max);
+ const annual=capital===0?0:band?.rates[AUTO_CREDIT_DURATIONS.findIndex(n=>n===months)]??NaN;
  const valid=Number.isFinite(purchase)&&purchase>0&&purchase<=100000000&&Number.isFinite(cash)&&cash>=0&&cash<=purchase&&Number.isFinite(annual)&&annual>=0&&annual<=100;
  const principal=valid?purchase-cash:0;
  const r=valid?Math.expm1(Math.log1p(annual/100)/12):0;
  const monthly=principal===0?0:r===0?principal/months:principal*r/(-Math.expm1(-months*Math.log1p(r)));
  const total=monthly*months;
  const euros=(n:number)=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
- const durations=[12,24,36,48,60,72,84];
+ const durations=AUTO_CREDIT_DURATIONS;
  return <section className="panel tim-credit" id="ad-financement" aria-label="Simulation de crédit">
   <h2><Gauge size={20} strokeWidth={1.8}/> Financer mon véhicule</h2>
   <div className="tim-credit-intro">Calculez votre budget en quelques secondes.</div>
   <div className="tim-credit-fields">
    <label>Prix de l’annonce <span className="tim-credit-input"><input type="number" min="0" max="100000000" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} inputMode="decimal"/><span>€</span></span></label>
    <label>Apport personnel <span className="tim-credit-input"><input type="number" min="0" max={Number.isFinite(purchase)?purchase:undefined} step="0.01" value={deposit} onChange={e=>setDeposit(e.target.value)} inputMode="decimal"/><span>€</span></span></label>
-   <label>Taux annuel effectif hypothétique <span className="tim-credit-input"><input type="number" min="0" max="100" step="0.1" value={rate} onChange={e=>setRate(e.target.value)} inputMode="decimal"/><span>%</span></span></label>
+   <label>TAEG fixe indicatif <span className="tim-credit-input"><LockKeyhole size={15}/><output aria-live="polite">{Number.isFinite(annual)?annual.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %":"—"}</output></span></label>
   </div>
   <div className="tim-credit-duration"><strong>Durée du crédit</strong><span>{months} mois</span></div>
   <div className="tim-credit-options" role="group" aria-label="Durée en mois">{durations.map(n=><button key={n} type="button" aria-pressed={months===n} onClick={()=>setMonths(n)}>{n}</button>)}</div>
   {valid?<div aria-live="polite">
    <div className="tim-credit-payment"><small>Mensualité estimée</small><strong>{euros(monthly)}<span> / mois</span></strong><div>{months} mensualités · taux annuel {annual.toLocaleString("fr-FR")} %</div></div>
    <dl className="tim-credit-totals"><div><dt>Montant emprunté</dt><dd>{euros(principal)}</dd></div><div><dt>Coût estimé des intérêts</dt><dd>{euros(Math.max(0,total-principal))}</dd></div><div><dt>Total des remboursements</dt><dd>{euros(total)}</dd></div><div><dt>Coût total avec apport</dt><dd>{euros(total+cash)}</dd></div></dl>
-  </div>:<p className="tim-credit-error" role="status">Renseignez un prix positif, un apport inférieur ou égal au prix et un taux valide.</p>}
-  <button type="button" className="tim-credit-reset" onClick={()=>{setAmount(price!=null&&price>0?String(price):"");setDeposit("0");setMonths(60);setRate("8")}}>Réinitialiser la simulation</button>
-  <p className="tim-credit-note">Simulation indicative, sans engagement, à échéances constantes, hors frais et assurance. Le taux de 8 % est une hypothèse de calcul, pas un TAEG contractuel ni une offre de crédit. Aucun financement n’est proposé par TOUT ICI ANNONCES.</p>
+  </div>:<p className="tim-credit-error" role="status">Renseignez un prix positif et un apport valide. Le barème couvre un capital emprunté de 3 000 à 75 000 € (ou un achat sans crédit).</p>}
+  <button type="button" className="tim-credit-reset" onClick={()=>{setAmount(price!=null&&price>0?String(price):"");setDeposit("0");setMonths(60)}}>Réinitialiser la simulation</button>
+  <p className="tim-credit-note">Simulation indicative, sans engagement, à échéances constantes, hors frais et assurance. Le TAEG indicatif est issu d’un barème interne provisoire selon le capital et la durée, et ne constitue pas un taux contractuel ni une offre de crédit. Aucun financement n’est proposé par TOUT ICI ANNONCES.</p>
   <p className="tim-credit-warning">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
  </section>;
 }
