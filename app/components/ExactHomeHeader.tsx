@@ -10,7 +10,8 @@ return <header id="tim-exact-header"><style>{`
 @media(min-width:1000px){
 body:has(#tim-exact-header) header.tim-header{display:none!important}
 body:has(#tim-exact-header) .tim-home-benefits{display:none!important}
-#tim-exact-header{display:block;position:relative;width:100%;z-index:100;background:#ffd000}
+#tim-exact-header{display:block;position:relative;width:100%;z-index:100;background:linear-gradient(to bottom,#ffd000 0 67%,#fff 67% 100%)}
+#tim-exact-header .tim-header-inner{position:relative;width:94%;margin:0 auto}
 #tim-exact-header .tim-header-hit{position:absolute;display:block;top:0;height:67%;border-radius:8px;cursor:pointer}
 #tim-exact-header .tim-header-hit:focus-visible,#tim-exact-header summary:focus-visible{outline:3px solid #082c68;outline-offset:-3px}
 #tim-exact-header details{position:absolute;left:42%;top:0;width:17%;height:67%}
@@ -20,5 +21,5 @@ body:has(#tim-exact-header) .tim-home-benefits{display:none!important}
 #tim-exact-header .tim-exact-menu a{display:block;padding:13px;font-size:18px;font-weight:800;color:#09285a;background:#f4f7fc;border-radius:8px;text-decoration:none}
 #tim-exact-header .tim-exact-menu a:hover{background:#ffefb0}
 }
-`}</style><ExactCrop crop={[0,0,1648,184]} alt="Tout Ici Annonces — Annonces sécurisées, dépôt rapide et gratuit, près de chez vous, particuliers et professionnels, un large choix d’annonces"/><a className="tim-header-hit" href="/" aria-label="Tout Ici Annonces" style={{left:"2%",width:"22%"}}/><a className="tim-header-hit" href="/" aria-label="Accueil" style={{left:"28%",width:"12%"}}/><details><summary aria-label="Catégories"/><nav className="tim-exact-menu" aria-label="Catégories">{links.map(([label,href])=><a href={href} key={href}>{label}</a>)}</nav></details><a className="tim-header-hit" href="/compte" aria-label="Mon compte" style={{left:"60%",width:"17%"}}/><a className="tim-header-hit" href="/deposer" aria-label="Déposer une annonce" style={{left:"78%",width:"21%"}}/></header>;
+`}</style><div className="tim-header-inner"><ExactCrop crop={[0,0,1648,184]} alt="Tout Ici Annonces — Annonces sécurisées, dépôt rapide et gratuit, près de chez vous, particuliers et professionnels, un large choix d’annonces"/><a className="tim-header-hit" href="/" aria-label="Tout Ici Annonces" style={{left:"2%",width:"22%"}}/><a className="tim-header-hit" href="/" aria-label="Accueil" style={{left:"28%",width:"12%"}}/><details><summary aria-label="Catégories"/><nav className="tim-exact-menu" aria-label="Catégories">{links.map(([label,href])=><a href={href} key={href}>{label}</a>)}</nav></details><a className="tim-header-hit" href="/compte" aria-label="Mon compte" style={{left:"60%",width:"17%"}}/><a className="tim-header-hit" href="/deposer" aria-label="Déposer une annonce" style={{left:"78%",width:"21%"}}/></div></header>;
 }
