@@ -53,7 +53,7 @@ export default function EmploiPage(){
  `}</style>
  <header className="emploi-banniere tim-uniform-banner"><img src="/emploi/bandeau-emploi-2172x724.webp" width="2172" height="724" alt="EMPLOI — Trouvez votre prochain poste, avec les métiers de la vente, de la santé, du bâtiment et des services"/></header>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
-  <input name="q" type="search" aria-label="Mots-clés" placeholder="Mots-clés (poste, entreprise, compétences…)"/>
+  <input name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input name="ville" type="search" aria-label="Ville ou code postal" placeholder="Ville / Code postal"/>
   <select name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
   <button type="submit">⌕ Rechercher</button>
@@ -66,7 +66,7 @@ export default function EmploiPage(){
   <div className="emploi-grid">{categories.map((c,i)=><article className="emploi-card" key={c.id}>
    <a className="emploi-photo" href={"/emploi?categorie="+encodeURIComponent(c.id)} role="img" aria-label={"Photo du secteur "+c.nom} style={{backgroundPosition:((i%4)*100/3).toFixed(4)+"% "+(Math.floor(i/4)*50)+"%"}}/>
    <a className="emploi-card-title" href={"/emploi?categorie="+encodeURIComponent(c.id)}><span>{c.icone}</span><strong>{c.nom}</strong><span>›</span></a>
-   <div className="emploi-chips">{c.sous.map(s=><a key={s} href={"/emploi?categorie="+encodeURIComponent(c.id)+"&metier="+encodeURIComponent(s)}>{s}</a>)}</div>
+   
   </article>)}</div>
   <MarketplaceCategoryResults slug="emploi-services" hideFilters sectorAliases={Object.fromEntries(categories.map(c=>[c.id,c.nom]))}/>
  </div></div>
