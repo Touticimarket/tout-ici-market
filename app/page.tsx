@@ -167,8 +167,8 @@ export default async function HomePage(){
       html body .tim-home #tim-home-mini-grid{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
       html body .tim-home #tim-home-mini-grid .tim-mini-row{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;gap:14px!important}
       @media(min-width:761px){
-        #tim-home-mini-grid .tim-mini-tile{height:clamp(145px,11vw,172px)!important;max-height:none!important}
-        #tim-home-mini-grid .tim-mini-photo{height:clamp(100px,7.8vw,122px)!important;flex-basis:clamp(100px,7.8vw,122px)!important}
+        #tim-home-mini-grid .tim-mini-tile{height:clamp(160px,12.2vw,190px)!important;max-height:none!important}
+        #tim-home-mini-grid .tim-mini-photo{height:clamp(115px,9vw,140px)!important;flex-basis:clamp(115px,9vw,140px)!important}
         #tim-home-mini-grid .tim-mini-photo img{max-height:none!important}
         #tim-home-mini-grid .tim-mini-title{font-size:clamp(14px,1.25vw,19px)!important;gap:7px!important}
       }
