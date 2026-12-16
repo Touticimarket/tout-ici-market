@@ -8,6 +8,7 @@ const equipment=[["equipement-auto","Équipement auto"],["equipement-caravaning"
 export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query?:string;onQueryChange?:(value:string)=>void;onSearch?:()=>void}={}){
  const pathname=usePathname()||"";
  const rawSlug=pathname.split("/")[2]||"";
+ const isVehicleHome=rawSlug===""||rawSlug==="vehicules";
  const slug=rawSlug==="vans-amenages"?"caravaning":rawSlug;
  const current=[...vehicles,...equipment].some(x=>x[0]===slug)?slug:"";
  const [local,setLocal]=useState(""),[listening,setListening]=useState(false),[notice,setNotice]=useState("");
@@ -46,11 +47,11 @@ export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query
  @media(max-width:650px){.tim-vehicle-nav{padding:10px;gap:9px}.tim-vehicle-nav .tim-vehicle-picker{flex:none;gap:8px}.tim-vehicle-nav .tim-vehicle-label{white-space:normal;width:100%;font-size:17px}.tim-vehicle-nav .tim-vehicle-select{min-width:0;max-width:none;flex:1 1 100%}.tim-vehicle-nav .tim-vehicle-all{width:100%;white-space:normal}}
  `}</style>
  <div className="tim-vehicle-picker"><label className="tim-vehicle-label" htmlFor="tim-vehicle-choice">Automobile &amp; Véhicules</label><div className="tim-vehicle-select"><select id="tim-vehicle-choice" value={current} onChange={e=>{window.location.assign(e.target.value?"/automobile/"+e.target.value:"/automobile")}}><option value="">Choisir une catégorie</option><optgroup label="Véhicules">{vehicles.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup><optgroup label="Équipements et services">{equipment.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup></select><ChevronDown size={20} aria-hidden="true"/></div></div>
- <form className="tim-vehicle-text-search" role="search" aria-label="Recherche dans les véhicules" onSubmit={e=>{e.preventDefault();submit()}}>
+ {!isVehicleHome&&<form className="tim-vehicle-text-search" role="search" aria-label="Recherche dans les véhicules" onSubmit={e=>{e.preventDefault();submit()}}>
  <input type="search" aria-label="Que recherchez-vous dans cette catégorie ?" placeholder="Écrivez ou parlez…" maxLength={200} value={value} onChange={e=>change(e.target.value)}/>
  <button type="button" onClick={voice} aria-pressed={listening} aria-label={listening?"Arrêter le microphone":"Dicter votre recherche"} title="Recherche vocale"><Mic size={18}/></button>
  <button type="submit"><Search size={16}/>Rechercher</button>
  {notice&&<p className="tim-vehicle-search-notice" role="status">{notice}</p>}
- </form>
+ </form>}
  </nav>;
 }
