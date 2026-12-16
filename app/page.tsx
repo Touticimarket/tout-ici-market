@@ -1,3 +1,4 @@
+import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
 const categories = [
@@ -98,8 +99,24 @@ export default async function Home(){
       }
 
       @media(max-width:760px){.tim-home #tim-categories-title{width:100%!important;text-align:center!important;justify-content:center!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}}
+
+      .tim-premium-search{background:#082c68;color:white;border-radius:20px;padding:18px 22px 22px;margin:0 0 18px}
+      .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
+      .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px}
+      .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:12px}
+      .tim-premium-search input,.tim-premium-search select,.tim-premium-search button{min-width:0;min-height:54px;font:600 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#09285a;background:#fff}
+      .tim-premium-search .tim-premium-keyword{display:flex;min-width:0;background:#fff;border-radius:12px;overflow:hidden}
+      .tim-premium-keyword input{flex:1;width:0;border:0!important;padding-left:4px}
+      .tim-premium-keyword button{border:0!important;cursor:pointer;padding:8px 12px}
+      .tim-premium-search .tim-premium-submit{background:#ffcf06;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
+      .tim-premium-search p{color:white;margin:10px 0 0}
+      html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner.tim-uniform-banner{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin-bottom:12px!important}
+      html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner.tim-uniform-banner>img{position:static!important;height:auto!important;object-fit:contain!important}
+      @media(max-width:900px){.tim-premium-search form{grid-template-columns:1fr 1fr}}
+      @media(max-width:560px){.tim-premium-search{padding:14px 10px}.tim-premium-search h2{gap:8px}.tim-premium-search form{grid-template-columns:1fr}.tim-premium-search h2 span{width:20px;flex-shrink:0}}
     `}</style>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
+    <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div className="category-grid">
