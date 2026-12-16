@@ -1,4 +1,5 @@
 import SpecimenStock from "./SpecimenStock";
+import {specimenHref} from "../lib/autoSpecimens";
 import ShowroomHero from "./ShowroomHero";
 import {colmarShowroomHref} from "../lib/colmarStock";
 import {showroomDetails, showroomIndexHref, showrooms} from "../lib/showrooms";
@@ -34,7 +35,7 @@ export default function AutoShowroom({showroom}: {showroom: (typeof showrooms)[n
       <div className="auto-showroom-actions">
         <a href={`tel:${showroomPhone}`}>Appeler le {contact.phone}</a>
         <a href={directions}>Itinéraire</a>
-        <a href={contact.source}>{contact.hours ? "Site de la concession" : "Horaires et contact"}</a>
+        <a href="#vehicules">Voir les véhicules</a>
       </div>
     </section>
     <p className="auto-showroom-sample">Vitrine de démonstration indépendante. Prix et disponibilités à vérifier auprès des vendeurs.</p>
@@ -43,11 +44,11 @@ export default function AutoShowroom({showroom}: {showroom: (typeof showrooms)[n
     {!showroom.dealership && <section className="auto-showroom-network" aria-labelledby="showroom-network">
       <div className="auto-showroom-network-heading">
         <h2 id="showroom-network">Concessions du catalogue</h2>
-        <a href={showroom.website}>Site du groupe ↗</a>
+        <a href="#vehicules">Voir tout le stock du groupe</a>
       </div>
       <ul>
         {shops.map(shop => <li key={`${shop.shop}|${shop.city}`}>
-          <strong>{shop.shop}</strong><span>{shop.city}</span><a href={shop.url}>Catalogue source ↗</a>
+          <strong>{shop.shop}</strong><span>{shop.city}</span><a href={specimenHref(shop.id)}>Voir un véhicule de cette concession</a>
         </li>)}
       </ul>
     </section>}
