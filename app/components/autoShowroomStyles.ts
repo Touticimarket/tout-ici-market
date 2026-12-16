@@ -45,4 +45,22 @@ body:has(.auto-showroom-page[data-auto-showroom]) > .tim-navbar {
 .auto-showroom-directory-card h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
 .auto-showroom-directory-card p { margin: 5px 0 0; color: #154d9f; font-size: .95rem; }
 .auto-showroom-directory-card span { float: right; }
+
+/* Coordonnées et actions principales, lisibles sur PC et mobile. */
+.auto-showroom-page .showroom-hero p { font-size: clamp(18px,2.1vw,23px); font-weight: 750; }
+.auto-showroom-primary { min-height: 56px; padding: 14px 24px; font-size: 19px; font-weight: 850; }
+.auto-showroom-contact { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; padding: 24px 28px; border-top: 4px solid #ffcf06; box-shadow: 0 4px 16px #0826530c; }
+.auto-showroom-contact h2 { font-size: clamp(25px,3vw,34px); font-weight: 850; line-height: 1.2; margin-bottom: 10px; }
+.auto-showroom-contact p { font-size: 19px; font-weight: 700; line-height: 1.55; }
+.auto-showroom-contact .auto-showroom-hours { font-size: 17px; font-weight: 650; margin-top: 7px; }
+.auto-showroom-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 12px; }
+.auto-showroom-actions a { justify-content: center; gap: 10px; min-height: 60px; padding: 13px 16px; font-size: 19px; font-weight: 850; text-align:center; border-radius: 12px; background: #09285a; color: white; border: 2px solid #09285a; }
+.auto-showroom-actions a[href="#vehicules"] { background: #ffcf06; border-color: #ffcf06; color: #09285a; }
+.auto-showroom-actions a:hover { background:#174c89; color:white; }
+.auto-showroom-actions a[href="#vehicules"]:hover { background:#ffe16b;color:#09285a; }
+.auto-showroom-related { font-size: 19px; font-weight: 800; padding: 14px 0; }
+.auto-showroom-network h2 { font-size: 27px; font-weight: 850; }
+.auto-showroom-network li strong { font-size: 19px; font-weight: 800; }
+.auto-showroom-network li span,.auto-showroom-network li a { font-size: 17px; }
+@media(max-width:560px){.auto-showroom-contact{padding:18px 14px}.auto-showroom-contact p{font-size:17px}.auto-showroom-actions{grid-template-columns:1fr}.auto-showroom-actions a{font-size:18px;min-height:56px}.auto-showroom-primary{font-size:18px}}
 `;
