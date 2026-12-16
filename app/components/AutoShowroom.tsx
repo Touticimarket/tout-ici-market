@@ -1,5 +1,4 @@
 import SpecimenStock from "./SpecimenStock";
-import {specimenHref} from "../lib/autoSpecimens";
 import ShowroomHero from "./ShowroomHero";
 import {colmarShowroomHref} from "../lib/colmarStock";
 import {showroomDetails, showroomIndexHref, showrooms} from "../lib/showrooms";
@@ -19,7 +18,7 @@ export default function AutoShowroom({showroom}: {showroom: (typeof showrooms)[n
   return <main className="auto-showroom-page" data-auto-showroom>
     <style>{autoShowroomStyles}</style>
     <nav className="auto-showroom-nav" aria-label="Navigation de la vitrine">
-      <a href={showroomIndexHref}>← Toutes les vitrines auto</a>
+      <a href={showroomIndexHref}>← Annuaire des concessionnaires et garages</a>
       <a href="#coordonnees">Coordonnées</a>
     </nav>
     <ShowroomHero slug={showroom.slug} title={showroom.title} photoLabel={`Concession ${contact.name}`}>
@@ -48,7 +47,7 @@ export default function AutoShowroom({showroom}: {showroom: (typeof showrooms)[n
       </div>
       <ul>
         {shops.map(shop => <li key={`${shop.shop}|${shop.city}`}>
-          <strong>{shop.shop}</strong><span>{shop.city}</span><a href={specimenHref(shop.id)}>Voir un véhicule de cette concession</a>
+          <strong>{shop.shop}</strong><span>{shop.city}</span><a href={`${showroomIndexHref}/${showroom.slug}?${new URLSearchParams({concession:shop.shop,ville:shop.city})}`}>Voir les véhicules de cette concession</a>
         </li>)}
       </ul>
     </section>}
