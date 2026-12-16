@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState,type ReactNode} from "react";
-const src="/accueil-valide/accueil-ok-2.webp";
+const src="/accueil-valide/ACCUEIL%20OK%202.png";
 export type Crop=readonly [number,number,number,number];
 export function useAccueilReference(){
  const [ready,setReady]=useState(false);
