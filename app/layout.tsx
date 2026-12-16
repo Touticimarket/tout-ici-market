@@ -960,22 +960,25 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-home-nav details>div a{font-size:clamp(17px,1.4vw,21px);padding:14px 12px;border-radius:8px;line-height:1.35;background:#f4f7fc;display:flex;align-items:center}
  .tim-premium-home-nav details>div a:hover{background:#ffefb0}
  @media(max-width:600px){.tim-premium-home-nav details>div{grid-template-columns:1fr;max-height:65vh;overflow:auto;width:260px}}
+ 
+ .tim-premium-nav-center>a,.tim-premium-nav-center summary,.tim-premium-nav-right>a{display:flex;align-items:center;gap:10px;font-weight:850}
+ .tim-premium-home-nav svg{flex-shrink:0}
  `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
       <div className="tim-header-search-wrap" style={{display:"contents"}}><GlobalSearch/></div>
-      <nav className="tim-premium-home-nav" aria-label="Navigation accueil"><div className="tim-premium-nav-center"><a href="/">Accueil</a><details><summary>Catégories</summary><div><a href="/automobile">Véhicules</a>
-      <a href="/immobilier">Immobilier</a>
+      <nav className="tim-premium-home-nav" aria-label="Navigation accueil"><div className="tim-premium-nav-center"><a href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 11h3v10h6v-7h4v7h6V11h3Z"/></svg>Accueil</a><details><summary><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Catégories</summary><div><a href="/immobilier">Immobilier</a>
+      <a href="/automobile">Véhicules</a>
       <a href="/emploi">Emploi</a>
       <a href="/materiel-pro">Matériel pro</a>
+      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
       <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
       <a href="/telephones">High-Tech &amp; Électro</a>
-      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
       <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
-    </div></details></div><div className="tim-premium-nav-right"><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
+    </div></details></div><div className="tim-premium-nav-right"><a href="/compte"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 22v-2a9 9 0 0 1 18 0v2Z"/></svg>Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
@@ -990,13 +993,13 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
     </header>
     <nav className="tim-navbar" aria-label="Navigation principale">
       <a href="/" className="tim-home-icon" aria-label="Accueil" title="Accueil"><svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" focusable="false"><path d="M12 2.5 1.5 11h3v10h5.3v-6.5h4.4V21h5.3V11h3L12 2.5Z"/></svg></a>
-      <a href="/automobile">Véhicules</a>
       <a href="/immobilier">Immobilier</a>
+      <a href="/automobile">Véhicules</a>
       <a href="/emploi">Emploi</a>
       <a href="/materiel-pro">Matériel pro</a>
+      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
       <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
       <a href="/telephones">High-Tech &amp; Électro</a>
-      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
       <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bons plans</a>
