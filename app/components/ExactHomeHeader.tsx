@@ -15,8 +15,8 @@ body:has(#tim-exact-header) header.tim-header{display:none!important}
 #tim-exact-header .tim-white-label{position:absolute;pointer-events:none;display:block;overflow:hidden}
 #tim-exact-header .tim-white-label svg{display:block;width:100%;height:100%}
 #tim-exact-header .tim-menu-clean{position:absolute;top:15%;height:70%;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#ffd000}
-#tim-exact-header .tim-menu-clean-inner{display:flex;align-items:center;justify-content:center;gap:clamp(7px,.65vw,11px);font-size:clamp(18px,1.45vw,25px);font-weight:850;white-space:nowrap;color:white;text-shadow:0 1px 2px #09285a44}
-#tim-exact-header .tim-menu-clean-inner svg{width:clamp(23px,1.85vw,32px);height:clamp(23px,1.85vw,32px);flex-shrink:0}
+#tim-exact-header .tim-menu-clean-inner{display:flex;align-items:center;justify-content:center;gap:clamp(7px,.65vw,11px);font-size:clamp(19px,1.55vw,27px);font-weight:850;white-space:nowrap;color:white;text-shadow:0 1px 2px #09285a44}
+#tim-exact-header .tim-menu-clean-inner svg{width:clamp(24px,1.95vw,34px);height:clamp(24px,1.95vw,34px);flex-shrink:0}
 #tim-exact-header .tim-header-hit{position:absolute;display:block;top:0;height:100%;border-radius:8px;cursor:pointer}
 #tim-exact-header .tim-header-hit:focus-visible,#tim-exact-header summary:focus-visible{outline:3px solid #082c68;outline-offset:-3px}
 #tim-exact-header details{position:absolute;left:42%;top:0;width:17%;height:100%}
