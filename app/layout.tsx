@@ -919,10 +919,35 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
         html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main{display:block!important;position:relative!important;width:100%!important;height:auto!important;max-width:100%!important;min-height:0!important;aspect-ratio:3/1!important;overflow:hidden!important}
         html body #tim-category-shell.tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-photo{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;visibility:visible!important}
       }
-      `}</style>
+      
+ .tim-premium-home-nav{display:none}
+ html body:has(.tim-home) header.tim-header .tim-header-search-wrap,html body:has(.tim-home) header.tim-header .tim-header-links,html body:has(.tim-home) nav.tim-navbar{display:none!important}
+ html body:has(.tim-home) header.tim-header{background:#ffcf06!important;display:flex!important;align-items:center!important;gap:24px!important;padding:12px clamp(12px,2vw,32px)!important;min-height:110px!important}
+ html body:has(.tim-home) header.tim-header .tim-premium-home-nav{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,30px);flex:1;min-width:0;color:#09285a}
+ .tim-premium-home-nav a,.tim-premium-home-nav summary{color:#09285a;text-decoration:none;font-size:clamp(16px,1.35vw,22px);font-weight:850;cursor:pointer;white-space:nowrap}
+ .tim-premium-home-nav details{position:relative}
+ .tim-premium-home-nav details>div{position:absolute;top:calc(100% + 15px);left:0;z-index:90;display:grid;min-width:250px;max-width:90vw;background:white;border:1px solid #d5e0ec;border-radius:12px;box-shadow:0 6px 20px #08265325;padding:8px}
+ .tim-premium-home-nav details>div a{padding:9px;font-size:16px;white-space:normal}
+ .tim-premium-home-nav details>div a:hover{background:#fff1b1}
+ .tim-premium-home-nav .tim-premium-post{margin-left:auto;background:white;border:2px solid #09285a;border-radius:12px;padding:14px 18px;box-shadow:0 2px 6px #08265320}
+ @media(max-width:1100px){html body:has(.tim-home) header.tim-header .tim-premium-home-nav{flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:14px}.tim-premium-home-nav .tim-premium-post{margin-left:0}}
+ @media(max-width:600px){html body:has(.tim-home) header.tim-header{justify-content:center!important;gap:10px!important}.tim-premium-home-nav a,.tim-premium-home-nav summary{font-size:15px}.tim-premium-home-nav .tim-premium-post{padding:10px 12px}.tim-premium-home-nav details>div{left:50%;transform:translateX(-40%)}}
+`}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
-      <GlobalSearch/>
+      <div className="tim-header-search-wrap" style={{display:"contents"}}><GlobalSearch/></div>
+      <nav className="tim-premium-home-nav" aria-label="Navigation accueil"><a href="/">Accueil</a><details><summary>Catégories</summary><div><a href="/automobile">Véhicules</a>
+      <a href="/immobilier">Immobilier</a>
+      <a href="/emploi">Emploi</a>
+      <a href="/materiel-pro">Matériel pro</a>
+      <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
+      <a href="/telephones">High-Tech &amp; Électro</a>
+      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
+      <a href="/loisirs-culture">Loisirs &amp; Culture</a>
+      <a href="/mode-famille">Mode & Famille</a>
+      <a href="/bon-plan">Bons plans</a>
+      <a href="/autres">Autres</a>
+    </div></details><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
