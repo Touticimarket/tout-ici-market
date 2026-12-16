@@ -1,3 +1,4 @@
+import ValidatedCategoryBoard from "./components/ValidatedCategoryBoard";
 import ValidatedHomeImage from "./components/ValidatedHomeImage";
 import {Home,CarFront,BriefcaseBusiness,Wrench,Plane,Hammer,Monitor,Ticket,Users,Tag,PawPrint,ShieldCheck,Zap,MapPin,ThumbsUp} from "lucide-react";
 import GlobalSearch from "./components/GlobalSearch";
@@ -183,6 +184,7 @@ export default async function HomePage(){
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
+      <ValidatedCategoryBoard>
       <div id="tim-home-mini-grid" style={{display:"flex",flexDirection:"column",gap:16,maxWidth:"none",margin:"0 0 24px",width:"100%"}}>
         {[categories.slice(0,5),categories.slice(5)].map((group,index)=><div className="tim-mini-row" key={index} style={{display:"grid",gridTemplateColumns:"repeat("+group.length+",minmax(0,1fr))",gap:12,width:"100%"}}>
           {group.map(c=><a className="tim-mini-tile" key={c.href} href={c.href} aria-label={c.name}>
@@ -190,6 +192,7 @@ export default async function HomePage(){
         </a>)}
         </div>)}
       </div>
+      </ValidatedCategoryBoard>
     </section>
     <HomeDiscovery/>
     <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:19,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
