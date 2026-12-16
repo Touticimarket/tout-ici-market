@@ -1,28 +1,28 @@
 "use client";
-import {useState,type ReactNode} from "react";
-const W=1092,H=232;
-const tiles=[
-["Immobilier","/immobilier",29,10,208,100],
-["Véhicules","/automobile",249,10,199,100],
-["Emploi","/emploi",461,10,190,100],
-["Matériel pro","/materiel-pro",662,10,198,100],
-["Voyage & Séjour","/vacances-loisirs",873,10,207,100],
-["Maison, Bricolage & Jardin","/maison-jardin",29,122,175,84],
-["High-Tech & Électro","/telephones",215,122,166,84],
-["Loisirs & Culture","/loisirs-culture",392,122,162,84],
-["Mode & Famille","/mode-famille",565,122,161,84],
-["Bons plans","/bon-plan",737,122,167,84],
-["Autres","/autres",915,122,164,84],
-] as const;
+import type {ReactNode} from "react";
+import {useAccueilReference,ExactCrop,type Crop} from "./AccueilReference";
+const tiles:{label:string;href:string;crop:Crop}[]=[
+{label:"Immobilier",href:"/immobilier",crop:[25,615,319,171]},
+{label:"Véhicules",href:"/automobile",crop:[354,615,314,171]},
+{label:"Emploi",href:"/emploi",crop:[678,615,309,171]},
+{label:"Matériel pro",href:"/materiel-pro",crop:[997,615,299,171]},
+{label:"Voyage & Séjour",href:"/vacances-loisirs",crop:[1306,615,324,171]},
+{label:"Maison, Bricolage & Jardin",href:"/maison-jardin",crop:[17,792,279,131]},
+{label:"High-Tech & Électro",href:"/telephones",crop:[306,792,272,131]},
+{label:"Loisirs & Culture",href:"/loisirs-culture",crop:[589,792,245,131]},
+{label:"Mode & Famille",href:"/mode-famille",crop:[844,792,240,131]},
+{label:"Bons plans",href:"/bon-plan",crop:[1094,792,267,131]},
+{label:"Autres",href:"/autres",crop:[1371,792,263,131]},
+];
 export default function ValidatedCategoryBoard({children}:{children:ReactNode}){
-const [loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false);
-return <><style>{`
-#tim-exact-category-board{position:relative;width:100%;margin:0 0 24px;aspect-ratio:1092/232}
-#tim-exact-category-board>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
-#tim-exact-category-board>a{position:absolute;display:block;border-radius:8px;outline-offset:2px;text-decoration:none}
-#tim-exact-category-board>a:focus-visible{outline:3px solid #ffcf06}
-@media(max-width:760px){#tim-exact-category-board{display:none!important}.tim-board-fallback{display:block!important}}
-`}</style>
-{!failed&&<div id="tim-exact-category-board" style={{display:loaded?"block":"none"}}><img src="/accueil-valide/vignettes-originales.webp" alt="" onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>{tiles.map(([label,href,x,y,w,h])=><a key={href} href={href} aria-label={label} title={label} style={{left:x/W*100+"%",top:y/H*100+"%",width:w/W*100+"%",height:h/H*100+"%"}}/>)}</div>}
-<div className="tim-board-fallback" style={{display:loaded&&!failed?"none":"block"}}>{children}</div></>;
+const ready=useAccueilReference();
+if(!ready)return <>{children}</>;
+return <div id="tim-exact-category-board"><style>{`
+#tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
+#tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
+#tim-exact-category-board a{display:block;min-width:0;overflow:hidden;border-radius:12px;text-decoration:none}
+#tim-exact-category-board a:focus-visible{outline:3px solid #ffcf06;outline-offset:3px}
+#tim-exact-category-board .tim-exact-crop{width:100%;height:auto}
+@media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board a{width:100%}}
+`}</style>{[tiles.slice(0,5),tiles.slice(5)].map((row,i)=><div className="tim-exact-row" key={i}>{row.map(tile=><a href={tile.href} key={tile.href} aria-label={tile.label} style={{flex:tile.crop[2]+" 1 0"}}><ExactCrop crop={tile.crop}/></a>)}</div>)}</div>;
 }
