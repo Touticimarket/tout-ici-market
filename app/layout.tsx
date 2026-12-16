@@ -939,6 +939,14 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-home-nav .tim-premium-post{flex-shrink:0}
  @media(max-width:1100px){.tim-premium-nav-center{flex:1 1 100%;gap:16px}}
  @media(max-width:600px){.tim-premium-nav-center>a,.tim-premium-nav-center>details>summary{font-size:16px}}
+ 
+ .tim-premium-nav-right{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.4vw,24px);flex-shrink:0}
+ .tim-premium-nav-right>a{font-size:clamp(17px,1.4vw,23px)}
+ .tim-premium-nav-right .tim-premium-post{margin-left:0}
+ html body:has(.tim-home) header.tim-header a.tim-logo{position:relative;isolation:isolate}
+ html body:has(.tim-home) header.tim-header a.tim-logo::before{content:"";position:absolute;z-index:-1;inset:auto 4% 0;height:32%;background:radial-gradient(ellipse at center,#fff 0%,#ffffffe6 25%,#ffffff00 73%);pointer-events:none}
+ @media(max-width:1100px){.tim-premium-nav-right{flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
+ @media(max-width:600px){.tim-premium-nav-right>a{font-size:16px}}
  `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
@@ -954,7 +962,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
-    </div></details><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a></div><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></nav>
+    </div></details></div><div className="tim-premium-nav-right"><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
