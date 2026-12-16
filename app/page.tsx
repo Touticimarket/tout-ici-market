@@ -179,6 +179,11 @@ export default async function HomePage(){
 
       .tim-premium-search input,.tim-premium-search select{font-weight:800!important;color:#09285a!important}
       .tim-premium-search input::placeholder{font-weight:800!important;color:#09285a!important;opacity:1}
+
+      html body .tim-home .tim-home-benefits{width:100%;max-width:100%;box-sizing:border-box;margin:4px 0 10px;padding:8px 4px;gap:8px}
+      html body .tim-home .tim-home-benefits>div{font-size:clamp(10px,.85vw,14px);gap:6px}
+      html body .tim-home .tim-home-benefits svg{width:21px;height:21px}
+      body:has(.tim-home) .tim-premium-home-nav a>svg,body:has(.tim-home) .tim-premium-home-nav summary>svg{color:white!important}
 `}</style>
     <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><AccueilReferenceCrop crop={[0,184,1648,289]} alt="Tout vendre, tout trouver, tout ici"><ValidatedHomeImage src="/accueil-valide/bandeau.webp" fallback="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></AccueilReferenceCrop></div>
