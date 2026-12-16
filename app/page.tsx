@@ -1,3 +1,4 @@
+import ValidatedHomeImage from "./components/ValidatedHomeImage";
 import {Home,CarFront,BriefcaseBusiness,Wrench,Plane,Hammer,Monitor,Ticket,Users,Tag,PawPrint,ShieldCheck,Zap,MapPin,ThumbsUp} from "lucide-react";
 import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
@@ -173,16 +174,19 @@ export default async function HomePage(){
         #tim-home-mini-grid .tim-mini-title{font-size:clamp(14px,1.25vw,19px)!important;gap:7px!important}
       }
       @media(max-width:760px){html body .tim-home #tim-home-mini-grid .tim-mini-row{gap:9px!important}}
+
+      .tim-premium-search input,.tim-premium-search select{font-weight:800!important;color:#09285a!important}
+      .tim-premium-search input::placeholder{font-weight:800!important;color:#09285a!important;opacity:1}
 `}</style>
     <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
-    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
+    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><ValidatedHomeImage src="/accueil-valide/bandeau.webp" fallback="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div id="tim-home-mini-grid" style={{display:"flex",flexDirection:"column",gap:16,maxWidth:"none",margin:"0 0 24px",width:"100%"}}>
         {[categories.slice(0,5),categories.slice(5)].map((group,index)=><div className="tim-mini-row" key={index} style={{display:"grid",gridTemplateColumns:"repeat("+group.length+",minmax(0,1fr))",gap:12,width:"100%"}}>
           {group.map(c=><a className="tim-mini-tile" key={c.href} href={c.href} aria-label={c.name}>
-          <span className="tim-mini-photo"><img src={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="tim-mini-title"><c.Icon aria-hidden="true"/>{c.name}</span>
+          <span className="tim-mini-photo"><ValidatedHomeImage src={"/accueil-valide/"+(({"/immobilier":"immobilier","/automobile":"vehicules","/emploi":"emploi","/materiel-pro":"materiel-pro","/vacances-loisirs":"voyages","/maison-jardin":"maison","/telephones":"high-tech","/loisirs-culture":"loisirs","/mode-famille":"mode","/bon-plan":"bons-plans","/autres":"autres"} as Record<string,string>)[c.href])+".webp"} fallback={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="tim-mini-title"><c.Icon aria-hidden="true"/>{c.name}</span>
         </a>)}
         </div>)}
       </div>
