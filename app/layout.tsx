@@ -1,3 +1,4 @@
+import ExactHomeHeader from "./components/ExactHomeHeader";
 import GlobalSearch from "./components/GlobalSearch";
 import MiaChat from "./components/MiaChat";
 import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
@@ -964,6 +965,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-nav-center>a,.tim-premium-nav-center summary,.tim-premium-nav-right>a{display:flex;align-items:center;gap:10px;font-weight:850}
  .tim-premium-home-nav svg{flex-shrink:0}
  `}</style>
+    <ExactHomeHeader/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
       <div className="tim-header-search-wrap" style={{display:"contents"}}><GlobalSearch/></div>
