@@ -114,6 +114,11 @@ export default async function Home(){
       html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner.tim-uniform-banner>img{position:static!important;height:auto!important;object-fit:contain!important}
       @media(max-width:900px){.tim-premium-search form{grid-template-columns:1fr 1fr}}
       @media(max-width:560px){.tim-premium-search{padding:14px 10px}.tim-premium-search h2{gap:8px}.tim-premium-search form{grid-template-columns:1fr}.tim-premium-search h2 span{width:20px;flex-shrink:0}}
+      .tim-premium-field{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;color:#09285a;border-radius:12px;padding-left:12px}
+      .tim-premium-field>svg{flex-shrink:0}
+      .tim-premium-field input,.tim-premium-field select{flex:1;width:0;border:0;padding-left:3px;background:transparent}
+      .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px}
+      .tim-premium-submit svg{flex-shrink:0}
     `}</style>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
     <GlobalSearch home/>
