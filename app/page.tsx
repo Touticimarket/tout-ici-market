@@ -153,16 +153,27 @@ export default async function HomePage(){
       html body .tim-home section[aria-labelledby="tim-categories-title"] .category-title{min-height:40px!important;padding:5px 6px!important;font-size:clamp(12px,1.15vw,18px)!important;line-height:1.12!important;flex:1!important;gap:6px!important}
       html body .tim-home section[aria-labelledby="tim-categories-title"] .category-title svg{width:23px!important;height:23px!important}
       @media(max-width:760px){html body .tim-home section[aria-labelledby="tim-categories-title"] .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html body .tim-home section[aria-labelledby="tim-categories-title"] .category-card,html body .tim-home section[aria-labelledby="tim-categories-title"] .category-card:nth-child(-n+5){grid-column:auto!important}html body .tim-home section[aria-labelledby="tim-categories-title"] .category-photo{height:76px!important}}
+
+      #tim-home-mini-grid .tim-mini-row{display:grid!important;grid-auto-flow:row!important;align-items:stretch!important}
+      #tim-home-mini-grid .tim-mini-tile{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;max-width:100%!important;height:132px!important;min-height:0!important;overflow:hidden!important;border-radius:12px!important;background:#082c68!important;text-decoration:none!important;box-shadow:0 2px 6px #08265319}
+      #tim-home-mini-grid .tim-mini-photo{display:block!important;position:relative!important;height:90px!important;min-height:0!important;flex:0 0 90px!important;width:100%!important;overflow:hidden!important}
+      #tim-home-mini-grid .tim-mini-photo img{display:block!important;width:100%!important;height:100%!important;max-height:90px!important;object-fit:cover!important;object-position:center!important}
+      #tim-home-mini-grid .tim-mini-title{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:4px 5px!important;flex:1!important;min-height:0!important;text-align:center!important;font-size:clamp(12px,1.1vw,17px)!important;font-weight:800!important;line-height:1.15!important;color:white!important;background:#082c68!important}
+      #tim-home-mini-grid .tim-mini-title svg{color:#ffcf06!important;width:22px!important;height:22px!important;flex-shrink:0!important}
+      #tim-home-mini-grid .tim-mini-tile:hover,#tim-home-mini-grid .tim-mini-tile:focus-visible{outline:2px solid #ffcf06}
+      @media(max-width:760px){#tim-home-mini-grid .tim-mini-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tim-home-mini-grid .tim-mini-tile{height:116px!important}#tim-home-mini-grid .tim-mini-photo{height:74px!important;flex-basis:74px!important}}
 `}</style>
     <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><img src="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></div>
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
-      <div className="category-grid">
-        {categories.map(c=><a className="category-card" key={c.href} href={c.href} aria-label={c.name}>
-          <span className="category-photo"><img src={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="category-title"><c.Icon aria-hidden="true"/>{c.name}</span>
+      <div id="tim-home-mini-grid" style={{display:"flex",flexDirection:"column",gap:14,maxWidth:1450,margin:"0 auto 20px",width:"100%"}}>
+        {[categories.slice(0,5),categories.slice(5)].map((group,index)=><div className="tim-mini-row" key={index} style={{display:"grid",gridTemplateColumns:"repeat("+group.length+",minmax(0,1fr))",gap:12,width:"100%"}}>
+          {group.map(c=><a className="tim-mini-tile" key={c.href} href={c.href} aria-label={c.name}>
+          <span className="tim-mini-photo"><img src={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="tim-mini-title"><c.Icon aria-hidden="true"/>{c.name}</span>
         </a>)}
+        </div>)}
       </div>
     </section>
     <HomeDiscovery/>
