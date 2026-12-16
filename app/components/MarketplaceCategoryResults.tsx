@@ -29,7 +29,8 @@ export default function MarketplaceCategoryResults({slug,hideFilters=false,secto
  else if(slug==="bons-plans")query=query.or('categorie.eq.bons-plans,and(categorie.eq.autres,sous_categorie.eq.Dons)');
  else if(slug==="tv-telephonie-informatique")query=query.or('categorie.eq.tv-telephonie-informatique,and(categorie.eq.maison-bricolage-jardin,sous_categorie.eq.Électroménager)');
  else if(slug==="maison-bricolage-jardin")query=query.eq("categorie",slug).neq("sous_categorie","Électroménager");
- else if(slug==="mode-famille")query=query.in("categorie",["mode-famille","mode-accessoires","famille"]);
+ else if(slug==="mode-famille")query=query.in("categorie",["mode-famille","mode-accessoires","famille"]).neq("sous_categorie","Baby-sitting");
+ else if(slug==="emploi-services")query=query.or('categorie.eq.emploi-services,and(categorie.in.("famille","mode-famille","mode-accessoires"),sous_categorie.eq.Baby-sitting)');
  else query=query.eq("categorie",slug);
  if(slug==="loisirs-voyages")query=query.in("sous_categorie",[...cat.sousCategories,"Vacances & Locations"]);
  if(travelPage&&stayTypes.length)query=query.in("sous_categorie",stayTypes.flatMap(x=>x==="Location saisonnière"?[x,"Vacances & Locations"]:[x]));
