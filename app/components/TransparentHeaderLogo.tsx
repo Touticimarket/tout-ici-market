@@ -1,4 +1,5 @@
 "use client";
+import ValidatedHomeImage from "./ValidatedHomeImage";
 export default function TransparentHeaderLogo(){
- return <img src="/logo%20toutici%20annonces4.png" alt="TOUT ICI ANNONCES" style={{visibility:"visible",mixBlendMode:"normal"}}/>;
+ return <ValidatedHomeImage src="/accueil-valide/logo.webp" fallback="/logo%20toutici%20annonces4.png" alt="TOUT ICI ANNONCES" logo/>;
 }
