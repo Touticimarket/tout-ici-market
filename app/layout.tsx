@@ -932,11 +932,18 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-home-nav .tim-premium-post{margin-left:auto;background:white;border:2px solid #09285a;border-radius:12px;padding:14px 18px;box-shadow:0 2px 6px #08265320}
  @media(max-width:1100px){html body:has(.tim-home) header.tim-header .tim-premium-home-nav{flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:14px}.tim-premium-home-nav .tim-premium-post{margin-left:0}}
  @media(max-width:600px){html body:has(.tim-home) header.tim-header{justify-content:center!important;gap:10px!important}.tim-premium-home-nav a,.tim-premium-home-nav summary{font-size:15px}.tim-premium-home-nav .tim-premium-post{padding:10px 12px}.tim-premium-home-nav details>div{left:50%;transform:translateX(-40%)}}
-`}</style>
+
+ html body:has(.tim-home) header.tim-header .tim-premium-home-nav{justify-content:space-between}
+ .tim-premium-nav-center{display:flex;align-items:center;justify-content:center;flex:1;gap:clamp(16px,2.1vw,36px);flex-wrap:wrap}
+ .tim-premium-nav-center>a,.tim-premium-nav-center>details>summary{font-size:clamp(18px,1.55vw,25px)}
+ .tim-premium-home-nav .tim-premium-post{flex-shrink:0}
+ @media(max-width:1100px){.tim-premium-nav-center{flex:1 1 100%;gap:16px}}
+ @media(max-width:600px){.tim-premium-nav-center>a,.tim-premium-nav-center>details>summary{font-size:16px}}
+ `}</style>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
       <div className="tim-header-search-wrap" style={{display:"contents"}}><GlobalSearch/></div>
-      <nav className="tim-premium-home-nav" aria-label="Navigation accueil"><a href="/">Accueil</a><details><summary>Catégories</summary><div><a href="/automobile">Véhicules</a>
+      <nav className="tim-premium-home-nav" aria-label="Navigation accueil"><div className="tim-premium-nav-center"><a href="/">Accueil</a><details><summary>Catégories</summary><div><a href="/automobile">Véhicules</a>
       <a href="/immobilier">Immobilier</a>
       <a href="/emploi">Emploi</a>
       <a href="/materiel-pro">Matériel pro</a>
@@ -947,7 +954,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/mode-famille">Mode & Famille</a>
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
-    </div></details><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></nav>
+    </div></details><a href="/favoris">♡ Favoris</a><a href="/compte">Mon compte</a></div><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
         <div className="tim-account-nav">
