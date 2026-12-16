@@ -1,4 +1,5 @@
 "use client";
+import GlobalSearch from "./GlobalSearch";
 import type {ReactNode} from "react";
 import {usePathname} from "next/navigation";
 
@@ -291,7 +292,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell[data-readable-category] .immo-v2 .price{font-size:20px!important}
  }
  `}</style>
- <div className="tim-content">{children}</div>
+ <div className="tim-content">{pathname!=="/"&&<div className="tim-category-global-search"><style>{`.tim-category-global-search{margin:0 0 12px;display:flex;justify-content:center}.tim-category-global-search .tim-home-search{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1!important}.tim-category-global-search input[type=search]{font-size:18px!important;font-weight:700!important}`}</style><GlobalSearch/></div>}{children}</div>
  </div>;
  }
  if(pathname==="/compte"||pathname==="/compte/"){
