@@ -23,7 +23,7 @@ export default async function HomePage(){
 
   return <main className="tim-home">
     <style>{`
-      body:has(.tim-home){background:#f6f9fd!important}
+      body:has(.tim-home){background:#ffd000!important}
       body:has(.tim-home) .tim-header{min-height:122px;box-sizing:border-box;padding:13px clamp(15px,2.7vw,46px);gap:clamp(12px,2vw,32px);background:linear-gradient(105deg,#031b54 0%,#00296c 50%,#061444 100%);border-bottom:1px solid #7c9fd2}
       body:has(.tim-home) .tim-logo{width:clamp(220px,23vw,355px)}
       body:has(.tim-home) .tim-logo img{max-height:110px}
@@ -185,6 +185,10 @@ export default async function HomePage(){
       html body .tim-home .tim-home-benefits svg{width:21px;height:21px}
       body:has(.tim-home) .tim-premium-nav-center>a,body:has(.tim-home) .tim-premium-nav-center summary,body:has(.tim-home) .tim-premium-nav-right>a:not(.tim-premium-post){color:white!important;text-shadow:0 1px 2px #09285a66}
       body:has(.tim-home) .tim-premium-home-nav a>svg,body:has(.tim-home) .tim-premium-home-nav summary>svg{color:#09285a!important}
+
+      html body:has(.tim-home) .tim-shell:has(.tim-home){background:transparent!important;max-width:1600px!important;width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
+      html body:has(.tim-home) .tim-shell>.tim-content:has(.tim-home){background:white!important}
+      html body:has(.tim-home) main.tim-home{background:white!important}
 `}</style>
     <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><AccueilReferenceCrop crop={[0,184,1648,289]} alt="Tout vendre, tout trouver, tout ici"><ValidatedHomeImage src="/accueil-valide/bandeau.webp" fallback="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></AccueilReferenceCrop></div>
