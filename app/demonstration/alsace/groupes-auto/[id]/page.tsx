@@ -7,6 +7,7 @@ import SpecimenStock from "../../../../components/SpecimenStock";
 import {autoSpecimens, specimenGroupHref, specimenGroups} from "../../../../lib/autoSpecimens";
 import {colmarAddress, colmarPhone, colmarShowroomHref} from "../../../../lib/colmarStock";
 import {colmarDetail} from "../../../../lib/colmarDetails";
+import {showrooms,showroomDetails} from "../../../../lib/showrooms";
 import {dealerMatch} from "../../../../lib/dealerMatches";
 
 export const metadata: Metadata = {
@@ -32,6 +33,9 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
   const photos = gallery.photos;
   const group = specimenGroups.find(item => item.name === record.g);
   const showroomSlug = colmar ? "seat-skoda-cupra-colmar" : group?.slug;
+  const showroomDefinition=showrooms.find(item=>item.slug===showroomSlug);
+  const contact=showroomDefinition?showroomDetails(showroomDefinition).contact:null;
+  const matchingContact=colmar||contact?.name===record.shop?contact:null;
   const primary: [string, string][] = [
     ["Année", record.annee?.toString() ?? "Non renseignée"],
     ["Kilométrage", record.kilometrage == null ? "Non renseigné" : record.kilometrage.toLocaleString("fr-FR") + " km"],
@@ -63,8 +67,11 @@ export default async function Page({params}: {params: Promise<{id: string}>}) {
       catalogue={{
         name: record.shop,
         group: record.g,
-        address: colmar ? colmarAddress : record.city,
-        phone: colmar ? colmarPhone : null,
+        address: colmar ? colmarAddress : matchingContact?.address??record.city,
+        phone: colmar ? colmarPhone : matchingContact?.phone??null,
+        hours: matchingContact?.hours,
+        officialWebsite: matchingContact?.source,
+        groupHref: specimenGroupHref(record.g),
         showroom: showroomSlug ? `/vitrines-auto/${showroomSlug}.webp` : null,
         showroomHref: colmar ? colmarShowroomHref : specimenGroupHref(record.g),
         sourceHref: source?.source ?? record.url,
