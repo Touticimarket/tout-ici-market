@@ -1,8 +1,8 @@
 import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
-const naturalHomeAsset="/accueil-valide/visuels-accueil-naturels-hauteur.svg";
-const naturalHomeTiles=[["Immobilier","/immobilier",23,293,325,132,319],["Véhicules","/automobile",358,293,317,132,314],["Emploi","/emploi",688,293,310,132,309],["Matériel pro","/materiel-pro",1010,293,304,132,299],["Voyage & Séjour","/vacances-loisirs",1325,293,325,132,324],["Maison, Bricolage & Jardin","/maison-jardin",17,425,285,87,279],["High-Tech & Électro","/telephones",309,425,277,87,272],["Loisirs & Culture","/loisirs-culture",596,425,248,87,245],["Mode & Famille","/mode-famille",853,425,248,87,240],["Bons plans","/bon-plan",1110,425,266,87,267],["Autres","/autres",1387,425,265,87,263]] as const;
+const naturalHomeAsset="/accueil-valide/accueil-reference-17dec.webp";
+const naturalHomeTiles=[["Immobilier","/immobilier",18,491,311,163,311],["Véhicules","/automobile",338,491,305,163,305],["Emploi","/emploi",654,491,297,163,297],["Matériel pro","/materiel-pro",961,491,294,163,294],["Voyage & Séjour","/vacances-loisirs",1264,491,312,163,312],["Maison, Bricolage & Jardin","/maison-jardin",12,664,272,114,272],["High-Tech & Électro","/telephones",292,664,265,114,265],["Loisirs & Culture","/loisirs-culture",565,664,235,114,235],["Mode & Famille","/mode-famille",810,664,239,114,239],["Bons plans","/bon-plan",1057,664,256,114,256],["Autres","/autres",1322,664,255,114,255]] as const;
 
 export default async function HomePage(){
 
@@ -222,15 +222,66 @@ export default async function HomePage(){
       html body:has(.tim-home) .tim-publication-footer .tim-pf-section summary{font-size:clamp(15px,1.35vw,18px)}
       .tim-home .tim-natural-hero{display:block;width:100%;height:auto;aspect-ratio:1670/293;overflow:hidden}
 
+      /* Maquette d'accueil fournie : même image, mêmes cartes, mêmes proportions.
+         Les controls et les liens restent utilisables. */
+      .tim-home-reference-block{background:#fff;margin:0 0 24px;padding-bottom:0}
+      .tim-home-reference-hero{position:relative;width:100%;margin:0;background:#fff}
+      .tim-home-reference-hero>.tim-reference-desktop,.tim-home-reference-hero>.tim-reference-mobile{display:block;width:100%;height:auto;overflow:hidden}
+      .tim-home-reference-hero>.tim-reference-mobile{display:none}
+      .tim-home-reference-block #tim-exact-category-board{margin:0;gap:0.6cqw}
+      .tim-home-reference-block #tim-exact-category-board .tim-exact-row{width:97.86%;margin:0 auto;gap:.6cqw}
+      .tim-home-reference-block #tim-exact-category-board .tim-exact-row:nth-of-type(2){width:98.3%;gap:.5cqw}
+      .tim-home-reference-block #tim-exact-category-board .tim-exact-row a{border:0;border-radius:1.05cqw;height:10.24cqw;background:#fff}
+      .tim-home-reference-block #tim-exact-category-board .tim-exact-row:nth-of-type(2) a{height:7.16cqw}
+      .tim-home-reference-block #tim-exact-category-board a .tim-reference-card{display:block;width:100%;height:100%;overflow:hidden}
+      .tim-home-reference-block #tim-exact-category-board a .tim-natural-photo{display:none}
+      .tim-home-reference-block #tim-exact-category-board a::after{display:none}
+      html body .tim-home .tim-home-reference-block section[aria-labelledby="tim-categories-title"]{padding:1.32cqw 0 0!important;margin:0!important;background:white}
+      .tim-home-reference-block .tim-premium-search{background:linear-gradient(180deg,#0b478b,#06265b);color:white;box-sizing:border-box}
+      .tim-home-reference-block .tim-premium-search h2{font-style:normal}
+      @media(min-width:901px){
+        html body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:absolute;z-index:3;inset:68.1% 6.85% .15%;width:auto;max-width:none;min-height:0;margin:0;padding:.48cqw 2.2cqw 1.05cqw;border:1px solid #d5e0ec;border-radius:1.55cqw;display:flex;flex-direction:column;justify-content:space-between}
+        .tim-home-reference-hero .tim-premium-search h2{margin:0;font-size:2.2cqw;line-height:1.13;gap:1.7cqw;font-weight:850;font-style:normal;white-space:nowrap}
+        .tim-home-reference-hero .tim-premium-search h2 span{width:13.6cqw;height:.4cqw;border-radius:8px;flex-shrink:0}
+        .tim-home-reference-hero .tim-premium-search h2 span:last-child{width:9.6cqw}
+        .tim-home-reference-hero .tim-premium-search form{grid-template-columns:356fr 301fr 346fr 260fr;gap:1.05cqw;height:3.66cqw;min-height:0;flex-shrink:0}
+        html body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form :is(input,select,button){font-size:clamp(13px,1.56cqw,26px)!important;box-sizing:border-box;min-height:0;height:100%;line-height:1.15;padding:.3cqw .6cqw}
+        .tim-home-reference-hero .tim-premium-keyword,.tim-home-reference-hero .tim-premium-field,.tim-home-reference-hero .tim-premium-submit{border-radius:1cqw}
+        .tim-home-reference-hero .tim-premium-field{padding-left:1cqw;gap:.55cqw}
+        .tim-home-reference-hero .tim-premium-search form svg{width:2.25cqw;height:2.25cqw;flex-shrink:0}
+        .tim-home-reference-hero .tim-premium-search .tim-premium-mic{width:3.5cqw!important;min-width:3.5cqw!important;min-height:0!important;height:100%!important;margin:0!important}
+        .tim-home-reference-hero .tim-premium-search .tim-premium-submit{gap:.65cqw}
+        .tim-home-reference-hero .tim-premium-search p[role=status]{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px 12px;background:#082c68;border-radius:0 0 10px 10px}
+      }
+      @media(max-width:900px){
+        .tim-home-reference-hero>.tim-reference-desktop{display:none}
+        .tim-home-reference-hero>.tim-reference-mobile{display:block}
+        .tim-home-reference-hero>.tim-premium-search{position:relative;margin:-10px auto 0;width:94%;padding:14px 10px;border-radius:13px}
+        .tim-home-reference-hero .tim-premium-search h2{font-size:clamp(20px,4vw,32px);line-height:1.2;gap:10px}
+        .tim-home-reference-hero .tim-premium-search h2 span{width:clamp(14px,8vw,60px)}
+        html body .tim-home .tim-home-reference-block section[aria-labelledby="tim-categories-title"]{padding:12px 0!important}
+        .tim-home-reference-block #tim-exact-category-board{gap:10px;padding:0 8px}
+        .tim-home-reference-block #tim-exact-category-board .tim-exact-row,.tim-home-reference-block #tim-exact-category-board .tim-exact-row:nth-of-type(2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+        .tim-home-reference-block #tim-exact-category-board .tim-exact-row a,.tim-home-reference-block #tim-exact-category-board .tim-exact-row:nth-of-type(2) a{width:100%;height:clamp(125px,25vw,166px);border-radius:12px;--tim-tile-label-height:40px;background:#082c68}
+        .tim-home-reference-block #tim-exact-category-board a .tim-reference-card{display:none}
+        .tim-home-reference-block #tim-exact-category-board a .tim-natural-photo{display:block}
+        .tim-home-reference-block #tim-exact-category-board a::after{display:flex}
+      }
+
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
-    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><svg className="tim-natural-hero" viewBox="0 0 1670 293" width="1670" height="293" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1670" height="512"/></svg></div>
-    <GlobalSearch home/>
+    <div className="tim-home-reference-block">
+    <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
+      <svg className="tim-reference-desktop" viewBox="0 58 1592 412" width="1592" height="412" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
+      <svg className="tim-reference-mobile" viewBox="0 58 1592 282" width="1592" height="282" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
+      <GlobalSearch home/>
+    </div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
-      <div id="tim-exact-category-board">{[naturalHomeTiles.slice(0,5),naturalHomeTiles.slice(5)].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1670" height="512"/></svg></a>)}</div>)}</div>
+      <div id="tim-exact-category-board">{[naturalHomeTiles.slice(0,5),naturalHomeTiles.slice(5)].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-reference-card" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${i===0?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg></a>)}</div>)}</div>
 
     </section>
+    </div>
     <HomeDiscovery/>
     <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:24,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
   </main>
