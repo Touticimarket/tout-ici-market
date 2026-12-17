@@ -190,6 +190,13 @@ export default async function HomePage(){
       html body:has(.tim-home) .tim-shell>.tim-content:has(.tim-home){background:white!important}
       html body:has(.tim-home) main.tim-home{background:white!important}
 
+      /* Respiration entre recherche et rubriques, et lisibilité des avantages. */
+      html body .tim-home section[aria-labelledby="tim-categories-title"]{margin-top:20px!important}
+      html body .tim-home .tim-home-benefits{padding:10px 4px;gap:8px}
+      html body .tim-home .tim-home-benefits>div{font-size:clamp(13px,1.12vw,18px);gap:7px;line-height:1.2}
+      html body .tim-home .tim-home-benefits svg{width:23px;height:23px}
+      @media(max-width:900px){html body .tim-home .tim-home-benefits>div{font-size:13px}}
+      @media(max-width:560px){html body .tim-home section[aria-labelledby="tim-categories-title"]{margin-top:12px!important}}
       /* Accueil uniquement : menus bleus, pictogrammes blancs et rubriques jaunes. */
       html body:has(.tim-home) #tim-exact-header .tim-menu-clean-inner{color:#09285a!important;text-shadow:none!important}
       html body:has(.tim-home) #tim-exact-header .tim-menu-clean-inner svg{stroke:#fff!important;filter:drop-shadow(0 1px 1px #09285a44)}
