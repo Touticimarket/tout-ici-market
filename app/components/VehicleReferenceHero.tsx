@@ -1,8 +1,7 @@
 import GlobalSearch from "./GlobalSearch";
 function VehicleArt({mobile=false}:{mobile?:boolean}){
  const height=mobile?592:775;
- const id=mobile?"tim-title-mobile":"tim-title-desktop";
- return <svg className={mobile?"tim-auto-visual-mobile":"tim-auto-visual-desktop"} width="1587" height={height} viewBox={`0 0 1587 ${height}`} role="img" aria-label="Automobiles & Véhicules — concession et véhicules" preserveAspectRatio="xMidYMid meet"><defs><filter id={id+"-blur"}><feGaussianBlur stdDeviation="3"/></filter><mask id={id} maskUnits="userSpaceOnUse" x="335" y="88" width="805" height="80"><rect x="341" y="94" width="793" height="68" fill="white" filter={`url(#${id}-blur)`}/></mask></defs><image href="/accueil-valide/vehicules-reference-17dec.webp" width="1587" height="775"/><image href="/accueil-valide/vehicules-titre-pluriel.webp" x="335" y="88" width="805" height="80" mask={`url(#${id})`}/></svg>;
+ return <svg className={mobile?"tim-auto-visual-mobile":"tim-auto-visual-desktop"} width="1587" height={height} viewBox={`0 0 1587 ${height}`} role="img" aria-label="Automobiles & Véhicules — concession et véhicules" preserveAspectRatio="xMidYMid meet"><image href="/accueil-valide/vehicules-visuel-valide.webp" width="1587" height="775" preserveAspectRatio="none"/></svg>;
 }
 export default function VehicleReferenceHero(){
  return <header className="tim-auto-reference-hero" aria-label="Automobiles & Véhicules"><style>{` .auto-home .tim-auto-reference-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}

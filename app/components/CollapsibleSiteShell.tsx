@@ -304,6 +304,29 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell[data-readable-category]>.tim-content>main{font-size:16px}
  html body #tim-category-shell[data-readable-category] .immo-v2 .price{font-size:20px!important}
  }
+
+ /* Bandeaux alignés sur le cadre commun de navigation et d'avantages. */
+ @media(min-width:1233px){
+ html:root body #tim-category-shell.tim-category-shell>.tim-content>main>:is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+ width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:75/16!important;left:auto!important;transform:none!important;
+ }
+ }
+ /* Typographie unique et plus lisible dans chaque moteur de recherche. */
+ @media(min-width:901px){
+ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form :is(input,select,button),
+ html:root body #tim-category-shell[data-readable-category] main.immo-v2 .immo-visual-hero .tim-premium-search form :is(input,select,button),
+ html:root body #tim-category-shell main.auto-home .tim-auto-reference-hero .tim-premium-search form :is(input,select,button),
+ html:root body #tim-category-shell .tim-category-global-search .tim-premium-search form :is(input,select,button){font-size:clamp(12px,1.18cqw,19px)!important;font-weight:600!important}
+ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form .tim-premium-submit,
+ html:root body #tim-category-shell[data-readable-category] main.immo-v2 .immo-visual-hero .tim-premium-search form .tim-premium-submit,
+ html:root body #tim-category-shell main.auto-home .tim-auto-reference-hero .tim-premium-search form .tim-premium-submit,
+ html:root body #tim-category-shell .tim-category-global-search .tim-premium-search form .tim-premium-submit{font-size:clamp(13px,1.28cqw,21px)!important;font-weight:850!important}
+ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search h2,
+ html:root body #tim-category-shell main.immo-v2 .immo-visual-hero .tim-premium-search h2,
+ html:root body #tim-category-shell main.auto-home .tim-auto-reference-hero .tim-premium-search h2,
+ html:root body #tim-category-shell .tim-category-global-search .tim-premium-search h2{font-size:clamp(20px,2.1cqw,33px)!important}
+ }
+ @media(max-width:900px){html:root body #tim-category-shell .tim-premium-search form :is(input,select,button){font-size:14px!important}html:root body #tim-category-shell .tim-premium-search h2{font-size:clamp(18px,3vw,24px)!important}}
  `}</style>
  <div className="tim-content">{cleanPath!=="/"&&cleanPath!=="/immobilier"&&cleanPath!=="/automobile"&&(premiumCategory?<CategoryEntrySearch key={cleanPath} category={premiumCategory} path={cleanPath}/>:<GlobalSearch key={cleanPath}/>)}{children}</div>
  </div>;
