@@ -252,7 +252,7 @@ export default function ImmobilierPage(){
  /* Visuel validé : seul le paysage, sans l'en-tête ni la recherche dessinée. */
  .immo-v2 .immo-visual-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
  .immo-v2 .immo-visual-hero svg{display:block;width:100%;height:auto;aspect-ratio:1672/611}
- .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 3.2% 16px}
+ .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 0 16px;box-sizing:border-box;width:100%;max-width:100%}
  .immo-v2 .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
  .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px;flex-shrink:0}
  .immo-v2 .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:clamp(12px,1.6vw,26px)}

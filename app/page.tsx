@@ -1,4 +1,3 @@
-import SiteBenefits from "./components/SiteBenefits";
 import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
@@ -225,7 +224,6 @@ export default async function HomePage(){
 
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
-    <SiteBenefits/>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><svg className="tim-natural-hero" viewBox="0 0 1670 293" width="1670" height="293" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1670" height="512"/></svg></div>
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">

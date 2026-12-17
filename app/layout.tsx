@@ -923,19 +923,19 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       }
       
  .tim-premium-home-nav{display:none}
- html body:has(.tim-home) header.tim-header .tim-header-search-wrap,html body:has(.tim-home) header.tim-header .tim-header-links,html body:has(.tim-home) nav.tim-navbar{display:none!important}
- html body:has(.tim-home) header.tim-header{background:#ffcf06!important;display:flex!important;align-items:center!important;gap:24px!important;padding:12px clamp(12px,2vw,32px)!important;min-height:110px!important}
- html body:has(.tim-home) header.tim-header .tim-premium-home-nav{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,30px);flex:1;min-width:0;color:#09285a}
+ html:root body:has(.tim-shell) header.tim-header .tim-header-search-wrap,html:root body:has(.tim-shell) header.tim-header .tim-header-links,html:root body:has(.tim-shell) nav.tim-navbar{display:none!important}
+ html:root body:has(.tim-shell) header.tim-header{background:#ffcf06!important;display:flex!important;align-items:center!important;gap:24px!important;padding:12px clamp(12px,2vw,32px)!important;min-height:110px!important}
+ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,30px);flex:1;min-width:0;color:#09285a}
  .tim-premium-home-nav a,.tim-premium-home-nav summary{color:#09285a;text-decoration:none;font-size:clamp(16px,1.35vw,22px);font-weight:850;cursor:pointer;white-space:nowrap}
  .tim-premium-home-nav details{position:relative}
  .tim-premium-home-nav details>div{position:absolute;top:calc(100% + 15px);left:0;z-index:90;display:grid;min-width:250px;max-width:90vw;background:white;border:1px solid #d5e0ec;border-radius:12px;box-shadow:0 6px 20px #08265325;padding:8px}
  .tim-premium-home-nav details>div a{padding:9px;font-size:16px;white-space:normal}
  .tim-premium-home-nav details>div a:hover{background:#fff1b1}
  .tim-premium-home-nav .tim-premium-post{margin-left:auto;background:white;border:2px solid #09285a;border-radius:12px;padding:14px 18px;box-shadow:0 2px 6px #08265320}
- @media(max-width:1100px){html body:has(.tim-home) header.tim-header .tim-premium-home-nav{flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:14px}.tim-premium-home-nav .tim-premium-post{margin-left:0}}
- @media(max-width:600px){html body:has(.tim-home) header.tim-header{justify-content:center!important;gap:10px!important}.tim-premium-home-nav a,.tim-premium-home-nav summary{font-size:15px}.tim-premium-home-nav .tim-premium-post{padding:10px 12px}.tim-premium-home-nav details>div{left:50%;transform:translateX(-40%)}}
+ @media(max-width:1100px){html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:14px}.tim-premium-home-nav .tim-premium-post{margin-left:0}}
+ @media(max-width:600px){html:root body:has(.tim-shell) header.tim-header{justify-content:center!important;gap:10px!important}.tim-premium-home-nav a,.tim-premium-home-nav summary{font-size:15px}.tim-premium-home-nav .tim-premium-post{padding:10px 12px}.tim-premium-home-nav details>div{left:50%;transform:translateX(-40%)}}
 
- html body:has(.tim-home) header.tim-header .tim-premium-home-nav{justify-content:space-between}
+ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{justify-content:space-between}
  .tim-premium-nav-center{display:flex;align-items:center;justify-content:center;flex:1;gap:clamp(16px,2.1vw,36px);flex-wrap:wrap}
  .tim-premium-nav-center>a,.tim-premium-nav-center>details>summary{font-size:clamp(18px,1.55vw,25px)}
  .tim-premium-home-nav .tim-premium-post{flex-shrink:0}
@@ -945,19 +945,19 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-nav-right{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.4vw,24px);flex-shrink:0}
  .tim-premium-nav-right>a{font-size:clamp(17px,1.4vw,23px)}
  .tim-premium-nav-right .tim-premium-post{margin-left:0}
- html body:has(.tim-home) header.tim-header a.tim-logo{position:relative;isolation:isolate}
- html body:has(.tim-home) header.tim-header a.tim-logo::before{content:"";position:absolute;z-index:-1;inset:auto 4% 0;height:32%;background:radial-gradient(ellipse at center,#fff 0%,#ffffffe6 25%,#ffffff00 73%);pointer-events:none}
+ html:root body:has(.tim-shell) header.tim-header a.tim-logo{position:relative;isolation:isolate}
+ html:root body:has(.tim-shell) header.tim-header a.tim-logo::before{content:"";position:absolute;z-index:-1;inset:auto 4% 0;height:32%;background:radial-gradient(ellipse at center,#fff 0%,#ffffffe6 25%,#ffffff00 73%);pointer-events:none}
  @media(max-width:1100px){.tim-premium-nav-right{flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
  @media(max-width:600px){.tim-premium-nav-right>a{font-size:16px}}
  
  @media(min-width:1101px){
-   html body:has(.tim-home) .tim-premium-nav-center{justify-content:flex-start;padding-left:clamp(16px,2.2vw,36px);gap:clamp(20px,2.2vw,36px)}
-   html body:has(.tim-home) .tim-premium-nav-center>a,html body:has(.tim-home) .tim-premium-nav-center>details>summary{font-size:clamp(19px,1.65vw,27px)}
+   html:root body:has(.tim-shell) .tim-premium-nav-center{justify-content:flex-start;padding-left:clamp(16px,2.2vw,36px);gap:clamp(20px,2.2vw,36px)}
+   html:root body:has(.tim-shell) .tim-premium-nav-center>a,html:root body:has(.tim-shell) .tim-premium-nav-center>details>summary{font-size:clamp(19px,1.65vw,27px)}
  }
  
- html body:has(.tim-home) header.tim-header.tim-header{min-height:145px!important;padding-top:18px!important;padding-bottom:18px!important}
- html body:has(.tim-home) header.tim-header .tim-logo img{max-height:125px!important;object-fit:contain}
- html body:has(.tim-home) .tim-premium-home-nav .tim-premium-post{background:#09285a;color:white;border:2px solid #09285a;border-radius:20px;padding:15px 22px}
+ html:root body:has(.tim-shell) header.tim-header.tim-header{min-height:145px!important;padding-top:18px!important;padding-bottom:18px!important}
+ html:root body:has(.tim-shell) header.tim-header .tim-logo img{max-height:125px!important;object-fit:contain}
+ html:root body:has(.tim-shell) .tim-premium-home-nav .tim-premium-post{background:#09285a;color:white;border:2px solid #09285a;border-radius:20px;padding:15px 22px}
  .tim-premium-home-nav details>div{width:min(560px,90vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:14px;border-top:4px solid #ffcf06;z-index:1000}
  .tim-premium-home-nav details>div a{font-size:clamp(17px,1.4vw,21px);padding:14px 12px;border-radius:8px;line-height:1.35;background:#f4f7fc;display:flex;align-items:center}
  .tim-premium-home-nav details>div a:hover{background:#ffefb0}
@@ -978,9 +978,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  html:root body #tim-category-shell.tim-shell>.tim-content>:is(main,div,section,article),
  html:root body .tim-shell.tim-shell>.tim-content.tim-content>div>main,
  html:root body .tim-shell.tim-shell .auto-home>.main-panel,
- html:root body .tim-shell.tim-shell .depot-entry>.categories-wrap,
- html:root body .tim-home-benefits.tim-home-benefits,
- html:root body .tim-home .tim-home-benefits.tim-home-benefits{
+ html:root body .tim-shell.tim-shell .depot-entry>.categories-wrap{
    background:var(--tim-page-yellow)!important;
  }
  html:root body header.tim-header.tim-header,
@@ -989,8 +987,15 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  html:root body:has(#tim-category-shell) header.tim-header.tim-header,
  html:root body #tim-exact-header,
  html:root body #tim-exact-header .tim-menu-clean{
-   background:var(--tim-page-yellow)!important;
+   background:#ffd000!important;
  }
+ /* En-tête et bandeau communs : même navigation que l'accueil, sur toutes les pages. */
+ html:root body:has(.tim-shell) header.tim-header.tim-header{background:#ffd000!important;color:#09285a!important;min-height:145px!important;padding:18px clamp(12px,2vw,32px)!important;gap:24px!important;border-bottom:0!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:125px!important}
+ html:root body:has(.tim-shell) header.tim-header .tim-header-search-wrap,html:root body:has(.tim-shell) header.tim-header .tim-header-links,html:root body:has(.tim-shell) nav.tim-navbar.tim-navbar.tim-navbar[aria-label="Navigation principale"]{display:none!important}
+ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{color:#09285a!important}
+ @media(max-width:600px){html:root body:has(.tim-shell) header.tim-header.tim-header{justify-content:center!important;gap:10px!important;padding:12px!important}}
+ @media(min-width:1000px){html:root body:has(#tim-exact-header) header.tim-header.tim-header{display:none!important}}
  `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
@@ -1034,7 +1039,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
     </nav>
-    <SiteBenefits otherPagesOnly/>
+    <SiteBenefits/>
     <CollapsibleSiteShell>
 
       {children}
