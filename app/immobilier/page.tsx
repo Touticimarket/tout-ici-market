@@ -284,7 +284,7 @@ export default function ImmobilierPage(){
   html body #tim-category-shell .immo-v2 .immo-visual-hero .tim-premium-search h2{font-size:3.15cqw!important;line-height:1.12!important;gap:3.2cqw;margin:0;text-align:center;white-space:nowrap;font-weight:850;font-style:italic}
   .immo-v2 .immo-visual-hero .tim-premium-search h2 span{width:16cqw;height:.28cqw}
   .immo-v2 .immo-visual-hero .tim-premium-search form{grid-template-columns:380fr 354fr 401fr 312fr;gap:1.15cqw;min-height:0;height:4.15cqw;flex-shrink:0}
-  html body #tim-category-shell .immo-v2 .immo-visual-hero .tim-premium-search :is(input,select,button){font-size:clamp(14px,1.52cqw,26px)!important;line-height:1.15!important;min-height:0;height:100%;box-sizing:border-box}
+  html body #tim-category-shell[data-readable-category] main.immo-v2 .immo-visual-hero .tim-premium-search form :is(input,select,button){font-size:clamp(14px,1.65cqw,28px)!important;line-height:1.15!important;min-height:0;height:100%;box-sizing:border-box}
   .immo-v2 .immo-visual-hero .tim-premium-keyword,.immo-v2 .immo-visual-hero .tim-premium-field{border-radius:1cqw;min-height:0;box-sizing:border-box}
   .immo-v2 .immo-visual-hero .tim-premium-keyword input,.immo-v2 .immo-visual-hero .tim-premium-field input,.immo-v2 .immo-visual-hero .tim-premium-field select{font-weight:500;padding:0 .4cqw}
   .immo-v2 .immo-visual-hero .tim-premium-keyword input::placeholder,.immo-v2 .immo-visual-hero .tim-premium-field input::placeholder{color:#454b55;opacity:1;font-weight:500}
@@ -292,6 +292,7 @@ export default function ImmobilierPage(){
   .immo-v2 .immo-visual-hero .tim-premium-search form svg{width:2cqw;height:2cqw;flex-shrink:0}
   .immo-v2 .immo-visual-hero .tim-premium-field{padding-left:1cqw;gap:.45cqw}
   .immo-v2 .immo-visual-hero .tim-premium-submit{border-radius:1cqw;padding:0 .7cqw;gap:.6cqw}
+  html body #tim-category-shell[data-readable-category] main.immo-v2 .immo-visual-hero .tim-premium-search form button.tim-premium-submit{font-size:clamp(15px,1.8cqw,30px)!important}
   .immo-v2 .immo-visual-hero .tim-premium-search p[role=status]{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px 12px;background:#062c66;border-radius:0 0 10px 10px;z-index:5}
  }
  @media(max-width:900px){
