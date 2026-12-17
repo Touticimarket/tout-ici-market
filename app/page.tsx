@@ -215,6 +215,12 @@ export default async function HomePage(){
       #tim-exact-category-board a::after,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a::after{height:var(--tim-tile-label-height)}
       #tim-exact-category-board a[href="/autres"]::before{content:none!important}
       @media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board .tim-exact-row a,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a{width:100%;height:clamp(125px,38vw,180px);--tim-tile-label-height:40px}html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:13px!important}}
+      /* Lisibilité des titres et du pied de page, sur l'accueil uniquement. */
+      html body .tim-home .home-discovery-head h2{font-size:clamp(22px,2.4vw,30px)!important}
+      html body:has(.tim-home) .tim-publication-footer .tim-pf-column h2{font-size:clamp(16px,1.55vw,21px)}
+      html body:has(.tim-home) .tim-publication-footer .tim-pf-column a,
+      html body:has(.tim-home) .tim-publication-footer .tim-pf-index a{font-size:clamp(14px,1.25vw,17px)}
+      html body:has(.tim-home) .tim-publication-footer .tim-pf-section summary{font-size:clamp(15px,1.35vw,18px)}
       .tim-home .tim-natural-hero{display:block;width:100%;height:auto;aspect-ratio:1670/293;overflow:hidden}
 
 `}</style>
@@ -228,6 +234,6 @@ export default async function HomePage(){
 
     </section>
     <HomeDiscovery/>
-    <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:19,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
+    <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:24,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
   </main>
 }
