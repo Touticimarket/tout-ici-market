@@ -908,7 +908,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       /* Fond uniforme du bandeau supérieur, logo inclus. */
       html body header.tim-header.tim-header .tim-logo,
       html body header.tim-header.tim-header .tim-logo img {background:transparent!important;}
-      html body header.tim-header.tim-header .tim-logo img {mix-blend-mode:multiply;}
+      html body header.tim-header.tim-header .tim-logo img {mix-blend-mode:normal;}
       html body header.tim-header.tim-header {background:#ffdf00!important;}
       @media(max-width:760px){
         html body header.tim-header.tim-header a.tim-logo.tim-logo,
