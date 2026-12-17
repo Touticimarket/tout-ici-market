@@ -251,7 +251,7 @@ export default function ImmobilierPage(){
  .immo-v2 .demo-pill{background:#ffdf4e;color:#09285a}
  /* Visuel validé : seul le paysage, sans l'en-tête ni la recherche dessinée. */
  .immo-v2 .immo-visual-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
- .immo-v2 .immo-visual-hero svg{display:block;width:100%;height:auto;aspect-ratio:1672/611}
+ .immo-v2 .immo-visual-hero>svg{display:block;width:100%;height:auto;aspect-ratio:1672/611}
  .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 0 16px;box-sizing:border-box;width:100%;max-width:100%}
  .immo-v2 .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
  .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px;flex-shrink:0}
@@ -270,9 +270,40 @@ export default function ImmobilierPage(){
  .immo-v2 .tim-premium-search .tim-premium-mic[aria-pressed=true]>svg{color:white}
  @media(max-width:900px){.immo-v2 .tim-premium-search form{grid-template-columns:1fr 1fr}}
  @media(max-width:560px){.immo-v2 .tim-premium-search{padding:14px 10px;margin:0 0 12px}.immo-v2 .tim-premium-search h2{gap:8px}.immo-v2 .tim-premium-search form{grid-template-columns:1fr}.immo-v2 .tim-premium-search h2 span{width:20px}}
+ /* La recherche est superposée à son emplacement exact dans le visuel validé.
+    Les champs restent de vrais contrôles accessibles et modifiables. */
+ .immo-v2 .immo-visual-hero{position:relative;overflow:visible;background:transparent;border-radius:12px;margin:0 0 16px}
+ .immo-v2 .immo-visual-hero>svg{display:block;width:100%;height:auto;border-radius:12px;overflow:hidden}
+ .immo-v2 .immo-visual-hero>.immo-visual-desktop{aspect-ratio:1672/813}
+ .immo-v2 .immo-visual-hero>.immo-visual-mobile{display:none;aspect-ratio:1672/611}
+ .immo-v2 .immo-visual-hero .tim-premium-search{background:#062c66;color:white}
+ .immo-v2 .immo-visual-hero .tim-premium-search .tim-premium-mic:not([aria-pressed=true]){background:white!important}
+ .immo-v2 .immo-visual-hero .tim-premium-field>svg,.immo-v2 .immo-visual-hero .tim-premium-mic:not([aria-pressed=true])>svg{color:#09285a!important}
+ @media(min-width:901px){
+  html body #tim-category-shell .immo-v2 .immo-visual-hero>.tim-premium-search{position:absolute;inset:75.1% 3.2% 2.1%;width:auto;max-width:none;min-height:0;margin:0;box-sizing:border-box;padding:1.05cqw 1.65cqw 1.35cqw;border-radius:2cqw;display:flex;flex-direction:column;justify-content:space-between}
+  html body #tim-category-shell .immo-v2 .immo-visual-hero .tim-premium-search h2{font-size:3.15cqw!important;line-height:1.12!important;gap:3.2cqw;margin:0;text-align:center;white-space:nowrap;font-weight:850;font-style:italic}
+  .immo-v2 .immo-visual-hero .tim-premium-search h2 span{width:16cqw;height:.28cqw}
+  .immo-v2 .immo-visual-hero .tim-premium-search form{grid-template-columns:380fr 354fr 401fr 312fr;gap:1.15cqw;min-height:0;height:4.15cqw;flex-shrink:0}
+  html body #tim-category-shell .immo-v2 .immo-visual-hero .tim-premium-search :is(input,select,button){font-size:clamp(14px,1.52cqw,26px)!important;line-height:1.15!important;min-height:0;height:100%;box-sizing:border-box}
+  .immo-v2 .immo-visual-hero .tim-premium-keyword,.immo-v2 .immo-visual-hero .tim-premium-field{border-radius:1cqw;min-height:0;box-sizing:border-box}
+  .immo-v2 .immo-visual-hero .tim-premium-keyword input,.immo-v2 .immo-visual-hero .tim-premium-field input,.immo-v2 .immo-visual-hero .tim-premium-field select{font-weight:500;padding:0 .4cqw}
+  .immo-v2 .immo-visual-hero .tim-premium-keyword input::placeholder,.immo-v2 .immo-visual-hero .tim-premium-field input::placeholder{color:#454b55;opacity:1;font-weight:500}
+  .immo-v2 .immo-visual-hero .tim-premium-mic{min-width:3cqw!important;width:3cqw!important;min-height:0!important;height:100%!important;margin:0!important;padding:.3cqw!important}
+  .immo-v2 .immo-visual-hero .tim-premium-search form svg{width:2cqw;height:2cqw;flex-shrink:0}
+  .immo-v2 .immo-visual-hero .tim-premium-field{padding-left:1cqw;gap:.45cqw}
+  .immo-v2 .immo-visual-hero .tim-premium-submit{border-radius:1cqw;padding:0 .7cqw;gap:.6cqw}
+  .immo-v2 .immo-visual-hero .tim-premium-search p[role=status]{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px 12px;background:#062c66;border-radius:0 0 10px 10px;z-index:5}
+ }
+ @media(max-width:900px){
+  .immo-v2 .immo-visual-hero>.immo-visual-desktop{display:none}
+  .immo-v2 .immo-visual-hero>.immo-visual-mobile{display:block}
+  .immo-v2 .immo-visual-hero>.tim-premium-search{position:relative;margin:-18px auto 0;width:94%;max-width:94%;padding:14px 12px 16px;border-radius:15px}
+  .immo-v2 .immo-visual-hero .tim-premium-search h2{font-size:clamp(20px,4vw,32px);gap:10px;line-height:1.2}
+  .immo-v2 .immo-visual-hero .tim-premium-search h2 span{width:clamp(12px,6vw,80px)}
+ }
+
   `}</style>
- <header className="immo-visual-hero" aria-label="Immobilier"><h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Immobilier</h1><svg viewBox="0 128 1672 611" width="1672" height="611" role="img" aria-label="Immobilier — résidences modernes et maison avec terrasse, au bord du lac" preserveAspectRatio="xMidYMid meet"><image href="/immobilier/visuel-immobilier-valide.webp" width="1672" height="941"/></svg></header>
- <GlobalSearch home initialCategory="immobilier"/>
+ <header className="immo-visual-hero" aria-label="Immobilier"><h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Immobilier</h1><svg className="immo-visual-desktop" viewBox="0 128 1672 813" width="1672" height="813" role="img" aria-label="Immobilier — résidences modernes et maison avec terrasse, au bord du lac" preserveAspectRatio="xMidYMid meet"><image href="/immobilier/visuel-immobilier-valide.webp" width="1672" height="941"/></svg><svg className="immo-visual-mobile" viewBox="0 128 1672 611" width="1672" height="611" role="img" aria-label="Immobilier — résidences modernes et maison avec terrasse, au bord du lac" preserveAspectRatio="xMidYMid meet"><image href="/immobilier/visuel-immobilier-valide.webp" width="1672" height="941"/></svg><GlobalSearch home initialCategory="immobilier"/></header>
  <section className="immo-search" aria-label="Recherche immobilière">
  <div className="search-grid">
  <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>{if(e.target.value==="estimation"){window.location.assign("/immobilier/estimation");return}setTransaction(e.target.value)}}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}<option value="estimation">Estimation</option></select></div>

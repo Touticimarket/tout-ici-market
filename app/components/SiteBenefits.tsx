@@ -6,9 +6,10 @@ export default function SiteBenefits(){
  .tim-home-benefits>div{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0;font-size:clamp(13px,1.12vw,18px);line-height:1.2}
  .tim-home-benefits>div+div{border-left:1px solid #cbd5e1}
  .tim-home-benefits svg{width:23px;height:23px;flex-shrink:0;fill:none!important;stroke:#09285a!important;stroke-width:1.75!important;background:#fff3b7;border-radius:5px;padding:2px;box-sizing:content-box}
- html body .tim-global-benefits{width:calc(100% - 12px);max-width:none;margin:0 auto 0}
+ html body .tim-global-benefits{width:calc(100% - 32px);max-width:1200px;margin:0 auto 0}
  @media(max-width:900px){.tim-home-benefits{flex-wrap:wrap}.tim-home-benefits>div{flex:1 1 28%;font-size:13px;border:0!important}}
- @media(max-width:760px){html body .tim-global-benefits{width:calc(100% - 12px)}}
+ @media(min-width:1051px){html body .tim-global-benefits{max-width:1564px}}
+ @media(max-width:760px){html body .tim-global-benefits{width:calc(100% - 16px)}}
  @media(max-width:560px){.tim-home-benefits>div{flex:1 1 45%}}
  `}</style>{advantages.map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
 }
