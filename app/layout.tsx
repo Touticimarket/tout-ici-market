@@ -16,7 +16,7 @@ export const metadata:Metadata={
  twitter:{card:"summary",title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
 };
 export default function RootLayout({children}:{children:ReactNode}){
-  return <html lang="fr"><body style={{margin:0,background:"#f2f6fb",fontFamily:"Arial,Helvetica,sans-serif"}}>
+  return <html lang="fr"><body style={{margin:0,background:"#ffdf00",fontFamily:"Arial,Helvetica,sans-serif"}}>
     <style>{`
       .tim-header{background:#041837;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(15px,3vw,45px)}
       .tim-logo{display:block;width:clamp(250px,27vw,395px);flex-shrink:0}
@@ -965,6 +965,32 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  
  .tim-premium-nav-center>a,.tim-premium-nav-center summary,.tim-premium-nav-right>a{display:flex;align-items:center;gap:10px;font-weight:850}
  .tim-premium-home-nav svg{flex-shrink:0}
+
+ /* Fond jaune commun à toutes les pages. Les cartes, photos, formulaires,
+    boutons, navigations et pied de page conservent leurs couleurs propres. */
+ :root{--tim-page-yellow:#ffdf00}
+ html:root,html:root body:has(.tim-shell){background:var(--tim-page-yellow)!important}
+ html:root body .tim-shell.tim-shell:has(.tim-content),
+ html:root body #tim-category-shell.tim-shell,
+ html:root body .tim-shell.tim-shell>.tim-content.tim-content,
+ html:root body #tim-category-shell.tim-shell>.tim-content,
+ html:root body .tim-shell.tim-shell>.tim-content.tim-content>:is(main,div,section,article),
+ html:root body #tim-category-shell.tim-shell>.tim-content>:is(main,div,section,article),
+ html:root body .tim-shell.tim-shell>.tim-content.tim-content>div>main,
+ html:root body .tim-shell.tim-shell .auto-home>.main-panel,
+ html:root body .tim-shell.tim-shell .depot-entry>.categories-wrap,
+ html:root body .tim-home-benefits.tim-home-benefits,
+ html:root body .tim-home .tim-home-benefits.tim-home-benefits{
+   background:var(--tim-page-yellow)!important;
+ }
+ html:root body header.tim-header.tim-header,
+ html:root body:has(.tim-home) header.tim-header.tim-header,
+ html:root body:has(.tim-account-dashboard) header.tim-header.tim-header,
+ html:root body:has(#tim-category-shell) header.tim-header.tim-header,
+ html:root body #tim-exact-header,
+ html:root body #tim-exact-header .tim-menu-clean{
+   background:var(--tim-page-yellow)!important;
+ }
  `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
