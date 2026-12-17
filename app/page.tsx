@@ -224,7 +224,7 @@ export default async function HomePage(){
 
       /* Maquette d'accueil fournie : même image, mêmes cartes, mêmes proportions.
          Les controls et les liens restent utilisables. */
-      .tim-home-reference-block{background:#fff;margin:0 0 24px;padding-bottom:0}
+      .tim-home-reference-block{background:#fff;margin:0 0 24px;padding-bottom:clamp(8px,.75vw,12px)}
       .tim-home-reference-hero{position:relative;width:100%;margin:0;background:#fff}
       .tim-home-reference-hero>.tim-reference-desktop,.tim-home-reference-hero>.tim-reference-mobile{display:block;width:100%;height:auto;overflow:hidden}
       .tim-home-reference-hero>.tim-reference-mobile{display:none}
