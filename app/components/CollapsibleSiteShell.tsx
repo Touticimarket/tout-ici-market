@@ -12,7 +12,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
- const referencePages=new Set(["/","/immobilier","/automobile","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille"]);
+ const referencePages=new Set(["/","/immobilier","/automobile","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  const entryCategory:Record<string,string>={
   "/automobile":"automobile","/emploi":"emploi-services","/materiel-pro":"materiel-pro",

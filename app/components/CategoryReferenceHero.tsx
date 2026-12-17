@@ -15,13 +15,13 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "loisirs-culture": {
     "label": "Loisirs & Culture",
-    "asset": "/accueil-valide/loisirs-culture-reference-17dec.webp",
-    "w": 1596,
-    "h": 785,
-    "top": 552,
-    "left": 48,
-    "right": 1547,
-    "bottom": 730
+    "asset": "/accueil-valide/loisirs-v2-reference-17dec.webp",
+    "w": 1794,
+    "h": 877,
+    "top": 648,
+    "left": 58,
+    "right": 1734,
+    "bottom": 849
   },
   "loisirs-voyages": {
     "label": "Voyages & Séjours",
@@ -72,6 +72,26 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
     "left": 51,
     "right": 1545,
     "bottom": 759
+  },
+  "autres": {
+    "label": "Autres",
+    "asset": "/accueil-valide/autres-reference-17dec.webp",
+    "w": 1793,
+    "h": 877,
+    "top": 648,
+    "left": 57,
+    "right": 1735,
+    "bottom": 851
+  },
+  "bons-plans": {
+    "label": "Bons plans",
+    "asset": "/accueil-valide/bons-plans-reference-17dec.webp",
+    "w": 1796,
+    "h": 876,
+    "top": 647,
+    "left": 58,
+    "right": 1737,
+    "bottom": 847
   }
 };
 export function hasCategoryReference(slug:string){return Object.prototype.hasOwnProperty.call(banners,slug)}
