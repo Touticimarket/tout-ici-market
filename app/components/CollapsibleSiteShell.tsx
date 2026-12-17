@@ -12,6 +12,18 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const cleanPath=pathname.replace(/\/$/,"")||"/";
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
+ const entryCategory:Record<string,string>={
+  "/automobile":"automobile","/emploi":"emploi-services","/materiel-pro":"materiel-pro",
+  "/vacances-loisirs":"loisirs-voyages","/maison-jardin":"maison-bricolage-jardin",
+  "/telephones":"tv-telephonie-informatique","/loisirs-culture":"loisirs-culture",
+  "/mode-famille":"mode-famille","/bon-plan":"bons-plans","/autres":"autres",
+  "/mode":"mode-famille","/famille":"mode-famille","/bricolage":"maison-bricolage-jardin",
+  "/jeux-consoles":"tv-telephonie-informatique","/moto":"automobile"
+ };
+ // La recherche générale des sous-rubriques véhicules cible leur rubrique parente.
+ const premiumCategory=entryCategory[cleanPath]||
+  (/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer"&&cleanPath!=="/automobile/recherche-personnalisee"?"automobile":"");
+
  if(isCategory){
  const enlargeCategoryText=cleanPath!=="/" && !cleanPath.startsWith("/automobile");
  const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
@@ -292,7 +304,31 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell[data-readable-category] .immo-v2 .price{font-size:20px!important}
  }
  `}</style>
- <div className="tim-content">{pathname!=="/"&&pathname!=="/immobilier"&&pathname!=="/immobilier/"&&<div className="tim-category-global-search"><style>{`.tim-category-global-search{margin:0 0 12px;display:flex;justify-content:center}.tim-category-global-search .tim-home-search{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1!important}.tim-category-global-search input[type=search]{font-size:18px!important;font-weight:700!important}`}</style><GlobalSearch/></div>}{children}</div>
+ <div className="tim-content">{cleanPath!=="/"&&cleanPath!=="/immobilier"&&<div className="tim-category-global-search"><style>{`
+ .tim-category-global-search{margin:0 0 12px;display:flex;justify-content:center}
+ .tim-category-global-search .tim-home-search{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1!important}
+ .tim-category-global-search .tim-home-search input[type=search]{font-size:18px!important;font-weight:700!important}
+ /* Même moteur de recherche que l'accueil, utilisable au début de chaque rubrique. */
+ html body #tim-category-shell .tim-category-global-search>.tim-premium-search{box-sizing:border-box;position:relative;z-index:5;width:86.3%;max-width:100%;margin:0 auto;background:linear-gradient(180deg,#0b478b,#06265b);color:white;border:1px solid #d5e0ec;border-radius:20px;padding:12px clamp(14px,2.2vw,34px) 16px}
+ .tim-category-global-search .tim-premium-search h2{color:white;display:flex;justify-content:center;align-items:center;text-align:center;gap:clamp(8px,1.7vw,27px);font:850 clamp(22px,2.2vw,35px)/1.15 Arial,Helvetica,sans-serif;margin:0 0 10px}
+ .tim-category-global-search .tim-premium-search h2 span{width:clamp(24px,13.6vw,215px);height:5px;border-radius:8px;flex-shrink:0;background:#ffcf06}
+ .tim-category-global-search .tim-premium-search h2 span:last-child{width:clamp(24px,9.6vw,152px)}
+ .tim-category-global-search .tim-premium-search form{display:grid;grid-template-columns:356fr 301fr 346fr 260fr;gap:clamp(9px,1.05vw,17px)}
+ .tim-category-global-search .tim-premium-search :is(input,select,button){box-sizing:border-box;min-width:0;min-height:clamp(44px,3.66vw,58px);border:1px solid #d5e0ec;border-radius:12px;background:#fff;color:#09285a;font:800 clamp(13px,1.56vw,25px)/1.15 Arial,Helvetica,sans-serif;padding:6px 9px}
+ .tim-category-global-search .tim-premium-search input::placeholder{color:#09285a;opacity:1;font-weight:800}
+ .tim-category-global-search .tim-premium-keyword{display:flex;min-width:0;align-items:stretch;background:#fff;border-radius:12px;overflow:hidden}
+ .tim-category-global-search .tim-premium-keyword input{flex:1;width:0;border:0;padding-left:4px}
+ .tim-category-global-search .tim-premium-search .tim-premium-mic{background:white!important;border:0!important;cursor:pointer;width:clamp(34px,3.5vw,56px)!important;min-width:0!important;margin:0!important}
+ .tim-category-global-search .tim-premium-search .tim-premium-mic[aria-pressed=true]{background:#b91c1c!important;color:white!important}
+ .tim-category-global-search .tim-premium-field{display:flex;align-items:center;gap:5px;min-width:0;padding-left:clamp(7px,1vw,16px);background:#fff;border-radius:12px}
+ .tim-category-global-search .tim-premium-field>svg,.tim-category-global-search .tim-premium-mic:not([aria-pressed=true])>svg{color:#edb600}
+ .tim-category-global-search .tim-premium-field input,.tim-category-global-search .tim-premium-field select{flex:1;width:0;border:0;padding-left:3px;background:transparent}
+ .tim-category-global-search .tim-premium-search form svg{width:clamp(20px,2.15vw,34px);height:clamp(20px,2.15vw,34px);flex-shrink:0}
+ .tim-category-global-search .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.65vw,10px);background:#ffcf06;border:0;font-weight:850;cursor:pointer;padding:7px 8px}
+ .tim-category-global-search .tim-premium-search p{color:white;margin:8px 0 0;line-height:1.35}
+ @media(max-width:900px){html body #tim-category-shell .tim-category-global-search>.tim-premium-search{width:100%;padding:12px}.tim-category-global-search .tim-premium-search form{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-category-global-search .tim-premium-search h2 span{width:clamp(14px,8vw,60px)}.tim-category-global-search .tim-premium-search h2 span:last-child{width:clamp(14px,8vw,60px)}.tim-category-global-search .tim-premium-search :is(input,select,button){font-size:16px}}
+ @media(max-width:560px){.tim-category-global-search .tim-premium-search form{grid-template-columns:1fr}.tim-category-global-search .tim-premium-search h2{font-size:21px;gap:6px}.tim-category-global-search .tim-premium-search h2 span,.tim-category-global-search .tim-premium-search h2 span:last-child{width:18px}.tim-category-global-search .tim-premium-search :is(input,select,button){min-height:48px}}
+ `}</style>{premiumCategory?<GlobalSearch key={cleanPath} home initialCategory={premiumCategory}/>:<GlobalSearch key={cleanPath}/>}</div>}{children}</div>
  </div>;
  }
  if(pathname==="/compte"||pathname==="/compte/"){
