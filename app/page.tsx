@@ -1,4 +1,4 @@
-import {Users,ShieldCheck,Zap,MapPin,ThumbsUp} from "lucide-react";
+import SiteBenefits from "./components/SiteBenefits";
 import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
@@ -225,7 +225,7 @@ export default async function HomePage(){
 
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
-    <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
+    <SiteBenefits/>
     <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><svg className="tim-natural-hero" viewBox="0 0 1670 293" width="1670" height="293" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1670" height="512"/></svg></div>
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">

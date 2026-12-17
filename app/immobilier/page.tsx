@@ -2,6 +2,7 @@
 import {immoPriceStyle} from "../components/immoPriceStyle";
 
 import ImmoEstimateBanner from "../components/ImmoEstimateBanner";
+import GlobalSearch from "../components/GlobalSearch";
 import {rows as referenceRows,gallery as referenceGallery,verifiedDetails} from "../lib/immoReferences";
 import {specimens,towns,agencyName} from "../lib/immoSpecimens";
 import ImmoFinance from "../components/ImmoFinance";
@@ -248,12 +249,30 @@ export default function ImmobilierPage(){
  .immo-v2 .advanced-group{background:#fffdf1;border-color:#efda9c}
  .immo-v2 .checks input,.immo-v2 .checklist input,.immo-v2 input[type="checkbox"]{accent-color:#e5b900}
  .immo-v2 .demo-pill{background:#ffdf4e;color:#09285a}
+ /* Visuel validé : seul le paysage, sans l'en-tête ni la recherche dessinée. */
+ .immo-v2 .immo-visual-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
+ .immo-v2 .immo-visual-hero svg{display:block;width:100%;height:auto;aspect-ratio:1672/611}
+ .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 3.2% 16px}
+ .immo-v2 .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
+ .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px;flex-shrink:0}
+ .immo-v2 .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:clamp(12px,1.6vw,26px)}
+ .immo-v2 .tim-premium-search input,.immo-v2 .tim-premium-search select,.immo-v2 .tim-premium-search button{min-width:0;min-height:54px;font:700 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#09285a;background:#fff}
+ .immo-v2 .tim-premium-keyword{display:flex;min-width:0;background:#fff;border-radius:12px;overflow:hidden}
+ .immo-v2 .tim-premium-keyword input{flex:1;width:0;border:0!important;padding-left:4px}
+ .immo-v2 .tim-premium-keyword button{border:0!important;cursor:pointer;padding:8px 12px;width:auto}
+ .immo-v2 .tim-premium-field{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;color:#09285a;border-radius:12px;padding-left:12px}
+ .immo-v2 .tim-premium-field>svg{flex-shrink:0}
+ .immo-v2 .tim-premium-field input,.immo-v2 .tim-premium-field select{flex:1;width:0;border:0;padding-left:3px;background:transparent}
+ .immo-v2 .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffcf06;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
+ .immo-v2 .tim-premium-search p{color:white;margin:10px 0 0}
+ .immo-v2 .tim-premium-field>svg,.immo-v2 .tim-premium-mic>svg{color:#e8ae00}
+ .immo-v2 .tim-premium-search .tim-premium-mic[aria-pressed=true]{background:#b91c1c!important}
+ .immo-v2 .tim-premium-search .tim-premium-mic[aria-pressed=true]>svg{color:white}
+ @media(max-width:900px){.immo-v2 .tim-premium-search form{grid-template-columns:1fr 1fr}}
+ @media(max-width:560px){.immo-v2 .tim-premium-search{padding:14px 10px;margin:0 0 12px}.immo-v2 .tim-premium-search h2{gap:8px}.immo-v2 .tim-premium-search form{grid-template-columns:1fr}.immo-v2 .tim-premium-search h2 span{width:20px}}
   `}</style>
- <header className="immo-hero tim-uniform-banner"><img className="immo-reference-banner" src="/immobilier/bandeau-panorama-valide.webp" alt="Trouvez le bien idéal partout en France — paysage immobilier et choix de biens" onError={e=>{e.currentTarget.style.display="none"}}/><div className="immo-hero-inner">
- <h1 className="immo-brand">TOUT ICI <em>ANNONCES</em></h1>
- <p className="immo-tagline">Trouvez le bien idéal partout en France</p>
- <div className="hero-features"><span><ShieldCheck size={26}/> Annonces contrôlées selon nos critères</span><span><House size={26}/> Large choix de biens</span><span><Sparkles size={26}/> Recherche personnalisée</span><span><CheckCircle2 size={26}/> Informations détaillées</span></div>
- </div><div className="mia-tag"><ShieldCheck size={20}/> MIA — Aide à la recherche</div></header>
+ <header className="immo-visual-hero" aria-label="Immobilier"><h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Immobilier</h1><svg viewBox="0 128 1672 611" width="1672" height="611" role="img" aria-label="Immobilier — résidences modernes et maison avec terrasse, au bord du lac" preserveAspectRatio="xMidYMid meet"><image href="/immobilier/visuel-immobilier-valide.webp" width="1672" height="941"/></svg></header>
+ <GlobalSearch home initialCategory="immobilier"/>
  <section className="immo-search" aria-label="Recherche immobilière">
  <div className="search-grid">
  <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>{if(e.target.value==="estimation"){window.location.assign("/immobilier/estimation");return}setTransaction(e.target.value)}}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}<option value="estimation">Estimation</option></select></div>

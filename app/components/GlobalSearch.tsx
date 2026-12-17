@@ -3,8 +3,8 @@ import {useEffect,useRef,useState} from "react";
 const rubriques=[["immobilier","/immobilier","Immobilier"],["automobile","/automobile","Véhicules"],["emploi-services","/emploi","Emploi"],["materiel-pro","/materiel-pro","Matériel pro"],["loisirs-voyages","/vacances-loisirs","Voyages & Séjours"],["maison-bricolage-jardin","/maison-jardin","Maison, Bricolage & Jardin"],["tv-telephonie-informatique","/telephones","High-Tech & Électro"],["loisirs-culture","/loisirs-culture","Loisirs & Culture"],["mode-famille","/mode-famille","Mode & Famille"],["bons-plans","/bon-plan","Bons plans"],["autres","/autres","Autres"]];
 type CityOption={nom:string;codePostal:string;code?:string};
 type Recognition={lang:string;interimResults:boolean;onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:((e:{error:string})=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void};
-export default function GlobalSearch({home=false}:{home?:boolean}={}){
-const [city,setCity]=useState(""),[category,setCategory]=useState("");
+export default function GlobalSearch({home=false,initialCategory=""}:{home?:boolean;initialCategory?:string}={}){
+const [city,setCity]=useState(""),[category,setCategory]=useState(initialCategory);
 const [q,setQ]=useState(""),[listening,setListening]=useState(false),[notice,setNotice]=useState("");
 const ref=useRef<Recognition|null>(null);
 const [suggestions,setSuggestions]=useState<CityOption[]>([]),[cityOpen,setCityOpen]=useState(false),[cityLabel,setCityLabel]=useState(""),[cityPostal,setCityPostal]=useState(""),[activeCity,setActiveCity]=useState(-1),[cityError,setCityError]=useState("");

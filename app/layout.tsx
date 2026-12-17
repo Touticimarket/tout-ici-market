@@ -1,4 +1,5 @@
 import ExactHomeHeader from "./components/ExactHomeHeader";
+import SiteBenefits from "./components/SiteBenefits";
 import GlobalSearch from "./components/GlobalSearch";
 import MiaChat from "./components/MiaChat";
 import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
@@ -1007,6 +1008,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       <a href="/bon-plan">Bons plans</a>
       <a href="/autres">Autres</a>
     </nav>
+    <SiteBenefits otherPagesOnly/>
     <CollapsibleSiteShell>
 
       {children}
