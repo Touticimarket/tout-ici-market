@@ -336,13 +336,13 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-transaction .transaction-sidebar .advanced-header{flex-wrap:wrap}
  .immo-transaction .immo-sidebar-accordions{display:grid;gap:8px;margin-top:16px}
  .immo-transaction .immo-accordion{border:1px solid #d5e0ec;border-radius:9px;background:#fff;overflow:hidden}
- .immo-transaction .immo-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:13px 10px;font-size:15px;font-weight:800;color:#09285a;cursor:pointer}
+ .immo-transaction .immo-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:13px 10px;font-size:17px;font-weight:800;color:#09285a;cursor:pointer}
  .immo-transaction .immo-accordion summary::-webkit-details-marker{display:none}
  .immo-transaction .immo-accordion summary:hover{background:#fff7cd}
  .immo-transaction .immo-accordion[open] summary{background:#fff3b7;border-bottom:1px solid #e8d18c}
  .immo-transaction .immo-accordion[open] summary svg{transform:rotate(180deg)}
  .immo-transaction .immo-accordion .checklist{padding:10px 12px;gap:9px;grid-template-columns:1fr}
- .immo-transaction .immo-accordion .checklist label{font-size:14px;align-items:center;cursor:pointer}
+ .immo-transaction .immo-accordion .checklist label{font-size:16px;line-height:1.45;align-items:center;cursor:pointer}
  .immo-transaction .immo-accordion .checklist input{flex-shrink:0;width:17px;height:17px;min-height:0;margin:0}
  
  .immo-transaction .transaction-content{min-width:0}
