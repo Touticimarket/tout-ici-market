@@ -1,3 +1,4 @@
+import CategoryReferenceHero from "../components/CategoryReferenceHero";
 import MarketplaceCategoryResults from "../components/MarketplaceCategoryResults";
 const categories=[
  {nom:"Commerce & Vente",id:"commerce-vente",icone:"▣",sous:["Vendeur","Commercial","Conseiller"]},
@@ -51,7 +52,7 @@ export default function EmploiPage(){
  @media(max-width:800px){.emploi-reel .emploi-body{grid-template-columns:1fr}.emploi-reel .emploi-left>div{display:flex;overflow:auto;gap:6px}.emploi-reel .emploi-left a{flex:0 0 auto}}
  @media(max-width:540px){.emploi-reel{padding:8px 12px}.emploi-reel .emploi-form{grid-template-columns:1fr;margin:12px 0 19px}.emploi-reel .emploi-grid{grid-template-columns:1fr}.emploi-reel .emploi-section-title{font-size:23px}}
  `}</style>
- <header className="emploi-banniere tim-uniform-banner"><img src="/emploi/bandeau-emploi-2172x724.webp" width="2172" height="724" alt="EMPLOI — Trouvez votre prochain poste, avec les métiers de la vente, de la santé, du bâtiment et des services"/></header>
+ <CategoryReferenceHero slug="emploi-services"/>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
   <input name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input name="ville" type="search" aria-label="Ville ou code postal" placeholder="Ville / Code postal"/>

@@ -12,6 +12,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
+ const referencePages=new Set(["/","/immobilier","/automobile","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille"]);
  const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  const entryCategory:Record<string,string>={
   "/automobile":"automobile","/emploi":"emploi-services","/materiel-pro":"materiel-pro",
@@ -328,7 +329,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  }
  @media(max-width:900px){html:root body #tim-category-shell .tim-premium-search form :is(input,select,button){font-size:14px!important}html:root body #tim-category-shell .tim-premium-search h2{font-size:clamp(18px,3vw,24px)!important}}
  `}</style>
- <div className="tim-content">{cleanPath!=="/"&&cleanPath!=="/immobilier"&&cleanPath!=="/automobile"&&(premiumCategory?<CategoryEntrySearch key={cleanPath} category={premiumCategory} path={cleanPath}/>:<GlobalSearch key={cleanPath}/>)}{children}</div>
+ <div className="tim-content">{!referencePages.has(cleanPath)&&(premiumCategory?<CategoryEntrySearch key={cleanPath} category={premiumCategory} path={cleanPath}/>:<GlobalSearch key={cleanPath}/>)}{children}</div>
  </div>;
  }
  if(pathname==="/compte"||pathname==="/compte/"){
