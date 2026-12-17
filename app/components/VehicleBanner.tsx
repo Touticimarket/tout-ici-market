@@ -1,3 +1,4 @@
+import VehicleReferenceHero from "./VehicleReferenceHero";
 const labels:Record<string,[string,string]>={"accueil":["Véhicules et automobiles","Vendez ou achetez tous types de véhicules et équipements"],"voitures":["Automobile","Rechercher une voiture"],"motos":["Motos & Scooters","Motos, scooters, trois-roues et quads"],"caravaning":["Caravaning & Camping-car","Camping-cars, caravanes, vans et fourgons aménagés"],"vans-amenages":["Véhicule van aménagé","Vans et fourgons aménagés"],"utilitaires":["Utilitaires","Fourgons, camionnettes et pick-up"],"velos":["Vélos & Trottinettes","Vélos, VAE, VTT et trottinettes"],"nautisme":["Nautisme","Bateaux, jet-skis, voiliers et remorques bateau"],"camions":["Camions","Poids lourds et tracteurs routiers"],"remorques":["Remorques","Bagagères, plateaux et porte-véhicules"],"autres-vehicules":["Autres véhicules","Tracteurs, engins et véhicules spécifiques"]};
 export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  const canonical=slug==="camping-cars"?"caravaning":slug;
@@ -6,6 +7,7 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  const custom=customPhotos[canonical];
  const compact=!custom&&["camions","remorques","autres-vehicules"].includes(canonical);
  const main=canonical==="accueil";
+ if(main)return <VehicleReferenceHero/>;
  const source=custom??(main?"/50c94326-6640-45a6-a388-93b1308a9d49.png":canonical==="voitures"?"/automobiles.png":known?"/vehicules-bannieres/photos/"+canonical+".svg":"/auto-reel/bandeau.svg");
  return <section className={"tim-vehicle-banner-v4"+(compact?" tim-banner-compact":"")+(main?" tim-banner-main":"")+(custom?" tim-banner-custom":"")} aria-label={heading}>
  <style>{`

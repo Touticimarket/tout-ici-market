@@ -987,10 +987,10 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  html:root body:has(#tim-category-shell) header.tim-header.tim-header,
  html:root body #tim-exact-header,
  html:root body #tim-exact-header .tim-menu-clean{
-   background:#ffd000!important;
+   background:var(--tim-page-yellow)!important;
  }
  /* En-tête et bandeau communs : même navigation que l'accueil, sur toutes les pages. */
- html:root body:has(.tim-shell) header.tim-header.tim-header{background:#ffd000!important;color:#09285a!important;min-height:145px!important;padding:18px clamp(12px,2vw,32px)!important;gap:24px!important;border-bottom:0!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header{background:var(--tim-page-yellow)!important;color:#09285a!important;min-height:145px!important;padding:18px clamp(12px,2vw,32px)!important;gap:24px!important;border-bottom:0!important}
  html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:125px!important}
  html:root body:has(.tim-shell) header.tim-header .tim-header-search-wrap,html:root body:has(.tim-shell) header.tim-header .tim-header-links,html:root body:has(.tim-shell) nav.tim-navbar.tim-navbar.tim-navbar[aria-label="Navigation principale"]{display:none!important}
  html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{color:#09285a!important}
