@@ -174,6 +174,19 @@ export default async function HomePage(){
       html body:has(.tim-home) .tim-shell:has(.tim-home){background:transparent!important;max-width:1600px!important;width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
       html body:has(.tim-home) .tim-shell>.tim-content:has(.tim-home){background:white!important}
       html body:has(.tim-home) main.tim-home{background:white!important}
+      /* Accueil : mêmes bords que le gabarit Véhicules, sans exception de largeur. */
+      html:root body:has(.tim-home) #tim-category-shell.tim-shell{max-width:1232px!important;padding-left:16px!important;padding-right:16px!important}
+      html:root body:has(.tim-home) #tim-exact-header .tim-header-inner,
+      html:root body:has(.tim-home) .tim-global-benefits{width:calc(100% - 32px)!important;max-width:1200px!important;margin-inline:auto!important}
+      @media(min-width:1051px){
+        html:root body:has(.tim-home) #tim-category-shell.tim-shell{max-width:1596px!important}
+        html:root body:has(.tim-home) #tim-exact-header .tim-header-inner,
+        html:root body:has(.tim-home) .tim-global-benefits{max-width:1564px!important}
+      }
+      @media(max-width:760px){
+        html:root body:has(.tim-home) #tim-category-shell.tim-shell{padding-left:8px!important;padding-right:8px!important}
+        html:root body:has(.tim-home) .tim-global-benefits{width:calc(100% - 16px)!important}
+      }
 
       /* Respiration entre recherche et rubriques, et lisibilité des avantages. */
       html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:20px!important}
@@ -240,7 +253,7 @@ export default async function HomePage(){
       .tim-home-reference-block .tim-premium-search{background:linear-gradient(180deg,#0b478b,#06265b);color:white;box-sizing:border-box}
       .tim-home-reference-block .tim-premium-search h2{font-style:normal}
       @media(min-width:901px){
-        html body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:absolute;z-index:3;inset:68.1% 6.85% .15%;width:auto;max-width:none;min-height:0;margin:0;padding:.48cqw 2.2cqw 1.05cqw;border:1px solid #d5e0ec;border-radius:1.55cqw;display:flex;flex-direction:column;justify-content:space-between}
+        html body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:absolute;z-index:3;inset:68.1% 2.7% .15% 3.28%;width:auto;max-width:none;min-height:0;margin:0;padding:.48cqw 2.2cqw 1.05cqw;border:1px solid #d5e0ec;border-radius:1.55cqw;display:flex;flex-direction:column;justify-content:space-between}
         .tim-home-reference-hero .tim-premium-search h2{margin:0;font-size:2.2cqw;line-height:1.13;gap:1.7cqw;font-weight:850;font-style:normal;white-space:nowrap}
         .tim-home-reference-hero .tim-premium-search h2 span{width:13.6cqw;height:.4cqw;border-radius:8px;flex-shrink:0}
         .tim-home-reference-hero .tim-premium-search h2 span:last-child{width:9.6cqw}
