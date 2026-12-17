@@ -1,23 +1,9 @@
-import {AccueilReferenceCrop} from "./components/AccueilReference";
-import ValidatedCategoryBoard from "./components/ValidatedCategoryBoard";
-import ValidatedHomeImage from "./components/ValidatedHomeImage";
-import {Home,CarFront,BriefcaseBusiness,Wrench,Plane,Hammer,Monitor,Ticket,Users,Tag,PawPrint,ShieldCheck,Zap,MapPin,ThumbsUp} from "lucide-react";
+import {Users,ShieldCheck,Zap,MapPin,ThumbsUp} from "lucide-react";
 import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
-const categories = [
-{ name:"Immobilier", href:"/immobilier", image:"immobilier" , Icon:Home },
-{ name:"Véhicules", href:"/automobile", image:"automobile" , Icon:CarFront },
-{ name:"Emploi", href:"/emploi", image:"emploi" , Icon:BriefcaseBusiness },
-{ name:"Matériel pro", href:"/materiel-pro", image:"materiel-pro" , Icon:Wrench },
-{ name:"Voyages & Séjours", href:"/vacances-loisirs", image:"vacances-loisirs" , Icon:Plane },
-{ name:"Maison, Bricolage & Jardin", href:"/maison-jardin", image:"maison-jardin" , Icon:Hammer },
-{ name:"High-Tech & Électro", href:"/telephones", image:"telephones" , Icon:Monitor },
-{ name:"Loisirs & Culture", href:"/loisirs-culture", image:"vacances-loisirs" , Icon:Ticket },
-{ name:"Mode & Famille", href:"/mode-famille", image:"mode-famille" , Icon:Users },
-{ name:"Bons plans", href:"/bon-plan", image:"bon-plan" , Icon:Tag },
-{ name:"Autres", href:"/autres", image:"autres" , Icon:PawPrint }
-];
+const naturalHomeAsset="/accueil-valide/visuels-accueil-naturels-hauteur.svg";
+const naturalHomeTiles=[["Immobilier","/immobilier",23,293,325,132,319],["Véhicules","/automobile",358,293,317,132,314],["Emploi","/emploi",688,293,310,132,309],["Matériel pro","/materiel-pro",1010,293,304,132,299],["Voyage & Séjour","/vacances-loisirs",1325,293,325,132,324],["Maison, Bricolage & Jardin","/maison-jardin",17,425,285,87,279],["High-Tech & Électro","/telephones",309,425,277,87,272],["Loisirs & Culture","/loisirs-culture",596,425,248,87,245],["Mode & Famille","/mode-famille",853,425,248,87,240],["Bons plans","/bon-plan",1110,425,266,87,267],["Autres","/autres",1387,425,265,87,263]] as const;
 
 export default async function HomePage(){
 
@@ -214,21 +200,29 @@ export default async function HomePage(){
       html body #tim-home-mini-grid .tim-mini-title{color:#ffd000!important}
       html body #tim-home-mini-grid .tim-mini-title svg{display:none!important}
 
+
+      /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
+      html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:35px!important}
+      #tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
+      #tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
+      #tim-exact-category-board a{display:block;min-width:0;position:relative;overflow:hidden;border-radius:12px;text-decoration:none;background:#082c68;container-type:inline-size;--tim-tile-label-height:clamp(38px,3.3vw,54px);height:clamp(150px,11.8vw,190px)}
+      #tim-exact-category-board .tim-exact-row:nth-of-type(2) a{--tim-tile-label-height:clamp(32px,2.7vw,46px);height:clamp(115px,9vw,150px)}
+      #tim-exact-category-board a:focus-visible{outline:3px solid #ffcf06;outline-offset:3px}
+      #tim-exact-category-board a .tim-natural-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - var(--tim-tile-label-height));background:white;overflow:hidden}
+      #tim-exact-category-board a::after,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a::after{height:var(--tim-tile-label-height)}
+      #tim-exact-category-board a[href="/autres"]::before{content:none!important}
+      @media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board .tim-exact-row a,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a{width:100%;height:clamp(125px,38vw,180px);--tim-tile-label-height:40px}html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:22px!important}}
+      .tim-home .tim-natural-hero{display:block;width:100%;height:auto;aspect-ratio:1670/293;overflow:hidden}
+
 `}</style>
+    <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{[{Icon:ShieldCheck,label:"Annonces sécurisées"},{Icon:Zap,label:"Dépôt rapide et gratuit*"},{Icon:MapPin,label:"Près de chez vous"},{Icon:Users,label:"Particuliers & Professionnels"},{Icon:ThumbsUp,label:"Un large choix d’annonces"}].map(({Icon,label})=><div key={label}><Icon aria-hidden="true"/><strong>{label}</strong></div>)}</div>
-    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><AccueilReferenceCrop crop={[0,184,1648,289]} alt="Tout vendre, tout trouver, tout ici"><ValidatedHomeImage src="/accueil-valide/bandeau.webp" fallback="/accueil-reel/accueil%20toutici%20annonces.png" alt="Tout vendre, tout trouver, tout ici — catégories de petites annonces" /></AccueilReferenceCrop></div>
+    <div className="tim-static-home-hero tim-uniform-banner" aria-label="Tout vendre, tout trouver, tout ici"><svg className="tim-natural-hero" viewBox="0 0 1670 293" width="1670" height="293" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1670" height="512"/></svg></div>
     <GlobalSearch home/>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
-      <ValidatedCategoryBoard>
-      <div id="tim-home-mini-grid" style={{display:"flex",flexDirection:"column",gap:16,maxWidth:"none",margin:"0 0 24px",width:"100%"}}>
-        {[categories.slice(0,5),categories.slice(5)].map((group,index)=><div className="tim-mini-row" key={index} style={{display:"grid",gridTemplateColumns:"repeat("+group.length+",minmax(0,1fr))",gap:12,width:"100%"}}>
-          {group.map(c=><a className="tim-mini-tile" key={c.href} href={c.href} aria-label={c.name}>
-          <span className="tim-mini-photo"><ValidatedHomeImage src={"/accueil-valide/"+(({"/immobilier":"immobilier","/automobile":"vehicules","/emploi":"emploi","/materiel-pro":"materiel-pro","/vacances-loisirs":"voyages","/maison-jardin":"maison","/telephones":"high-tech","/loisirs-culture":"loisirs","/mode-famille":"mode","/bon-plan":"bons-plans","/autres":"autres"} as Record<string,string>)[c.href])+".webp"} fallback={c.href==="/vacances-loisirs"?"/accueil-reel/voyage%20et%20sejours.png":c.href==="/loisirs-culture"?"/accueil-reel/loisirs%20et%20culture.png":"/accueil-originales/"+(c.image==="automobile"?"vehicules":c.image==="vacances-loisirs"?"loisirs-voyages":c.image)+".webp"} alt="" loading="lazy" /></span><span className="tim-mini-title"><c.Icon aria-hidden="true"/>{c.name}</span>
-        </a>)}
-        </div>)}
-      </div>
-      </ValidatedCategoryBoard>
+      <div id="tim-exact-category-board">{[naturalHomeTiles.slice(0,5),naturalHomeTiles.slice(5)].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1670" height="512"/></svg></a>)}</div>)}</div>
+
     </section>
     <HomeDiscovery/>
     <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:19,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
