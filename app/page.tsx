@@ -205,7 +205,7 @@ export default async function HomePage(){
       html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-tout-ici-annonces-valide.webp");background-size:contain;background-position:center;background-repeat:no-repeat}
       html body:has(.tim-home) .tim-exact-home-logo svg{opacity:0}
       /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
-      html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:11px!important}
+      html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:5px!important}
       #tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
       #tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
       #tim-exact-category-board a{display:block;min-width:0;position:relative;overflow:hidden;border-radius:12px;text-decoration:none;background:#082c68;container-type:inline-size;--tim-tile-label-height:clamp(38px,3.3vw,54px);height:clamp(150px,11.8vw,190px)}
