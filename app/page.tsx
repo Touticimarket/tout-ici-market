@@ -203,7 +203,7 @@ export default async function HomePage(){
 
       /* Logo de l’accueil : retouche nette, sans retoucher les autres éléments. */
       html body:has(.tim-home) #tim-exact-header .tim-header-logo,
-      html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-hd-propre-jaune.svg");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+      html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-hd-jaune-petant.svg");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
       html body:has(.tim-home) #tim-exact-header .tim-header-logo svg,
       html body:has(.tim-home) .tim-exact-home-logo svg{opacity:0}
       /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
