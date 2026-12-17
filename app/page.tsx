@@ -205,7 +205,7 @@ export default async function HomePage(){
       html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-tout-ici-annonces-valide.webp");background-size:contain;background-position:center;background-repeat:no-repeat}
       html body:has(.tim-home) .tim-exact-home-logo svg{opacity:0}
       /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
-      html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:35px!important}
+      html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:27px!important}
       #tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
       #tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
       #tim-exact-category-board a{display:block;min-width:0;position:relative;overflow:hidden;border-radius:12px;text-decoration:none;background:#082c68;container-type:inline-size;--tim-tile-label-height:clamp(38px,3.3vw,54px);height:clamp(150px,11.8vw,190px)}
@@ -214,7 +214,7 @@ export default async function HomePage(){
       #tim-exact-category-board a .tim-natural-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - var(--tim-tile-label-height));background:white;overflow:hidden}
       #tim-exact-category-board a::after,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a::after{height:var(--tim-tile-label-height)}
       #tim-exact-category-board a[href="/autres"]::before{content:none!important}
-      @media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board .tim-exact-row a,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a{width:100%;height:clamp(125px,38vw,180px);--tim-tile-label-height:40px}html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:22px!important}}
+      @media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board .tim-exact-row a,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a{width:100%;height:clamp(125px,38vw,180px);--tim-tile-label-height:40px}html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:17px!important}}
       .tim-home .tim-natural-hero{display:block;width:100%;height:auto;aspect-ratio:1670/293;overflow:hidden}
 
 `}</style>
