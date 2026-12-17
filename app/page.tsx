@@ -201,6 +201,9 @@ export default async function HomePage(){
       html body #tim-home-mini-grid .tim-mini-title svg{display:none!important}
 
 
+      /* Logo de l’accueil : masquer seulement la cartouche du slogan, garder la loupe et le nom. */
+      html body:has(.tim-home) #tim-exact-header .tim-header-logo svg,
+      html body:has(.tim-home) .tim-exact-home-logo svg{clip-path:polygon(0 0,100% 0,100% 78.2%,13% 78.2%,13% 100%,0 100%);-webkit-clip-path:polygon(0 0,100% 0,100% 78.2%,13% 78.2%,13% 100%,0 100%)}
       /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
       html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:35px!important}
       #tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
