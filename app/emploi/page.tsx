@@ -54,7 +54,7 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  `}</style>
  <CategoryReferenceHero slug="emploi-services"/><div style={{margin:"12px 0",textAlign:"right"}}><a href="/emploi/annuaire" style={{display:"inline-block",background:"#ffdf00",color:"#082c68",padding:"10px 16px",borderRadius:8,fontWeight:800}}>Annuaire des agences et cabinets de recrutement</a></div>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
-  {selected&&<input type="hidden" name="categorie" value={selected.id}/>}<input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
+  <select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input defaultValue={p.ville||""} name="ville" type="search" aria-label="Département, ville ou code postal" placeholder="Département (ex. 68), ville"/>
   <select defaultValue={p.contrat||contrats[0]} name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
   <button type="submit">⌕ Rechercher</button>
