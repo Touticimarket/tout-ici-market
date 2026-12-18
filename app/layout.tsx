@@ -1055,6 +1055,15 @@ html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-re
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1592/282!important}
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;margin:0!important}
 }
+
+@media(max-width:760px){
+html:root body #tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){width:100%!important;max-width:100%!important;height:calc(100cqw * 611 / 1672)!important;min-height:calc(100cqw * 611 / 1672)!important;max-height:calc(100cqw * 611 / 1672)!important;aspect-ratio:1672/611!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile,html:root body #tim-category-shell.tim-category-shell main .tim-auto-reference-hero>svg:not([class*="desktop"]),html:root body #tim-category-shell.tim-category-shell main.immo-v2 .immo-visual-hero>.immo-visual-mobile{width:100%!important;height:calc(100cqw * 611 / 1672)!important;min-height:0!important;aspect-ratio:1672/611!important}
+html:root body #tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search.tim-premium-search{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:6px!important;margin:0 auto 8px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search h2{font-size:14px!important;line-height:1.2!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;height:auto!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select,button){font-size:13px!important;min-height:38px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
