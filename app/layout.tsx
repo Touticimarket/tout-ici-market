@@ -16,7 +16,7 @@ export const metadata:Metadata={
  twitter:{card:"summary",title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
 };
 export default function RootLayout({children}:{children:ReactNode}){
-  return <html lang="fr"><body style={{margin:0,background:"#ffdf00",fontFamily:"Arial,Helvetica,sans-serif"}}>
+  return <html lang="fr"><body style={{margin:0,background:"#ffffff",fontFamily:"Arial,Helvetica,sans-serif"}}>
     <style>{`
       .tim-header{background:#041837;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(15px,3vw,45px)}
       .tim-logo{display:block;width:clamp(250px,27vw,395px);flex-shrink:0}
@@ -969,7 +969,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  /* Fond jaune commun à toutes les pages. Les cartes, photos, formulaires,
     boutons, navigations et pied de page conservent leurs couleurs propres. */
  :root{--tim-page-yellow:#ffdf00}
- html:root,html:root body:has(.tim-shell){background:var(--tim-page-yellow)!important}
+ html:root,html:root body:has(.tim-shell){background:#fff!important}
  html:root body .tim-shell.tim-shell:has(.tim-content),
  html:root body #tim-category-shell.tim-shell,
  html:root body .tim-shell.tim-shell>.tim-content.tim-content,
@@ -979,7 +979,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  html:root body .tim-shell.tim-shell>.tim-content.tim-content>div>main,
  html:root body .tim-shell.tim-shell .auto-home>.main-panel,
  html:root body .tim-shell.tim-shell .depot-entry>.categories-wrap{
-   background:var(--tim-page-yellow)!important;
+   background:#fff!important;
  }
  html:root body header.tim-header.tim-header,
  html:root body:has(.tim-home) header.tim-header.tim-header,
