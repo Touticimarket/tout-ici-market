@@ -284,7 +284,7 @@ export default function PremiumAutoAnnonce(p:Props){
 
  /* Fiche premium validée : galerie, prix/contact, vitrine. En-tête global inchangé. */
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){max-width:1600px!important;padding-left:22px!important;padding-right:22px!important}
- html body .premium-auto-ad{max-width:1556px!important;--ink:#09234e;--muted:#52647e;--line:#dbe4ef;--yellow:#fef30e;--royal:#063a8a;--navy:#062457}
+ html body .premium-auto-ad{max-width:1556px!important;--ink:#174e90;--muted:#52647e;--line:#dbe4ef;--yellow:#fef30e;--royal:#063a8a;--navy:#062457}
  .premium-auto-ad .tim-ad-v3{grid-template-columns:minmax(0,1fr)!important;gap:18px}
  .premium-auto-ad .tim-ad-v3:has(.tim-dealer-rail .dealer-overview){grid-template-columns:minmax(0,1fr) minmax(270px,25%)!important}
  .premium-auto-ad .tim-dealer-rail:empty{display:none}
@@ -336,7 +336,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad [id^="ad-"]{scroll-margin-top:135px}
  @media(max-width:1150px){.premium-auto-ad .tim-ad-v3:has(.tim-dealer-rail .dealer-overview){grid-template-columns:minmax(0,1fr)!important}.premium-auto-ad .tim-dealer-rail:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}}
  @media(max-width:720px){html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){padding-left:10px!important;padding-right:10px!important}.premium-auto-ad .tim-feature-grid,.premium-auto-ad .tim-dealer-rail:not(:empty){grid-template-columns:minmax(0,1fr)!important}.premium-auto-ad .primary-panel .details{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-auto-ad .tim-ad-tabs a{font-size:12px}.premium-auto-ad .tim-history-service{display:block}}
- @media print{.premium-auto-ad .tim-feature-grid{display:block}.premium-auto-ad .tim-price-head{background:white!important}.premium-auto-ad .tim-price-head *{color:#09234e!important}.premium-auto-ad .tim-ad-tabs{display:none}.premium-auto-ad .seller-actions{display:none!important}.premium-auto-ad .tim-dealer-rail:not(:empty){display:block}}
+ @media print{.premium-auto-ad .tim-feature-grid{display:block}.premium-auto-ad .tim-price-head{background:white!important}.premium-auto-ad .tim-price-head *{color:#174e90!important}.premium-auto-ad .tim-ad-tabs{display:none}.premium-auto-ad .seller-actions{display:none!important}.premium-auto-ad .tim-dealer-rail:not(:empty){display:block}}
 
 
  /* Calibrage des photos : dimensions stables, aucune déformation ni coupe. */
@@ -452,10 +452,10 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-credit-totals{display:grid;gap:0;margin:11px 0}
  .premium-auto-ad .tim-credit-totals div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #e4eaf3;padding:6px 0;font-size:11px}
  .premium-auto-ad .tim-credit-totals dt{color:#52647e;min-width:0}
- .premium-auto-ad .tim-credit-totals dd{margin:0;color:#09234e;font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .premium-auto-ad .tim-credit-totals dd{margin:0;color:#174e90;font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
  .premium-auto-ad .tim-credit-reset{background:#fff;border:1px solid #b9c9de;border-radius:7px;color:#052764;font-size:12px;font-weight:700;padding:8px;width:100%}
  .premium-auto-ad .tim-credit-note,.premium-auto-ad .tim-credit-warning{font-size:10px;line-height:1.5;color:#52647e;margin:10px 0 0}
- .premium-auto-ad .tim-credit-warning{font-weight:700;color:#09234e}
+ .premium-auto-ad .tim-credit-warning{font-weight:700;color:#174e90}
  .premium-auto-ad .tim-credit-error{font-size:12px;color:#a32929}
  @media(max-width:1150px){.premium-auto-ad .tim-ad-v3:has(.tim-credit){grid-template-columns:1fr!important}.premium-auto-ad .tim-dealer-rail:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:780px){.premium-auto-ad .tim-dealer-rail:not(:empty){grid-template-columns:1fr!important}}
@@ -515,8 +515,8 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .hero-frame{height:100%;aspect-ratio:auto}
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .tim-photo-rail{display:grid}
 }
-.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#082c68}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d6e0ed;border-radius:9px;background:#f5f8fc}.premium-auto-ad .tim-vehicle-highlights small{display:block;font-size:12px;color:#425675}.premium-auto-ad .tim-vehicle-highlights strong{font-size:16px;font-weight:800}.premium-auto-ad .tim-vehicle-highlights svg{flex-shrink:0}@media(max-width:600px){.premium-auto-ad .tim-vehicle-highlights>span{flex:1 1 130px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:14px}}
-.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#082c68;color:#fef30e;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#fef30e}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
+.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#174e90}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d6e0ed;border-radius:9px;background:#f5f8fc}.premium-auto-ad .tim-vehicle-highlights small{display:block;font-size:12px;color:#425675}.premium-auto-ad .tim-vehicle-highlights strong{font-size:16px;font-weight:800}.premium-auto-ad .tim-vehicle-highlights svg{flex-shrink:0}@media(max-width:600px){.premium-auto-ad .tim-vehicle-highlights>span{flex:1 1 130px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:14px}}
+.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#174e90;color:#fef30e;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#fef30e}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
 `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">

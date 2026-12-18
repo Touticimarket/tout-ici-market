@@ -176,7 +176,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .property-bottom{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:12px}
  .immo-v2 .details{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:#37455f}
  .immo-v2 .details span{display:inline-flex;align-items:center;gap:3px}
- .immo-v2 .price{display:inline-block;white-space:nowrap;font-size:clamp(19px,1.5vw,25px);color:#09285a;font-weight:950;background:#fef30e;border-radius:8px;padding:6px 10px;line-height:1.2;font-variant-numeric:tabular-nums}
+ .immo-v2 .price{display:inline-block;white-space:nowrap;font-size:clamp(19px,1.5vw,25px);color:#174e90;font-weight:950;background:#fef30e;border-radius:8px;padding:6px 10px;line-height:1.2;font-variant-numeric:tabular-nums}
  .immo-v2 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
  .immo-v2 .tags span{font-size:10px;border-radius:6px;background:#eef4fc;color:#244a86;padding:4px 6px}
  .immo-v2 .empty{background:#f8fbff;border:1px dashed #c9d8ea;border-radius:12px;padding:30px;text-align:center}
@@ -251,29 +251,29 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  
  /* Palette jaune : uniquement la page de recherche immobilière. */
  .immo-v2 .immo-search{background:#fff8dc;border-color:#f0d477}
- .immo-v2 .search-actions .primary,.immo-v2 .btn-primary{background:#fef30e;color:#09285a;border-color:#e4b900}
- .immo-v2 .search-actions .primary:hover,.immo-v2 .btn-primary:hover{background:#ffe04e;color:#09285a}
- .immo-v2 .number-pills button.active{background:#fef30e;color:#09285a;border-color:#e4b900}
- .immo-v2 .immo-more-filters-button{background:#fff0b0;border-color:#e8c44e;color:#09285a}
+ .immo-v2 .search-actions .primary,.immo-v2 .btn-primary{background:#fef30e;color:#174e90;border-color:#e4b900}
+ .immo-v2 .search-actions .primary:hover,.immo-v2 .btn-primary:hover{background:#ffe04e;color:#174e90}
+ .immo-v2 .number-pills button.active{background:#fef30e;color:#174e90;border-color:#e4b900}
+ .immo-v2 .immo-more-filters-button{background:#fff0b0;border-color:#e8c44e;color:#174e90}
  .immo-v2 .advanced{border-top-color:#e8d18c}
  .immo-v2 .advanced-group{background:#fffdf1;border-color:#efda9c}
  .immo-v2 .checks input,.immo-v2 .checklist input,.immo-v2 input[type="checkbox"]{accent-color:#e5b900}
- .immo-v2 .demo-pill{background:#ffdf4e;color:#09285a}
+ .immo-v2 .demo-pill{background:#ffdf4e;color:#174e90}
  /* Visuel validé : seul le paysage, sans l'en-tête ni la recherche dessinée. */
  .immo-v2 .immo-visual-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
  .immo-v2 .immo-visual-hero>svg{display:block;width:100%;height:auto;aspect-ratio:1672/580}
- .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 0 16px;box-sizing:border-box;width:100%;max-width:100%}
+ .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#174e90;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 0 16px;box-sizing:border-box;width:100%;max-width:100%}
  .immo-v2 .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
  .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#fef30e;border-radius:4px;flex-shrink:0}
  .immo-v2 .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:clamp(12px,1.6vw,26px)}
- .immo-v2 .tim-premium-search input,.immo-v2 .tim-premium-search select,.immo-v2 .tim-premium-search button{min-width:0;min-height:54px;font:700 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#09285a;background:#fff}
+ .immo-v2 .tim-premium-search input,.immo-v2 .tim-premium-search select,.immo-v2 .tim-premium-search button{min-width:0;min-height:54px;font:700 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#174e90;background:#fff}
  .immo-v2 .tim-premium-keyword{display:flex;min-width:0;background:#fff;border-radius:12px;overflow:hidden}
  .immo-v2 .tim-premium-keyword input{flex:1;width:0;border:0!important;padding-left:4px}
  .immo-v2 .tim-premium-keyword button{border:0!important;cursor:pointer;padding:8px 12px;width:auto}
- .immo-v2 .tim-premium-field{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;color:#09285a;border-radius:12px;padding-left:12px}
+ .immo-v2 .tim-premium-field{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;color:#174e90;border-radius:12px;padding-left:12px}
  .immo-v2 .tim-premium-field>svg{flex-shrink:0}
  .immo-v2 .tim-premium-field input,.immo-v2 .tim-premium-field select{flex:1;width:0;border:0;padding-left:3px;background:transparent}
- .immo-v2 .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fef30e;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
+ .immo-v2 .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fef30e;color:#174e90;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
  .immo-v2 .tim-premium-search p{color:white;margin:10px 0 0}
  .immo-v2 .tim-premium-field>svg,.immo-v2 .tim-premium-mic>svg{color:#e8ae00}
  .immo-v2 .tim-premium-search .tim-premium-mic[aria-pressed=true]{background:#b91c1c!important}
@@ -288,7 +288,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .immo-visual-hero>.immo-visual-mobile{display:none;aspect-ratio:1672/611}
  .immo-v2 .immo-visual-hero .tim-premium-search{background:#062c66;color:white}
  .immo-v2 .immo-visual-hero .tim-premium-search .tim-premium-mic:not([aria-pressed=true]){background:white!important}
- .immo-v2 .immo-visual-hero .tim-premium-field>svg,.immo-v2 .immo-visual-hero .tim-premium-mic:not([aria-pressed=true])>svg{color:#09285a!important}
+ .immo-v2 .immo-visual-hero .tim-premium-field>svg,.immo-v2 .immo-visual-hero .tim-premium-mic:not([aria-pressed=true])>svg{color:#174e90!important}
  @media(min-width:901px){
   html body #tim-category-shell .immo-v2 .immo-visual-hero>.tim-premium-search{position:absolute;inset:75.1% 3.2% 2.1%;width:auto;max-width:none;min-height:0;margin:0;box-sizing:border-box;padding:1.05cqw 1.65cqw 1.35cqw;border-radius:2cqw;display:flex;flex-direction:column;justify-content:space-between}
   html body #tim-category-shell .immo-v2 .immo-visual-hero .tim-premium-search h2{font-size:3.15cqw!important;line-height:1.12!important;gap:3.2cqw;margin:0;text-align:center;white-space:nowrap;font-weight:850;font-style:italic}
@@ -315,17 +315,17 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
 
   
  .immo-v2.immo-transaction{background:#fef30e!important;max-width:1750px;width:100%;margin:auto;padding:0 6px 40px}
- .immo-transaction .transaction-hero{background:#09285a;color:white;border-radius:14px;padding:24px clamp(16px,2.4vw,36px);margin:0 0 16px}
+ .immo-transaction .transaction-hero{background:#174e90;color:white;border-radius:14px;padding:24px clamp(16px,2.4vw,36px);margin:0 0 16px}
  .immo-transaction .transaction-hero a{color:white;font-size:15px;text-decoration:none}
  .immo-transaction .transaction-hero h1{color:white;font-size:clamp(29px,3vw,45px);margin:10px 0 18px;font-weight:850}
  .immo-transaction .transaction-top-fields{display:grid;grid-template-columns:1.35fr 1fr auto;gap:12px;align-items:end}
  .immo-transaction .transaction-top-fields label{font-size:14px;color:white;font-weight:750;display:grid;gap:6px}
  .immo-transaction .transaction-top-fields input{min-height:48px;font-size:16px}
- .immo-transaction .transaction-top-fields button{border:0;border-radius:9px;padding:13px 18px;font-weight:850;background:#fef30e;color:#09285a;min-height:48px}
+ .immo-transaction .transaction-top-fields button{border:0;border-radius:9px;padding:13px 18px;font-weight:850;background:#fef30e;color:#174e90;min-height:48px}
  .immo-transaction .transaction-layout{display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);gap:18px;align-items:start}
  .immo-transaction .transaction-sidebar{min-width:0}
  .immo-transaction .transaction-sidebar .immo-search{margin:0;max-width:none;padding:17px;background:#fff;border:1px solid #e4e9ef;border-radius:14px}
- .immo-transaction .transaction-sidebar h2{font-size:22px;margin:0 0 18px;color:#09285a}
+ .immo-transaction .transaction-sidebar h2{font-size:22px;margin:0 0 18px;color:#174e90}
  .immo-transaction .transaction-sidebar .search-grid{grid-template-columns:minmax(0,1fr);gap:19px}
  .immo-transaction .transaction-sidebar .field>label,.immo-transaction .transaction-sidebar .field-title{font-size:14px;letter-spacing:0;line-height:1.3;text-transform:none}
  .immo-transaction .transaction-sidebar :is(input,select){font-size:14px;min-height:44px;padding:10px 8px}
@@ -336,7 +336,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-transaction .transaction-sidebar .advanced-header{flex-wrap:wrap}
  .immo-transaction .immo-sidebar-accordions{display:grid;gap:8px;margin-top:16px}
  .immo-transaction .immo-accordion{border:1px solid #d5e0ec;border-radius:9px;background:#fff;overflow:hidden}
- .immo-transaction .immo-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:13px 10px;font-size:17px;font-weight:800;color:#09285a;cursor:pointer}
+ .immo-transaction .immo-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:13px 10px;font-size:17px;font-weight:800;color:#174e90;cursor:pointer}
  .immo-transaction .immo-accordion summary::-webkit-details-marker{display:none}
  .immo-transaction .immo-accordion summary:hover{background:#fff7cd}
  .immo-transaction .immo-accordion[open] summary{background:#fff3b7;border-bottom:1px solid #e8d18c}
@@ -349,8 +349,8 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-transaction .results-top{background:#fff;border-radius:12px;padding:16px;margin:0 0 12px;border:1px solid #e1e6ec}
  .immo-transaction .results-top h2{font-size:clamp(19px,2vw,26px)}
  .immo-transaction .transaction-view{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
- .immo-transaction .transaction-view button,.immo-transaction .transaction-mobile-filter{border:1px solid #09285a;border-radius:8px;background:#fff;color:#09285a;font-weight:800;padding:11px 15px}
- .immo-transaction .transaction-view button[aria-pressed=true]{background:#09285a;color:#fff}
+ .immo-transaction .transaction-view button,.immo-transaction .transaction-mobile-filter{border:1px solid #174e90;border-radius:8px;background:#fff;color:#174e90;font-weight:800;padding:11px 15px}
+ .immo-transaction .transaction-view button[aria-pressed=true]{background:#174e90;color:#fff}
  .immo-transaction .result-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
  .immo-transaction .property{position:relative}
  .immo-transaction .property-body h3{font-size:19px;line-height:1.2}
@@ -403,7 +403,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
 
  {!dedicated&&advanced&&<div className="advanced" id="immo-advanced-filters"><div className="advanced-header"><h2>Affinez votre recherche</h2><span style={{fontSize:12,color:"#486084"}}>{chosen.length} option(s) choisie(s)</span></div><div className="advanced-list">{optionGroups.filter(g=>!dedicated||g.title!=="Type de transaction").map(g=><div key={g.title} className="advanced-group"><h3>{g.title}</h3><div className="checklist">{g.choices.map(x=><label key={x}><input type="checkbox" checked={chosen.includes(x)} onChange={()=>toggle(x)}/>{x}</label>)}</div></div>)}</div><div className="search-actions"><button type="button" className="primary" onClick={apply}>Afficher les résultats <ArrowRight size={16}/></button></div></div>}
  </section></div><div className={dedicated?"transaction-content":undefined}>
- {!dedicated&&<><section style={{width:"100%",maxWidth:"100%",margin:"16px auto",borderRadius:12,overflow:"hidden",background:"#09285a",color:"white"}}><a href="/immobilier/estimation" aria-label="Estimez votre bien immobilier gratuitement" style={{display:"block",textDecoration:"none",color:"inherit"}}><ImmoEstimateBanner/><span style={{position:"absolute",width:1,height:1,padding:0,overflow:"hidden",clipPath:"inset(50%)"}}>Estimez mon bien gratuitement</span></a></section><ImmoDiscovery published={properties} examples={showDemo?demoProperties:[]} nearby={location.trim()||myPosition||commune?visible.filter(p=>!p.demo):[]} nearbyExamples={location.trim()||myPosition||commune?visible.filter(p=>p.demo&&p.id.startsWith("ref-")):[]} place={location.trim()||commune?.nom||(myPosition?"Autour de moi":"")} agencyPlace={commune?.nom||location.trim()} loading={loading} error={loadError}/><p style={{margin:"16px 0"}}><a href="/immobilier/specimens">Catalogue immobilier</a></p></>}
+ {!dedicated&&<><section style={{width:"100%",maxWidth:"100%",margin:"16px auto",borderRadius:12,overflow:"hidden",background:"#174e90",color:"white"}}><a href="/immobilier/estimation" aria-label="Estimez votre bien immobilier gratuitement" style={{display:"block",textDecoration:"none",color:"inherit"}}><ImmoEstimateBanner/><span style={{position:"absolute",width:1,height:1,padding:0,overflow:"hidden",clipPath:"inset(50%)"}}>Estimez mon bien gratuitement</span></a></section><ImmoDiscovery published={properties} examples={showDemo?demoProperties:[]} nearby={location.trim()||myPosition||commune?visible.filter(p=>!p.demo):[]} nearbyExamples={location.trim()||myPosition||commune?visible.filter(p=>p.demo&&p.id.startsWith("ref-")):[]} place={location.trim()||commune?.nom||(myPosition?"Autour de moi":"")} agencyPlace={commune?.nom||location.trim()} loading={loading} error={loadError}/><p style={{margin:"16px 0"}}><a href="/immobilier/specimens">Catalogue immobilier</a></p></>}
  <div className="results-top" id="annonces-immobilieres"><div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><h2>{dedicated?"Résultats de recherche":"ANNONCES IMMOBILIÈRES"}</h2><span className="demo-pill">{loading?"Chargement…":dedicated?visible.filter(p=>!p.demo).length+" annonce(s) publiée(s)"+(showDemo?" · "+visible.filter(p=>p.demo).length+" exemple(s)":"")+(truncated?" · 1 000 plus récentes":""):visible.length+" annonce(s)"+(truncated?" parmi les 1 000 plus récentes":"")}</span></div><label style={{fontSize:12,color:"#466182"}}>Trier par : <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Trier les annonces"><option value="recent">Plus récents</option><option value="prix-croissant">Prix croissant</option><option value="prix-decroissant">Prix décroissant</option><option value="surface">Plus grande surface</option></select></label></div>
  {dedicated&&<ImmoTransactionExtras criteria={criteria} restore={restore} mapMode={mapMode} setMapMode={setMapMode} properties={visible.filter(p=>!p.demo)} positionActive={Boolean(myPosition)}/>}
  {rayon!=="france"&&geoLoading&&<p role="status" style={{fontSize:12,color:"#496080"}}>Localisation des biens en cours…</p>}
