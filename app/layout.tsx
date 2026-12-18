@@ -1045,14 +1045,14 @@ html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 1 auto!importan
 }
 
 @media(max-width:760px){
-html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:none!important}
-html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{height:auto!important;min-height:0!important;aspect-ratio:1592/200!important;object-fit:contain!important}
+html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 6px!important;padding:4px 5px!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{height:auto!important;min-height:0!important;aspect-ratio:1592/282!important;object-fit:contain!important}
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;margin:0!important;width:100%!important;border-radius:0 0 9px 9px!important}
 }
 
 @media(max-width:760px){
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero{position:relative!important;display:block!important;overflow:visible!important}
-html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1592/200!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1592/282!important}
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;margin:0!important}
 }
 `}</style>
