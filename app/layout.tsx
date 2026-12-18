@@ -1081,6 +1081,12 @@ html:root body #tim-category-shell .tim-premium-search .tim-premium-mic svg{widt
 html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;margin-inline:auto!important}
 html:root body #tim-exact-header .tim-header-inner{width:100%!important;max-width:none!important}
 @media(max-width:760px){html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{width:calc(100% - 16px)!important}}
+
+/* Permanent shared listing price identity. */
+html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]){
+color:#082c68!important;background:#ffdf00!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:800!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;
+}
+html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]) :is(span,strong,b,small){color:#082c68!important}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
