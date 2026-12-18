@@ -2,7 +2,7 @@ import GlobalSearch from "./components/GlobalSearch";
 import HomeDiscovery from "./components/HomeDiscovery";
 export const dynamic="force-dynamic";
 const naturalHomeAsset="/accueil-valide/accueil-reference-17dec.webp";
-const naturalHomeTiles=[["Immobilier","/immobilier",18,491,311,163,311],["Véhicules","/automobile",338,491,305,163,305],["Emploi","/emploi",654,491,297,163,297],["Matériel pro","/materiel-pro",961,491,294,163,294],["Voyage & Séjour","/vacances-loisirs",1264,491,312,163,312],["Maison, Bricolage & Jardin","/maison-jardin",12,664,272,114,272],["High-Tech & Électro","/telephones",292,664,265,114,265],["Loisirs & Culture","/loisirs-culture",565,664,235,114,235],["Mode & Famille","/mode-famille",810,664,239,114,239],["Bons plans","/bon-plan",1057,664,256,114,256],["Autres","/autres",1322,664,255,114,255]] as const;
+const naturalHomeTiles=[["Immobilier","/immobilier",18,491,311,163,311],["Véhicules","/automobile",338,491,305,163,305],["Emploi","/emploi",654,491,297,163,297],["Matériel pro","/materiel-pro",961,491,294,163,294],["Voyage & Séjour","/vacances-loisirs",1264,491,312,163,312],["Maison, Bricolage & Jardin","/maison-jardin",12,664,272,114,272],["High-Tech & Électro","/telephones",292,664,265,114,265],["Loisirs & Culture","/loisirs-culture",565,664,235,114,235],["Mode & Famille","/mode-famille",810,664,239,114,239],["Autres et bons plans","/autres",1322,664,255,114,255]] as const;
 
 export default async function HomePage(){
 
@@ -281,6 +281,14 @@ export default async function HomePage(){
         .tim-home-reference-block #tim-exact-category-board a::after{display:flex}
       }
 
+
+html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%!important;gap:10px!important}
+html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row a{height:auto!important;aspect-ratio:1.55!important;width:100%!important;position:relative!important;--tim-tile-label-height:38px;overflow:hidden!important;border-radius:10px!important;background:#082c68!important}
+html body .tim-home-reference-block #tim-exact-category-board a .tim-reference-card{display:none!important}
+html body .tim-home-reference-block #tim-exact-category-board a .tim-natural-photo{display:block!important}
+html body .tim-home-reference-block #tim-exact-category-board a::after{display:none!important}
+.tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:white;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
+@media(max-width:760px){html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-reference-block">
@@ -291,7 +299,7 @@ export default async function HomePage(){
     </div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
-      <div id="tim-exact-category-board">{[naturalHomeTiles.slice(0,5),naturalHomeTiles.slice(5)].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-reference-card" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${i===0?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg></a>)}</div>)}</div>
+      <div id="tim-exact-category-board">{[naturalHomeTiles].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-reference-card" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="tim-unified-tile-label">{label}</span></a>)}</div>)}</div>
 
     </section>
     </div>
