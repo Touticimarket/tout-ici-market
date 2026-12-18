@@ -1033,7 +1033,17 @@ html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-p
 html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{width:100%!important;height:auto!important;min-height:clamp(145px,43vw,310px)!important;object-fit:contain!important;object-position:center!important}
 html:root body #tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-auto-reference-hero,.immo-visual-hero){height:auto!important;max-height:none!important;overflow:visible!important}
 }
- `}</style>
+ 
+@media(max-width:760px){
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;gap:4px!important;align-items:center}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center,.tim-premium-nav-right){display:contents!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-center>a,html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-center>details>summary,html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-right>a:not(.tim-premium-post){justify-content:center!important;white-space:nowrap;font-size:11px!important;gap:3px!important;min-height:36px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-center>details{min-width:0}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{grid-column:1/-1;justify-self:center;justify-content:center!important;margin:0!important;min-height:36px!important;padding:5px 16px!important}
+html:root body .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 6px!important;padding:4px 5px!important}
+html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 1 auto!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;padding:2px!important;min-width:0!important}
+}
+`}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
       <a className="tim-logo" href="/" aria-label="Accueil TOUT ICI ANNONCES"><TransparentHeaderLogo/></a>
