@@ -1000,17 +1000,17 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
 /* Compactage exclusivement smartphone : aucune règle ordinateur modifiée. */
 @media(max-width:760px){
 html:root body:has(.tim-shell) header.tim-header.tim-header{min-height:0!important;padding:5px 8px!important;gap:4px!important;justify-content:center!important}
-html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(52vw,190px)!important;margin:0 auto!important}
-html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:76px!important;width:100%!important;height:auto!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(48vw,165px)!important;margin:0 auto!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:66px!important;width:100%!important;height:auto!important}
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{flex:1 1 100%!important;gap:3px!important;justify-content:center!important;flex-wrap:wrap!important}
 html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-center,html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-right{flex:0 1 auto!important;gap:5px!important;justify-content:center!important}
-html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(a,summary){font-size:12px!important;gap:4px!important;min-height:40px;box-sizing:border-box}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(a,summary){font-size:11px!important;gap:3px!important;min-height:40px;box-sizing:border-box}
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{width:17px!important;height:17px!important}
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{padding:5px 8px!important;border-radius:9px!important;white-space:normal!important;text-align:center}
 html:root body .tim-global-benefits.tim-home-benefits{gap:4px!important;padding:4px!important;margin:0 auto!important}
-html:root body .tim-global-benefits.tim-home-benefits>div{font-size:11px!important;line-height:1.15!important;flex:1 1 30%!important}
+html:root body .tim-global-benefits.tim-home-benefits>div{font-size:10px!important;line-height:1.15!important;flex:1 1 30%!important}
 html:root body #tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search{position:relative!important;inset:auto!important;width:100%!important;box-sizing:border-box!important;margin:4px auto 8px!important;padding:6px!important;min-height:0!important;height:auto!important;border-radius:9px!important}
-html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search h2{font-size:16px!important;line-height:1.2!important;margin:0 0 5px!important;gap:5px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search h2{font-size:14px!important;line-height:1.2!important;margin:0 0 5px!important;gap:5px!important}
 html:root body #tim-category-shell.tim-category-shell .tim-premium-search h2 span{width:18px!important;height:2px!important}
 html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;height:auto!important}
 html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select,button){font-size:14px!important;min-height:40px!important;height:auto!important;padding:5px!important;box-sizing:border-box!important}
@@ -1022,6 +1022,16 @@ html:root body #tim-category-shell.tim-category-shell[data-readable-category] ma
 html:root body #tim-category-shell.tim-category-shell[data-readable-category] main :is(section,article,aside,form) h3{font-size:16px!important}
 html:root body #tim-category-shell.tim-category-shell[data-readable-category] main :is(section,article,aside,form) :is(p,label,summary,dt,dd,li){font-size:14px!important}
 html:root body .tim-shell .tim-content{min-width:0!important;max-width:100%!important}
+}
+
+@media(max-width:760px){
+html:root body #tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search{padding:4px!important;margin:2px auto 6px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form{gap:4px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select,button){font-size:13px!important;min-height:38px!important;padding:4px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-premium-keyword{grid-column:1/-1}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-premium-submit{grid-column:1/-1}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{width:100%!important;height:auto!important;min-height:clamp(145px,43vw,310px)!important;object-fit:contain!important;object-position:center!important}
+html:root body #tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-auto-reference-hero,.immo-visual-hero){height:auto!important;max-height:none!important;overflow:visible!important}
 }
  `}</style>
     <ExactHomeHeader/>
