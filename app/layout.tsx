@@ -1078,8 +1078,7 @@ html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-pr
       <a href="/telephones">High-Tech &amp; Électro</a>
       <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
-      <a href="/bon-plan">Bons plans</a>
-      <a href="/autres">Autres</a>
+      <a href="/autres">Autres et bons plans</a>
     </div></details></div><div className="tim-premium-nav-right"><a href="/compte"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 22v-2a9 9 0 0 1 18 0v2Z"/></svg>Mon compte</a><a className="tim-premium-post" href="/deposer">＋ Déposer une annonce</a></div></nav>
 
       <nav className="tim-header-links" aria-label="Espace utilisateur">
@@ -1104,8 +1103,7 @@ html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-pr
       <a href="/telephones">High-Tech &amp; Électro</a>
       <a href="/loisirs-culture">Loisirs &amp; Culture</a>
       <a href="/mode-famille">Mode & Famille</a>
-      <a href="/bon-plan">Bons plans</a>
-      <a href="/autres">Autres</a>
+      <a href="/autres">Autres et bons plans</a>
     </nav>
     <SiteBenefits/>
     <CollapsibleSiteShell>
