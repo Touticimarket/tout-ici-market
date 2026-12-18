@@ -1090,6 +1090,20 @@ html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annon
 color:#082c68!important;background:#fef30e!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:900!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;font-size:clamp(19px,1.55vw,27px)!important;letter-spacing:-.35px;-webkit-text-stroke:.35px currentColor;line-height:1.25!important;
 }
 html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]) :is(span,strong,b,small){color:#082c68!important;font-weight:900!important}
+/* Shared header spacing, independent of page-specific rules. */
+@media(min-width:1000px){html:root body #tim-exact-header#tim-exact-header .tim-header-inner{width:calc(100% - 48px)!important;max-width:1516px!important;margin-inline:auto!important}html:root body #tim-exact-header#tim-exact-header .tim-header-logo{left:8px!important}html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{right:8px!important}}
+@media(max-width:760px){
+html:root body #tim-category-shell#tim-category-shell .tim-premium-search.tim-premium-search form,html:root body .tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;height:auto!important;max-height:none!important}
+html:root body .tim-premium-search.tim-premium-search form>.tim-premium-keyword,html:root body .tim-premium-search.tim-premium-search form>.tim-premium-submit{grid-column:1/-1!important}
+html:root body #tim-category-shell#tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select),html:root body .tim-premium-search.tim-premium-search form :is(input,select){font-size:11px!important;letter-spacing:0!important;min-width:0!important;max-width:100%!important;padding-inline:3px!important;font-weight:600!important}
+html:root body .tim-premium-search.tim-premium-search input::placeholder{font-size:11px!important;opacity:1!important;color:#334155!important}
+html:root body .tim-premium-search.tim-premium-search :is(.tim-premium-field,.tim-premium-keyword){min-width:0!important;gap:3px!important;padding-inline:4px!important;min-height:40px!important}
+html:root body .tim-premium-search.tim-premium-search .tim-premium-field>svg{display:none!important}
+html:root body .tim-premium-search.tim-premium-search .tim-premium-mic{width:30px!important;min-width:30px!important;min-height:30px!important;margin:2px!important;padding:4px!important}
+html:root body .tim-premium-search.tim-premium-search .tim-premium-mic svg{width:16px!important;height:16px!important}
+html:root body .tim-global-benefits.tim-home-benefits,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px 14px!important;padding:12px 8px!important}
+html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 1 auto!important;font-size:11px!important;line-height:1.35!important;padding:3px 4px!important;white-space:normal!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
