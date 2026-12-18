@@ -1076,6 +1076,11 @@ html:root body #tim-category-shell .tim-premium-search .tim-premium-field svg{wi
 html:root body #tim-category-shell .tim-premium-search .tim-premium-mic{width:25px!important;min-width:25px!important;margin:2px!important;padding:3px!important}
 html:root body #tim-category-shell .tim-premium-search .tim-premium-mic svg{width:16px!important;height:16px!important}
 }
+
+/* Align the yellow header with the centered page panorama. */
+html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;margin-inline:auto!important}
+html:root body #tim-exact-header .tim-header-inner{width:100%!important;max-width:none!important}
+@media(max-width:760px){html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{width:calc(100% - 16px)!important}}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
