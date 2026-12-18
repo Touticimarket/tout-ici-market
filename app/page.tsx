@@ -21,7 +21,7 @@ export default async function HomePage(){
       body:has(.tim-home) .tim-header-links{gap:17px}
       body:has(.tim-home) .tim-header-links a{font-size:14px}
       body:has(.tim-home) .tim-header-links .tim-post{border-radius:12px;padding:15px 17px}
-      body:has(.tim-home) .tim-navbar{min-height:62px;align-items:stretch;gap:0;background:linear-gradient(180deg,#062a70,#041b4c);border-bottom:4px solid #ffd20b;padding:0 clamp(12px,2.4vw,42px)}
+      body:has(.tim-home) .tim-navbar{min-height:62px;align-items:stretch;gap:0;background:linear-gradient(180deg,#062a70,#041b4c);border-bottom:4px solid #fef30e;padding:0 clamp(12px,2.4vw,42px)}
       body:has(.tim-home) .tim-navbar a{display:flex;align-items:center;justify-content:center;font-size:13px;padding:12px 10px}
       body:has(.tim-home) .tim-navbar a:first-child{font-size:0}
       body:has(.tim-home) .tim-navbar a:first-child::before{content:'⌂';font-size:32px;line-height:1}
@@ -91,13 +91,13 @@ export default async function HomePage(){
 
       .tim-premium-search{background:#082c68;color:white;border-radius:20px;padding:18px 22px 22px;margin:0 0 18px}
       .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
-      .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px}
+      .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#fef30e;border-radius:4px}
       .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:12px}
       .tim-premium-search input,.tim-premium-search select,.tim-premium-search button{min-width:0;min-height:54px;font:600 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#09285a;background:#fff}
       .tim-premium-search .tim-premium-keyword{display:flex;min-width:0;background:#fff;border-radius:12px;overflow:hidden}
       .tim-premium-keyword input{flex:1;width:0;border:0!important;padding-left:4px}
       .tim-premium-keyword button{border:0!important;cursor:pointer;padding:8px 12px}
-      .tim-premium-search .tim-premium-submit{background:#ffcf06;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
+      .tim-premium-search .tim-premium-submit{background:#fef30e;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
       .tim-premium-search p{color:white;margin:10px 0 0}
       html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner.tim-uniform-banner{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin-bottom:12px!important}
       html body #tim-category-shell.tim-category-shell.tim-shell>.tim-content>main.tim-home>.tim-static-home-hero.tim-uniform-banner.tim-uniform-banner>img{position:static!important;height:auto!important;object-fit:contain!important}
@@ -112,14 +112,14 @@ export default async function HomePage(){
       .tim-home-benefits{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6px;margin:6px 0 16px;background:white;color:#09285a}
       .tim-home-benefits>div{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;font-size:clamp(12px,1vw,17px)}
       .tim-home-benefits>div+div{border-left:1px solid #cbd5e1}
-      .tim-home-benefits svg{width:26px;height:26px;color:#09285a;fill:#ffcf06;flex-shrink:0}
+      .tim-home-benefits svg{width:26px;height:26px;color:#09285a;fill:#fef30e;flex-shrink:0}
       .tim-home .category-grid{grid-template-columns:repeat(30,minmax(0,1fr));gap:16px;max-width:none;padding:0}
       .tim-home .category-card{grid-column:span 5;border:0;box-shadow:0 2px 6px #08265319}
       .tim-home .category-card:nth-child(-n+5){grid-column:span 6}
       .tim-home .category-photo{aspect-ratio:2.5/1}
       .tim-home .category-photo img{object-fit:cover}
       .tim-home .category-title{background:#082c68;color:white;gap:9px;min-height:54px;padding:9px 5px;font-size:clamp(14px,1.3vw,20px)}
-      .tim-home .category-title svg{color:#ffcf06;width:27px;height:27px;flex-shrink:0}
+      .tim-home .category-title svg{color:#fef30e;width:27px;height:27px;flex-shrink:0}
       .tim-premium-search{margin:16px 0 32px;padding:20px 24px 24px}
       .tim-premium-search form{gap:clamp(12px,1.6vw,26px)}
       .tim-premium-field>svg,.tim-premium-mic>svg{color:#e8ae00}
@@ -147,8 +147,8 @@ export default async function HomePage(){
       #tim-home-mini-grid .tim-mini-photo{display:block!important;position:relative!important;height:90px!important;min-height:0!important;flex:0 0 90px!important;width:100%!important;overflow:hidden!important}
       #tim-home-mini-grid .tim-mini-photo img{display:block!important;width:100%!important;height:100%!important;max-height:90px!important;object-fit:cover!important;object-position:center!important}
       #tim-home-mini-grid .tim-mini-title{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:4px 5px!important;flex:1!important;min-height:0!important;text-align:center!important;font-size:clamp(12px,1.1vw,17px)!important;font-weight:800!important;line-height:1.15!important;color:white!important;background:#082c68!important}
-      #tim-home-mini-grid .tim-mini-title svg{color:#ffcf06!important;width:22px!important;height:22px!important;flex-shrink:0!important}
-      #tim-home-mini-grid .tim-mini-tile:hover,#tim-home-mini-grid .tim-mini-tile:focus-visible{outline:2px solid #ffcf06}
+      #tim-home-mini-grid .tim-mini-title svg{color:#fef30e!important;width:22px!important;height:22px!important;flex-shrink:0!important}
+      #tim-home-mini-grid .tim-mini-tile:hover,#tim-home-mini-grid .tim-mini-tile:focus-visible{outline:2px solid #fef30e}
       @media(max-width:760px){#tim-home-mini-grid .tim-mini-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tim-home-mini-grid .tim-mini-tile{height:116px!important}#tim-home-mini-grid .tim-mini-photo{height:74px!important;flex-basis:74px!important}}
 
       html body .tim-home section[aria-labelledby="tim-categories-title"]{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box!important}
@@ -222,7 +222,7 @@ export default async function HomePage(){
       #tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
       #tim-exact-category-board a{display:block;min-width:0;position:relative;overflow:hidden;border-radius:12px;text-decoration:none;background:#082c68;container-type:inline-size;--tim-tile-label-height:clamp(38px,3.3vw,54px);height:clamp(150px,11.8vw,190px)}
       #tim-exact-category-board .tim-exact-row:nth-of-type(2) a{--tim-tile-label-height:clamp(32px,2.7vw,46px);height:clamp(115px,9vw,150px)}
-      #tim-exact-category-board a:focus-visible{outline:3px solid #ffcf06;outline-offset:3px}
+      #tim-exact-category-board a:focus-visible{outline:3px solid #fef30e;outline-offset:3px}
       #tim-exact-category-board a .tim-natural-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - var(--tim-tile-label-height));background:white;overflow:hidden}
       #tim-exact-category-board a::after,#tim-exact-category-board .tim-exact-row:nth-of-type(2) a::after{height:var(--tim-tile-label-height)}
       #tim-exact-category-board a[href="/autres"]::before{content:none!important}
@@ -287,7 +287,7 @@ html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row a{h
 html body .tim-home-reference-block #tim-exact-category-board a .tim-reference-card{display:none!important}
 html body .tim-home-reference-block #tim-exact-category-board a .tim-natural-photo{display:block!important}
 html body .tim-home-reference-block #tim-exact-category-board a::after{display:none!important}
-.tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:#ffdf00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
+.tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:#fef30e;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
 @media(max-width:760px){html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 .tim-mobile-home-benefits{display:none}
@@ -330,6 +330,6 @@ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-p
     </section>
     </div>
     <HomeDiscovery/>
-    <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:24,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#ffcf06",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
+    <section style={{margin:"16px 0",padding:"14px 18px",border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}} aria-label="Annuaire des professionnels"><div><strong style={{fontSize:24,color:"#082b60"}}>Annuaire des professionnels</strong><p style={{fontSize:14,margin:"4px 0",color:"#526781"}}>Trouvez les entreprises par rubrique, catégorie et localisation.</p></div><a href="/annuaire-professionnels" style={{background:"#fef30e",color:"#082b60",fontWeight:800,padding:"11px 16px",borderRadius:8,textDecoration:"none"}}>Consulter l’annuaire →</a></section>
   </main>
 }

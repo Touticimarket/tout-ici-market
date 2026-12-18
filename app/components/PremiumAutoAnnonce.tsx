@@ -163,7 +163,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <style>{`
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){display:block!important;width:100%!important;max-width:1232px!important;margin:0 auto!important;padding:12px 16px 32px!important}
  html body:has(.premium-auto-ad) .tim-content{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
- html body .premium-auto-ad{--ink:#172b44;--muted:#586575;--line:#e1e5ea;--yellow:#ffcf06;box-sizing:border-box;width:100%;max-width:1200px;margin:0 auto;padding:0 0 36px;background:#fff;color:var(--ink);font:400 15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
+ html body .premium-auto-ad{--ink:#172b44;--muted:#586575;--line:#e1e5ea;--yellow:#fef30e;box-sizing:border-box;width:100%;max-width:1200px;margin:0 auto;padding:0 0 36px;background:#fff;color:var(--ink);font:400 15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
  .premium-auto-ad *{box-sizing:border-box}.premium-auto-ad button,.premium-auto-ad input{font-family:inherit!important}
  .premium-auto-ad a{color:#17487c}.premium-auto-ad button{cursor:pointer}.premium-auto-ad button:disabled{opacity:.55;cursor:not-allowed}
  .premium-auto-ad .breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;text-decoration:none;margin:0 0 23px;color:var(--muted)}
@@ -284,7 +284,7 @@ export default function PremiumAutoAnnonce(p:Props){
 
  /* Fiche premium validée : galerie, prix/contact, vitrine. En-tête global inchangé. */
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){max-width:1600px!important;padding-left:22px!important;padding-right:22px!important}
- html body .premium-auto-ad{max-width:1556px!important;--ink:#09234e;--muted:#52647e;--line:#dbe4ef;--yellow:#ffcf06;--royal:#063a8a;--navy:#062457}
+ html body .premium-auto-ad{max-width:1556px!important;--ink:#09234e;--muted:#52647e;--line:#dbe4ef;--yellow:#fef30e;--royal:#063a8a;--navy:#062457}
  .premium-auto-ad .tim-ad-v3{grid-template-columns:minmax(0,1fr)!important;gap:18px}
  .premium-auto-ad .tim-ad-v3:has(.tim-dealer-rail .dealer-overview){grid-template-columns:minmax(0,1fr) minmax(270px,25%)!important}
  .premium-auto-ad .tim-dealer-rail:empty{display:none}
@@ -363,7 +363,7 @@ export default function PremiumAutoAnnonce(p:Props){
 
  /* Proportions de la référence validée 1536 × 1024 : 46 % / 27 % / 25 %. */
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){max-width:1536px!important;padding-left:14px!important;padding-right:14px!important}
- html body .premium-auto-ad{max-width:1508px!important;--navy:#052764;--royal:#07458f;--yellow:#ffcf00;--ink:#071b42}
+ html body .premium-auto-ad{max-width:1508px!important;--navy:#052764;--royal:#07458f;--yellow:#fef30e;--ink:#071b42}
  .premium-auto-ad .breadcrumb{margin:0 0 12px;font-size:12px}
  .premium-auto-ad .top-card{align-items:center;margin-bottom:12px!important;padding:0!important}
  .premium-auto-ad .title-block h1{font-weight:780!important;letter-spacing:-.04em!important}
@@ -443,7 +443,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-credit-duration span{font-weight:750;color:#07458f}
  .premium-auto-ad .tim-credit-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
  .premium-auto-ad .tim-credit-options button{background:#f5f8fc;border:1px solid #d5e0ed;border-radius:7px;color:#052764;padding:8px 2px;min-height:35px;font-size:12px;font-weight:700}
- .premium-auto-ad .tim-credit-options button[aria-pressed=true]{background:#ffcf00;border-color:#e7bc00;box-shadow:0 2px 5px #05276412}
+ .premium-auto-ad .tim-credit-options button[aria-pressed=true]{background:#fef30e;border-color:#e7bc00;box-shadow:0 2px 5px #05276412}
  .premium-auto-ad .tim-credit-payment{background:linear-gradient(115deg,#052764,#0751a3);color:#fff;border-radius:10px;padding:14px 12px}
  .premium-auto-ad .tim-credit-payment small{display:block;color:#e4edff;font-size:12px}
  .premium-auto-ad .tim-credit-payment strong{display:block;font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:3px 0 6px;overflow-wrap:anywhere}
@@ -516,7 +516,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .tim-photo-rail{display:grid}
 }
 .premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#082c68}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d6e0ed;border-radius:9px;background:#f5f8fc}.premium-auto-ad .tim-vehicle-highlights small{display:block;font-size:12px;color:#425675}.premium-auto-ad .tim-vehicle-highlights strong{font-size:16px;font-weight:800}.premium-auto-ad .tim-vehicle-highlights svg{flex-shrink:0}@media(max-width:600px){.premium-auto-ad .tim-vehicle-highlights>span{flex:1 1 130px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:14px}}
-.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#082c68;color:#ffdf00;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#ffdf00}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
+.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#082c68;color:#fef30e;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#fef30e}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
 `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">

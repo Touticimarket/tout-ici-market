@@ -176,7 +176,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .property-bottom{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:12px}
  .immo-v2 .details{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:#37455f}
  .immo-v2 .details span{display:inline-flex;align-items:center;gap:3px}
- .immo-v2 .price{display:inline-block;white-space:nowrap;font-size:clamp(19px,1.5vw,25px);color:#09285a;font-weight:950;background:#ffcf06;border-radius:8px;padding:6px 10px;line-height:1.2;font-variant-numeric:tabular-nums}
+ .immo-v2 .price{display:inline-block;white-space:nowrap;font-size:clamp(19px,1.5vw,25px);color:#09285a;font-weight:950;background:#fef30e;border-radius:8px;padding:6px 10px;line-height:1.2;font-variant-numeric:tabular-nums}
  .immo-v2 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
  .immo-v2 .tags span{font-size:10px;border-radius:6px;background:#eef4fc;color:#244a86;padding:4px 6px}
  .immo-v2 .empty{background:#f8fbff;border:1px dashed #c9d8ea;border-radius:12px;padding:30px;text-align:center}
@@ -204,7 +204,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .number-pills button{min-width:42px;min-height:42px;font-size:15px}
  .immo-v2 .immo-more-filters{justify-content:flex-end;align-self:stretch}
  .immo-v2 .immo-more-filters-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;padding:12px 14px;border:1px solid #cbd9ee;border-radius:9px;background:#fff;color:#092b69;font-size:clamp(15px,1.04vw,17px);font-weight:900;cursor:pointer}
- .immo-v2 .immo-more-filters-button:hover,.immo-v2 .immo-more-filters-button:focus-visible{background:#ffdf36;color:#082650;border-color:#e4b900}
+ .immo-v2 .immo-more-filters-button:hover,.immo-v2 .immo-more-filters-button:focus-visible{background:#fef30e;color:#082650;border-color:#e4b900}
  .immo-v2 .search-actions{gap:12px;margin-top:22px}
  .immo-v2 .search-actions button{font-size:clamp(15px,1.04vw,17px);min-height:49px;padding:13px 22px}
  .immo-v2 .advanced{margin-top:24px;padding-top:22px}
@@ -251,9 +251,9 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  
  /* Palette jaune : uniquement la page de recherche immobilière. */
  .immo-v2 .immo-search{background:#fff8dc;border-color:#f0d477}
- .immo-v2 .search-actions .primary,.immo-v2 .btn-primary{background:#ffcf06;color:#09285a;border-color:#e4b900}
+ .immo-v2 .search-actions .primary,.immo-v2 .btn-primary{background:#fef30e;color:#09285a;border-color:#e4b900}
  .immo-v2 .search-actions .primary:hover,.immo-v2 .btn-primary:hover{background:#ffe04e;color:#09285a}
- .immo-v2 .number-pills button.active{background:#ffcf06;color:#09285a;border-color:#e4b900}
+ .immo-v2 .number-pills button.active{background:#fef30e;color:#09285a;border-color:#e4b900}
  .immo-v2 .immo-more-filters-button{background:#fff0b0;border-color:#e8c44e;color:#09285a}
  .immo-v2 .advanced{border-top-color:#e8d18c}
  .immo-v2 .advanced-group{background:#fffdf1;border-color:#efda9c}
@@ -264,7 +264,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .immo-visual-hero>svg{display:block;width:100%;height:auto;aspect-ratio:1672/580}
  .immo-v2 .tim-premium-search{position:relative;z-index:3;background:#082c68;color:white;border-radius:20px;padding:20px 24px 24px;margin:0 0 16px;box-sizing:border-box;width:100%;max-width:100%}
  .immo-v2 .tim-premium-search h2{color:white;font-size:clamp(23px,3vw,40px);font-weight:850;font-style:italic;display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;text-align:center}
- .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#ffcf06;border-radius:4px;flex-shrink:0}
+ .immo-v2 .tim-premium-search h2 span{width:clamp(20px,12vw,200px);height:4px;background:#fef30e;border-radius:4px;flex-shrink:0}
  .immo-v2 .tim-premium-search form{display:grid;grid-template-columns:1.35fr 1fr 1.15fr auto;gap:clamp(12px,1.6vw,26px)}
  .immo-v2 .tim-premium-search input,.immo-v2 .tim-premium-search select,.immo-v2 .tim-premium-search button{min-width:0;min-height:54px;font:700 clamp(16px,1.3vw,20px) Arial,sans-serif;border:1px solid #d5e0ec;border-radius:12px;padding:12px;color:#09285a;background:#fff}
  .immo-v2 .tim-premium-keyword{display:flex;min-width:0;background:#fff;border-radius:12px;overflow:hidden}
@@ -273,7 +273,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-v2 .tim-premium-field{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;color:#09285a;border-radius:12px;padding-left:12px}
  .immo-v2 .tim-premium-field>svg{flex-shrink:0}
  .immo-v2 .tim-premium-field input,.immo-v2 .tim-premium-field select{flex:1;width:0;border:0;padding-left:3px;background:transparent}
- .immo-v2 .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffcf06;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
+ .immo-v2 .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fef30e;color:#09285a;font-weight:850;cursor:pointer;border:0;padding:12px 23px}
  .immo-v2 .tim-premium-search p{color:white;margin:10px 0 0}
  .immo-v2 .tim-premium-field>svg,.immo-v2 .tim-premium-mic>svg{color:#e8ae00}
  .immo-v2 .tim-premium-search .tim-premium-mic[aria-pressed=true]{background:#b91c1c!important}
@@ -314,14 +314,14 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  }
 
   
- .immo-v2.immo-transaction{background:#ffdf00!important;max-width:1750px;width:100%;margin:auto;padding:0 6px 40px}
+ .immo-v2.immo-transaction{background:#fef30e!important;max-width:1750px;width:100%;margin:auto;padding:0 6px 40px}
  .immo-transaction .transaction-hero{background:#09285a;color:white;border-radius:14px;padding:24px clamp(16px,2.4vw,36px);margin:0 0 16px}
  .immo-transaction .transaction-hero a{color:white;font-size:15px;text-decoration:none}
  .immo-transaction .transaction-hero h1{color:white;font-size:clamp(29px,3vw,45px);margin:10px 0 18px;font-weight:850}
  .immo-transaction .transaction-top-fields{display:grid;grid-template-columns:1.35fr 1fr auto;gap:12px;align-items:end}
  .immo-transaction .transaction-top-fields label{font-size:14px;color:white;font-weight:750;display:grid;gap:6px}
  .immo-transaction .transaction-top-fields input{min-height:48px;font-size:16px}
- .immo-transaction .transaction-top-fields button{border:0;border-radius:9px;padding:13px 18px;font-weight:850;background:#ffdf00;color:#09285a;min-height:48px}
+ .immo-transaction .transaction-top-fields button{border:0;border-radius:9px;padding:13px 18px;font-weight:850;background:#fef30e;color:#09285a;min-height:48px}
  .immo-transaction .transaction-layout{display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);gap:18px;align-items:start}
  .immo-transaction .transaction-sidebar{min-width:0}
  .immo-transaction .transaction-sidebar .immo-search{margin:0;max-width:none;padding:17px;background:#fff;border:1px solid #e4e9ef;border-radius:14px}
@@ -408,7 +408,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  {dedicated&&<ImmoTransactionExtras criteria={criteria} restore={restore} mapMode={mapMode} setMapMode={setMapMode} properties={visible.filter(p=>!p.demo)} positionActive={Boolean(myPosition)}/>}
  {rayon!=="france"&&geoLoading&&<p role="status" style={{fontSize:12,color:"#496080"}}>Localisation des biens en cours…</p>}
  {rayon!=="france"&&(commune||myPosition)&&<p style={{fontSize:12,color:"#496080"}}>Recherche à {rayon} km autour de {myPosition?"votre position":commune?.nom} — distance à vol d’oiseau calculée depuis le centre des communes pour les biens.</p>}
- {loadError&&<p role="alert">{loadError}</p>}{loadError&&!visible.length?<div className="empty" role="alert">{loadError}<button onClick={()=>window.location.reload()}>Réessayer</button></div>:loading?<p role="status">Chargement des annonces immobilières…</p>:mapMode&&dedicated?null:visible.length?<section className="result-cards" aria-label="Annonces immobilières">{visible.map(p=><article className="property" key={p.id}><a href={p.href||"/annonces/"+p.id} style={{display:"block",color:"inherit",textDecoration:"none"}}><div className="photo">{p.photo?<img alt={p.title} src={p.photo} loading="lazy"/>:<div style={{display:"grid",placeItems:"center",height:"100%",color:"#526781"}}>Photo non disponible</div>}</div><div className="property-body">{dedicated&&p.demo&&<small>Exemple du catalogue</small>}<h3>{p.title}</h3><span className="location"><MapPin size={13}/>{p.city} ({p.postal}) · {p.transaction}</span><div className="property-bottom"><div className="details">{p.area>0&&<span><House size={13}/>{p.area} m²</span>}{p.rooms>0&&<span><Building2 size={13}/>{p.rooms} pièces</span>}{p.beds>0&&<span><BedDouble size={13}/>{p.beds} ch.</span>}</div><span className="price" style={immoPriceStyle}>{p.price===null?"Prix sur demande":eur(p.price)}{p.transaction==="Location"&&p.price!==null?" / mois":""}</span></div><div className="tags">{p.dpe!=="—"&&<span>DPE {p.dpe}</span>}{p.tags.slice(0,3).map(t=><span key={t}>{t}</span>)}</div>{p.agency&&<p style={{fontSize:12}}>{p.agency}</p>}<p style={{fontWeight:800,color:"#164caa"}}>{p.demo?"Voir la fiche →":"Voir le bien →"}</p></div></a>{dedicated&&!p.demo&&<div className="transaction-fav"><FavoriteAnnonceButton annonceId={p.id}/></div>}</article>)}</section>:<div className="empty"><strong>Aucune annonce publiée ne correspond à ces critères.</strong><p>Modifiez vos critères pour élargir la recherche.</p><button type="button" onClick={reset} style={{padding:10,borderRadius:8,border:"1px solid #c9d8ee",background:"white"}}>Réinitialiser la recherche</button> <a href="/deposer/immobilier" style={{display:"inline-block",padding:10,background:"#ffcf06",color:"#082b60",borderRadius:8,fontWeight:800}}>Déposer une annonce immobilière</a></div>}
+ {loadError&&<p role="alert">{loadError}</p>}{loadError&&!visible.length?<div className="empty" role="alert">{loadError}<button onClick={()=>window.location.reload()}>Réessayer</button></div>:loading?<p role="status">Chargement des annonces immobilières…</p>:mapMode&&dedicated?null:visible.length?<section className="result-cards" aria-label="Annonces immobilières">{visible.map(p=><article className="property" key={p.id}><a href={p.href||"/annonces/"+p.id} style={{display:"block",color:"inherit",textDecoration:"none"}}><div className="photo">{p.photo?<img alt={p.title} src={p.photo} loading="lazy"/>:<div style={{display:"grid",placeItems:"center",height:"100%",color:"#526781"}}>Photo non disponible</div>}</div><div className="property-body">{dedicated&&p.demo&&<small>Exemple du catalogue</small>}<h3>{p.title}</h3><span className="location"><MapPin size={13}/>{p.city} ({p.postal}) · {p.transaction}</span><div className="property-bottom"><div className="details">{p.area>0&&<span><House size={13}/>{p.area} m²</span>}{p.rooms>0&&<span><Building2 size={13}/>{p.rooms} pièces</span>}{p.beds>0&&<span><BedDouble size={13}/>{p.beds} ch.</span>}</div><span className="price" style={immoPriceStyle}>{p.price===null?"Prix sur demande":eur(p.price)}{p.transaction==="Location"&&p.price!==null?" / mois":""}</span></div><div className="tags">{p.dpe!=="—"&&<span>DPE {p.dpe}</span>}{p.tags.slice(0,3).map(t=><span key={t}>{t}</span>)}</div>{p.agency&&<p style={{fontSize:12}}>{p.agency}</p>}<p style={{fontWeight:800,color:"#164caa"}}>{p.demo?"Voir la fiche →":"Voir le bien →"}</p></div></a>{dedicated&&!p.demo&&<div className="transaction-fav"><FavoriteAnnonceButton annonceId={p.id}/></div>}</article>)}</section>:<div className="empty"><strong>Aucune annonce publiée ne correspond à ces critères.</strong><p>Modifiez vos critères pour élargir la recherche.</p><button type="button" onClick={reset} style={{padding:10,borderRadius:8,border:"1px solid #c9d8ee",background:"white"}}>Réinitialiser la recherche</button> <a href="/deposer/immobilier" style={{display:"inline-block",padding:10,background:"#fef30e",color:"#082b60",borderRadius:8,fontWeight:800}}>Déposer une annonce immobilière</a></div>}
  </div></div>{!dedicated&&<><div className="benefits"><div><Sparkles size={29}/><span><strong>CONSEILS PERSONNALISÉS</strong>Parcours MIA à développer</span></div><div><ShieldCheck size={29}/><span><strong>SÉCURITÉ & CONFIANCE</strong>Informations à vérifier</span></div></div>
 
  <section id="outils-immobiliers" style={{marginTop:24}}><h2>Outils gratuits pour votre projet</h2><p><a href="/immobilier/dossier">Tout savoir sur l’immobilier — journal, dossiers et outils gratuits</a> · <a href="/professionnel/apercu">Découvrir une vitrine professionnelle</a></p><ImmoFinance/></section></>}</main>;
