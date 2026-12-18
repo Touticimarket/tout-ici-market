@@ -301,11 +301,15 @@ html:root body #tim-category-shell main.tim-home .tim-mobile-home-benefits{displ
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1592/250!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:relative!important;inset:auto!important;width:94%!important;max-width:none!important;margin:0 auto 10px!important;padding:8px 12px!important;box-sizing:border-box!important;min-height:0!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search h2{font-size:clamp(14px,2vw,26px)!important;margin:0 0 6px!important}
+
+@media(max-width:760px){
+html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{height:clamp(125px,36vw,270px)!important;aspect-ratio:auto!important;background:#fff}
+}
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-reference-block">
     <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
-      <svg className="tim-reference-desktop tim-home-photo-only" viewBox="0 58 1592 250" width="1592" height="250" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
+      <svg className="tim-reference-desktop tim-home-photo-only" preserveAspectRatio="none" viewBox="0 58 1592 250" width="1592" height="250" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
       <GlobalSearch home/>
     </div>
     <div className="tim-mobile-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{["Annonces sécurisées","Dépôt rapide et gratuit","Près de chez vous","Particulier / Professionnel","Large choix d’annonces"].map(label=><span key={label}>{label}</span>)}</div>
