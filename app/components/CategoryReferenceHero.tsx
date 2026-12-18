@@ -74,14 +74,9 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
     "bottom": 759
   },
   "autres": {
-    "label": "Autres",
-    "asset": "/accueil-valide/autres-reference-17dec.webp",
-    "w": 1793,
-    "h": 877,
-    "top": 648,
-    "left": 57,
-    "right": 1735,
-    "bottom": 851
+    "label": "Autres et bons plans",
+    "asset": "/autres-et-bons-plans-final.png.png",
+    "w": 2112, "h": 704, "top": 501, "left": 34, "right": 2079, "bottom": 698
   },
   "bons-plans": {
     "label": "Bons plans",
