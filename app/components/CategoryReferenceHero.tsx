@@ -138,7 +138,14 @@ export default function CategoryReferenceHero({slug}:{slug:string}){
   .tim-category-reference-hero .tim-premium-submit{border-radius:1cqw;padding:0 .7cqw;gap:.6cqw}
   .tim-category-reference-hero .tim-premium-search p[role=status]{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px 12px;background:#062c66;border-radius:0 0 10px 10px;z-index:5}
  }
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-premium-search.tim-employment-search form{display:grid!important;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr)) minmax(0,.85fr)!important;grid-auto-rows:minmax(44px,auto)!important;height:auto!important;min-height:44px!important;gap:8px!important;align-items:stretch!important}
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-employment-search form>*{grid-column:auto!important;min-height:44px!important;height:auto!important;min-width:0!important}
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-employment-search form :is(input,select,button){min-height:44px!important;height:auto!important;line-height:1.2!important}
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-employment-search .tim-premium-mic{min-height:44px!important}
  @media(max-width:900px){
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-premium-search.tim-employment-search form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body #tim-category-shell .tim-category-reference-hero>.tim-employment-search form>.tim-premium-keyword,html:root body #tim-category-shell .tim-category-reference-hero>.tim-employment-search form>.tim-premium-submit{grid-column:1 / -1!important}
+
   .tim-category-reference-hero>.tim-reference-desktop{display:none}
   .tim-category-reference-hero>.tim-reference-mobile{display:block}
   .tim-category-reference-hero>.tim-premium-search{position:relative;margin:-18px auto 0}
