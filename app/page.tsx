@@ -287,7 +287,7 @@ html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row a{h
 html body .tim-home-reference-block #tim-exact-category-board a .tim-reference-card{display:none!important}
 html body .tim-home-reference-block #tim-exact-category-board a .tim-natural-photo{display:block!important}
 html body .tim-home-reference-block #tim-exact-category-board a::after{display:none!important}
-.tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:white;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
+.tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:#ffdf00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
 @media(max-width:760px){html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
