@@ -81,6 +81,16 @@ type Props={
  options:string[];videoUrl:string|null;category:{slug:string;title:string};primary:[string,string][];history:[string,string][];sellerType:string|null;createdAt:string|null;reference:string|null;battery:[string,string][];tax:{confirmed:boolean;rate:number|null;recuperable:boolean|null};
 };
 export default function PremiumAutoAnnonce(p:Props){
+ const facts=[...p.primary,...p.history,...p.details];
+ const fact=(pattern:RegExp)=>facts.find(([label,value])=>pattern.test(norm(label))&&value.trim()&&!/^(non renseigne|inconnu|—|-|n\/a)$/i.test(norm(value)))?.[1];
+ const year=fact(/^(annee|annee du vehicule|premiere mise en circulation|date de premiere immatriculation|premiere immatriculation|mise en circulation)$/);
+ const mileage=fact(/^kilometrage$/);
+ const firstHand=fact(/^premiere main$/);
+ const owners=fact(/^(nombre de proprietaires|nb proprietaires)$/);
+ const warranty=fact(/^(garantie|garantie commerciale|garantie constructeur|duree de garantie)$/);
+ const certified=fact(/^kilometrage certifie$/);
+ const yes=(v:string|undefined)=>!!v&&/^(oui|true|1|certifie)$/i.test(norm(v));
+ const warrantyShown=!!warranty&&(yes(warranty)||/^[1-9]\d*\s*(mois|ans?|annees?)$/i.test(norm(warranty)));
  const [photos,setPhotos]=useState(p.photos);
  const catalogue=p.catalogue;
  const photoCount=photos.length;
@@ -505,11 +515,12 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .hero-frame{height:100%;aspect-ratio:auto}
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .tim-photo-rail{display:grid}
 }
+.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#082c68}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d6e0ed;border-radius:9px;background:#f5f8fc}.premium-auto-ad .tim-vehicle-highlights small{display:block;font-size:12px;color:#425675}.premium-auto-ad .tim-vehicle-highlights strong{font-size:16px;font-weight:800}.premium-auto-ad .tim-vehicle-highlights svg{flex-shrink:0}@media(max-width:600px){.premium-auto-ad .tim-vehicle-highlights>span{flex:1 1 130px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:14px}}
 `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
    {usesDemo&&<p className="kicker">Aperçu de démonstration · Non disponible à la vente</p>}
-   <h1>{p.title}</h1>
+   <h1>{p.title}</h1>{(year||mileage||yes(firstHand)||owners==="1"||warrantyShown||yes(certified))&&<div className="tim-vehicle-highlights" aria-label="Informations essentielles du véhicule">{year&&<span><CalendarDays size={20}/><span><small>Année / mise en circulation</small><strong>{year}</strong></span></span>}{mileage&&<span><Gauge size={20}/><span><small>Kilométrage</small><strong>{mileage}</strong></span></span>}{(yes(firstHand)||owners==="1")&&<span><UsersRound size={20}/><strong>Première main</strong></span>}{warrantyShown&&<span><ShieldCheck size={20}/><strong>{yes(warranty)?"Garantie déclarée":"Garantie "+warranty}</strong></span>}{yes(certified)&&<span><ShieldCheck size={20}/><strong>Kilométrage certifié (déclaré)</strong></span>}</div>}
    <div className="heading-row"><span className="location"><MapPin size={17} strokeWidth={1.7}/> {p.location||"Localisation non renseignée"}</span></div>
    <div className="ad-meta">{p.reference&&<span>Réf. {p.reference}</span>}{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
    </div><div className="actions">
