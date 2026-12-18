@@ -1084,7 +1084,7 @@ html:root body #tim-exact-header .tim-header-inner{width:100%!important;max-widt
 
 /* Permanent shared listing price identity. */
 html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]){
-color:#082c68!important;background:#ffdf00!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:800!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;
+color:#082c68!important;background:#ffdf00!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:900!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;font-size:clamp(19px,1.55vw,27px)!important;letter-spacing:-.35px;-webkit-text-stroke:.35px currentColor;line-height:1.25!important;
 }
 html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]) :is(span,strong,b,small){color:#082c68!important;font-weight:900!important}
 `}</style>
