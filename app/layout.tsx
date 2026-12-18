@@ -1079,7 +1079,10 @@ html:root body #tim-category-shell .tim-premium-search .tim-premium-mic svg{widt
 
 /* Align the yellow header with the centered page panorama. */
 html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;margin-inline:auto!important}
-html:root body #tim-exact-header .tim-header-inner{width:100%!important;max-width:none!important}
+html:root body #tim-exact-header .tim-header-inner{width:calc(100% - 32px)!important;max-width:1200px!important;margin-inline:auto!important}
+@media(min-width:1051px){html:root body #tim-exact-header .tim-header-inner{max-width:1564px!important}}
+@media(max-width:999px){html:root body header.tim-header.tim-header{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;margin-inline:auto!important;padding-inline:16px!important}}
+@media(max-width:760px){html:root body header.tim-header.tim-header{width:calc(100% - 16px)!important;padding-inline:10px!important}}
 @media(max-width:760px){html:root body #tim-exact-header,html:root body:has(.tim-shell) header.tim-header.tim-header{width:calc(100% - 16px)!important}}
 
 /* Permanent shared listing price identity. */
