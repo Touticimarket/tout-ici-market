@@ -1,12 +1,14 @@
 export type EquipmentGroup={title:string;items:string[]};
 const group=(title:string,items:string[]):EquipmentGroup=>({title,items});
 const car=[
- group("Sécurité et aides à la conduite",["ABS","ESP","Airbags","Isofix","Régulateur","Régulateur adaptatif","Limiteur","Maintien dans la voie","Détecteur angle mort","Freinage d’urgence","Lecture panneaux","Caméra recul","Caméra 360","Radar avant","Radar arrière","Park Assist","Alerte fatigue","Appel SOS"]),
- group("Confort",["Climatisation","Clim auto","Clim bizone","Sièges chauffants","Sièges ventilés","Sièges électriques","Mémoire conducteur","Volant chauffant","Accès mains libres","Démarrage sans clé","Hayon électrique","Vitres électriques","Rétros rabattables"]),
- group("Multimédia et connectivité",["GPS","Écran tactile","Bluetooth","Apple CarPlay","Android Auto","USB","USB-C","Charge induction","Audio premium","Commande vocale","Affichage tête haute","Cockpit digital","Wi-Fi"]),
+ group("Sécurité et aides à la conduite",["ABS","ESP","Airbags","Isofix","Régulateur","Régulateur adaptatif","Limiteur","Maintien dans la voie","Détecteur angle mort","Freinage d’urgence","Lecture panneaux","Caméra recul","Caméra 360","Radar avant","Radar arrière","Park Assist","Alerte fatigue","Appel SOS","Vision nocturne","Alarme"]),
+ group("Confort",["Climatisation","Clim auto","Clim bizone","Clim quatre zones","Sièges chauffants","Sièges ventilés","Sièges massants","Sièges arrière chauffants","Sièges électriques","Mémoire conducteur","Volant chauffant","Accès mains libres","Démarrage sans clé","Hayon électrique","Vitres électriques","Rétros rabattables"]),
+ group("Multimédia et connectivité",["GPS","Écran tactile","Bluetooth","Apple CarPlay","Android Auto","USB","USB-C","Charge induction","Audio premium","Bose","Burmester","Harman Kardon","Bang & Olufsen","JBL","Commande vocale","Affichage tête haute","Cockpit digital","Wi-Fi"]),
  group("Intérieur",["Cuir","Semi-cuir","Alcantara","Sièges sport","Palettes au volant","Éclairage ambiance","Banquette rabattable","Accoudoir"]),
- group("Extérieur",["Jantes alu","Feux LED","Matrix LED","Xénon","Antibrouillards","Toit ouvrant","Toit panoramique","Vitres teintées","Barres de toit","Attelage","Peinture métallisée","Pack sport"]),
- group("Électrique et hybride",["Câble recharge","Charge rapide","Pompe à chaleur","Préconditionnement batterie","Modes conduite","Récupération énergie"])
+ group("Extérieur",["Jantes alu","Feux LED","Matrix LED","Xénon","Antibrouillards","Toit ouvrant","Toit ouvrant électrique","Toit panoramique","Toit panoramique ouvrant","Toit escamotable","Capote électrique","Vitres teintées","Barres de toit","Attelage","Peinture métallisée","Pack sport"]),
+ group("Électrique et hybride",["Câble recharge","Charge rapide","Pompe à chaleur","Préconditionnement batterie","Modes conduite","Récupération énergie","Recharge bidirectionnelle"]),
+ group("Châssis et transmission",["Transmission intégrale","Suspension sport","Suspension pneumatique","Suspension adaptative","Quatre roues directrices","Différentiel autobloquant"]),
+ group("Roues et pneumatiques",["Jantes acier","Jantes forgées","Capteurs de pression","Pneus été","Pneus hiver","Pneus quatre saisons","Second jeu de roues","Roue de secours","Kit anticrevaison"])
 ];
 const leisure=[
  group("Cuisine et sanitaires",["Réfrigérateur","Congélateur","Plaque de cuisson","Four","Évier","Douche","WC","Eau chaude"]),
