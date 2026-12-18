@@ -23,11 +23,11 @@ export default function VehicleCategoryNav({query,onQueryChange,onSearch}:{query
  .tim-vehicle-nav{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;margin:0 0 14px;padding:12px 16px;background:#fff;border:1px solid #d5e0ed;border-radius:12px;color:#0b285a;box-shadow:0 2px 8px #1831520b;font-family:Arial,Helvetica,sans-serif}
  .tim-vehicle-nav *{box-sizing:border-box}
  .tim-vehicle-nav .tim-vehicle-picker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0;width:100%;max-width:none;flex:none;background:#082c68;padding:14px;border-radius:12px;box-sizing:border-box}
- .tim-vehicle-nav .tim-vehicle-label{display:flex;align-items:center;gap:8px;font-size:clamp(23px,2.2vw,30px);font-weight:900;white-space:normal;width:100%;color:#ffdf00;padding:0}
+ .tim-vehicle-nav .tim-vehicle-label{display:flex;align-items:center;gap:8px;font-size:clamp(23px,2.2vw,30px);font-weight:900;white-space:normal;width:100%;color:#fef30e;padding:0}
  .tim-vehicle-nav .tim-vehicle-select{position:relative;min-width:180px;max-width:none;flex:1}
  .tim-vehicle-nav .tim-vehicle-select select{display:block;width:100%;min-height:44px;padding:10px 38px 10px 12px;border:1px solid #aebfd8;border-radius:9px;background:#f8fbff;color:#09285a;font:850 clamp(19px,1.8vw,24px) Arial,Helvetica,sans-serif;appearance:none;cursor:pointer;text-overflow:ellipsis}
  .tim-vehicle-nav .tim-vehicle-select>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
- .tim-vehicle-nav .tim-vehicle-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:#ffcf06;color:#09285a;border:1px solid #ebbd00;border-radius:9px;font-size:16px;font-weight:850;text-decoration:none;white-space:nowrap}
+ .tim-vehicle-nav .tim-vehicle-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:#fef30e;color:#09285a;border:1px solid #ebbd00;border-radius:9px;font-size:16px;font-weight:850;text-decoration:none;white-space:nowrap}
  .tim-vehicle-nav .tim-vehicle-all:hover{background:#ffe575}
  .tim-vehicle-nav .tim-vehicle-text-search{display:flex;flex:none;width:100%;max-width:740px;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:0;background:transparent;border-radius:9px}
  .tim-vehicle-nav .tim-vehicle-text-search input{flex:1;min-width:100px;min-height:48px;padding:10px 12px;border:1px solid #aebfd8;border-radius:9px;color:#09285a;font:16px Arial,Helvetica,sans-serif;background:#edf5fc}
