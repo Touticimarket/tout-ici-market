@@ -1043,6 +1043,12 @@ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-prem
 html:root body .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 6px!important;padding:4px 5px!important}
 html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 1 auto!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;padding:2px!important;min-width:0!important}
 }
+
+@media(max-width:760px){
+html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:none!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{height:auto!important;min-height:0!important;aspect-ratio:1592/200!important;object-fit:contain!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;margin:0!important;width:100%!important;border-radius:0 0 9px 9px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
