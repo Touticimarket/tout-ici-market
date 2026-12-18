@@ -14,7 +14,7 @@ const categories=[
  {nom:"Intérim",id:"interim",icone:"◷",sous:["Missions rapides","Courte durée","Manutentionnaire","Agent de production"]},
  {nom:"Alternance",id:"alternance",icone:"◇",sous:["Apprentissage","Stage","Contrat de professionnalisation"]}
 ];
-const contrats=["Tous les contrats","CDI","CDD","Intérim","Alternance","Stage"];
+const contrats=["Tous les contrats","CDI","CDD","Intérim","Alternance","Apprentissage","Contrat de professionnalisation","Stage","Saisonnier","Étudiant","Freelance/Indépendant","Autre"];
 export default async function EmploiPage({searchParams}:{searchParams:Promise<{categorie?:string;q?:string;ville?:string;contrat?:string}>}){ const p=await searchParams;const selected=categories.find(c=>c.id===p.categorie);
  return <main className="emploi-reel">
  <style>{`
@@ -22,10 +22,10 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  .emploi-reel *{box-sizing:border-box}
  html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner{display:block!important;position:relative!important;width:100%!important;max-width:1500px!important;margin:0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:3/1!important;overflow:hidden!important;border-radius:16px!important;background:#0b2f6d!important}
  html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center center!important;margin:0!important}
- .emploi-reel .emploi-form{display:grid;grid-template-columns:1.75fr 1.1fr 1fr auto;align-items:center;gap:12px;background:#fff;box-shadow:0 6px 19px #123b6225;border-radius:16px;padding:13px 15px;margin:-12px 20px 23px;position:relative;z-index:1;border:1px solid #e3eaf5}
+ .emploi-reel .emploi-form{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;box-shadow:0 6px 19px #123b6225;border-radius:16px;padding:13px 15px;margin:-12px 20px 23px;position:relative;z-index:1;border:1px solid #e3eaf5}
  .emploi-reel .emploi-form input,.emploi-reel .emploi-form select{min-width:0;width:100%;height:46px;background:#f1f5fc;border:1px solid #c1d0e7;border-radius:25px;padding:0 15px;font-family:inherit;font-size:15px;color:#0e285b}
  .emploi-reel .emploi-form button{background:#ffcb07;color:#0c2550;height:46px;border:0;border-radius:25px;font-size:16px;font-weight:900;padding:0 22px;cursor:pointer}
- .emploi-reel .emploi-body{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:23px}
+ .emploi-reel .emploi-sector-label{display:grid;gap:6px;background:#082c68;color:#ffdf00;font-weight:850;font-size:clamp(16px,1.3vw,21px);padding:10px;border-radius:10px}.emploi-reel .emploi-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.emploi-reel .emploi-actions a{display:block;border:1px solid #d5e0ec;border-top:4px solid #ffdf00;border-radius:12px;padding:16px;color:#082c68;text-decoration:none;background:#fff}.emploi-reel .emploi-actions strong{display:block;font-size:19px;margin-bottom:6px}.emploi-reel .emploi-actions span{font-size:14px;line-height:1.5;color:#465b76}@media(max-width:650px){.emploi-reel .emploi-actions{grid-template-columns:1fr}}\n .emploi-reel .emploi-body{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:23px}
  .emploi-reel .emploi-left{border:1px solid #c7d7e9;border-radius:13px;background:#f7faff;overflow:hidden}
  .emploi-reel .emploi-left h2{margin:0;padding:11px 16px;font-size:23px;color:#fff;background:#07377b}
  .emploi-reel .emploi-left>div{padding:9px}
@@ -54,12 +54,12 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  `}</style>
  <CategoryReferenceHero slug="emploi-services"/><div style={{margin:"12px 0",textAlign:"right"}}><a href="/emploi/annuaire" style={{display:"inline-block",background:"#ffdf00",color:"#082c68",padding:"10px 16px",borderRadius:8,fontWeight:800}}>Annuaire des agences et cabinets de recrutement</a></div>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
-  <select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
+  <label className="emploi-sector-label">Choisissez votre sous-catégorie<select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select></label><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input defaultValue={p.ville||""} name="ville" type="search" aria-label="Département, ville ou code postal" placeholder="Département (ex. 68), ville"/>
   <select defaultValue={p.contrat||contrats[0]} name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
   <button type="submit">⌕ Rechercher</button>
  </form>
- <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
+ <nav className="emploi-actions" aria-label="Services emploi"><a href="/compte"><strong>Espace candidat</strong><span>Accédez à votre compte et à vos annonces favorites.</span></a><a href="/deposer/emploi-services"><strong>Vous recrutez ?</strong><span>Déposez une offre d’emploi et présentez votre besoin.</span></a><a href="/emploi/annuaire"><strong>Agences et cabinets</strong><span>Découvrez notre annuaire de professionnels du recrutement.</span></a></nav>\n <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
   <a href="/emploi"><span>▣</span> Tous les emplois <span>›</span></a>
   {categories.map(c=><a href={"/emploi?categorie="+encodeURIComponent(c.id)} key={c.id}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
  </div></aside><div>
