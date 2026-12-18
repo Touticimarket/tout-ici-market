@@ -289,14 +289,23 @@ html body .tim-home-reference-block #tim-exact-category-board a .tim-natural-pho
 html body .tim-home-reference-block #tim-exact-category-board a::after{display:none!important}
 .tim-unified-tile-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#082c68;color:#ffdf00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px}
 @media(max-width:760px){html body .tim-home-reference-block #tim-exact-category-board .tim-exact-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+.tim-mobile-home-benefits{display:none}
+@media(max-width:760px){
+html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:none!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-reference-mobile{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1592/250!important}
+html:root body #tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:relative!important;inset:auto!important;margin:0!important}
+html:root body #tim-category-shell main.tim-home .tim-mobile-home-benefits{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:7px 4px;margin:4px 0;background:white;color:#09285a;font-size:10px;line-height:1.3;text-align:center}
+}
 `}</style>
     <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-reference-block">
     <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
       <svg className="tim-reference-desktop" viewBox="0 58 1592 412" width="1592" height="412" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
-      <svg className="tim-reference-mobile" viewBox="0 58 1592 282" width="1592" height="282" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
+      <svg className="tim-reference-mobile" viewBox="0 58 1592 250" width="1592" height="250" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
       <GlobalSearch home/>
     </div>
+    <div className="tim-mobile-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{["Annonces sécurisées","Dépôt rapide et gratuit","Près de chez vous","Particulier / Professionnel","Large choix d’annonces"].map(label=><span key={label}>{label}</span>)}</div>
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div id="tim-exact-category-board">{[naturalHomeTiles].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-reference-card" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="tim-unified-tile-label">{label}</span></a>)}</div>)}</div>
