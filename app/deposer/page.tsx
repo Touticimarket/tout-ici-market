@@ -1,9 +1,9 @@
 import Link from "next/link";
-import {depotCategories} from "./categories";
 export const metadata={title:"Déposer une annonce gratuite | TOUT ICI ANNONCES",description:"Découvrez les cinq étapes du dépôt gratuit et choisissez une catégorie pour publier votre annonce."};
 
-const depotOrder=["automobile","immobilier","emploi-services","maison-bricolage-jardin","tv-telephonie-informatique","mode-famille","materiel-pro","loisirs-voyages","loisirs-culture","bons-plans","autres"];
-const principal=depotOrder.map(slug=>depotCategories.find(c=>c.slug===slug)).filter((c):c is (typeof depotCategories)[number]=>Boolean(c));
+const naturalHomeAsset="/accueil-valide/accueil-reference-17dec.webp";
+const naturalHomeTiles=[["Immobilier","/immobilier",18,491,311,163,311],["Véhicules","/automobile",338,491,305,163,305],["Emploi","/emploi",654,491,297,163,297],["Matériel pro","/materiel-pro",961,491,294,163,294],["Voyage & Séjour","/vacances-loisirs",1264,491,312,163,312],["Maison, Bricolage & Jardin","/maison-jardin",12,664,272,114,272],["High-Tech & Électro","/telephones",292,664,265,114,265],["Loisirs & Culture","/loisirs-culture",565,664,235,114,235],["Mode & Famille","/mode-famille",810,664,239,114,239],["Autres et bons plans","/autres",1322,664,255,114,255]] as const;
+const depotOrder=["immobilier","automobile","emploi-services","materiel-pro","loisirs-voyages","maison-bricolage-jardin","tv-telephonie-informatique","loisirs-culture","mode-famille","autres"];
 const etapes=[
  {titre:"Choisissez votre catégorie",description:"Véhicules, immobilier, nautisme, bricolage…",icone:"▦"},
  {titre:"Ajoutez vos photos et/ou vidéo",description:"Présentez votre bien sous plusieurs angles.",icone:"▣"},
@@ -145,6 +145,11 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
   max-height:none!important;object-fit:cover!important;
   object-position:center top!important;margin:0!important;padding:0!important;
 }
+ .depot-entry .cards.depot-home-tiles{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}
+.depot-entry .depot-home-tiles .card{position:relative!important;display:block!important;aspect-ratio:1.55!important;width:100%!important;overflow:hidden!important;border-radius:10px!important;background:#174e90!important;border:0!important}
+.depot-entry .depot-home-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - 38px);background:white;overflow:hidden}
+.depot-entry .depot-home-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#174e90;color:#fef30e;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px;line-height:1.1}
+@media(max-width:760px){.depot-entry .cards.depot-home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `}</style>
 <div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><img src="/depot/reference-haut.webp" alt="Publiez votre annonce en quelques minutes : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers" /></div>
 <section className="depot-reference-steps" aria-label="Les cinq étapes pour déposer votre annonce">
@@ -155,10 +160,7 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 <div className="start-wrap"><a href="#categories-depot" className="start-button">📣 Commencer à déposer votre annonce <span aria-hidden="true">›</span></a></div>
 <section className="categories-wrap" id="categories-depot">
 <div className="section-title"><h2>Choisissez votre catégorie</h2><p>Cliquez sur une rubrique pour ouvrir sa page de dépôt spécialisée.</p></div>
-<div className="cards">{principal.map(c=><Link className="card" href={c.slug==="automobile"?"/automobile/deposer":"/deposer/"+c.slug} key={c.slug}>
-<img src={c.slug==="mode-famille"?"/accueil-originales/mode-famille.webp":c.slug==="autres"?"/accueil-reel/autres.svg":"/depot/photos-valides/"+c.slug+".jpg"} alt={""} />
-<div className="card-text"><strong>{c.icone} {c.nom}</strong><small>{c.resume}</small><span className="go">Déposer dans cette rubrique ›</span></div></Link>)}</div>
-<div className="other"><Link href="/deposer/autres">Autres catégories →</Link></div>
+<div className="cards depot-home-tiles">{naturalHomeTiles.map(([label,href,x,y,w],i)=><Link className="card" href={depotOrder[i]==="automobile"?"/automobile/deposer":"/deposer/"+depotOrder[i]} key={href} aria-label={label}><svg className="depot-home-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="depot-home-label">{label}</span></Link>)}</div>
 </section>
 <div className="approved-lower">
 <div className="mia-banner-frame"><img src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une conseillère souriante avec un casque téléphonique, une annonce claire et complète, plus de visibilité et plus de contacts. Le logo officiel TOUT ICI ANNONCES apparaît sur l'ordinateur et le téléphone." /></div>
