@@ -286,7 +286,7 @@ export default async function HomePage(){
     <div className="tim-home-reference-block">
     <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
       <svg className="tim-reference-desktop" viewBox="0 58 1592 412" width="1592" height="412" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
-      <svg className="tim-reference-mobile" viewBox="0 58 1592 200" width="1592" height="200" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
+      <svg className="tim-reference-mobile" viewBox="0 58 1592 282" width="1592" height="282" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href={naturalHomeAsset} width="1592" height="780"/></svg>
       <GlobalSearch home/>
     </div>
     <section aria-labelledby="tim-categories-title">
