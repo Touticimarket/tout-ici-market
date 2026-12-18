@@ -32,7 +32,7 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  .emploi-reel .emploi-left a{display:flex;align-items:center;gap:9px;min-height:37px;padding:7px 8px;color:#112956;text-decoration:none;font-size:14px;font-weight:750;border-bottom:1px solid #e1e9f4;border-radius:6px}
  .emploi-reel .emploi-left a span:first-child{width:24px;text-align:center;color:#0a3777}
  .emploi-reel .emploi-left a span:last-child{margin-left:auto}
- .emploi-reel .emploi-left a:hover,.emploi-reel .emploi-left a:first-child{background:#ffe5a0}
+ .emploi-reel .emploi-left a:hover,.emploi-reel .emploi-left a[aria-current="page"]{background:#ffe5a0}.emploi-reel a:focus-visible,.emploi-reel button:focus-visible,.emploi-reel select:focus-visible,.emploi-reel input:focus-visible{outline:3px solid #164a8b;outline-offset:3px}
  .emploi-reel .emploi-section-title{display:flex;align-items:center;gap:10px;margin:4px 0 17px;color:#09285e;font-size:clamp(23px,1.9vw,31px);font-weight:900}
  .emploi-reel .emploi-section-title:before{content:'';height:35px;width:8px;flex-shrink:0;border-radius:6px;background:#ffca0d}
  .emploi-reel .emploi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 13px}
@@ -59,9 +59,9 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
   <select defaultValue={p.contrat||contrats[0]} name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
   <button type="submit">⌕ Rechercher</button>
  </form>
- <nav className="emploi-actions" aria-label="Services emploi"><a href="/compte"><strong>Espace candidat</strong><span>Accédez à votre compte et à vos annonces favorites.</span></a><a href="/deposer/emploi-services"><strong>Vous recrutez ?</strong><span>Déposez une offre d’emploi et présentez votre besoin.</span></a><a href="/emploi/annuaire"><strong>Agences et cabinets</strong><span>Découvrez notre annuaire de professionnels du recrutement.</span></a></nav>\n <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
-  <a href="/emploi"><span>▣</span> Tous les emplois <span>›</span></a>
-  {categories.map(c=><a href={"/emploi?categorie="+encodeURIComponent(c.id)} key={c.id}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
+ <nav className="emploi-actions" aria-label="Services emploi"><a href="/compte"><strong>Espace candidat</strong><span>Accédez à votre compte et à vos annonces favorites.</span></a><a href="/deposer"><strong>Vous recrutez ?</strong><span>Déposez une offre d’emploi et présentez votre besoin.</span></a><a href="/emploi/annuaire"><strong>Agences et cabinets</strong><span>Découvrez notre annuaire de professionnels du recrutement.</span></a></nav>\n <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
+  <a href={"/emploi?"+new URLSearchParams({q:p.q||"",ville:p.ville||"",contrat:p.contrat||""}).toString()} aria-current={!selected?"page":undefined}><span>▣</span> Tous les emplois <span>›</span></a>
+  {categories.map(c=><a href={"/emploi?"+new URLSearchParams({categorie:c.id,q:p.q||"",ville:p.ville||"",contrat:p.contrat||""}).toString()} key={c.id} aria-current={selected?.id===c.id?"page":undefined}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
  </div></aside><div>
   <h1 className="emploi-section-title">{selected?selected.nom:"Explorez les offres d’emploi par secteur"}</h1>{selected&&<section className="emploi-notice"><h2>Les métiers du secteur</h2><div className="emploi-chips">{selected.sous.map(m=><a key={m} href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:m,ville:p.ville||"",contrat:p.contrat||""}).toString()}>{m}</a>)}</div></section>}
   {!selected&&<div className="emploi-grid">{categories.map((c,i)=><article className="emploi-card" key={c.id}>
@@ -70,7 +70,7 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
    
   </article>)}</div>}
   <MarketplaceCategoryResults slug="emploi-services" hideFilters sectorAliases={Object.fromEntries(categories.map(c=>[c.id,c.nom]))}/>
- {selected&&<section className="emploi-notice"><h2>Élargir votre recherche</h2><a href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:p.q||"",contrat:p.contrat||""}).toString()}>Toute la France</a><h3>Autres secteurs professionnels</h3><div className="emploi-chips">{categories.filter(c=>c.id!==selected.id).map(c=><a key={c.id} href={"/emploi?categorie="+c.id}>{c.nom}</a>)}</div></section>}
+ {selected&&<section className="emploi-notice"><h2>Élargir votre recherche</h2><a href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:p.q||"",contrat:p.contrat||""}).toString()}>Toute la France</a><h3>Autres secteurs professionnels</h3><div className="emploi-chips">{categories.filter(c=>c.id!==selected.id).map(c=><a key={c.id} href={"/emploi?"+new URLSearchParams({categorie:c.id,ville:p.ville||"",contrat:p.contrat||""}).toString()}>{c.nom}</a>)}</div></section>}
  </div></div>
  </main>;
 }
