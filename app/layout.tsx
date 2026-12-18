@@ -996,6 +996,33 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{color:#09285a!important}
  @media(max-width:600px){html:root body:has(.tim-shell) header.tim-header.tim-header{justify-content:center!important;gap:10px!important;padding:12px!important}}
  @media(min-width:1000px){html:root body:has(#tim-exact-header) header.tim-header.tim-header{display:none!important}}
+
+/* Compactage exclusivement smartphone : aucune règle ordinateur modifiée. */
+@media(max-width:760px){
+html:root body:has(.tim-shell) header.tim-header.tim-header{min-height:0!important;padding:5px 8px!important;gap:4px!important;justify-content:center!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(52vw,190px)!important;margin:0 auto!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:76px!important;width:100%!important;height:auto!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{flex:1 1 100%!important;gap:3px!important;justify-content:center!important;flex-wrap:wrap!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-center,html:root body:has(.tim-shell) header.tim-header .tim-premium-nav-right{flex:0 1 auto!important;gap:5px!important;justify-content:center!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(a,summary){font-size:12px!important;gap:4px!important;min-height:40px;box-sizing:border-box}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{width:17px!important;height:17px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{padding:5px 8px!important;border-radius:9px!important;white-space:normal!important;text-align:center}
+html:root body .tim-global-benefits.tim-home-benefits{gap:4px!important;padding:4px!important;margin:0 auto!important}
+html:root body .tim-global-benefits.tim-home-benefits>div{font-size:11px!important;line-height:1.15!important;flex:1 1 30%!important}
+html:root body #tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search{position:relative!important;inset:auto!important;width:100%!important;box-sizing:border-box!important;margin:4px auto 8px!important;padding:6px!important;min-height:0!important;height:auto!important;border-radius:9px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search h2{font-size:16px!important;line-height:1.2!important;margin:0 0 5px!important;gap:5px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search h2 span{width:18px!important;height:2px!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;height:auto!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select,button){font-size:14px!important;min-height:40px!important;height:auto!important;padding:5px!important;box-sizing:border-box!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-premium-keyword{grid-column:1/-1;min-width:0!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-premium-submit{grid-column:1/-1}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search .tim-premium-mic{width:40px!important;min-width:40px!important;margin:0!important}
+html:root body #tim-category-shell.tim-category-shell .tim-premium-search form svg{width:18px!important;height:18px!important}
+html:root body #tim-category-shell.tim-category-shell[data-readable-category] main :is(section,article,aside,form) h2,html:root body #tim-category-shell.tim-category-shell main.tim-home h2:not(.tim-premium-search h2){font-size:19px!important;line-height:1.25!important}
+html:root body #tim-category-shell.tim-category-shell[data-readable-category] main :is(section,article,aside,form) h3{font-size:16px!important}
+html:root body #tim-category-shell.tim-category-shell[data-readable-category] main :is(section,article,aside,form) :is(p,label,summary,dt,dd,li){font-size:14px!important}
+html:root body .tim-shell .tim-content{min-width:0!important;max-width:100%!important}
+}
  `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
