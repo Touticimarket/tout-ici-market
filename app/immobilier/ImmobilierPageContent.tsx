@@ -18,7 +18,7 @@ import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
 import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, X} from "lucide-react";
 
 type Property={demo?:boolean;href?:string;agency?:string;id:string;title:string;city:string;postal:string;transaction:string;type:string;price:number|null;previousPrice?:number|null;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];created:string;updated?:string;code:string};
-const transactions=["Tous","Achat","Vente","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
+const transactions=["Tous","Vente","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
 const propertyTypes=["Tous les biens","Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux","Local commercial ou professionnel","Autres biens"];
 const positive=(v:unknown)=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:0};
 const record=(v:unknown):Record<string,unknown>=>v&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
@@ -34,7 +34,7 @@ function eur(n:number){return new Intl.NumberFormat("fr-FR").format(n)+" €";}
 function normalize(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
 const referencePostals:Record<string,string>={"Ingersheim":"68040","Ungersheim":"68190","Biesheim":"68600","Wintzenheim":"68920","Bennwihr":"68630","Metzeral":"68380"};
 function classifyTransaction(raw:string){const s=normalize(raw.trim());if(s==="achat"||s==="vente"||s==="a vendre")return "Vente";return transactions.find(t=>normalize(t)===s)||"Autres transactions";}
-function matchesTransaction(value:string,selected:string){return selected==="Tous"||value===selected||(selected==="Achat"&&value==="Vente");}
+function matchesTransaction(value:string,selected:string){return selected==="Tous"||value===selected||(["Achat","Vente"].includes(selected)&&["Achat","Vente"].includes(value));}
 function classifyType(raw:string){const s=normalize(raw.trim());if(["local commercial","local professionnel","local commercial ou professionnel"].includes(s))return "Local commercial ou professionnel";if(s==="bureau"||s==="bureaux")return "Bureaux";if(["parking","garage","parking / garage"].includes(s))return "Parking / garage";return propertyTypes.slice(1).find(t=>normalize(t)===s)||"Autres biens";}
 function matchesType(value:string,selected:string){return selected==="Tous les biens"||value===selected||(selected==="Appartement"&&["Studio","Duplex","Loft"].includes(value))||(selected==="Maison"&&value==="Villa");}
 function matchesPlace(p:Property,query:string){const q=normalize(query.trim());if(!q)return true;const dep=p.postal.startsWith("97")||p.postal.startsWith("98")?p.postal.slice(0,3):p.postal.slice(0,2);const names:Record<string,string>={"67":"bas-rhin","68":"haut-rhin","57":"moselle"};const clean=(s:string)=>normalize(s).replace(/[-–]/g," ");return clean(p.city+" "+p.postal+" "+(names[dep]||"")).includes(clean(q))||dep===q;}
@@ -368,7 +368,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  <section className="immo-search" aria-label="Recherche immobilière">
  {dedicated&&<h2>Affiner ma recherche</h2>}
  <div className="search-grid">
- <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction} onChange={e=>changeTransaction(e.target.value)}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x==="Achat"?"Achat (biens en vente)":x}</option>)}<option value="estimation">Estimation gratuite</option></select></div>
+ <div className="field"><label htmlFor="immo-transaction">⇄ Type de transaction</label><select id="immo-transaction" value={transaction==="Achat"?"Vente":transaction} onChange={e=>changeTransaction(e.target.value)}>{transactions.map(x=><option key={x} value={x}>{x==="Tous"?"Toutes les transactions":x}</option>)}<option value="estimation">Estimation gratuite</option></select></div>
  {dedicated&&<details className="immo-accordion"><summary><span>Type de bien{chosen.filter(x=>propertyTypes.includes(x)).length>0&&<small> ({chosen.filter(x=>propertyTypes.includes(x)).length})</small>}</span><ChevronDown size={19}/></summary><div className="checklist">{propertyTypes.slice(1).map(x=><label key={x}><input type="checkbox" checked={chosen.includes(x)} onChange={()=>{setPropertyType("Tous les biens");toggle(x)}}/>{x}</label>)}</div></details>}
  {!dedicated&&<div className="field"><label htmlFor="immo-type"><House size={15}/> Type de bien</label><select id="immo-type" value={propertyType} onChange={e=>setPropertyType(e.target.value)}>{propertyTypes.map(t=><option key={t}>{t}</option>)}</select></div>}
  <div className="field"><div className="field-title"><MapPin size={15}/> Ville / département</div>
