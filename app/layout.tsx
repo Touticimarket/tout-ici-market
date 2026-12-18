@@ -25,11 +25,11 @@ export default function RootLayout({children}:{children:ReactNode}){
       .tim-search{display:flex;flex:1;max-width:420px;height:42px;border-radius:32px;background:#fff;overflow:hidden}
       .tim-search input{flex:1;width:0;min-width:0;border:0;outline:0;padding:0 20px;font-size:15px}
       .tim-search button{border:0;background:#fef30e;padding:0 20px;font-size:21px;cursor:pointer}
-      .tim-home-search{display:flex;align-items:center;flex:1;max-width:500px;min-width:200px;height:48px;border-radius:25px;background:#fff;padding:5px;gap:8px}.tim-home-search .search-symbol{font-size:23px;color:#09234e;padding-left:12px}.tim-home-search input{flex:1;width:0;min-width:0;border:0;outline:0;padding:9px;font-size:15px}.tim-home-search button{background:#fef30e;color:#09234e;border:0;border-radius:22px;padding:11px 17px;font-weight:800;cursor:pointer}
+      .tim-home-search{display:flex;align-items:center;flex:1;max-width:500px;min-width:200px;height:48px;border-radius:25px;background:#fff;padding:5px;gap:8px}.tim-home-search .search-symbol{font-size:23px;color:#174e90;padding-left:12px}.tim-home-search input{flex:1;width:0;min-width:0;border:0;outline:0;padding:9px;font-size:15px}.tim-home-search button{background:#fef30e;color:#174e90;border:0;border-radius:22px;padding:11px 17px;font-weight:800;cursor:pointer}
       .tim-sidebar-image{display:none}
       .tim-header-links{display:flex;align-items:center;gap:10px;white-space:nowrap}
       .tim-header-links a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
-      .tim-header-links .tim-post{background:#fef30e;color:#001942;padding:15px 20px;border-radius:19px}
+      .tim-header-links .tim-post{background:#fef30e;color:#174e90;padding:15px 20px;border-radius:19px}
       .tim-navbar{display:flex;background:#052453;overflow-x:auto;padding:0 12px;gap:4px;scrollbar-width:thin;justify-content:space-between}
       .tim-navbar a{white-space:nowrap;color:#fff;text-decoration:none;padding:14px 10px;font-weight:700;font-size:13px}
       .tim-navbar a:hover{background:#0a4b9e}
@@ -37,7 +37,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       .tim-sidebar{background:#f8fbff;border:1px solid #e0e9f5;border-radius:14px;padding:6px;position:sticky;top:16px;align-self:start}
       .tim-sidebar a{display:flex;align-items:center;gap:12px;color:#091d45;text-decoration:none;padding:12px 7px;border-bottom:1px solid #dfebf7;font-size:12px;font-weight:800;border-radius:9px}
       .tim-sidebar a:last-child{border-bottom:0}
-      .tim-sidebar-title{background:#fef30e;color:#081a40;font-size:13px;font-weight:900;border-radius:9px;padding:11px 7px;margin-bottom:7px}
+      .tim-sidebar-title{background:#fef30e;color:#174e90;font-size:13px;font-weight:900;border-radius:9px;padding:11px 7px;margin-bottom:7px}
       .tim-sidebar a:first-of-type{background:#fff;color:#091d45}
       .tim-sidebar a:hover,.tim-sidebar a:focus-visible,.tim-sidebar a:first-of-type:hover,.tim-sidebar a:first-of-type:focus-visible{background:#ffe04e;color:#091d45}
       .tim-sidebar .tim-sidebar-icon{font-size:17px;width:20px;flex-shrink:0;text-align:center}
@@ -130,7 +130,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       .tim-sidebar a:not(.tim-auto-sidebar-post):focus-visible,
       body:has(.tim-home) .tim-sidebar a:not(.tim-auto-sidebar-post):hover,
       body:has(.tim-home) .tim-sidebar a:not(.tim-auto-sidebar-post):focus-visible{
-        background:#ffdf4d!important;color:#082453!important;
+        background:#ffdf4d!important;color:#174e90!important;
         border-bottom-color:#eac83b!important;
       }
       .tim-sidebar .tim-sidebar-image,body:has(.tim-home) .tim-sidebar .tim-sidebar-image{display:none!important}
@@ -139,7 +139,7 @@ export default function RootLayout({children}:{children:ReactNode}){
         flex-shrink:0!important;text-align:center!important;color:#0b3f8d!important;
       }
       .tim-shell:has(.auto-home) .tim-sidebar a[href="/automobile"]{
-        background:#fef30e!important;color:#082453!important;
+        background:#fef30e!important;color:#174e90!important;
         border-radius:11px!important;font-weight:900!important;
       }
       @media(max-width:760px){
@@ -164,7 +164,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body .tim-header .tim-header-links .tim-post{background:#fef30e!important;color:#071e4a!important}
       html body .tim-navbar{display:flex!important;background:#fff!important;min-height:70px!important;border-bottom:3px solid #fef30e!important;justify-content:flex-start!important;align-items:stretch!important;gap:3px!important}
       html body .tim-navbar a{color:#0b2d68!important;font-size:clamp(15px,1.1vw,17px)!important;font-weight:850!important;padding:16px clamp(11px,1.08vw,18px)!important;line-height:1.3!important}
-      html body .tim-navbar a:hover,html body .tim-navbar a:focus-visible{background:#ffe04e!important;color:#082453!important}
+      html body .tim-navbar a:hover,html body .tim-navbar a:focus-visible{background:#ffe04e!important;color:#174e90!important}
       html body .tim-sidebar{display:block!important;background:linear-gradient(#fff,#f3f8ff)!important}
       html body .tim-sidebar .tim-auto-sidebar-post{display:flex!important}
       html body .tim-sidebar .tim-sidebar-title{display:block!important}
@@ -313,13 +313,13 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body:has(.tim-account-dashboard) .tim-navbar a{color:#fff!important;font-size:clamp(14px,1.05vw,17px)!important;padding:13px clamp(9px,.9vw,16px)!important}
       html body .tim-navbar a:is(:hover,:focus-visible),
       html body:has(.tim-home) .tim-navbar a:is(:hover,:focus-visible),
-      html body:has(.tim-account-dashboard) .tim-navbar a:is(:hover,:focus-visible){background:#fef30e!important;color:#082453!important}
+      html body:has(.tim-account-dashboard) .tim-navbar a:is(:hover,:focus-visible){background:#fef30e!important;color:#174e90!important}
       html body .tim-sidebar .tim-sidebar-image,
       html body:has(.tim-home) .tim-sidebar .tim-sidebar-image{display:block!important;width:45px!important;height:42px!important;object-fit:cover!important;border-radius:9px!important}
       html body .tim-sidebar a,
       html body:has(.tim-home) .tim-sidebar a{font-size:13px!important}
       html body .tim-sidebar a:is(:hover,:focus-visible),
-      html body:has(.tim-home) .tim-sidebar a:is(:hover,:focus-visible){background:#fef30e!important;color:#082453!important}
+      html body:has(.tim-home) .tim-sidebar a:is(:hover,:focus-visible){background:#fef30e!important;color:#174e90!important}
       @media(max-width:760px){
         html body .tim-header,
         html body:has(.tim-home) .tim-header{min-height:85px!important}
@@ -383,7 +383,7 @@ export default function RootLayout({children}:{children:ReactNode}){
       html body .tim-account-nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0}
       html body .tim-account-nav-top{display:flex;align-items:center;justify-content:center;gap:17px}
       html body .tim-header-links .tim-trust-link{display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none;font-size:13px!important;font-weight:800;color:#0b3879!important;padding:5px 13px;border-radius:9px;background:#eef5ff}
-      html body .tim-header-links .tim-trust-link:hover,html body .tim-header-links .tim-trust-link:focus-visible{background:#fef30e!important;color:#082453!important}
+      html body .tim-header-links .tim-trust-link:hover,html body .tim-header-links .tim-trust-link:focus-visible{background:#fef30e!important;color:#174e90!important}
       @media(max-width:760px){
         html body .tim-account-nav-top{gap:8px}
         html body .tim-account-nav-top a{display:inline-block!important;font-size:11px!important}
@@ -839,7 +839,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       }
       html body nav.tim-navbar.tim-navbar>a.tim-home-icon{min-width:42px!important;flex-shrink:0!important}
       html body nav.tim-navbar.tim-navbar>a.tim-home-icon svg{display:block;flex-shrink:0;filter:drop-shadow(0 1px 1px #08245380)}
-      html body nav.tim-navbar.tim-navbar>a.tim-home-icon:is(:hover,:focus-visible) svg{fill:#082453}
+      html body nav.tim-navbar.tim-navbar>a.tim-home-icon:is(:hover,:focus-visible) svg{fill:#174e90}
 
 /* Bouton de dépôt : gabarit visuel comparable au logo, sur toutes les pages. */
       html body .tim-header .tim-header-links a.tim-post.tim-post,
@@ -886,13 +886,13 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
       html body:has(.tim-home) header.tim-header.tim-header,
       html body:has(.tim-account-dashboard) header.tim-header.tim-header,
       html body:has(#tim-category-shell) header.tim-header.tim-header {
-        background:#fef30e!important;color:#09285a!important;border-bottom-color:#fef30e!important;
+        background:#fef30e!important;color:#174e90!important;border-bottom-color:#fef30e!important;
       }
       html body header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
       html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a:not(.tim-post):not(.tim-trust-link),
-      html body header.tim-header.tim-header .tim-logo-caption {color:#09285a!important}
+      html body header.tim-header.tim-header .tim-logo-caption {color:#174e90!important}
       html body header.tim-header.tim-header a.tim-logo {background:transparent!important;border-radius:0}
-      html body header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-home) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.depot-entry) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post{background:#09285a!important;color:#fff!important}
+      html body header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-home) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.tim-account-dashboard) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post,html body:has(.depot-entry) header.tim-header.tim-header .tim-header-links a.tim-post.tim-post{background:#174e90!important;color:#fff!important}
       @media(max-width:760px){
         html body header.tim-header.tim-header a.tim-logo.tim-logo,
         html body:has(.tim-home) header.tim-header.tim-header a.tim-logo.tim-logo,
@@ -925,13 +925,13 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-home-nav{display:none}
  html:root body:has(.tim-shell) header.tim-header .tim-header-search-wrap,html:root body:has(.tim-shell) header.tim-header .tim-header-links,html:root body:has(.tim-shell) nav.tim-navbar{display:none!important}
  html:root body:has(.tim-shell) header.tim-header{background:#fef30e!important;display:flex!important;align-items:center!important;gap:24px!important;padding:12px clamp(12px,2vw,32px)!important;min-height:110px!important}
- html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,30px);flex:1;min-width:0;color:#09285a}
- .tim-premium-home-nav a,.tim-premium-home-nav summary{color:#09285a;text-decoration:none;font-size:clamp(16px,1.35vw,22px);font-weight:850;cursor:pointer;white-space:nowrap}
+ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,30px);flex:1;min-width:0;color:#174e90}
+ .tim-premium-home-nav a,.tim-premium-home-nav summary{color:#174e90;text-decoration:none;font-size:clamp(16px,1.35vw,22px);font-weight:850;cursor:pointer;white-space:nowrap}
  .tim-premium-home-nav details{position:relative}
  .tim-premium-home-nav details>div{position:absolute;top:calc(100% + 15px);left:0;z-index:90;display:grid;min-width:250px;max-width:90vw;background:white;border:1px solid #d5e0ec;border-radius:12px;box-shadow:0 6px 20px #08265325;padding:8px}
  .tim-premium-home-nav details>div a{padding:9px;font-size:16px;white-space:normal}
  .tim-premium-home-nav details>div a:hover{background:#fff1b1}
- .tim-premium-home-nav .tim-premium-post{margin-left:auto;background:white;border:2px solid #09285a;border-radius:12px;padding:14px 18px;box-shadow:0 2px 6px #08265320}
+ .tim-premium-home-nav .tim-premium-post{margin-left:auto;background:white;border:2px solid #174e90;border-radius:12px;padding:14px 18px;box-shadow:0 2px 6px #08265320}
  @media(max-width:1100px){html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{flex-basis:100%;flex-wrap:wrap;justify-content:center;gap:14px}.tim-premium-home-nav .tim-premium-post{margin-left:0}}
  @media(max-width:600px){html:root body:has(.tim-shell) header.tim-header{justify-content:center!important;gap:10px!important}.tim-premium-home-nav a,.tim-premium-home-nav summary{font-size:15px}.tim-premium-home-nav .tim-premium-post{padding:10px 12px}.tim-premium-home-nav details>div{left:50%;transform:translateX(-40%)}}
 
@@ -957,7 +957,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  
  html:root body:has(.tim-shell) header.tim-header.tim-header{min-height:145px!important;padding-top:18px!important;padding-bottom:18px!important}
  html:root body:has(.tim-shell) header.tim-header .tim-logo img{max-height:125px!important;object-fit:contain}
- html:root body:has(.tim-shell) .tim-premium-home-nav .tim-premium-post{background:#09285a;color:white;border:2px solid #09285a;border-radius:20px;padding:15px 22px}
+ html:root body:has(.tim-shell) .tim-premium-home-nav .tim-premium-post{background:#174e90;color:white;border:2px solid #174e90;border-radius:20px;padding:15px 22px}
  .tim-premium-home-nav details>div{width:min(560px,90vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:14px;border-top:4px solid #fef30e;z-index:1000}
  .tim-premium-home-nav details>div a{font-size:clamp(17px,1.4vw,21px);padding:14px 12px;border-radius:8px;line-height:1.35;background:#f4f7fc;display:flex;align-items:center}
  .tim-premium-home-nav details>div a:hover{background:#ffefb0}
@@ -990,10 +990,10 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
    background:var(--tim-page-yellow)!important;
  }
  /* En-tête et bandeau communs : même navigation que l'accueil, sur toutes les pages. */
- html:root body:has(.tim-shell) header.tim-header.tim-header{background:var(--tim-page-yellow)!important;color:#09285a!important;min-height:145px!important;padding:18px clamp(12px,2vw,32px)!important;gap:24px!important;border-bottom:0!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header{background:var(--tim-page-yellow)!important;color:#174e90!important;min-height:145px!important;padding:18px clamp(12px,2vw,32px)!important;gap:24px!important;border-bottom:0!important}
  html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:125px!important}
  html:root body:has(.tim-shell) header.tim-header .tim-header-search-wrap,html:root body:has(.tim-shell) header.tim-header .tim-header-links,html:root body:has(.tim-shell) nav.tim-navbar.tim-navbar.tim-navbar[aria-label="Navigation principale"]{display:none!important}
- html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{color:#09285a!important}
+ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{color:#174e90!important}
  @media(max-width:600px){html:root body:has(.tim-shell) header.tim-header.tim-header{justify-content:center!important;gap:10px!important;padding:12px!important}}
  @media(min-width:1000px){html:root body:has(#tim-exact-header) header.tim-header.tim-header{display:none!important}}
 
@@ -1087,9 +1087,9 @@ html:root body #tim-exact-header .tim-header-inner{width:calc(100% - 32px)!impor
 
 /* Permanent shared listing price identity. */
 html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]){
-color:#082c68!important;background:#fef30e!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:900!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;font-size:clamp(19px,1.55vw,27px)!important;letter-spacing:-.35px;-webkit-text-stroke:.35px currentColor;line-height:1.25!important;
+color:#174e90!important;background:#fef30e!important;background-image:none!important;border-radius:6px!important;padding:4px 8px!important;font-weight:900!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-variant-numeric:tabular-nums;font-size:clamp(19px,1.55vw,27px)!important;letter-spacing:-.35px;-webkit-text-stroke:.35px currentColor;line-height:1.25!important;
 }
-html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]) :is(span,strong,b,small){color:#082c68!important;font-weight:900!important}
+html:root body :is(.price,.prix,.popular-price,.listing-price,.card-price,.annonce-price,.annonce-prix,.vehicle-price,.property-price,.tim-price,.price-tag,.price-badge,.price-value,.price-amount,[data-price-display]) :is(span,strong,b,small){color:#174e90!important;font-weight:900!important}
 /* Shared header spacing, independent of page-specific rules. */
 @media(min-width:1000px){html:root body #tim-exact-header#tim-exact-header .tim-header-inner{width:calc(100% - 48px)!important;max-width:1516px!important;margin-inline:auto!important}html:root body #tim-exact-header#tim-exact-header .tim-header-logo{left:8px!important}html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{right:8px!important}}
 @media(max-width:760px){
