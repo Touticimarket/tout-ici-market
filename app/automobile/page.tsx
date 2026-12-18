@@ -244,7 +244,7 @@ html body .auto-home .category:last-child .exact-photo{background-size:contain!i
  <VehicleBanner slug="accueil"/>
  
  <VehicleCategoryNav/>
- <section aria-label="La cote de votre véhicule" style={{background:"#fff",color:"#09285a",border:"1px solid #d5e0ec",borderRadius:12,padding:12,margin:"10px 0"}}><h2 style={{fontSize:20,margin:"0 0 6px"}}>La cote de votre véhicule</h2><p style={{margin:"0 0 10px",fontSize:14}}>Estimez la valeur de vente ou de reprise de votre véhicule auprès de services externes.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:8}}>{[["La cote Argus de votre véhicule","https://www.largus.fr/"],["Cotation gratuite Autobiz","https://coteauto.autobiz.fr/"],["Cotation La Centrale","https://www.lacentrale.fr/lacote_origine.php"]].map(([label,url])=><a key={url} href={url} target="_blank" rel="noopener noreferrer" style={{background:"#09285a",color:"white",padding:"10px 8px",borderRadius:8,textAlign:"center",fontSize:14,fontWeight:700,textDecoration:"none"}}>{label} ↗</a>)}</div><small style={{display:"block",marginTop:8}}>Services externes indépendants ; certaines prestations peuvent être payantes.</small></section>
+ 
  <section className="auto-search-callout" aria-label="Recherche personnalisée de véhicule">
    <div className="auto-search-callout-heading"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div>
    <div className="auto-search-callout-copy"><strong>Vous recherchez un véhicule ?</strong><span>Décrivez ce que vous souhaitez, consultez les annonces et enregistrez vos critères.</span></div>
