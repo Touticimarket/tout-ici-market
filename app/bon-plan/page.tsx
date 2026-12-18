@@ -1,2 +1,2 @@
-import MarketplaceCategoryPage from "../components/MarketplaceCategoryPage";
-export default function Page(){return <MarketplaceCategoryPage slug="bons-plans" title="Bons plans" image="/ad5c2f42-c05b-489d-a536-4b3f62dc4b76.png" intro="Retrouvez les offres, les promotions et les bonnes affaires."/>;}
+import {redirect} from "next/navigation";
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){const p=await searchParams;const q=new URLSearchParams();for(const [k,v] of Object.entries(p)){if(Array.isArray(v))v.forEach(x=>q.append(k,x));else if(v!==undefined)q.set(k,v);}redirect("/autres"+(q.size?"?"+q.toString():""));}
