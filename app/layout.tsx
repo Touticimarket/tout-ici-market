@@ -1189,6 +1189,10 @@ html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.t
 html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search form{gap:14px!important;min-height:44px!important;height:auto!important;align-items:stretch!important}
 html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search form :is(input,select,button){min-height:44px!important;border-radius:12px!important;font-size:clamp(13px,1.18cqw,19px)!important}
 html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search .tim-premium-submit{background:#fef30e!important;color:#174e90!important;font-weight:850!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;width:97%!important;max-width:97%!important;margin:0 auto 8px!important;background:#082c68!important;border-radius:20px!important;padding:14px 20px 17px!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search h2{font:850 italic clamp(20px,2.1cqw,33px)/1.12 Arial,Helvetica,sans-serif!important;gap:3.2cqw!important;margin:0 0 12px!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:362fr 339fr 383fr 294fr!important;gap:14px!important;height:auto!important;min-height:44px!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search form :is(input,select,button){font-size:clamp(13px,1.18cqw,19px)!important;min-height:44px!important}
 }
 `}</style>
     <ExactHomeHeader/>
