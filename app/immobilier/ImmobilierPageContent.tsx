@@ -316,6 +316,10 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
 
   
  .immo-v2.immo-transaction{background:#fef30e!important;max-width:1750px;width:100%;margin:auto;padding:0 6px 40px}
+ html:root body #tim-category-shell.tim-category-shell .tim-content main.immo-v2.immo-transaction{box-sizing:border-box!important;width:100%!important;max-width:1200px!important;margin-inline:auto!important;min-width:0!important}
+ @media(min-width:1051px){html:root body #tim-category-shell.tim-category-shell .tim-content main.immo-v2.immo-transaction{width:calc(100% - 32px)!important;max-width:1516px!important}}
+ @media(max-width:760px){html:root body #tim-category-shell.tim-category-shell .tim-content main.immo-v2.immo-transaction{width:100%!important;max-width:100%!important}}
+ .immo-transaction .transaction-hero,.immo-transaction .transaction-layout{box-sizing:border-box;max-width:100%;min-width:0}
  .immo-transaction .transaction-hero{background:#174e90;color:white;border-radius:14px;padding:24px clamp(16px,2.4vw,36px);margin:0 0 16px}
  .immo-transaction .transaction-hero a{color:white;font-size:15px;text-decoration:none}
  .immo-transaction .transaction-hero h1{color:white;font-size:clamp(29px,3vw,45px);margin:10px 0 18px;font-weight:850}
