@@ -264,6 +264,8 @@ html body .auto-home .tile-photo,html body .auto-home .equip-tile .equip-photo{a
 html body .auto-home .tile-photo img,html body .auto-home .equip-tile .equip-photo{object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;padding:0!important}
 html body .auto-home .tile-photo .exact-photo{width:100%;height:100%;background-size:500% 200%;background-repeat:no-repeat;transform:none!important}
 html body .auto-home .category:last-child .exact-photo{background-size:contain!important;background-position:center!important}
+
+html body .auto-home .tile-title>span:first-child,html body .auto-home .equip-tile>span:last-child{color:#fef30e!important;background:#174e90!important;border-radius:5px;padding:4px 7px!important}
  `}</style>
  <VehicleBanner slug="accueil"/>
  
