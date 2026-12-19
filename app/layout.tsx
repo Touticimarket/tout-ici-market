@@ -1188,6 +1188,9 @@ html:root body #tim-category-shell#tim-category-shell main.immo-v2 .immo-visual-
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){aspect-ratio:60/17!important;height:auto!important;min-height:0!important;max-height:none!important}
 html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>svg.tim-reference-desktop,
 html:root body #tim-category-shell#tim-category-shell main .immo-visual-hero>svg.immo-visual-desktop{overflow:hidden!important}
+html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>.tim-premium-search.tim-premium-search{box-sizing:border-box!important;width:94%!important;max-width:94%!important;margin-left:auto!important;margin-right:auto!important;left:3%!important;right:3%!important;bottom:2%!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{position:relative!important;inset:auto!important;margin:0 auto 8px!important}
+html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero){box-sizing:border-box!important;width:100%!important;max-width:100%!important}
 }
 `}</style>
     <ExactHomeHeader/>
