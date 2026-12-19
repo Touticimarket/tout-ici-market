@@ -269,12 +269,6 @@ html body .auto-home .category:last-child .exact-photo{background-size:contain!i
  
  <VehicleCategoryNav/>
  
- <section className="auto-search-callout" aria-label="Recherche personnalisée de véhicule">
-   <div className="auto-search-callout-heading"><span aria-hidden="true">⌕</span><strong>TOUT ICI <em>TROUVE POUR VOUS</em></strong></div>
-   <div className="auto-search-callout-copy"><strong>Vous recherchez un véhicule ?</strong><span>Décrivez ce que vous souhaitez, consultez les annonces et enregistrez vos critères.</span></div>
-   <a href="/automobile/recherche-personnalisee">◎ Créer ma recherche personnalisée</a>
- </section>
- <div className="auto-search-steps" aria-label="Comment fonctionne la recherche"><span>◎ Décrivez votre recherche</span><span>⌕ Consultez les véhicules</span><span>♧ Enregistrez vos critères</span><span>✓ Contactez les vendeurs</span></div>
  <section className="main-panel"><h1 style={{background:"#ffcf06",color:"#09285a",padding:"12px 16px",borderRadius:9}}>Véhicules et automobiles</h1>
  <p className="subtitle">Choisissez votre catégorie</p>
  <p><a href="/demonstration/concessionnaires">Voir les vitrines auto des concessionnaires →</a></p>
