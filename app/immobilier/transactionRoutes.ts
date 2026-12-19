@@ -1,4 +1,5 @@
 export const transactionRoutes=[
+ {value:"Immobilier professionnel",slug:"immobilier-professionnel",title:"Immobilier professionnel"},
  {value:"Achat",slug:"achat",title:"Biens immobiliers en vente"},
  {value:"Vente",slug:"vente",title:"Biens immobiliers à vendre"},
  {value:"Location",slug:"location",title:"Biens immobiliers à louer"},
