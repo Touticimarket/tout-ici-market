@@ -322,7 +322,7 @@ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-p
       <svg className="tim-reference-desktop tim-home-photo-only" viewBox="0 0 1728 648" width="1728" height="648" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href="/accueil-final.webp.png" width="1728" height="864"/></svg>
       <GlobalSearch home/>
     </div>
-    <div className="tim-mobile-home-benefits" aria-label="Les avantages de Tout Ici Annonces">{["Annonces sécurisées","Dépôt rapide et gratuit","Près de chez vous","Particulier / Professionnel","Large choix d’annonces"].map(label=><span key={label}>{label}</span>)}</div>
+
     <section aria-labelledby="tim-categories-title">
       <h1 className="heading" id="tim-categories-title">Toutes les catégories</h1>
       <div id="tim-exact-category-board">{[naturalHomeTiles].map((group,i)=><div className="tim-exact-row" key={i}>{group.map(([label,href,x,y,w,h,weight])=><a href={href} key={href} aria-label={label} style={{flex:weight+" 1 0"}}><svg className="tim-reference-card" viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><svg className="tim-natural-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="tim-unified-tile-label">{label}</span></a>)}</div>)}</div>
