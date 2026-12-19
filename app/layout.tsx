@@ -1153,6 +1153,16 @@ html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits,html:roo
 html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits>div{flex:0 0 auto!important;min-width:0!important;min-height:0!important;font-size:clamp(5px,1.45vw,12px)!important;line-height:1.2!important;letter-spacing:-.1px!important;padding:0!important;white-space:nowrap!important;border:0!important}
 html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div>strong{font-size:inherit!important;white-space:nowrap!important}
 }
+
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits{display:flex!important}
+html:root body #tim-category-shell main.tim-home .tim-mobile-home-benefits{display:none!important}
+}
+@media(max-width:760px) and (orientation:portrait){
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px 2px!important;justify-items:center!important;overflow:visible!important}
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits>div{grid-column:span 2;font-size:clamp(8px,2.4vw,12px)!important;text-align:center!important}
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div:nth-child(n+4){grid-column:span 3}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
