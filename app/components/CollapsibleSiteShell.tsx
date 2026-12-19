@@ -14,7 +14,8 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const back=cleanPath!=="/"?<div style={{width:"100%",padding:"2px 0 5px",boxSizing:"border-box"}}><button type="button" onClick={()=>{if(document.referrer&&new URL(document.referrer).origin===window.location.origin&&window.history.length>1){window.history.back()}else{const parent=cleanPath.split("/").slice(0,-1).join("/")||"/";window.location.assign(parent)}}} style={{display:"inline-flex",alignItems:"center",gap:5,background:"transparent",border:0,color:"#174e90",fontSize:13,fontWeight:600,padding:"4px 8px",cursor:"pointer"}}>← Retour</button></div>:null;
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const referencePages=new Set(["/","/immobilier","/automobile","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres"]);
- const isCategory=categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
+ const isImmoTransaction=/^\/immobilier\/transactions\/[^/]+$/.test(cleanPath);
+ const isCategory=isImmoTransaction||categories.has(cleanPath)||(/^\/automobile\/[^/]+$/.test(cleanPath)&&cleanPath!=="/automobile/deposer");
  const entryCategory:Record<string,string>={
   "/automobile":"automobile","/emploi":"emploi-services","/materiel-pro":"materiel-pro",
   "/vacances-loisirs":"loisirs-voyages","/maison-jardin":"maison-bricolage-jardin",
@@ -331,7 +332,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  }
  @media(max-width:900px){html:root body #tim-category-shell .tim-premium-search form :is(input,select,button){font-size:14px!important}html:root body #tim-category-shell .tim-premium-search h2{font-size:clamp(18px,3vw,24px)!important}}
  `}</style>
- <div className="tim-content">{back}{!referencePages.has(cleanPath)&&(premiumCategory?<CategoryEntrySearch key={cleanPath} category={premiumCategory} path={cleanPath}/>:<GlobalSearch key={cleanPath}/>)}{children}</div>
+ <div className="tim-content">{back}{!isImmoTransaction&&!referencePages.has(cleanPath)&&(premiumCategory?<CategoryEntrySearch key={cleanPath} category={premiumCategory} path={cleanPath}/>:<GlobalSearch key={cleanPath}/>)}{children}</div>
  </div>;
  }
  if(pathname==="/compte"||pathname==="/compte/"){
