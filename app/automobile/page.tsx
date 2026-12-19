@@ -190,6 +190,17 @@ export default function AutomobilePage(){
 .auto-home .auto-search-steps{font-size:15px!important;line-height:1.4!important}
 @media(max-width:1050px){.auto-home .auto-search-callout{flex-wrap:wrap!important}.auto-home .auto-search-callout-heading{min-width:0!important}}
 @media(max-width:600px){.auto-home .auto-search-callout{padding:16px!important}.auto-home .auto-search-callout-heading strong{font-size:25px!important}.auto-home .auto-search-callout-copy strong{font-size:21px!important}}
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+.auto-home .auto-search-callout{min-height:0!important;padding:8px 10px!important;gap:7px!important;border-radius:12px!important}
+.auto-home .auto-search-callout-heading{min-width:0!important;gap:5px!important;padding-right:6px!important}
+.auto-home .auto-search-callout-heading>span{font-size:30px!important}
+.auto-home .auto-search-callout-heading strong{font-size:clamp(13px,3vw,18px)!important;line-height:1.1!important}
+.auto-home .auto-search-callout-copy{gap:3px!important;min-width:0!important}
+.auto-home .auto-search-callout-copy strong{font-size:clamp(12px,2.8vw,15px)!important}
+.auto-home .auto-search-callout-copy span{font-size:11px!important;line-height:1.25!important}
+.auto-home .auto-search-callout>a{font-size:12px!important;padding:7px 10px!important;line-height:1.2!important}
+}
+
 
 
 /* Visuels photographiques et icônes sous les équipements (sans changer les liens). */
