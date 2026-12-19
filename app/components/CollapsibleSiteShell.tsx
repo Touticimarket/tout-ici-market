@@ -30,8 +30,9 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  if(isCategory){
  const enlargeCategoryText=cleanPath!=="/" && !cleanPath.startsWith("/automobile");
  const usesPropertyBannerSize=cleanPath==="/vacances-loisirs" || cleanPath==="/loisirs-culture";
- return <div data-readable-category={enlargeCategoryText || undefined} data-banner-standard={true} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
+ return <div data-car-category={cleanPath==="/automobile/voitures"||undefined} data-readable-category={enlargeCategoryText || undefined} data-banner-standard={true} data-property-banner-size={usesPropertyBannerSize || undefined} id="tim-category-shell" className="tim-shell tim-no-sidebar tim-category-shell">
  <style>{`
+ html:root body #tim-category-shell[data-car-category] .tim-panorama-label{display:none!important}
  /* Gabarit unique pour toutes les pages publiques de rubriques.
     Le même cadre PC et le même ratio 15:4 s'appliquent partout.
     Les pages de dépôt et de compte ne sont pas concernées. */
