@@ -1139,6 +1139,13 @@ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:g
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center,.tim-premium-nav-right){display:contents!important}
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{grid-column:4!important;justify-self:end!important}
 }
+
+/* Mobile benefits: one continuous line, original wording retained. */
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body .tim-global-benefits.tim-home-benefits,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:3px!important;padding:4px 2px!important;aspect-ratio:auto!important;overflow-x:auto!important;scrollbar-width:none}
+html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 0 auto!important;min-width:0!important;font-size:clamp(7px,1.3vw,12px)!important;line-height:1.2!important;padding:0!important;white-space:nowrap!important;border:0!important}
+html:root body .tim-global-benefits.tim-home-benefits>div>strong{font-size:inherit!important;white-space:nowrap!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
