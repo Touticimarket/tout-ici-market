@@ -147,7 +147,7 @@ export default function CategoryReferenceHero({slug}:{slug:string}){
  }
  @media(max-width:560px){.tim-category-reference-hero .tim-premium-search form{grid-template-columns:1fr}.tim-category-reference-hero .tim-premium-search h2{gap:6px}.tim-category-reference-hero .tim-premium-search h2 span{width:18px}}
  `}</style>
- <svg className="tim-reference-desktop" width={b.w} height={b.h} viewBox={`0 0 ${b.w} ${b.h}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h}/></svg>
+ <svg className="tim-reference-desktop" preserveAspectRatio="xMidYMid slice" width={b.w} height={b.h} viewBox={`0 0 ${b.w} ${b.h}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h}/></svg>
  <svg className="tim-reference-mobile" width={b.w} height={b.top} viewBox={`0 0 ${b.w} ${b.top}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h}/></svg>
  <GlobalSearch home initialCategory={slug} initialCategoryLabel={b.label}/>
  </header>;
