@@ -49,7 +49,6 @@ export default function VehicleBanner({slug,title}:{slug:string;title?:string}){
  }
  }
  `}</style>
- <div className="tim-banner-heading"><strong>{heading}</strong><span>{subtitle}</span></div>
  <img className="tim-banner-photo" src={source} alt={heading} decoding="async"/>
  </section>;
 }
