@@ -1180,11 +1180,11 @@ html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits{row-gap:
 html:root body .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search.tim-premium-search{box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:12px!important}
 }
 
-/* Reversible desktop hero trial: 15% less vertical space, unchanged width. */
+/* Desktop hero trial: full-width SVG viewport, reduced vertical footprint. */
 @media(min-width:1000px) and (hover:hover) and (pointer:fine){
-html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{aspect-ratio:1728/550.8!important;height:auto!important;width:100%!important}
-html:root body #tim-category-shell#tim-category-shell .tim-category-reference-hero>svg.tim-reference-desktop{width:100%!important;height:auto!important;aspect-ratio:calc(attr(width type(<number>), 1600) / (attr(height type(<number>), 600) * .85))!important}
-html:root body #tim-category-shell#tim-category-shell main.immo-v2 .immo-visual-hero>.immo-visual-desktop{aspect-ratio:1672/691.05!important;height:auto!important}
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1728/550.8!important}
+html:root body #tim-category-shell#tim-category-shell .tim-category-reference-hero>svg.tim-reference-desktop{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:calc(attr(width type(<number>), 1600) / (attr(height type(<number>), 600) * .85))!important}
+html:root body #tim-category-shell#tim-category-shell main.immo-v2 .immo-visual-hero>.immo-visual-desktop{width:100%!important;max-width:100%!important;aspect-ratio:1672/691.05!important;height:auto!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){aspect-ratio:60/17!important;height:auto!important;min-height:0!important;max-height:none!important}
 }
 `}</style>
