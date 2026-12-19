@@ -1186,6 +1186,9 @@ html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-re
 html:root body #tim-category-shell#tim-category-shell .tim-category-reference-hero>svg.tim-reference-desktop{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:calc(attr(width type(<number>), 1600) / (attr(height type(<number>), 600) * .85))!important}
 html:root body #tim-category-shell#tim-category-shell main.immo-v2 .immo-visual-hero>.immo-visual-desktop{width:100%!important;max-width:100%!important;aspect-ratio:1672/691.05!important;height:auto!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){aspect-ratio:60/17!important;height:auto!important;min-height:0!important;max-height:none!important}
+html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>svg.tim-reference-desktop,
+html:root body #tim-category-shell#tim-category-shell main .immo-visual-hero>svg.immo-visual-desktop{overflow:hidden!important}
+html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>.tim-premium-search.tim-premium-search{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;left:0!important;right:0!important;box-sizing:border-box!important}
 }
 `}</style>
     <ExactHomeHeader/>
