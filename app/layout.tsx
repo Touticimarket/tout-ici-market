@@ -1174,6 +1174,11 @@ html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits::after{c
 html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div:nth-child(n+4){order:2}
 html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits{row-gap:3px!important}
 }
+
+/* Equal mobile search margins and four rounded corners. */
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search.tim-premium-search{box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:12px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
