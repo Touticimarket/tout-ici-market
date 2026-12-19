@@ -1180,6 +1180,16 @@ html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits{row-gap:
 html:root body .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search,html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-category-global-search .tim-premium-search.tim-premium-search{box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:12px!important}
 }
 
+
+/* Desktop search visual reference: Mode & Famille. */
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search{box-sizing:border-box!important;background:#082c68!important;border:1px solid #d5e0ec!important;border-radius:20px!important;padding:14px 20px 17px!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search h2{color:white!important;font:850 italic clamp(20px,2.1cqw,33px)/1.12 Arial,Helvetica,sans-serif!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3.2cqw!important;margin:0 0 12px!important;text-align:center!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search h2 span{width:16cqw!important;height:4px!important;background:#fef30e!important;border-radius:4px!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search form{gap:14px!important;min-height:44px!important;height:auto!important;align-items:stretch!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search form :is(input,select,button){min-height:44px!important;border-radius:12px!important;font-size:clamp(13px,1.18cqw,19px)!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search .tim-premium-submit{background:#fef30e!important;color:#174e90!important;font-weight:850!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
