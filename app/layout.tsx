@@ -1104,6 +1104,24 @@ html:root body .tim-premium-search.tim-premium-search .tim-premium-mic svg{width
 html:root body .tim-global-benefits.tim-home-benefits,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px 14px!important;padding:12px 8px!important}
 html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 1 auto!important;font-size:11px!important;line-height:1.35!important;padding:3px 4px!important;white-space:normal!important}
 }
+
+/* Compact mobile header: approved portrait and landscape trial. */
+@media(max-width:760px), (max-width:999px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(.tim-shell) header.tim-header.tim-header{min-height:0!important;height:auto!important;padding:4px 8px!important;gap:3px!important;justify-content:flex-start!important;align-items:center!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(36vw,124px)!important;max-width:124px!important;flex:0 0 auto!important;margin:0 auto 0 0!important;align-self:flex-start!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:50px!important;width:100%!important;height:auto!important}
+}
+@media(min-width:600px) and (max-width:999px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(.tim-shell) header.tim-header.tim-header{flex-wrap:nowrap!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:flex!important;flex:1 1 auto!important;width:auto!important;flex-wrap:nowrap!important;gap:8px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center,.tim-premium-nav-right){display:flex!important;flex:0 1 auto!important;flex-wrap:nowrap!important;gap:8px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(a,summary){font-size:11px!important;min-height:36px!important;white-space:nowrap!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{padding:5px 8px!important;margin:0!important}
+}
+@media(min-width:1000px) and (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/93!important}
+html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:12.75%!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
