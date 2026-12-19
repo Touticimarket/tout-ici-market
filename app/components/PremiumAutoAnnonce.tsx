@@ -163,7 +163,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <style>{`
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){display:block!important;width:100%!important;max-width:1232px!important;margin:0 auto!important;padding:12px 16px 32px!important}
  html body:has(.premium-auto-ad) .tim-content{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
- html body .premium-auto-ad{--ink:#172b44;--muted:#586575;--line:#e1e5ea;--yellow:#fef30e;box-sizing:border-box;width:100%;max-width:1200px;margin:0 auto;padding:0 0 36px;background:#fff;color:var(--ink);font:400 15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
+ html body .premium-auto-ad{--ink:#172b44;--muted:#586575;--line:#e1e5ea;--yellow:#ffdb00;box-sizing:border-box;width:100%;max-width:1200px;margin:0 auto;padding:0 0 36px;background:#fff;color:var(--ink);font:400 15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
  .premium-auto-ad *{box-sizing:border-box}.premium-auto-ad button,.premium-auto-ad input{font-family:inherit!important}
  .premium-auto-ad a{color:#17487c}.premium-auto-ad button{cursor:pointer}.premium-auto-ad button:disabled{opacity:.55;cursor:not-allowed}
  .premium-auto-ad .breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;text-decoration:none;margin:0 0 23px;color:var(--muted)}
@@ -189,7 +189,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .media-tabs{display:flex;gap:9px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
  .premium-auto-ad .media-tabs button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:7px;font-size:14px;font-weight:600}
  .premium-auto-ad .media-tabs button[aria-pressed=true]{border-color:#183c67;background:#edf3fa}
- .premium-auto-ad .media-tabs button:last-child:not(:first-child){background:var(--yellow);border-color:#eac000;color:#10243f}
+ .premium-auto-ad .media-tabs button:last-child:not(:first-child){background:var(--yellow);border-color:#ffdb00;color:#10243f}
  .premium-auto-ad .video-launch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;color:#fff;background:#142b45e8;border:1px solid #ffffff80;border-radius:28px;padding:14px 21px;font-weight:600;box-shadow:0 4px 20px #0003}
  .premium-auto-ad .zoom-button,.premium-auto-ad .photo-count{position:absolute;bottom:12px;display:flex;align-items:center;gap:7px;border:0;border-radius:6px;padding:8px 12px;background:#182b43e8;color:#fff;font-size:12px;font-weight:500}
  .premium-auto-ad .zoom-button{right:12px}.premium-auto-ad .photo-count{left:12px}
@@ -197,9 +197,9 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .gallery-arrow.previous{left:12px}.premium-auto-ad .gallery-arrow.next{right:12px}
  .premium-auto-ad .thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:7px}
  .premium-auto-ad .thumb{flex:0 0 91px;aspect-ratio:4/3;min-width:0;background:#eef0f3;border:2px solid transparent;padding:0;border-radius:6px;overflow:hidden}
- .premium-auto-ad .thumb.active{border-color:#d6ad00}
+ .premium-auto-ad .thumb.active{border-color:#ffdb00}
  .premium-auto-ad .thumb img{width:100%;height:100%;display:block;object-fit:cover}
- .premium-auto-ad .video-thumb{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-weight:600;color:#162e4b;background:#ffed9b}
+ .premium-auto-ad .video-thumb{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-weight:600;color:#162e4b;background:#ffdb00}
  .premium-auto-ad .gallery-definition{font-size:11px;color:var(--muted);margin:3px 0 0}
  .premium-auto-ad .video-error{position:absolute;bottom:30px;background:white;padding:10px;margin:8px}
  .premium-auto-ad .panel{border:0;border-top:1px solid var(--line);border-radius:0;background:white;box-shadow:none;padding:26px 0 9px;margin:26px 0 0}
@@ -284,7 +284,7 @@ export default function PremiumAutoAnnonce(p:Props){
 
  /* Fiche premium validée : galerie, prix/contact, vitrine. En-tête global inchangé. */
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){max-width:1600px!important;padding-left:22px!important;padding-right:22px!important}
- html body .premium-auto-ad{max-width:1556px!important;--ink:#174e90;--muted:#52647e;--line:#dbe4ef;--yellow:#fef30e;--royal:#063a8a;--navy:#062457}
+ html body .premium-auto-ad{max-width:1556px!important;--ink:#174e90;--muted:#52647e;--line:#dbe4ef;--yellow:#ffdb00;--royal:#063a8a;--navy:#062457}
  .premium-auto-ad .tim-ad-v3{grid-template-columns:minmax(0,1fr)!important;gap:18px}
  .premium-auto-ad .tim-ad-v3:has(.tim-dealer-rail .dealer-overview){grid-template-columns:minmax(0,1fr) minmax(270px,25%)!important}
  .premium-auto-ad .tim-dealer-rail:empty{display:none}
@@ -295,7 +295,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .hero-frame{border-radius:12px;border:1px solid #d6e0ee;background:#edf2f8}
  .premium-auto-ad .thumb{flex-basis:calc((100% - 40px)/6);min-width:64px;border-radius:7px}
  .premium-auto-ad .thumb.active{border:3px solid var(--yellow)}
- .premium-auto-ad .media-tabs button[aria-pressed=true]{background:var(--yellow);border-color:#e7bc00;color:var(--navy)}
+ .premium-auto-ad .media-tabs button[aria-pressed=true]{background:var(--yellow);border-color:#ffdb00;color:var(--navy)}
  .premium-auto-ad .seller{position:relative;top:auto;max-height:none;overflow:visible;padding:0;border:1px solid #cbd9eb;border-radius:13px;box-shadow:0 6px 24px #0624570b}
  .premium-auto-ad .tim-price-head{background:linear-gradient(112deg,#062457,#064caa);color:white;padding:18px 19px;border-radius:12px 12px 0 0}
  .premium-auto-ad .tim-price-head .seller-kicker,.premium-auto-ad .tim-price-head .seller-price,.premium-auto-ad .tim-price-head .tax-note,.premium-auto-ad .tim-price-head .tax-note strong{color:white}
@@ -363,7 +363,7 @@ export default function PremiumAutoAnnonce(p:Props){
 
  /* Proportions de la référence validée 1536 × 1024 : 46 % / 27 % / 25 %. */
  html body:has(.premium-auto-ad) .tim-shell.tim-no-sidebar:has(.premium-auto-ad){max-width:1536px!important;padding-left:14px!important;padding-right:14px!important}
- html body .premium-auto-ad{max-width:1508px!important;--navy:#052764;--royal:#07458f;--yellow:#fef30e;--ink:#071b42}
+ html body .premium-auto-ad{max-width:1508px!important;--navy:#052764;--royal:#07458f;--yellow:#ffdb00;--ink:#071b42}
  .premium-auto-ad .breadcrumb{margin:0 0 12px;font-size:12px}
  .premium-auto-ad .top-card{align-items:center;margin-bottom:12px!important;padding:0!important}
  .premium-auto-ad .title-block h1{font-weight:780!important;letter-spacing:-.04em!important}
@@ -426,7 +426,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .seller,.premium-auto-ad .tim-dealer-rail>.panel,.premium-auto-ad .tim-overview-pair>.panel,.premium-auto-ad .content>.panel{border-color:#d6e0ee!important;box-shadow:0 4px 18px #0527640c}
  .premium-auto-ad .hero-frame{box-shadow:0 4px 16px #05276410}
  .premium-auto-ad .thumb{transition:border-color .15s,box-shadow .15s}
- .premium-auto-ad .thumb:hover{border-color:#e0b700;box-shadow:0 2px 6px #05276418}
+ .premium-auto-ad .thumb:hover{border-color:#ffdb00;box-shadow:0 2px 6px #05276418}
  .premium-auto-ad .tim-ad-tabs a,.premium-auto-ad .seller-actions button{transition:background .15s,border-color .15s}
  .premium-auto-ad .seller-actions button:hover{border-color:#052764!important;background:#f0f5fc!important}
  .premium-auto-ad .tim-dealer-rail .dealer-metrics{column-gap:13px;row-gap:7px}
@@ -443,7 +443,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-credit-duration span{font-weight:750;color:#07458f}
  .premium-auto-ad .tim-credit-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
  .premium-auto-ad .tim-credit-options button{background:#f5f8fc;border:1px solid #d5e0ed;border-radius:7px;color:#052764;padding:8px 2px;min-height:35px;font-size:12px;font-weight:700}
- .premium-auto-ad .tim-credit-options button[aria-pressed=true]{background:#fef30e;border-color:#e7bc00;box-shadow:0 2px 5px #05276412}
+ .premium-auto-ad .tim-credit-options button[aria-pressed=true]{background:#ffdb00;border-color:#ffdb00;box-shadow:0 2px 5px #05276412}
  .premium-auto-ad .tim-credit-payment{background:linear-gradient(115deg,#052764,#0751a3);color:#fff;border-radius:10px;padding:14px 12px}
  .premium-auto-ad .tim-credit-payment small{display:block;color:#e4edff;font-size:12px}
  .premium-auto-ad .tim-credit-payment strong{display:block;font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:3px 0 6px;overflow-wrap:anywhere}
@@ -516,7 +516,7 @@ export default function PremiumAutoAnnonce(p:Props){
  .premium-auto-ad .tim-gallery-stage.has-photo-rail .tim-photo-rail{display:grid}
 }
 .premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#174e90}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d6e0ed;border-radius:9px;background:#f5f8fc}.premium-auto-ad .tim-vehicle-highlights small{display:block;font-size:12px;color:#425675}.premium-auto-ad .tim-vehicle-highlights strong{font-size:16px;font-weight:800}.premium-auto-ad .tim-vehicle-highlights svg{flex-shrink:0}@media(max-width:600px){.premium-auto-ad .tim-vehicle-highlights>span{flex:1 1 130px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:14px}}
-.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#174e90;color:#fef30e;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#fef30e}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
+.premium-auto-ad .tim-vehicle-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.premium-auto-ad .tim-vehicle-highlights>span{display:flex;align-items:center;gap:8px;background:#174e90;color:#ffdb00;padding:10px 13px;border-radius:8px}.premium-auto-ad .tim-vehicle-highlights small{display:block;color:#fff;font-size:12px}.premium-auto-ad .tim-vehicle-highlights strong{font-size:clamp(15px,1.3vw,20px);font-weight:850;color:#ffdb00}.premium-auto-ad .tim-external-history{border-top:1px solid #d6e0ed;margin-top:16px;padding-top:14px}
 `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
@@ -562,7 +562,7 @@ export default function PremiumAutoAnnonce(p:Props){
  {!p.description&&<section className="panel" id="ad-description"><h2>Description du véhicule</h2><p>Description détaillée non renseignée.</p></section>}{p.description&&<section className="panel" id="ad-description"><h2>{catalogue?"Description du véhicule":"Description du vendeur"}</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.8,fontSize:16,overflowWrap:"anywhere"}}>{allDescription||p.description.length<=700?p.description:p.description.slice(0,700)+"…"}</p>{p.description.length>700&&<button className="more-details" type="button" aria-expanded={allDescription} onClick={()=>setAllDescription(v=>!v)}>{allDescription?"Afficher moins":"Afficher la description complète"}</button>}</section>}
  {isOwner&&<section className="panel"><details><summary>Identification confidentielle de mon véhicule</summary><VehicleIdentityFields plate={plate} chassis={chassis} onPlate={setPlate} onChassis={setChassis} serial={["velos","nautisme","remorques"].includes(p.category.slug)}/><button type="button" className="action" disabled={busy} onClick={async()=>{setBusy(true);try{await registerVehicleIdentity(p.id,plate,chassis);setNotice("Identifiants enregistrés.");setPlate("");setChassis("")}catch(e){setNotice(e instanceof Error?e.message:"Enregistrement impossible.")}finally{setBusy(false)}}}>Enregistrer les identifiants</button>{notice&&<p role="status">{notice}</p>}</details></section>}
  <PublicLocationMap locality={p.location} ownerId={p.ownerId} publicAddress={catalogue?.address} />
- <section className="panel tim-services-panel" id="ad-services"><h2>Vérification et services supplémentaires</h2>{histovecApplicable?<div className="tim-history-service"><ShieldCheck size={42} strokeWidth={1.5}/><div><h3>HistoVec — historique du véhicule</h3><p>Demandez au vendeur un rapport d’historique, les justificatifs du kilométrage et les informations sur les éventuels dommages ou importations.</p><a className="tim-yellow-link" href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Accéder à HistoVec</a></div></div>:<div className="tim-history-service"><ShieldCheck size={42} strokeWidth={1.5}/><div><h3>Vérifier le {itemKind}</h3><p>{verificationText}</p></div></div>}<details className="seller-service"><summary><LockKeyhole size={16}/> Paiement Confiance — bientôt disponible</summary><div style={{padding:"12px 0"}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffe080",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div></details><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p>{histovecApplicable&&<span>Pour les véhicules immatriculés en France, demandez au vendeur de partager son rapport HistoVec.</span>}</div></section>
+ <section className="panel tim-services-panel" id="ad-services"><h2>Vérification et services supplémentaires</h2>{histovecApplicable?<div className="tim-history-service"><ShieldCheck size={42} strokeWidth={1.5}/><div><h3>HistoVec — historique du véhicule</h3><p>Demandez au vendeur un rapport d’historique, les justificatifs du kilométrage et les informations sur les éventuels dommages ou importations.</p><a className="tim-yellow-link" href="https://histovec.interieur.gouv.fr/" target="_blank" rel="noopener noreferrer">Accéder à HistoVec</a></div></div>:<div className="tim-history-service"><ShieldCheck size={42} strokeWidth={1.5}/><div><h3>Vérifier le {itemKind}</h3><p>{verificationText}</p></div></div>}<details className="seller-service"><summary><LockKeyhole size={16}/> Paiement Confiance — bientôt disponible</summary><div style={{padding:"12px 0"}}><strong style={{display:"block",fontSize:16,marginBottom:6}}><LockKeyhole size={17} strokeWidth={1.7}/> Paiement Confiance</strong><p style={{fontSize:13,lineHeight:1.5,color:"#516b88",margin:"0 0 11px"}}>Bientôt : paiement via un partenaire agréé, avec suivi partagé du règlement par l’acheteur et le vendeur. Aucun paiement actif pour le moment.</p><a href="/paiement-confiance" style={{display:"inline-block",background:"#ffdb00",color:"#092654",padding:"10px 12px",borderRadius:9,fontWeight:800,fontSize:14,textDecoration:"none"}}>Découvrir le service →</a></div></details><div className="buyer-advice"><strong><ShieldCheck size={18}/> Conseils avant l’achat</strong><p>Vérifiez les documents, l’état du véhicule et son historique. Ne versez pas d’argent avant d’avoir vérifié l’offre et le vendeur.</p>{histovecApplicable&&<span>Pour les véhicules immatriculés en France, demandez au vendeur de partager son rapport HistoVec.</span>}</div></section>
  <section className="panel"><h2>Continuer votre recherche</h2><a className="action" href={categoryLink}>Voir les autres annonces : {p.category.title}</a></section>
  </div>
  <div className="tim-dealer-rail">{p.demo?<><section className="panel dealer-overview" id="ad-professional"><h2>À propos de ce professionnel</h2><div className="tim-demo-score"><strong>{p.demo.rating.toLocaleString("fr-FR")}</strong><div><SellerStars rating={p.demo.rating}/><p>({p.demo.reviews} évaluations)</p></div></div><div className="dealer-metrics"><div><small>Inscrit sur la plateforme source depuis</small><strong>{p.demo.years} ans</strong></div><div><small>Annonces en ligne</small><strong>{p.demo.count}</strong></div><div><small>Recommandations</small><strong>{p.demo.recommendation} %</strong><progress max={100} value={p.demo.recommendation}/></div><div><small>Conforme à la description</small><strong>{p.demo.conformity} %</strong><progress max={100} value={p.demo.conformity}/></div></div><p className="seller-hint">Données de l’exemple Mobile.de fourni, non certifiées par TOUT ICI ANNONCES.</p><h3>Présentation du concessionnaire</h3><ShowroomGallery urls={p.demo.showroom}/><h3>{p.demo.name}</h3><p><MapPin size={16}/> {p.demo.address}</p><button className="demo-contact" type="button" onClick={()=>setNotice("Vitrine de démonstration uniquement.")}>Voir la vitrine du concessionnaire</button></section></>:catalogue?<><section className="panel dealer-overview" id="ad-professional">

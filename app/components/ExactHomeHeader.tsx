@@ -9,7 +9,7 @@ return <header id="tim-exact-header"><style>{`
 @media(min-width:1000px){
 body:has(#tim-exact-header) header.tim-header{display:none!important}
 
-#tim-exact-header{display:block;position:relative;width:100%;z-index:100;background:#fef30e}
+#tim-exact-header{display:block;position:relative;width:100%;z-index:100;background:#ffdb00}
 #tim-exact-header .tim-header-inner{position:relative;width:calc(100% - 32px);max-width:1200px;margin:0 auto}
 #tim-exact-header .tim-header-frame{position:relative;aspect-ratio:1648/124;width:100%}
 #tim-exact-header .tim-header-logo{position:absolute;left:0;top:50%;width:17%;transform:translateY(-50%)}
@@ -17,7 +17,7 @@ body:has(#tim-exact-header) header.tim-header{display:none!important}
 
 #tim-exact-header .tim-white-label{position:absolute;pointer-events:none;display:block;overflow:hidden}
 #tim-exact-header .tim-white-label svg{display:block;width:100%;height:100%}
-#tim-exact-header .tim-menu-clean{position:absolute;top:15%;height:70%;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#fef30e}
+#tim-exact-header .tim-menu-clean{position:absolute;top:15%;height:70%;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#ffdb00}
 #tim-exact-header .tim-menu-clean-inner{display:flex;align-items:center;justify-content:center;gap:clamp(7px,.65vw,11px);font-size:clamp(19px,1.45vw,25px);font-weight:850;white-space:nowrap;color:#174e90;text-shadow:none}
 #tim-exact-header .tim-menu-clean-inner svg{stroke:#fff!important;filter:drop-shadow(0 1px 1px #09285a44);width:clamp(24px,1.8vw,31px);height:clamp(24px,1.8vw,31px);flex-shrink:0}
 #tim-exact-header .tim-menu-clean-inner svg path[fill="#174e90"]{fill:#fff!important;stroke:none!important}
@@ -26,9 +26,9 @@ body:has(#tim-exact-header) header.tim-header{display:none!important}
 #tim-exact-header details{position:absolute;left:41.5%;top:0;width:17%;height:100%}
 #tim-exact-header summary{display:block;width:100%;height:100%;cursor:pointer;list-style:none}
 #tim-exact-header summary::-webkit-details-marker{display:none}
-#tim-exact-header .tim-exact-menu{position:absolute;top:100%;left:0;width: min(540px,50vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:white;padding:14px;border:1px solid #d5e0ec;border-top:4px solid #fef30e;border-radius:12px;box-shadow:0 10px 24px #09285a33}
+#tim-exact-header .tim-exact-menu{position:absolute;top:100%;left:0;width: min(540px,50vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:white;padding:14px;border:1px solid #d5e0ec;border-top:4px solid #ffdb00;border-radius:12px;box-shadow:0 10px 24px #09285a33}
 #tim-exact-header .tim-exact-menu a{display:block;padding:13px;font-size:18px;font-weight:800;color:#174e90;background:#f4f7fc;border-radius:8px;text-decoration:none}
-#tim-exact-header .tim-exact-menu a:hover{background:#ffefb0}
+#tim-exact-header .tim-exact-menu a:hover{background:#ffdb00}
 }
 @media(min-width:1051px){#tim-exact-header .tim-header-inner{max-width:1564px}}
 @media(min-width:1000px){html body:has(.tim-home) #tim-exact-header .tim-header-inner{width:calc(min(100%,1600px) - 2 * clamp(8px,1.5vw,24px));max-width:none}}

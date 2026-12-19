@@ -43,7 +43,7 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .hero-copy{padding:33px clamp(15px,2.2vw,35px);color:#fff;align-self:center;min-width:0;max-width:none}
 .depot-entry .eyebrow{font-size:13px;color:#11743e;background:#daf5e5;border-radius:30px;font-weight:900;padding:9px 14px;display:inline-block}
 .depot-entry .hero h1{font-size:clamp(33px,3.35vw,56px);font-weight:900;line-height:1.05;color:white;letter-spacing:-.04em;margin:15px 0}
-.depot-entry .hero h1 em{font-style:normal;color:#ffce08}
+.depot-entry .hero h1 em{font-style:normal;color:#ffdb00}
 .depot-entry .hero p{font-size:17px;line-height:1.45;margin:12px 0 16px}
 .depot-entry .benefits{display:flex;flex-wrap:wrap;gap:0;background:#fffffff0;box-shadow:0 2px 5px #0002;border-radius:14px;max-width:490px;padding:8px 6px;color:#08255a}
 .depot-entry .benefits span{flex:1;min-width:100px;text-align:center;padding:7px;border-right:1px solid #dce5ef;font-weight:800;font-size:11px}
@@ -51,7 +51,7 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .benefits b{display:block;color:#1041ba;font-size:21px;margin-bottom:3px}
 .depot-entry .section-title{text-align:center;margin:20px 0 14px}
 .depot-entry .section-title h2{font-size:clamp(23px,2.45vw,34px);line-height:1.2;color:#081b53;margin:0 0 8px;font-weight:900}
-.depot-entry .section-title h2::after{content:"";display:block;width:125px;height:4px;background:#ffcf08;border-radius:10px;margin:10px auto}
+.depot-entry .section-title h2::after{content:"";display:block;width:125px;height:4px;background:#ffdb00;border-radius:10px;margin:10px auto}
 .depot-entry .section-title p{font-size:15px;color:#375074;margin:0}
 .depot-entry .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid #ccd9f0;border-radius:17px;padding:15px 8px;background:#f5f9ff}
 .depot-entry .step{min-width:0;text-align:center;padding:6px 12px;position:relative}
@@ -61,14 +61,14 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .step strong{display:block;max-width:180px;margin:7px auto 5px;font-size:16px;line-height:1.18}
 .depot-entry .step small{display:block;font-size:12px;color:#466181;line-height:1.4}
 .depot-entry .start-wrap{text-align:center;padding:19px 0 4px}
-.depot-entry .start-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#ffd006;color:#071a46;padding:17px 26px;border-radius:40px;font-weight:900;text-decoration:none;font-size:clamp(15px,1.6vw,21px);box-shadow:0 3px 5px #071d481e}
-.depot-entry .start-button:hover,.depot-entry .start-button:focus-visible{background:#ffe05a}
+.depot-entry .start-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#ffdb00;color:#071a46;padding:17px 26px;border-radius:40px;font-weight:900;text-decoration:none;font-size:clamp(15px,1.6vw,21px);box-shadow:0 3px 5px #071d481e}
+.depot-entry .start-button:hover,.depot-entry .start-button:focus-visible{background:#ffdb00}
 .depot-entry .categories-wrap{background:#f3f7fe;border-radius:22px;padding:14px 15px 18px;margin-top:15px}
 .depot-entry .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .depot-entry .card{display:flex;flex-direction:column;text-decoration:none;color:#092254;border:1px solid #d1dced;background:#fff;border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 3px 6px #10264d15;transition:border-color .15s,transform .15s}
-.depot-entry .card:hover,.depot-entry .card:focus-visible{border-color:#ffcb0b;transform:translateY(-2px)}
+.depot-entry .card:hover,.depot-entry .card:focus-visible{border-color:#ffdb00;transform:translateY(-2px)}
 .depot-entry .card img{display:block;width:100%;height:auto;aspect-ratio:2.65/1;object-fit:fill;object-position:center;background:#e7f1fb}
-.depot-entry .card .fallback{aspect-ratio:261/119;display:grid;place-items:center;background:linear-gradient(125deg,#f5eddc,#edf5ff);font-size:45px}
+.depot-entry .card .fallback{aspect-ratio:261/119;display:grid;place-items:center;background:linear-gradient(125deg,#ffdb00,#edf5ff);font-size:45px}
 .depot-entry .card-text{display:flex;flex-direction:column;flex:1;padding:10px}
 .depot-entry .card strong{font-size:14px;line-height:1.2;min-height:32px}
 .depot-entry .card small{font-size:12px;color:#425679;line-height:1.35;margin-top:4px;flex:1}
@@ -132,7 +132,7 @@ html body:has(.depot-entry) .depot-entry{padding:0 0 24px!important;min-width:0!
 .depot-entry .depot-reference-steps p{margin:1px 0 5px!important;color:#0b1b4c!important;font-size:clamp(9px,1vw,12px)!important;font-weight:700!important;line-height:1.25!important}
 .depot-entry .depot-reference-steps-image{display:block!important;width:100%!important;aspect-ratio:1024/173!important;background-image:url('/depot/reference-etapes.webp')!important;background-repeat:no-repeat!important;background-position:center bottom!important;background-size:100% auto!important}
 .depot-entry .start-wrap{padding:11px 0 9px!important;background:#f6f8ff!important}
-.depot-entry .start-button{background:#ffce00!important;color:#071c40!important;font-size:clamp(14px,1.45vw,18px)!important;padding:12px 27px!important;border-radius:30px!important}
+.depot-entry .start-button{background:#ffdb00!important;color:#071c40!important;font-size:clamp(14px,1.45vw,18px)!important;padding:12px 27px!important;border-radius:30px!important}
 @media(max-width:600px){.depot-entry .depot-reference-steps h2{font-size:17px!important}.depot-entry .depot-reference-steps p{font-size:9px!important}.depot-entry .start-button{width:auto!important;max-width:98%!important;padding:12px 14px!important;font-size:13px!important}}
 /* Bandeau MIA : 12 % moins haut, largeur et tailles des textes conservées.
    Recadrage uniquement du bas du bureau, sans toucher au titre, aux visages ou aux logos. */
@@ -148,7 +148,7 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
  .depot-entry .cards.depot-home-tiles{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}
 .depot-entry .depot-home-tiles .card{position:relative!important;display:block!important;aspect-ratio:1.55!important;width:100%!important;overflow:hidden!important;border-radius:10px!important;background:#174e90!important;border:0!important}
 .depot-entry .depot-home-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - 38px);background:white;overflow:hidden}
-.depot-entry .depot-home-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#174e90;color:#fef30e;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px;line-height:1.1}
+.depot-entry .depot-home-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#174e90;color:#ffdb00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px;line-height:1.1}
 @media(max-width:760px){.depot-entry .cards.depot-home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `}</style>
 <div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><img src="/depot/reference-haut.webp" alt="Publiez votre annonce en quelques minutes : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers" /></div>

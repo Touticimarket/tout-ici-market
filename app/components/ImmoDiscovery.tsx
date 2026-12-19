@@ -86,20 +86,20 @@ export default function ImmoDiscovery({published,examples,nearby,nearbyExamples,
  .immo-discovery-agency,.immo-discovery-service{flex-basis:clamp(210px,25vw,325px)}
  .immo-discovery-agency a,.immo-discovery-service a{height:100%;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
  .immo-discovery-agency img{width:100%;height:90px;object-fit:contain}
- .immo-discovery-agency{padding:16px;border-top:5px solid #ffcf06;display:flex;flex-direction:column;gap:8px;min-height:220px;box-shadow:0 2px 6px #09285a0d}
+ .immo-discovery-agency{padding:16px;border-top:5px solid #ffdb00;display:flex;flex-direction:column;gap:8px;min-height:220px;box-shadow:0 2px 6px #09285a0d}
  .immo-discovery-agency .agency-kind{font-size:12px;color:#526781;font-weight:800}
  .immo-discovery-agency .agency-name{font-size:20px;line-height:1.25;color:#09285a;font-weight:850;overflow-wrap:anywhere}
  .immo-discovery-agency .agency-links{display:grid;gap:7px;margin-top:auto}
  .immo-discovery-agency .agency-links a{height:auto;display:block;padding:9px 10px;text-align:center;border-radius:7px;background:#09285a;color:white;font-size:14px;font-weight:800;text-decoration:none}
- .immo-discovery-agency .agency-links a.secondary{background:#fff8d8;color:#09285a;border:1px solid #e8d18c}
- .immo-discovery-agency .agency-links a:hover{background:#ffcf06;color:#09285a}
+ .immo-discovery-agency .agency-links a.secondary{background:#ffdb00;color:#09285a;border:1px solid #ffdb00}
+ .immo-discovery-agency .agency-links a:hover{background:#ffdb00;color:#09285a}
  .immo-discovery-agency>a[aria-label]{height:auto;padding:3px;align-items:flex-start;max-width:100%!important}
  .immo-discovery-agency>a[aria-label] img{height:65px;width:130px;object-fit:contain}
  
  .immo-discovery-service a{border-top:5px solid #09285a;min-height:120px}
  .immo-discovery-service strong,.immo-discovery-agency strong{font-size:19px;color:#09285a;line-height:1.25}
  .immo-discovery-service span,.immo-discovery-agency span{color:#405675;font-size:14px}
- .immo-discovery-service a:hover,.immo-discovery-agency a:hover{background:#fff8d8}
+ .immo-discovery-service a:hover,.immo-discovery-agency a:hover{background:#ffdb00}
  @media(max-width:600px){.immo-discovery-rail{margin:18px 0}.immo-discovery-head h2{font-size:21px!important}.immo-discovery-arrow{display:none}.immo-discovery-card{flex-basis:75%}.immo-discovery-service,.immo-discovery-agency{flex-basis:80%}}
  `}</style>
  <Rail title="Dernières annonces immobilières ajoutées" link={{href:"#annonces-immobilieres",label:"Toutes les annonces"}} note={fallback.length?"Aucune annonce publiée actuellement. Aperçu du catalogue immobilier — exemples, sans date de publication.":undefined} empty={status}>{cards(latest.length?latest:fallback)}</Rail>

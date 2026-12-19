@@ -107,7 +107,7 @@ export default function DeposerCategorie(){
  .depot-special .head{border-radius:15px;padding:25px;min-height:170px;background:linear-gradient(90deg,#071c48ed,#071c48ba 51%,#071c4812),url('/accueil-reel/bandeau.svg') center/cover;color:white}
  .depot-special .head.head-mode-family{background:#fff;color:#092451;border:1px solid #d5e0ec;min-height:0;padding:16px}.depot-special .head.head-mode-family h1{color:#092451}.depot-special .head.head-mode-family a{color:#164caa}
  .depot-special .head h1{font-size:clamp(25px,3vw,38px);margin:8px 0;color:#fff}
- .depot-special .head a{color:#ffdf35}
+ .depot-special .head a{color:#ffdb00}
  .depot-special .steps{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
  .depot-special .steps span{padding:10px 13px;border-radius:24px;background:#eaf2ff;font-size:13px;font-weight:800;color:#0a366e}
  .depot-special .box{background:#fff;border:1px solid #d7e3f2;border-radius:16px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 10px #1c365110}
@@ -116,7 +116,7 @@ export default function DeposerCategorie(){
  .depot-special label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px;margin:9px 0}
  .depot-special input:not([type="checkbox"]):not([type="file"]),.depot-special select,.depot-special textarea{width:100%;padding:12px;border:1px solid #b6c9df;border-radius:9px;background:white;font:inherit;color:#092451}
  .depot-special textarea{min-height:115px}
- .depot-special button.main{background:#ffcf09;color:#082455;border:0;border-radius:11px;padding:14px 21px;font-weight:900;font-size:16px;cursor:pointer}
+ .depot-special button.main{background:#ffdb00;color:#082455;border:0;border-radius:11px;padding:14px 21px;font-weight:900;font-size:16px;cursor:pointer}
  .depot-special .video-drop{background:#f8fbff;border:2px dashed #adc6e6;padding:20px;border-radius:13px}
  .depot-special .caption{font-size:13px;color:#4f6280}
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
@@ -126,7 +126,7 @@ export default function DeposerCategorie(){
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
  <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
- {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#fff9df",border:"1px solid #e4b900",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
+ {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#ffdb00",border:"1px solid #ffdb00",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>

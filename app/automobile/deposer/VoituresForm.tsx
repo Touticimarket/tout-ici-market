@@ -239,10 +239,10 @@ export default function DeposerAutoPage() {
         .depot-auto .intro p{margin:0;color:#4b5d76;line-height:1.5}
         .depot-auto .steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
         .depot-auto .steps span{padding:9px 13px;background:#eaf3ff;color:#04336e;font-weight:800;border-radius:24px;font-size:13px}
-        .depot-auto .steps span:first-child{background:#ffd324;color:#10234a}
+        .depot-auto .steps span:first-child{background:#ffdb00;color:#10234a}
         .depot-auto .form-section{background:#fff;border:1px solid #dce9f8;border-radius:20px;padding:24px 26px;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,36,90,.04)}
         .depot-auto .section-title{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:900;margin:0 0 20px}
-        .depot-auto .section-number{display:flex;align-items:center;justify-content:center;background:#ffd318;border-radius:50%;width:34px;height:34px;font-size:17px}
+        .depot-auto .section-number{display:flex;align-items:center;justify-content:center;background:#ffdb00;border-radius:50%;width:34px;height:34px;font-size:17px}
         .depot-auto .immat-lookup{border:2px solid #d4e5fb;background:#f3f8ff;border-radius:15px;padding:19px;margin:0 0 24px}
         .depot-auto .immat-lookup h3{font-size:19px;margin:0 0 8px}
         .depot-auto .immat-lookup p{margin:0 0 14px;color:#435675;line-height:1.45}
@@ -258,11 +258,11 @@ export default function DeposerAutoPage() {
         .depot-auto .equip-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
         .depot-auto .equip-list label{background:#f4f8fd;border:1px solid #e5edf6;border-radius:10px;padding:10px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650;cursor:pointer}
         .depot-auto .equip-list input{accent-color:#044994;width:16px;height:16px;flex-shrink:0}
-        .depot-auto .publish{border:0;border-radius:34px;background:#ffce09;color:#06183e;font-weight:900;font-size:18px;padding:16px 30px;cursor:pointer}
+        .depot-auto .publish{border:0;border-radius:34px;background:#ffdb00;color:#06183e;font-weight:900;font-size:18px;padding:16px 30px;cursor:pointer}
         .depot-auto .note{font-size:13px;color:#58708a;line-height:1.5;margin-top:14px}
         .depot-auto .step-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 22px}
         .depot-auto .step-navigation button{border:1px solid #bfd2ef;border-radius:20px;background:#eaf2ff;color:#0b3275;padding:9px 14px;cursor:pointer;font-weight:800}
-        .depot-auto .step-navigation .active{background:#ffcf06;color:#061c44}
+        .depot-auto .step-navigation .active{background:#ffdb00;color:#061c44}
         .depot-auto .form-section{scroll-margin-top:18px}
         .depot-auto .step-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
         .depot-auto .step-actions button{background:#064bd1;color:white;border:0;border-radius:24px;padding:11px 19px;cursor:pointer;font-weight:800}

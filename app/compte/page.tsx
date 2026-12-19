@@ -246,7 +246,7 @@ export default function MonCompte(){
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
 html body:has(.tim-account-dashboard)>header.tim-header.tim-header{
  display:flex!important;justify-content:center!important;align-items:center!important;
- flex-wrap:wrap!important;background:#ffdf00!important;min-height:0!important;
+ flex-wrap:wrap!important;background:#ffdb00!important;min-height:0!important;
  padding:16px clamp(10px,3vw,40px)!important;gap:6px!important;
 }
 html body:has(.tim-account-dashboard)>header.tim-header.tim-header .tim-home-search{
@@ -280,13 +280,13 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard{font-family:Arial,Helvetica,sans-serif;color:#071b49;background:#fff;min-height:100vh;padding:0 20px 26px;max-width:1800px;margin:0 auto}
 .tim-account-dashboard *{box-sizing:border-box}
 .tim-account-dashboard a{text-decoration:none;color:inherit}
-.tim-account-dashboard a:focus-visible,.tim-account-dashboard button:focus-visible{outline:3px solid #ffc928;outline-offset:3px}
+.tim-account-dashboard a:focus-visible,.tim-account-dashboard button:focus-visible{outline:3px solid #ffdb00;outline-offset:3px}
 .tim-account-dashboard .account-topbar{min-height:80px;display:flex;align-items:center;gap:clamp(10px,1.8vw,25px);padding:7px 4px 12px;background:#fff}
 .tim-account-dashboard .account-brand{display:block;flex:0 0 clamp(166px,13vw,208px);width:clamp(166px,13vw,208px)}
 .tim-account-dashboard .account-brand img{display:block;width:100%;height:62px;object-fit:contain;object-position:left center}
 .tim-account-dashboard .account-mainnav{display:flex;flex:1;align-items:center;justify-content:space-evenly;min-width:0;gap:clamp(8px,1vw,18px)}
 .tim-account-dashboard .account-mainnav a{font-size:clamp(11px,.82vw,14px);color:#071842;font-weight:800;white-space:nowrap;line-height:1.3;padding:11px 6px;border-radius:8px}
-.tim-account-dashboard .account-mainnav a:hover,.tim-account-dashboard .account-quick a:not(.account-post):hover{background:#fff1b8}
+.tim-account-dashboard .account-mainnav a:hover,.tim-account-dashboard .account-quick a:not(.account-post):hover{background:#ffdb00}
 .tim-account-dashboard .account-quick{display:flex;align-items:center;gap:clamp(8px,1vw,15px);flex-shrink:0}
 .tim-account-dashboard .account-quick a{display:flex;align-items:center;gap:6px;color:#0736b0;font-size:12px;font-weight:800;white-space:nowrap;padding:9px 5px;border-radius:8px}
 .tim-account-dashboard .account-quick a.account-post{background:#0b37c8;color:#fff;padding:13px 15px;border-radius:8px;box-shadow:0 2px 6px #163c9633}
@@ -304,11 +304,11 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .profile-link{display:block;text-align:center;padding:11px 10px;border:1px solid #b9c9e2;border-radius:8px;background:#fff;color:#0b3398;font-size:12px;font-weight:850;white-space:nowrap}
 .tim-account-dashboard .profile-link:hover{background:#f0f5ff}
 .tim-account-dashboard .sign-in-notice{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px;padding:17px 20px;border:1px solid #dbe5f2;background:#f8fbff;border-radius:12px}
-.tim-account-dashboard .sign-in-notice a{background:#ffcf06;color:#14295a;border-radius:9px;padding:11px 16px;font-weight:850}
+.tim-account-dashboard .sign-in-notice a{background:#ffdb00;color:#14295a;border-radius:9px;padding:11px 16px;font-weight:850}
 .tim-account-dashboard .workarea{display:grid;grid-template-columns:clamp(235px,17vw,282px) minmax(0,1fr);gap:22px;align-items:start}
 .tim-account-dashboard .dash-nav{display:flex;flex-direction:column;gap:5px;min-height:560px;border:1px solid #e8edf5;border-radius:13px;background:#fff;box-shadow:0 2px 14px #143b6d0a;padding:14px}
 .tim-account-dashboard .dash-nav a,.tim-account-dashboard .dash-nav .disabled,.tim-account-dashboard .dash-nav>button{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:780;color:#091c49}
-.tim-account-dashboard .dash-nav a:hover,.tim-account-dashboard .dash-nav a:focus-visible{background:#fff0aa}
+.tim-account-dashboard .dash-nav a:hover,.tim-account-dashboard .dash-nav a:focus-visible{background:#ffdb00}
 .tim-account-dashboard .dash-nav a.active{background:#e8eeff;color:#0739b9;font-weight:900}
 .tim-account-dashboard .dash-nav .disabled{color:#66758f;cursor:default}
 .tim-account-dashboard .dash-nav .symbol{display:grid;place-items:center;flex:none;width:25px;height:25px;color:#0a2b77}
@@ -319,7 +319,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .overview{font-size:14px;font-weight:900;margin:10px 0 14px}
 .tim-account-dashboard .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:0 0 19px}
 .tim-account-dashboard .stat{min-width:0;min-height:91px;display:flex;align-items:center;gap:11px;border:1px solid #e1e9f3;border-radius:12px;padding:14px 11px;background:#f5faff}
-.tim-account-dashboard .stat:nth-child(2){background:#f1fbf5}.tim-account-dashboard .stat:nth-child(3){background:#f8f6ff}.tim-account-dashboard .stat:nth-child(4){background:#fffaf0}.tim-account-dashboard .stat:nth-child(5){background:#f7f9ff}
+.tim-account-dashboard .stat:nth-child(2){background:#f1fbf5}.tim-account-dashboard .stat:nth-child(3){background:#f8f6ff}.tim-account-dashboard .stat:nth-child(4){background:#ffdb00}.tim-account-dashboard .stat:nth-child(5){background:#f7f9ff}
 .tim-account-dashboard .stat-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;flex:none;color:#0b40bf}
 .tim-account-dashboard .stat:nth-child(2) .stat-icon,.tim-account-dashboard .stat:nth-child(2) b{color:#078144}
 .tim-account-dashboard .stat:nth-child(3) .stat-icon,.tim-account-dashboard .stat:nth-child(3) b{color:#612cb4}
@@ -344,7 +344,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .account-admetrics span{display:flex;align-items:center;gap:6px}
 .tim-account-dashboard .ad-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .tim-account-dashboard .ad-actions a{display:inline-flex;align-items:center;gap:5px;padding:9px 10px;font-size:11px;border:1px solid #c9d6ec;border-radius:7px;color:#173b89;background:#fff;white-space:nowrap;font-weight:850}
-.tim-account-dashboard .ad-actions a:hover{background:#fff1b8}
+.tim-account-dashboard .ad-actions a:hover{background:#ffdb00}
 .tim-account-dashboard .ad-actions .boost-action{color:#2849bb;border-color:#7896ea}
 .tim-account-dashboard .ad-actions .reactivate-action{color:#0a8a54;border-color:#8ad0aa}
 .tim-account-dashboard .ad-actions .more-action{padding:9px}
@@ -484,7 +484,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .ac-row{justify-content:space-between;border-top:1px solid #e1e9f4;padding:12px 0}
 .ac-tabs button{flex:1}
 .tim-account-dashboard :is(.ac-box,.ac-editor) button{font-size:15px;font-family:inherit;font-weight:750;border:0;border-radius:9px;background:#eef4fc;color:#09285a;cursor:pointer;padding:12px 16px}
-.tim-account-dashboard :is(.ac-box,.ac-editor) button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:#ffda00;color:#102852}
+.tim-account-dashboard :is(.ac-box,.ac-editor) button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:#ffdb00;color:#102852}
 .tim-account-dashboard :is(.ac-box,.ac-editor) button:disabled{opacity:.55}
 .tim-account-dashboard :is(.ac-box,.ac-editor) summary{cursor:pointer;color:#114eb1;font-weight:750;padding:6px 0}
 .tim-account-dashboard :is(.ac-box,.ac-editor) label{display:grid;gap:6px;max-width:100%;font-size:14px;font-weight:700;margin:10px 0 0}
@@ -579,7 +579,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <div style={{minWidth:0}}><section className="panel"><div className="panel-header"><h2>Mes favoris</h2><a href="/favoris">Voir tous mes favoris →</a></div>
  {favorites.length===0?<p className="empty">{busy?"Chargement des favoris…":userId?"Aucune annonce favorite disponible pour le moment.":"Connectez-vous pour retrouver vos favoris."}</p>:<div className="favgrid">{favorites.slice(0,3).map(a=><a className="fav-card" href={"/annonce/"+a.id} key={a.id}>{a.photos?.[0]?<img src={a.photos[0]} alt="Annonce favorite" />:<div style={{height:94,background:"#e8eff9",display:"grid",placeItems:"center"}}>📷</div>}<div><strong>{a.titre||[a.marque,a.modele].filter(Boolean).join(" ")||"Véhicule"}</strong><b>{price(a.prix)}</b></div></a>)}</div>}
  </section>
- <section className="panel" id="mes-recherches" style={{marginBottom:15}}><div className="panel-header"><h2><Search size={20} style={{verticalAlign:"middle",marginRight:8}}/>Mes recherches enregistrées</h2><a href="/automobile/recherche-personnalisee">Gérer mes recherches véhicules →</a></div><p className="empty">{busy?"Chargement des recherches…":userId?savedCount+" recherche"+(savedCount===1?"":"s")+" enregistrée"+(savedCount===1?"":"s")+" dans votre compte.":"Connectez-vous pour retrouver vos recherches personnelles."}</p><p className="empty">Retrouvez vos critères de recherche de véhicules, modifiez-les ou supprimez-les à tout moment.</p><div className="ad-actions" style={{maxWidth:"none",flexWrap:"wrap"}}><a href={userId?"/automobile/recherche-personnalisee":"/compte/profil"} style={{background:"#ffcf00",color:"#09285a",borderColor:"#ffcf00"}}>{userId?"Ouvrir mes recherches":"Se connecter"} <ArrowRight size={14}/></a><a href="/automobile/recherche-personnalisee"><Plus size={14}/> Nouvelle recherche</a></div></section>
+ <section className="panel" id="mes-recherches" style={{marginBottom:15}}><div className="panel-header"><h2><Search size={20} style={{verticalAlign:"middle",marginRight:8}}/>Mes recherches enregistrées</h2><a href="/automobile/recherche-personnalisee">Gérer mes recherches véhicules →</a></div><p className="empty">{busy?"Chargement des recherches…":userId?savedCount+" recherche"+(savedCount===1?"":"s")+" enregistrée"+(savedCount===1?"":"s")+" dans votre compte.":"Connectez-vous pour retrouver vos recherches personnelles."}</p><p className="empty">Retrouvez vos critères de recherche de véhicules, modifiez-les ou supprimez-les à tout moment.</p><div className="ad-actions" style={{maxWidth:"none",flexWrap:"wrap"}}><a href={userId?"/automobile/recherche-personnalisee":"/compte/profil"} style={{background:"#ffdb00",color:"#09285a",borderColor:"#ffdb00"}}>{userId?"Ouvrir mes recherches":"Se connecter"} <ArrowRight size={14}/></a><a href="/automobile/recherche-personnalisee"><Plus size={14}/> Nouvelle recherche</a></div></section>
  <section className="mia" id="mia-conseil"><div style={{flex:1}}><strong><Lightbulb size={18} style={{verticalAlign:"middle",marginRight:8}}/> Conseil de Mia</strong><p>Votre annonce peut attirer davantage de contacts avec trois photos supplémentaires et une description plus précise.</p><a href="/compte/annonces" style={{display:"inline-block",background:"#008b44",padding:"10px 16px",borderRadius:7,color:"white",fontSize:12,fontWeight:850}}>Améliorer mon annonce ✦</a></div><span className="ac-mia" role="img" aria-label="Mia"/></section>
  </div></div>
  <p style={{fontSize:13,color:"#68788f",margin:"8px 0"}}>* Les statistiques d’audience couvrent les interactions mesurées depuis l’activation du suivi dans chaque rubrique.</p>

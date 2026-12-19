@@ -35,7 +35,7 @@ return <div id="tim-exact-category-board"><style>{`
 #tim-exact-category-board{display:flex;flex-direction:column;gap:14px;width:100%;margin:0 0 24px}
 #tim-exact-category-board .tim-exact-row{display:flex;gap:12px;width:100%;align-items:stretch}
 #tim-exact-category-board a{display:block;min-width:0;overflow:hidden;border-radius:12px;text-decoration:none}
-#tim-exact-category-board a:focus-visible{outline:3px solid #ffcf06;outline-offset:3px}
+#tim-exact-category-board a:focus-visible{outline:3px solid #ffdb00;outline-offset:3px}
 #tim-exact-category-board .tim-exact-crop{width:100%;height:auto}
 @media(max-width:760px){#tim-exact-category-board .tim-exact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tim-exact-category-board a{width:100%}}
 `}</style>{[tiles.slice(0,5),tiles.slice(5)].map((row,i)=><div className="tim-exact-row" key={i}>{row.map(tile=><a href={tile.href} key={tile.href} aria-label={tile.label} style={{flex:tile.crop[2]+" 1 0"}}><HomeTileCrop crop={tile.crop} href={tile.href}/></a>)}</div>)}</div>;

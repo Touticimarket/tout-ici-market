@@ -30,10 +30,10 @@ export default function JeuxConsolesPage() {
       <div
         style={{
           marginTop: "40px",
-          background: "#FFF6DD",
+          background: "#ffdb00",
           padding: "30px",
           borderRadius: "20px",
-          border: "1px solid #F6E4A7",
+          border: "1px solid #ffdb00",
         }}
       >
         <h2>À venir 🚀</h2>

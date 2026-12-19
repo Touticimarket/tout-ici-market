@@ -24,35 +24,35 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  html body .emploi-reel .emploi-banniere.tim-uniform-banner.tim-uniform-banner>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center center!important;margin:0!important}
  .emploi-reel .emploi-form{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;box-shadow:0 6px 19px #123b6225;border-radius:16px;padding:13px 15px;margin:-12px 20px 23px;position:relative;z-index:1;border:1px solid #e3eaf5}
  .emploi-reel .emploi-form input,.emploi-reel .emploi-form select{min-width:0;width:100%;height:46px;background:#f1f5fc;border:1px solid #c1d0e7;border-radius:25px;padding:0 15px;font-family:inherit;font-size:15px;color:#0e285b}
- .emploi-reel .emploi-form button{background:#ffcb07;color:#0c2550;height:46px;border:0;border-radius:25px;font-size:16px;font-weight:900;padding:0 22px;cursor:pointer}
- .emploi-reel .emploi-sector-label{display:grid;gap:6px;background:#174e90;color:#fef30e;font-weight:850;font-size:clamp(23px,2.2vw,30px);padding:14px;border-radius:12px;grid-column:1/-1}.emploi-reel .emploi-sector-label select{width:100%;min-height:48px;font-size:clamp(19px,1.8vw,24px);font-weight:850;color:#174e90;background:#fff}.emploi-reel .emploi-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.emploi-reel .emploi-actions a{display:block;border:1px solid #d5e0ec;border-top:4px solid #fef30e;border-radius:12px;padding:16px;color:#174e90;text-decoration:none;background:#fff}.emploi-reel .emploi-actions strong{display:block;font-size:19px;margin-bottom:6px}.emploi-reel .emploi-actions span{font-size:14px;line-height:1.5;color:#465b76}@media(max-width:650px){.emploi-reel .emploi-actions{grid-template-columns:1fr}}\n .emploi-reel .emploi-body{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:23px}
+ .emploi-reel .emploi-form button{background:#ffdb00;color:#0c2550;height:46px;border:0;border-radius:25px;font-size:16px;font-weight:900;padding:0 22px;cursor:pointer}
+ .emploi-reel .emploi-sector-label{display:grid;gap:6px;background:#174e90;color:#ffdb00;font-weight:850;font-size:clamp(23px,2.2vw,30px);padding:14px;border-radius:12px;grid-column:1/-1}.emploi-reel .emploi-sector-label select{width:100%;min-height:48px;font-size:clamp(19px,1.8vw,24px);font-weight:850;color:#174e90;background:#fff}.emploi-reel .emploi-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.emploi-reel .emploi-actions a{display:block;border:1px solid #d5e0ec;border-top:4px solid #ffdb00;border-radius:12px;padding:16px;color:#174e90;text-decoration:none;background:#fff}.emploi-reel .emploi-actions strong{display:block;font-size:19px;margin-bottom:6px}.emploi-reel .emploi-actions span{font-size:14px;line-height:1.5;color:#465b76}@media(max-width:650px){.emploi-reel .emploi-actions{grid-template-columns:1fr}}\n .emploi-reel .emploi-body{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:23px}
  .emploi-reel .emploi-left{border:1px solid #c7d7e9;border-radius:13px;background:#f7faff;overflow:hidden}
  .emploi-reel .emploi-left h2{margin:0;padding:11px 16px;font-size:23px;color:#fff;background:#07377b}
  .emploi-reel .emploi-left>div{padding:9px}
  .emploi-reel .emploi-left a{display:flex;align-items:center;gap:9px;min-height:37px;padding:7px 8px;color:#112956;text-decoration:none;font-size:14px;font-weight:750;border-bottom:1px solid #e1e9f4;border-radius:6px}
  .emploi-reel .emploi-left a span:first-child{width:24px;text-align:center;color:#0a3777}
  .emploi-reel .emploi-left a span:last-child{margin-left:auto}
- .emploi-reel .emploi-left a:hover,.emploi-reel .emploi-left a[aria-current="page"]{background:#ffe5a0}.emploi-reel a:focus-visible,.emploi-reel button:focus-visible,.emploi-reel select:focus-visible,.emploi-reel input:focus-visible{outline:3px solid #164a8b;outline-offset:3px}
+ .emploi-reel .emploi-left a:hover,.emploi-reel .emploi-left a[aria-current="page"]{background:#ffdb00}.emploi-reel a:focus-visible,.emploi-reel button:focus-visible,.emploi-reel select:focus-visible,.emploi-reel input:focus-visible{outline:3px solid #164a8b;outline-offset:3px}
  .emploi-reel .emploi-section-title{display:flex;align-items:center;gap:10px;margin:4px 0 17px;color:#09285e;font-size:clamp(23px,1.9vw,31px);font-weight:900}
- .emploi-reel .emploi-section-title:before{content:'';height:35px;width:8px;flex-shrink:0;border-radius:6px;background:#ffca0d}
+ .emploi-reel .emploi-section-title:before{content:'';height:35px;width:8px;flex-shrink:0;border-radius:6px;background:#ffdb00}
  .emploi-reel .emploi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 13px}
  .emploi-reel .emploi-card{min-width:0;border:1px solid #dde5f1;border-radius:12px;overflow:hidden;box-shadow:0 3px 9px #102e5c21;background:#fff}
  .emploi-reel .emploi-photo{display:block;width:100%;aspect-ratio:304/105;background-image:url('/emploi/photos-secteurs.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#e4edf7}
  .emploi-reel .emploi-card-title{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#003d88,#07295b);color:white;min-height:46px;padding:8px 10px;font-size:clamp(13px,1vw,16px);font-weight:900;text-decoration:none}
- .emploi-reel .emploi-card-title span:first-child{color:#ffcb09;font-size:22px;flex:0 0 24px;text-align:center}
+ .emploi-reel .emploi-card-title span:first-child{color:#ffdb00;font-size:22px;flex:0 0 24px;text-align:center}
  .emploi-reel .emploi-card-title strong{min-width:0;flex:1;line-height:1.2}
- .emploi-reel .emploi-card-title span:last-child{color:#ffcb09;font-size:24px}
+ .emploi-reel .emploi-card-title span:last-child{color:#ffdb00;font-size:24px}
  .emploi-reel .emploi-card-title:hover{background:#0b4ea8}
  .emploi-reel .emploi-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 6px}
  .emploi-reel .emploi-chips a{flex:1 1 auto;padding:6px 7px;background:#e8eef9;border-radius:20px;text-align:center;color:#142d5c;text-decoration:none;font-weight:800;font-size:clamp(11px,.73vw,12px);white-space:nowrap}
- .emploi-reel .emploi-chips a:hover{background:#ffe16e}
+ .emploi-reel .emploi-chips a:hover{background:#ffdb00}
  .emploi-reel .emploi-notice{margin:25px 0 0;border-radius:12px;padding:17px 20px;background:#f3f7fd;color:#405675;font-size:14px;line-height:1.6}
  @media(max-width:1370px){.emploi-reel .emploi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
  @media(max-width:1050px){.emploi-reel .emploi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emploi-reel .emploi-form{grid-template-columns:1fr 1fr}}
  @media(max-width:800px){.emploi-reel .emploi-body{grid-template-columns:1fr}.emploi-reel .emploi-left>div{display:flex;overflow:auto;gap:6px}.emploi-reel .emploi-left a{flex:0 0 auto}}
  @media(max-width:540px){.emploi-reel{padding:8px 12px}.emploi-reel .emploi-form{grid-template-columns:1fr;margin:12px 0 19px}.emploi-reel .emploi-grid{grid-template-columns:1fr}.emploi-reel .emploi-section-title{font-size:23px}}
  `}</style>
- <CategoryReferenceHero slug="emploi-services"/><div style={{margin:"12px 0",textAlign:"right"}}><a href="/emploi/annuaire" style={{display:"inline-block",background:"#fef30e",color:"#174e90",padding:"10px 16px",borderRadius:8,fontWeight:800}}>Annuaire des agences et cabinets de recrutement</a></div>
+ <CategoryReferenceHero slug="emploi-services"/><div style={{margin:"12px 0",textAlign:"right"}}><a href="/emploi/annuaire" style={{display:"inline-block",background:"#ffdb00",color:"#174e90",padding:"10px 16px",borderRadius:8,fontWeight:800}}>Annuaire des agences et cabinets de recrutement</a></div>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
   <label className="emploi-sector-label">Choisissez votre sous-catégorie<select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select></label><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input defaultValue={p.ville||""} name="ville" type="search" aria-label="Département, ville ou code postal" placeholder="Département (ex. 68), ville"/>

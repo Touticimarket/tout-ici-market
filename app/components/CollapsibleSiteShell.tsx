@@ -48,7 +48,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell .tim-feature-copy{position:absolute;inset:0 auto 0 0;width:34%;height:100%;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(12px,2.4vw,36px);background:#102e58;color:white}
  html body #tim-category-shell .tim-feature-copy span{font:600 clamp(9px,1vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.1em;color:#e3eaf3}
  html body #tim-category-shell .tim-feature-copy strong{font:650 clamp(15px,2.2vw,30px)/1.17 system-ui,sans-serif;letter-spacing:-.025em;color:white;overflow-wrap:anywhere}
- html body #tim-category-shell .tim-feature-copy i{width:35px;height:4px;background:#ffcf06}
+ html body #tim-category-shell .tim-feature-copy i{width:35px;height:4px;background:#ffdb00}
  html body #tim-category-shell>.tim-content>main>.tim-photo-feature>img[src$="/telephones.webp"]{object-position:center bottom!important}
  html body #tim-category-shell>.tim-content>main>.tim-photo-feature>img[src$="/mode-famille.webp"]{object-position:center 20%!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner[data-banner="motos"]>img{object-position:82% center!important}
@@ -58,7 +58,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  html body #tim-category-shell>.tim-content>main>.vs-banner[data-banner="velos"]>img{object-position:77% center!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner[data-banner="nautisme"]>img{object-position:76% center!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner:not(.vs-banner-trailer)>.tim-panorama-label,html body #tim-category-shell>.tim-content>main>.vehicles-photo-hero>.tim-panorama-label{position:absolute;left:22px;top:18px;z-index:3;max-width:calc(100% - 44px);display:flex;align-items:center;gap:10px;padding:10px 17px;border-radius:6px;background:#102e58;color:white;font:650 clamp(14px,1.8vw,25px)/1.2 system-ui,sans-serif;box-shadow:0 2px 8px #0002}
- html body #tim-category-shell .tim-panorama-label:before{content:"";display:block;width:4px;height:1.2em;background:#ffcf06;border-radius:1px}
+ html body #tim-category-shell .tim-panorama-label:before{content:"";display:block;width:4px;height:1.2em;background:#ffdb00;border-radius:1px}
  html body #tim-category-shell>.tim-content>main>.vs-banner-trailer>img{left:auto!important;right:0!important;width:66%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
  html body #tim-category-shell>.tim-content>main>.vs-banner-trailer>.vs-banner-title{position:absolute!important;inset:0 auto 0 0!important;z-index:2!important;width:34%!important;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start!important;box-sizing:border-box;padding:24px!important;background:#102e58!important}
  @media(max-width:600px){html body #tim-category-shell .tim-feature-copy{gap:4px;padding:8px}html body #tim-category-shell .tim-feature-copy span{display:none}html body #tim-category-shell .tim-feature-copy strong{font-size:12px}html body #tim-category-shell>.tim-content>main>.vs-banner:not(.vs-banner-trailer)>.tim-panorama-label,html body #tim-category-shell>.tim-content>main>.vehicles-photo-hero>.tim-panorama-label{left:7px;top:7px;padding:5px 8px;font-size:12px}}
@@ -241,7 +241,7 @@ export default function CollapsibleSiteShell({children}:{children:ReactNode}){
      position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;
    }
    html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading{
-     position:absolute!important;z-index:2;left:8px;top:8px;padding:5px 8px;background:#ffcf00;border-radius:6px;max-width:calc(100% - 16px);
+     position:absolute!important;z-index:2;left:8px;top:8px;padding:5px 8px;background:#ffdb00;border-radius:6px;max-width:calc(100% - 16px);
    }
    html body #tim-category-shell[data-banner-standard]>.tim-content main.auto-home>.tim-vehicle-banner-v4.tim-banner-main>.tim-banner-heading strong{
      font-size:clamp(12px,3vw,20px);border:0;padding:0;

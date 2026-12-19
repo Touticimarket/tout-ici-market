@@ -9,12 +9,12 @@ export default function MesPaiements(){
  .payments-account *{box-sizing:border-box}.payments-account a{color:#1156a1}
  .payments-account .hero{background:linear-gradient(110deg,#082454,#164780);color:#fff;padding:27px;border-radius:19px;margin:15px 0 20px}
  .payments-account h1{font-size:clamp(26px,3vw,36px);margin:10px 0}.payments-account h2{font-size:21px}
- .payments-account .pill{display:inline-block;padding:7px 11px;border-radius:25px;background:#ffe28d;color:#132b52;font-weight:850;font-size:12px}
+ .payments-account .pill{display:inline-block;padding:7px 11px;border-radius:25px;background:#ffdb00;color:#132b52;font-weight:850;font-size:12px}
  .payments-account .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
  .payments-account .card{background:#fff;border:1px solid #d9e5f2;border-radius:16px;padding:20px}
  .payments-account .empty{background:#f3f7fc;border-radius:12px;padding:16px;font-size:15px;color:#506783}
  .payments-account ol{padding-left:23px;line-height:2}.payments-account .notice{padding:17px;background:#fff9e8;border:1px solid #ecd99b;border-radius:13px;line-height:1.6;margin-top:18px}
- .payments-account .button{display:inline-block;padding:12px 17px;background:#ffcf12;color:#082451;text-decoration:none;font-weight:850;border-radius:11px}
+ .payments-account .button{display:inline-block;padding:12px 17px;background:#ffdb00;color:#082451;text-decoration:none;font-weight:850;border-radius:11px}
  @media(max-width:720px){.payments-account .grid{grid-template-columns:1fr}}
  `}</style>
  <Link href="/compte">← Retour à Mon compte</Link>

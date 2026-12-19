@@ -173,7 +173,7 @@ export default function DeposerVehiculeSpecialise(){
   .depot-vehicule-type .top p{font-size:15px;margin:0;line-height:1.4}
   .depot-vehicule-type .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:13px 0 17px}
   .depot-vehicule-type .steps button{padding:12px 5px;background:white;color:#0b306b;border:1px solid #d7e4f5;border-radius:9px;font-size:12px;line-height:1.3;font-weight:800;cursor:pointer}
-  .depot-vehicule-type .steps button.active{background:#ffce08;border-color:#efb900;color:#081e4a}
+  .depot-vehicule-type .steps button.active{background:#ffdb00;border-color:#ffdb00;color:#081e4a}
   .depot-vehicule-type .panel{background:#fff;border:1px solid #dce5f2;border-radius:17px;padding:clamp(18px,2.4vw,30px);max-width:1060px;margin:0 auto;box-shadow:0 3px 17px #0e326515}
   .depot-vehicule-type .panel h2{font-size:clamp(21px,1.75vw,28px);margin:0 0 19px}
   .depot-vehicule-type .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
@@ -181,7 +181,7 @@ export default function DeposerVehiculeSpecialise(){
   .depot-vehicule-type input,.depot-vehicule-type select,.depot-vehicule-type textarea{width:100%;border:1px solid #bacde5;border-radius:10px;padding:13px;font-family:inherit;font-size:15px;background:#fff;color:#0a2456}
   .depot-vehicule-type textarea{min-height:155px;resize:vertical}
   .depot-vehicule-type .row{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
-  .depot-vehicule-type button.navigation,.depot-vehicule-type button.publish{border:0;border-radius:11px;background:#ffcc00;color:#061e48;padding:13px 23px;font-size:16px;font-weight:900;cursor:pointer}
+  .depot-vehicule-type button.navigation,.depot-vehicule-type button.publish{border:0;border-radius:11px;background:#ffdb00;color:#061e48;padding:13px 23px;font-size:16px;font-weight:900;cursor:pointer}
   .depot-vehicule-type button.navigation.secondary{background:#e7eef9}
   .depot-vehicule-type button:disabled{opacity:.48;cursor:not-allowed}
   .depot-vehicule-type .notice{padding:12px;border-radius:9px;margin-top:14px;background:#fff2c6;font-weight:750}

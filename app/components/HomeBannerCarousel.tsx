@@ -29,7 +29,7 @@ export default function HomeBannerCarousel(){
  .tim-ad-carousel .slide.current{opacity:1;visibility:visible;z-index:1}
  .tim-ad-carousel .slide:has(.main-photo){background:linear-gradient(112deg,#072b63,#1687c8 48%,#d4edff);}\n .tim-ad-carousel .main-stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(115deg,#0c3b78,#59b2e9 55%,#dbf4ff)}
  .tim-ad-carousel .main-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;color:#092b60;font-size:clamp(18px,3vw,43px);font-weight:900;padding:12px}
- .tim-ad-carousel .main-fallback strong{color:#ffc20b;font-size:clamp(35px,6vw,100px);line-height:1.05}
+ .tim-ad-carousel .main-fallback strong{color:#ffdb00;font-size:clamp(35px,6vw,100px);line-height:1.05}
  .tim-ad-carousel .main-photo{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
  .tim-ad-carousel .advert{height:100%;display:flex;align-items:center;justify-content:flex-start;padding:clamp(18px,3.3vw,48px);background:linear-gradient(105deg,#071c43 0%,#0a306b 52%,#071c43 100%);color:white;position:relative}
  .tim-ad-carousel .advert::before{content:"";position:absolute;inset:0 0 0 46%;background-image:var(--ad-image);background-size:cover;background-position:center;filter:contrast(1.08) saturate(1.1);z-index:0}
@@ -38,15 +38,15 @@ export default function HomeBannerCarousel(){
  .tim-ad-carousel .slide:nth-child(2) .advert::before{background-position:55% center}
  .tim-ad-carousel .advert .photo-caption{position:absolute;z-index:2;right:15px;bottom:12px;background:#071c43d9;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 12px;border-radius:9px;box-shadow:0 1px 7px #0005}
  .tim-ad-carousel .advert-copy{max-width:52%;position:relative;z-index:2;text-shadow:0 1px 3px #021327}
- .tim-ad-carousel .ad-label{display:inline-flex;padding:5px 10px;border-radius:6px;background:#ffcd0b;color:#071d45;font-weight:900;font-size:clamp(10px,1.1vw,13px);margin-bottom:8px}
+ .tim-ad-carousel .ad-label{display:inline-flex;padding:5px 10px;border-radius:6px;background:#ffdb00;color:#071d45;font-weight:900;font-size:clamp(10px,1.1vw,13px);margin-bottom:8px}
  .tim-ad-carousel .advert h2{font-size:clamp(22px,2.4vw,38px);line-height:1.12;margin:0 0 12px;font-weight:900;letter-spacing:-.02em}
  .tim-ad-carousel .advert p{font-size:clamp(14px,1.35vw,18px);margin:0 0 16px;line-height:1.45;font-weight:650}
- .tim-ad-carousel .advert a{display:inline-block;background:#ffd10b;color:#07224d;text-decoration:none;font-size:clamp(13px,1.2vw,16px);font-weight:900;border-radius:13px;padding:10px 17px}
+ .tim-ad-carousel .advert a{display:inline-block;background:#ffdb00;color:#07224d;text-decoration:none;font-size:clamp(13px,1.2vw,16px);font-weight:900;border-radius:13px;padding:10px 17px}
  .tim-ad-carousel .nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;background:#072b5fcc;color:white;border:1px solid #fff7;border-radius:50%;cursor:pointer;font-size:25px}
  .tim-ad-carousel .nav.previous{left:9px}.tim-ad-carousel .nav.next{right:9px}
  .tim-ad-carousel .dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
  .tim-ad-carousel .dot{height:10px;width:10px;padding:0;border:1px solid #fff;border-radius:50%;background:#102b579c;cursor:pointer;box-shadow:0 1px 3px #0005}
- .tim-ad-carousel .dot.active{background:#ffcb05;width:27px;border-radius:12px}
+ .tim-ad-carousel .dot.active{background:#ffdb00;width:27px;border-radius:12px}
  @media(max-width:650px){.tim-ad-carousel .frame{aspect-ratio:3/1}.tim-ad-carousel .main-photo{object-fit:cover}.tim-ad-carousel .advert{padding:14px 33px}.tim-ad-carousel .advert-copy{max-width:76%}.tim-ad-carousel .advert::before{inset:0 0 0 36%;background-position:center}.tim-ad-carousel .advert::after{background:linear-gradient(90deg,#071c43 0%,#071c43ed 35%,#071c43a0 63%,transparent 100%)}.tim-ad-carousel .advert .photo-caption{display:none}.tim-ad-carousel .nav{width:28px;height:28px;font-size:19px}.tim-ad-carousel .advert h2{font-size:clamp(19px,5vw,25px)}.tim-ad-carousel .advert p{font-size:13px}.tim-ad-carousel .ad-label{font-size:10px}}
  @media(prefers-reduced-motion:reduce){.tim-ad-carousel .slide{transition:none}}
  `}</style>

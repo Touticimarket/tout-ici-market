@@ -21,7 +21,7 @@ export default async function Page({searchParams}: {searchParams: Promise<{ville
     .auto-directory-filter label{display:grid;gap:6px;flex:1 1 200px;font-size:17px;font-weight:800}
     .auto-directory-filter input,.auto-directory-filter select{width:100%;min-height:48px;padding:10px;border:1px solid #aebfd5;border-radius:8px;font:inherit;background:white;color:#082653}
     .auto-directory-filter button{border:0;cursor:pointer}
-    .auto-directory-city{margin:28px 0 12px;font-size:29px;font-weight:850;border-bottom:3px solid #ffcf06;padding-bottom:8px}
+    .auto-directory-city{margin:28px 0 12px;font-size:29px;font-weight:850;border-bottom:3px solid #ffdb00;padding-bottom:8px}
     .auto-directory-branch{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #d5e0ec;border-radius:12px;background:white;color:#082653;text-decoration:none}
     .auto-directory-branch h3{margin:0;font-size:22px;line-height:1.25;font-weight:850}
     .auto-directory-branch p{margin:0;font-size:17px}

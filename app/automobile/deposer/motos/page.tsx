@@ -190,14 +190,14 @@ export default function DeposerAnnonceMoto(){
  .moto-deposit .moto-showcase img{width:33.333%;height:95%;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;filter:contrast(1.1)}
  .moto-deposit .moto-hero-copy{position:absolute;left:clamp(14px,3%,40px);top:12%;width:61%;z-index:1;color:white;text-shadow:0 2px 4px #05173599}
  .moto-deposit .moto-hero-copy h1{font-size:clamp(23px,2.85vw,43px);line-height:1.17;margin:8px 0 9px;font-weight:900}
- .moto-deposit .moto-hero-copy h1 strong{color:#ffcc00}
+ .moto-deposit .moto-hero-copy h1 strong{color:#ffdb00}
  .moto-deposit .moto-hero-copy p{font-size:clamp(13px,1.35vw,20px);line-height:1.4;margin:0;max-width:490px}
  .moto-deposit .moto-hero-label{display:inline-block;background:white;color:#0a3982;border-radius:22px;padding:7px 14px;font-weight:850}
  .moto-deposit .moto-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 8px 16px}
  .moto-deposit .moto-steps button{border:0;border-bottom:2px solid #c2d0e4;background:transparent;color:#142c53;min-height:64px;cursor:pointer;font-weight:850;display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;font-size:clamp(11px,.85vw,14px);line-height:1.2}
  .moto-deposit .moto-steps button b{display:grid;place-items:center;border-radius:50%;background:#dae2ec;color:#143a77;width:30px;height:30px;font-size:16px}
- .moto-deposit .moto-steps button.current{color:#062f82;border-color:#ffcb00}
- .moto-deposit .moto-steps button.current b{background:#ffcc00}
+ .moto-deposit .moto-steps button.current{color:#062f82;border-color:#ffdb00}
+ .moto-deposit .moto-steps button.current b{background:#ffdb00}
  .moto-deposit .moto-step-layout{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:15px;padding:0 8px}
  .moto-deposit .moto-panel{background:#fff;border:1px solid #cbd9eb;border-radius:13px;padding:16px;min-width:0;box-shadow:0 2px 8px #0a356812}
  .moto-deposit .moto-panel h2{font-size:clamp(19px,1.5vw,25px);margin:0 0 17px}
@@ -208,15 +208,15 @@ export default function DeposerAnnonceMoto(){
  .moto-deposit .type-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:15px}
  .moto-deposit .moto-type{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-height:74px;padding:7px 5px;text-align:center;border:1px solid #c9d8ee;border-radius:9px;background:#fff;color:#13315e;cursor:pointer;font-size:12px;font-weight:850}
  .moto-deposit .moto-type .type-icon{font-size:27px}
- .moto-deposit .moto-type.active,.moto-deposit .moto-type:hover{border-color:#f0b400;background:#fff2c4}
- .moto-deposit .moto-help{background:#fff7d4;border-radius:12px;overflow:hidden;align-self:start}
+ .moto-deposit .moto-type.active,.moto-deposit .moto-type:hover{border-color:#ffdb00;background:#ffdb00}
+ .moto-deposit .moto-help{background:#ffdb00;border-radius:12px;overflow:hidden;align-self:start}
  .moto-deposit .moto-help h3{font-size:15px;margin:0;padding:13px 12px}
  .moto-deposit .moto-help ul{list-style:none;margin:0;padding:0 11px 14px}
  .moto-deposit .moto-help li{font-size:12px;line-height:1.4;margin:7px 0;color:#16452e}
  .moto-deposit .moto-help li:before{content:"✓";margin-right:5px;color:#008c36;font-weight:900}
  .moto-deposit .moto-help img{width:100%;aspect-ratio:1.6;object-fit:cover}
  .moto-deposit .moto-nav{display:flex;justify-content:space-between;gap:12px;margin-top:17px}
- .moto-deposit .moto-nav button{background:#ffcc00;color:#08265a;border:0;border-radius:11px;font-weight:900;font-size:16px;padding:13px 22px;cursor:pointer}
+ .moto-deposit .moto-nav button{background:#ffdb00;color:#08265a;border:0;border-radius:11px;font-weight:900;font-size:16px;padding:13px 22px;cursor:pointer}
  .moto-deposit .moto-nav button.back{background:#e8f0fb}
  .moto-deposit .moto-message{margin:12px 8px;padding:12px 15px;background:#fff1ca;border:1px solid #ebd59c;border-radius:9px;font-weight:800}
  .moto-deposit .moto-recap{display:grid;grid-template-columns:160px 1fr;gap:10px}
@@ -302,7 +302,7 @@ export default function DeposerAnnonceMoto(){
   border-radius:9px!important;background-color:#e6f0fa!important;background-repeat:no-repeat!important;
   font-size:0!important;line-height:0!important;overflow:hidden!important;
  }
- .moto-deposit .moto-type.active{background:#fff6d7!important;border:3px solid #ffca00!important}
+ .moto-deposit .moto-type.active{background:#ffdb00!important;border:3px solid #ffdb00!important}
  .moto-deposit .moto-type>span:last-child{display:block!important;font-size:15px!important;font-weight:900!important;line-height:1.3!important}
  @media(max-width:1000px){.moto-deposit .type-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
  @media(max-width:620px){.moto-deposit .type-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.moto-deposit .moto-type .type-icon{height:100px!important;min-height:100px!important}}

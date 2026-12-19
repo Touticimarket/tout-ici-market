@@ -7,7 +7,7 @@ export default function ProfessionalOfferBanner() {
   return <section className="tim-pro-offer" aria-label="Offre de lancement pour les professionnels">
     <style>{`
       .tim-pro-offer {
-        background: #ffcf06;
+        background: #ffdb00;
         color: #082b60;
         border-bottom: 3px solid #082b60;
       }

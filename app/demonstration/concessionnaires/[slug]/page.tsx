@@ -24,7 +24,7 @@ export default async function Page({params,searchParams}: {params: Promise<{slug
   if(query.concession||query.ville){
     const branch=autoSpecimens.find(r=>r.g===showroom.group&&r.shop===query.concession&&r.city===query.ville);
     if(!branch) notFound();
-    return <main className="auto-showroom-page"><style>{autoShowroomStyles}</style><nav className="auto-showroom-nav"><a href={showroomIndexHref}>← Annuaire des concessionnaires et garages</a></nav><header style={{background:"#082653",color:"white",padding:"clamp(20px,4vw,48px)",borderRadius:16,borderBottom:"5px solid #ffcf06"}}><h1>{branch.shop}</h1><p style={{fontSize:22,fontWeight:750}}>{branch.city} · {branch.g}</p><p>Photographie de l’établissement non vérifiée.</p><a className="auto-showroom-primary" href="#vehicules">Voir les véhicules ↓</a></header><SpecimenStock group={branch.g} dealership={branch.shop} branchCity={branch.city}/></main>;
+    return <main className="auto-showroom-page"><style>{autoShowroomStyles}</style><nav className="auto-showroom-nav"><a href={showroomIndexHref}>← Annuaire des concessionnaires et garages</a></nav><header style={{background:"#082653",color:"white",padding:"clamp(20px,4vw,48px)",borderRadius:16,borderBottom:"5px solid #ffdb00"}}><h1>{branch.shop}</h1><p style={{fontSize:22,fontWeight:750}}>{branch.city} · {branch.g}</p><p>Photographie de l’établissement non vérifiée.</p><a className="auto-showroom-primary" href="#vehicules">Voir les véhicules ↓</a></header><SpecimenStock group={branch.g} dealership={branch.shop} branchCity={branch.city}/></main>;
   }
   return <AutoShowroom showroom={showroom}/>;
 }

@@ -20,7 +20,7 @@ export default function MesRecherches(){
  {!state&&items.length===0&&<p>Vous n'avez pas encore sauvegardé de recherche. <a href="/automobile">Explorer les véhicules</a></p>}
  <div style={{display:"grid",gap:13}}>{items.map(x=><article key={x.id} style={{border:"1px solid #d9e5f3",borderRadius:14,background:"white",padding:18,display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
  <div><strong style={{fontSize:19}}>{x.nom}</strong><div style={{fontSize:13,color:"#56677f",marginTop:6}}>Automobile / {x.categorie} · {new Date(x.created_at).toLocaleDateString("fr-FR")}</div></div>
- <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}><a href={"/automobile/"+encodeURIComponent(x.categorie)+"?f="+encodeURIComponent(JSON.stringify(x.criteres_json??{}))} style={{background:"#ffcf06",borderRadius:10,textDecoration:"none",fontWeight:800,color:"#092451",padding:"10px 13px"}}>Relancer la recherche →</a>
+ <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}><a href={"/automobile/"+encodeURIComponent(x.categorie)+"?f="+encodeURIComponent(JSON.stringify(x.criteres_json??{}))} style={{background:"#ffdb00",borderRadius:10,textDecoration:"none",fontWeight:800,color:"#092451",padding:"10px 13px"}}>Relancer la recherche →</a>
  <button type="button" onClick={()=>remove(x.id)} style={{background:"white",border:"1px solid #b9c7d9",borderRadius:10,padding:"10px 12px",cursor:"pointer"}}>Supprimer</button></div>
  </article>)}</div></main>;
 }

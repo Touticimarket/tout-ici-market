@@ -32,7 +32,7 @@ export default function MonProfil(){
  .account-field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
  .account-field input{width:100%;min-width:0;padding:12px;border:1px solid #abbad0;border-radius:8px;font-size:15px}
  .account-field.wide{grid-column:1/-1}
- .account-action{background:#ffcc07;color:#071a44;border:0;border-radius:10px;padding:12px 19px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}
+ .account-action{background:#ffdb00;color:#071a44;border:0;border-radius:10px;padding:12px 19px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}
  .account-subaction{display:inline-block;text-decoration:none;color:#09265d;font-weight:800;padding:12px 16px;background:#f0f5fe;border-radius:10px}
  .account-quicklinks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
  .account-quicklinks a{border:1px solid #cad8e9;border-radius:15px;padding:18px;background:#fff;text-decoration:none;color:#091b51;font-weight:800;font-size:20px}

@@ -44,7 +44,7 @@ export default function MesAnnonces(){
  .ads-account h1{font-size:36px;margin:6px 0}
  .ads-account .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
  .ads-account .tabs button{background:#edf2fb;border:1px solid #cbd9ef;padding:13px 8px;border-radius:10px;font-weight:800;color:#092452;cursor:pointer}
- .ads-account .tabs .chosen{background:#ffcf06}
+ .ads-account .tabs .chosen{background:#ffdb00}
  .ads-account .panel{border:1px solid #d9e3f0;border-radius:15px;background:white;padding:15px;margin-bottom:14px}
  .ads-account .adrow{display:flex;align-items:center;gap:15px;padding:12px 4px;border-bottom:1px solid #e1e7ef}
  .ads-account .adrow:last-child{border:0}
@@ -63,9 +63,9 @@ export default function MesAnnonces(){
  <VehicleCover photos={ad.photos??[]} title={ad.titre} fallback={<span style={{width:120,height:75,display:"grid",placeItems:"center",background:"#edf4fc",borderRadius:8}}>📷</span>}/>
  <div style={{flex:1,minWidth:170}}><strong>{ad.titre}</strong><p style={{margin:"5px 0",fontSize:13}}>{ad.prix==null?"Prix non renseigné":ad.prix.toLocaleString("fr-FR")+" €"} · {new Date(ad.created_at).toLocaleDateString("fr-FR")}</p></div>
  <span className="status">{ad.statut}</span>
- {ad.origine==="auto"&&statusTab(ad.statut)==="brouillons"&&<a href={"/compte/annonces/"+ad.id} style={{padding:"9px 12px",background:"#ffdc00",borderRadius:9,color:"#092452",fontWeight:800}}>Voir la fiche et les photos →</a>}
+ {ad.origine==="auto"&&statusTab(ad.statut)==="brouillons"&&<a href={"/compte/annonces/"+ad.id} style={{padding:"9px 12px",background:"#ffdb00",borderRadius:9,color:"#092452",fontWeight:800}}>Voir la fiche et les photos →</a>}
  {ad.origine==="auto"&&<button type="button" onClick={()=>setSelected(ad.id)}>▥ Statistiques</button>}
- {ad.origine==="auto"&&statusTab(ad.statut)==="en_ligne"&&<><a href={"/annonce/"+ad.id}>Voir →</a><a href={"/annonce/"+ad.id+"#photos"} style={{display:"inline-flex",padding:"9px 12px",borderRadius:9,background:"#fff2c2",color:"#092452",fontWeight:800,textDecoration:"none"}}>📷 Gérer mes photos</a></>}
+ {ad.origine==="auto"&&statusTab(ad.statut)==="en_ligne"&&<><a href={"/annonce/"+ad.id}>Voir →</a><a href={"/annonce/"+ad.id+"#photos"} style={{display:"inline-flex",padding:"9px 12px",borderRadius:9,background:"#ffdb00",color:"#092452",fontWeight:800,textDecoration:"none"}}>📷 Gérer mes photos</a></>}
  {ad.origine==="marketplace"&&statusTab(ad.statut)==="en_ligne"&&<a href={"/annonces/"+ad.id}>Voir →</a>}
  </div>)}</div>
  {selectedAd&&<section className="panel"><h2>Statistiques : {selectedAd.titre}</h2><p>Les visites et clics sont comptabilisés depuis l’activation du suivi.</p>
@@ -73,7 +73,7 @@ export default function MesAnnonces(){
  <div style={{display:"flex",alignItems:"end",height:160,gap:5,borderBottom:"1px solid #d9e4ef",marginTop:18}}>
  {graph.map(x=><div key={x.jour} style={{flex:1,height:"100%",display:"flex",alignItems:"end",justifyContent:"center",gap:3}}>
  <div title={x.vues+" vues"} style={{width:20,height:(x.vues/max*100)+"%",background:"#2567d0",borderRadius:"4px 4px 0 0"}}/>
- <div title={x.clics+" clics"} style={{width:20,height:(x.clics/max*100)+"%",background:"#ffcb12",borderRadius:"4px 4px 0 0"}}/>
+ <div title={x.clics+" clics"} style={{width:20,height:(x.clics/max*100)+"%",background:"#ffdb00",borderRadius:"4px 4px 0 0"}}/>
  </div>)}
  </div><div style={{display:"flex"}}>{graph.map(x=><span key={x.jour} style={{flex:1,fontSize:11,textAlign:"center"}}>{new Date(x.jour+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short"})}</span>)}</div><p style={{fontSize:12}}>■ Bleu : vues · ■ Jaune : clics · 7 derniers jours</p></section>}
  </>}

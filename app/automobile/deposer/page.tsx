@@ -23,18 +23,18 @@ export default function DeposerVehiculeAccueil(){
   .vehicle-depot-chooser .intro{background:linear-gradient(110deg,#092d70,#084f9f);border-radius:18px;color:white;padding:25px clamp(18px,3vw,40px);margin-bottom:18px}
   .vehicle-depot-chooser .intro h1{font-size:clamp(25px,2.7vw,39px);margin:0 0 10px}
   .vehicle-depot-chooser .intro p{font-size:16px;margin:0;line-height:1.5}
-  .vehicle-depot-chooser .intro a{color:#ffda00;font-weight:800;display:inline-block;margin-bottom:10px}
+  .vehicle-depot-chooser .intro a{color:#ffdb00;font-weight:800;display:inline-block;margin-bottom:10px}
   .vehicle-depot-chooser h2{font-size:clamp(21px,2vw,29px);margin:23px 0 14px}
   .vehicle-depot-chooser .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
   .vehicle-depot-chooser .card{min-width:0;display:flex;flex-direction:column;background:white;border:1px solid #d9e4f3;border-radius:14px;overflow:hidden;text-decoration:none;color:#09265e;box-shadow:0 3px 10px #0a2a5910;transition:border-color .15s,background .15s}
-  .vehicle-depot-chooser .card:hover,.vehicle-depot-chooser .card:focus-visible{border-color:#e6b200;background:#fff8df;outline:2px solid #ffdf71}
+  .vehicle-depot-chooser .card:hover,.vehicle-depot-chooser .card:focus-visible{border-color:#ffdb00;background:#ffdb00;outline:2px solid #ffdb00}
   .vehicle-depot-chooser .card-picture{width:100%;height:auto;aspect-ratio:1.72;background-image:url('/auto-reel/photos-maquette-exactes.svg');background-size:500% 200%;background-repeat:no-repeat}
   .vehicle-depot-chooser .card-body{padding:12px;flex:1}
   .vehicle-depot-chooser .card h3{font-size:clamp(16px,1.15vw,20px);line-height:1.23;margin:0 0 8px}
   .vehicle-depot-chooser .card p{font-size:13px;color:#435a7f;line-height:1.4;margin:0}
   .vehicle-depot-chooser .accessories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .vehicle-depot-chooser .accessories a{background:#eaf3ff;text-decoration:none;border:1px solid #d6e4f4;border-radius:12px;padding:16px;color:#082e72;font-size:15px;font-weight:800}
-  .vehicle-depot-chooser .accessories a:hover,.vehicle-depot-chooser .accessories a:focus-visible{background:#ffcc00;color:#071e45}
+  .vehicle-depot-chooser .accessories a:hover,.vehicle-depot-chooser .accessories a:focus-visible{background:#ffdb00;color:#071e45}
   @media(max-width:1200px){.vehicle-depot-chooser .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:760px){.vehicle-depot-chooser .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.vehicle-depot-chooser .accessories{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:440px){.vehicle-depot-chooser .cards{grid-template-columns:1fr}}

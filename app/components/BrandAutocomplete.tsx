@@ -136,7 +136,7 @@ export default function BrandAutocomplete({
     type="button" role="option" id={`${listId}-${index}`} data-option-index={index} aria-selected={item.id===value} key={item.id}
     onMouseDown={event=>event.preventDefault()}
     onClick={()=>choose(item)}
-    style={{display:"block",width:"100%",padding:"10px 12px",textAlign:"left",border:0,borderBottom:"1px solid #eef2f8",background:item.id===value?"#fff1c1":index===active?"#eaf3ff":"#fff",color:"#09295e",fontSize:15,cursor:"pointer"}}
+    style={{display:"block",width:"100%",padding:"10px 12px",textAlign:"left",border:0,borderBottom:"1px solid #eef2f8",background:item.id===value?"#ffdb00":index===active?"#eaf3ff":"#fff",color:"#09295e",fontSize:15,cursor:"pointer"}}
    >{item.nom}{item.count!==undefined&&<span style={{float:"right",fontSize:12,color:"#345272"}}>{item.count} {item.count===1?"annonce":"annonces"}</span>}</button>)}
    {items.length===0?<div style={{padding:12,color:"#57677b"}}>{allowCustom?"Vous pouvez conserver cette saisie.":"Aucune option correspondante."}</div>:
     <div style={{position:"sticky",bottom:0,background:"#f4f8ff",padding:"7px 10px",fontSize:12,color:"#345272",borderTop:"1px solid #dfe9f3"}}>

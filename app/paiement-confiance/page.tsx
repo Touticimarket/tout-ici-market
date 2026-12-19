@@ -17,7 +17,7 @@ export default function PaiementConfiancePage(){
  .tim-trust{font-family:Arial,Helvetica,sans-serif;color:#0a224d;max-width:1240px;margin:0 auto;padding:20px 15px 60px}
  .tim-trust *{box-sizing:border-box}
  .tim-trust .hero{background:linear-gradient(120deg,#08224e,#0b4385);color:white;border-radius:20px;padding:clamp(24px,4vw,45px);box-shadow:0 12px 25px #09245018}
- .tim-trust .pill{display:inline-block;border-radius:30px;background:#ffdc53;color:#09224d;font-size:13px;font-weight:900;padding:8px 12px}
+ .tim-trust .pill{display:inline-block;border-radius:30px;background:#ffdb00;color:#09224d;font-size:13px;font-weight:900;padding:8px 12px}
  .tim-trust h1{font-size:clamp(27px,3vw,43px);margin:16px 0 12px;letter-spacing:-.02em}
  .tim-trust .hero p{font-size:clamp(16px,1.5vw,20px);line-height:1.6;max-width:850px;color:#f1f6ff}
  .tim-trust .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -25,7 +25,7 @@ export default function PaiementConfiancePage(){
  .tim-trust h2{font-size:24px;color:#0b2c61;margin:0 0 16px}
  .tim-trust .steps{display:grid;gap:12px;margin-top:20px}
  .tim-trust .step{display:flex;gap:13px;align-items:flex-start;padding:15px;border-radius:12px;background:#f1f7ff}
- .tim-trust .num{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#092c62;color:#ffd634;font-weight:900}
+ .tim-trust .num{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#092c62;color:#ffdb00;font-weight:900}
  .tim-trust .step strong{display:block;font-size:17px;margin-bottom:5px}
  .tim-trust .step p{margin:0;font-size:14px;line-height:1.5;color:#405a79}
  .tim-trust .role-head{font-size:13px;color:#566c89;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
@@ -33,7 +33,7 @@ export default function PaiementConfiancePage(){
  .tim-trust .status strong{display:block;margin:3px 0}
  .tim-trust .status small{font-size:13px;color:#5a6c86}
  .tim-trust .warning{background:#fff8e4;border:1px solid #ead79c;border-radius:13px;padding:17px;font-size:14px;line-height:1.6;margin-top:18px}
- .tim-trust .link{display:inline-block;background:#ffd008;color:#09214a;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px;margin-top:15px}
+ .tim-trust .link{display:inline-block;background:#ffdb00;color:#09214a;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px;margin-top:15px}
  @media(max-width:780px){.tim-trust .grid{grid-template-columns:1fr}}
  `}</style>
  <section className="hero">

@@ -103,7 +103,7 @@ export default function CategoryReferenceHero({slug}:{slug:string}){
  .tim-category-reference-hero>.tim-reference-mobile{display:none}
  .tim-category-reference-hero .tim-premium-search{position:relative;z-index:3;box-sizing:border-box;background:#062c66;color:white;border:1px solid #d5e0ec;border-radius:20px;padding:14px 12px 16px;width:94%;max-width:94%;margin:0 auto}
  .tim-category-reference-hero .tim-premium-search h2{color:white;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;font:850 italic clamp(18px,3vw,24px)/1.2 Arial,Helvetica,sans-serif;margin:0 0 10px}
- .tim-category-reference-hero .tim-premium-search h2 span{width:clamp(12px,6vw,80px);height:4px;background:#fef30e;border-radius:4px;flex-shrink:0}
+ .tim-category-reference-hero .tim-premium-search h2 span{width:clamp(12px,6vw,80px);height:4px;background:#ffdb00;border-radius:4px;flex-shrink:0}
  .tim-category-reference-hero .tim-premium-search form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tim-category-reference-hero .tim-premium-search form :is(input,select,button){box-sizing:border-box;min-width:0;min-height:48px;color:#174e90;border:1px solid #d5e0ec;border-radius:12px;background:#fff;font:600 14px/1.15 Arial,Helvetica,sans-serif;padding:6px 9px}
  .tim-category-reference-hero .tim-premium-keyword{display:flex;min-width:0;align-items:stretch;background:#fff;border-radius:12px;overflow:hidden}
@@ -114,7 +114,7 @@ export default function CategoryReferenceHero({slug}:{slug:string}){
  .tim-category-reference-hero .tim-premium-mic:not([aria-pressed=true]){background:white!important;border:0!important}
  .tim-category-reference-hero .tim-premium-mic[aria-pressed=true]{background:#b91c1c!important}
  .tim-category-reference-hero .tim-premium-mic[aria-pressed=true]>svg{color:white}
- .tim-category-reference-hero .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fef30e;color:#174e90;font-weight:850;cursor:pointer;border:0}
+ .tim-category-reference-hero .tim-premium-search .tim-premium-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffdb00;color:#174e90;font-weight:850;cursor:pointer;border:0}
  .tim-category-reference-hero .tim-premium-search p{color:white;margin:8px 0 0}
  .tim-category-reference-hero .tim-premium-search form svg{width:24px;height:24px;flex-shrink:0}
  @media(min-width:901px){

@@ -29,7 +29,7 @@ export default function AutomobilePage(){
  .auto-home .hero{margin:0 0 0 calc(-205px - 12px);width:calc(100% + 205px + 12px);overflow:hidden;background:#0b3268}
  .auto-home .hero{position:relative}
  .auto-home .hero-title{position:absolute;z-index:1;top:19%;left:2.2%;padding:12px 18px;background:linear-gradient(90deg,#071b44dc,#071b4480);border-radius:12px;max-width:39%;color:white}
- .auto-home .hero-title strong{display:block;font-size:clamp(19px,2.5vw,38px);color:#ffda11;font-weight:900;line-height:1.1}
+ .auto-home .hero-title strong{display:block;font-size:clamp(19px,2.5vw,38px);color:#ffdb00;font-weight:900;line-height:1.1}
  .auto-home .hero-title span{display:block;font-size:clamp(11px,1.1vw,17px);font-weight:700;margin-top:8px;line-height:1.3}
  .auto-home .hero img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
  .auto-home .main-panel{background:#fff;margin:0 12px 0 0;border:1px solid #deebfb;border-radius:20px;padding:16px 18px 22px;box-shadow:0 3px 14px #17365f0d}
@@ -37,7 +37,7 @@ export default function AutomobilePage(){
  .auto-home .subtitle{color:#51617d;font-size:15px;font-weight:700;margin:0 0 15px}
  .auto-home .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
  .auto-home .category{display:block;min-width:0;border:1px solid #d6e5f8;border-radius:16px;overflow:hidden;background:linear-gradient(#fff,#f3f8ff);text-decoration:none;color:#071c44;transition:box-shadow .15s,transform .15s}
- .auto-home .category:hover,.auto-home .category:focus-visible{box-shadow:0 6px 18px #0a36862d;transform:translateY(-2px);outline:2px solid #ffcf06}
+ .auto-home .category:hover,.auto-home .category:focus-visible{box-shadow:0 6px 18px #0a36862d;transform:translateY(-2px);outline:2px solid #ffdb00}
  .auto-home .category img{display:block;width:100%;height:118px;max-height:118px;object-fit:cover;object-position:center center;background:#edf5fe;border-radius:12px 12px 0 0;margin:0 auto}
  .auto-home .tile-copy{padding:10px 11px 12px}
  .auto-home .tile-title{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:15px;font-weight:900}
@@ -47,7 +47,7 @@ export default function AutomobilePage(){
  .auto-home .equip-section h2{font-size:25px;margin:0 0 12px;color:#091c47}
  .auto-home .equip-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}
  .auto-home .equip-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:108px;padding:9px 5px;background:linear-gradient(150deg,#eaf5ff,#dceefe);border-radius:15px;color:#081b45;text-align:center;text-decoration:none;font-size:12px;font-weight:800}
- .auto-home .equip-tile:hover,.auto-home .equip-tile:focus-visible{background:#ffdc35}
+ .auto-home .equip-tile:hover,.auto-home .equip-tile:focus-visible{background:#ffdb00}
  .auto-home .equip-icon{font-size:30px;line-height:1}
  @media(max-width:1100px){.auto-home .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.auto-home .equip-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
  @media(max-width:980px){.auto-home .hero{margin-left:calc(-180px - 12px);width:calc(100% + 180px + 12px)}}
@@ -108,7 +108,7 @@ export default function AutomobilePage(){
 /* Mise en page de référence du 26/11 : deux rangées de cinq, flèches jaunes, huit équipements. */
 .auto-home .main-panel{background:#f9fbff!important;border:0!important;box-shadow:none!important;padding:8px 9px 25px!important;margin:0 8px 0 0!important}
 .auto-home .main-panel h1{font-size:clamp(24px,2.25vw,36px)!important;font-weight:900!important;letter-spacing:-.045em!important;display:flex;align-items:center;gap:12px;color:#08133f!important;margin:0 0 1px!important}
-.auto-home .main-panel h1:before,.auto-home .equip-section h2:before{content:"";display:inline-block;width:32px;height:5px;border-radius:6px;background:#ffd008;flex-shrink:0}
+.auto-home .main-panel h1:before,.auto-home .equip-section h2:before{content:"";display:inline-block;width:32px;height:5px;border-radius:6px;background:#ffdb00;flex-shrink:0}
 .auto-home .subtitle{font-size:clamp(14px,1.1vw,17px)!important;color:#607088!important;font-weight:800!important;padding-left:44px;margin-bottom:13px!important}
 .auto-home .cards{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
 .auto-home .category{display:flex!important;flex-direction:column!important;border-radius:15px!important;border:1px solid #dce5f1!important;box-shadow:0 4px 10px #18315215!important;background:#f6f9ff!important}
@@ -116,7 +116,7 @@ export default function AutomobilePage(){
 .auto-home .tile-photo img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;transform:none!important;filter:none!important}
 .auto-home .tile-copy{padding:7px 12px 11px!important;background:linear-gradient(#fff,#f5f9ff)!important;flex:1}
 .auto-home .tile-title{font-size:clamp(14px,1.05vw,20px)!important;line-height:1.2!important;letter-spacing:-.025em!important;gap:8px!important}
-.auto-home .arrow{width:23px;height:23px;min-width:23px;border-radius:50%;background:#ffe08a;color:#082457;display:grid;place-items:center!important;font-size:0!important}
+.auto-home .arrow{width:23px;height:23px;min-width:23px;border-radius:50%;background:#ffdb00;color:#082457;display:grid;place-items:center!important;font-size:0!important}
 .auto-home .tile-description{font-size:clamp(10px,.75vw,13px)!important;line-height:1.3!important;margin:5px 0 0!important;min-height:30px!important}
 .auto-home .equip-section{border:0!important;margin-top:14px!important;padding:0!important}
 .auto-home .equip-section h2{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2vw,32px)!important;font-weight:900!important;margin:0 0 10px!important}
@@ -166,13 +166,13 @@ export default function AutomobilePage(){
 .auto-home .hero img{width:100%!important;height:auto!important;aspect-ratio:3/1!important;object-fit:contain!important;display:block!important}
 .auto-home .auto-search-callout{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px 22px;background:linear-gradient(115deg,#0865c2,#062d78 41%,#061f60);border-radius:16px;color:white;margin-bottom:9px;min-height:94px}
 .auto-home .auto-search-callout-heading{display:flex;align-items:center;gap:12px;min-width:250px;border-right:1px solid #ffffff88;padding-right:20px}
-.auto-home .auto-search-callout-heading>span{font-size:48px;color:#ffcb00;line-height:1}
+.auto-home .auto-search-callout-heading>span{font-size:48px;color:#ffdb00;line-height:1}
 .auto-home .auto-search-callout-heading strong{font-size:clamp(20px,2vw,29px);font-style:italic;line-height:1.08}
-.auto-home .auto-search-callout-heading em{display:block;color:#ffcf00;font-style:italic}
+.auto-home .auto-search-callout-heading em{display:block;color:#ffdb00;font-style:italic}
 .auto-home .auto-search-callout-copy{display:flex;flex-direction:column;gap:7px;flex:1;font-size:14px;line-height:1.35}
 .auto-home .auto-search-callout-copy strong{font-size:clamp(16px,1.4vw,22px)}
-.auto-home .auto-search-callout>a{background:#ffcc00;border-radius:25px;color:#061d48;padding:17px 20px;font-weight:900;text-align:center;text-decoration:none;max-width:245px;line-height:1.3}
-.auto-home .auto-search-callout>a:hover{background:#ffe36d}
+.auto-home .auto-search-callout>a{background:#ffdb00;border-radius:25px;color:#061d48;padding:17px 20px;font-weight:900;text-align:center;text-decoration:none;max-width:245px;line-height:1.3}
+.auto-home .auto-search-callout>a:hover{background:#ffdb00}
 .auto-home .auto-search-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f3f8ff;border:1px solid #dbe7f6;border-radius:12px;margin:0 0 14px;color:#0d285e;gap:8px;padding:13px 10px;text-align:center;font-size:13px;font-weight:850}
 .auto-home .main-panel{margin:0!important}
 @media(max-width:900px){.auto-home .auto-search-callout{flex-wrap:wrap;gap:12px}.auto-home .auto-search-callout-heading{min-width:0}.auto-home .auto-search-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -222,7 +222,7 @@ export default function AutomobilePage(){
 .auto-home .equip-tile .equip-photo{display:block;width:100%;height:92px;flex:0 0 92px;object-fit:cover;border-radius:9px;background:#eaf3fc}
 .auto-home .equip-tile .equip-icon{display:flex;align-items:center;justify-content:center;color:#0c4594}
 .auto-home .equip-tile .equip-icon svg{width:29px!important;height:29px!important}
-.auto-home .equip-tile:hover,.auto-home .equip-tile:focus-visible{background:#fff0bc!important;border-color:#eeb900!important}
+.auto-home .equip-tile:hover,.auto-home .equip-tile:focus-visible{background:#ffdb00!important;border-color:#ffdb00!important}
 @media(max-width:1400px){.auto-home .equip-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:650px){.auto-home .equip-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.auto-home .equip-tile{min-height:170px!important}.auto-home .equip-tile .equip-photo{height:78px;flex-basis:78px}}
 
@@ -265,13 +265,13 @@ html body .auto-home .tile-photo img,html body .auto-home .equip-tile .equip-pho
 html body .auto-home .tile-photo .exact-photo{width:100%;height:100%;background-size:500% 200%;background-repeat:no-repeat;transform:none!important}
 html body .auto-home .category:last-child .exact-photo{background-size:contain!important;background-position:center!important}
 
-html body .auto-home .tile-title>span:first-child,html body .auto-home .equip-tile>span:last-child{color:#fef30e!important;background:#174e90!important;border-radius:5px;padding:4px 7px!important}
+html body .auto-home .tile-title>span:first-child,html body .auto-home .equip-tile>span:last-child{color:#ffdb00!important;background:#174e90!important;border-radius:5px;padding:4px 7px!important}
  `}</style>
  <VehicleBanner slug="accueil"/>
  
  <VehicleCategoryNav/>
  
- <section className="main-panel"><h1 style={{background:"#ffcf06",color:"#09285a",padding:"12px 16px",borderRadius:9}}>Véhicules et automobiles</h1>
+ <section className="main-panel"><h1 style={{background:"#ffdb00",color:"#09285a",padding:"12px 16px",borderRadius:9}}>Véhicules et automobiles</h1>
  <p className="subtitle">Choisissez votre catégorie</p>
  <p><a href="/demonstration/concessionnaires">Voir les vitrines auto des concessionnaires →</a></p>
  <div className="cards">{categories.map(c=><a className="category" key={c.slug} href={"/automobile/"+c.slug}>

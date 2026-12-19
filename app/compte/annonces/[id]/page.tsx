@@ -44,7 +44,7 @@ function Fiche({id}:{id:string}){
  .em-private{max-width:1250px;margin:12px auto;color:#102852;font:16px/1.5 Arial,sans-serif}
  .em-private a{color:#15499e;font-weight:700}
  .em-private .em-nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:16px}
- .em-private .em-nav span{background:#ffdf00;padding:3px 12px;border-radius:8px;font-weight:700}
+ .em-private .em-nav span{background:#ffdb00;padding:3px 12px;border-radius:8px;font-weight:700}
  .em-private .em-columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:20px;align-items:start}
  .em-private section,.em-private aside{background:white;border:1px solid #dce5f2;padding:18px;border-radius:16px;margin-bottom:18px;overflow-wrap:anywhere}
  .em-private h1{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:12px 0}
@@ -60,7 +60,7 @@ function Fiche({id}:{id:string}){
  .em-private dialog .em-photo{height:88dvh}
  .em-private .em-strip{display:flex;overflow:auto;gap:8px;padding:10px 0 16px}
  .em-private .em-strip button{flex:none;padding:2px;border:3px solid transparent;background:#edf3fa}
- .em-private .em-strip button[aria-pressed=true]{border-color:#ffce00}
+ .em-private .em-strip button[aria-pressed=true]{border-color:#ffdb00}
  .em-private .em-strip img{display:block;width:94px;height:66px;object-fit:contain}
  .em-private dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
  .em-private dt{font-size:13px;color:#516783}

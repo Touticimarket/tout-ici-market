@@ -28,13 +28,13 @@ export default function ShareLinks({url,title="TOUT ICI ANNONCES — Site d’an
  return <div className={"tim-share "+(compact?"tim-share-compact":"")}>
  <style>{`
  .tim-share{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;font-family:Arial,Helvetica,sans-serif}
- .tim-share-btn{background:#ffcf06;color:#071b40;border:0;border-radius:20px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer}
- .tim-share-btn:hover,.tim-share-btn:focus-visible{background:#ffe274}
+ .tim-share-btn{background:#ffdb00;color:#071b40;border:0;border-radius:20px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer}
+ .tim-share-btn:hover,.tim-share-btn:focus-visible{background:#ffdb00}
  .tim-share-panel{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:min(315px,calc(100vw - 32px));background:white;color:#0a1c3d;border:1px solid #cbd9ee;border-radius:15px;box-shadow:0 16px 38px #00162c3d;padding:14px}
  .tim-share-panel strong{font-size:15px}
  .tim-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
  .tim-share-actions a,.tim-share-actions button{display:flex;align-items:center;justify-content:center;min-height:39px;border:1px solid #cbd9ee;border-radius:9px;background:#f2f7ff;color:#0a2a5a;text-decoration:none;font-weight:700;font-size:12px;cursor:pointer;padding:6px}
- .tim-share-actions a:hover,.tim-share-actions button:hover{background:#fff0ae}
+ .tim-share-actions a:hover,.tim-share-actions button:hover{background:#ffdb00}
  .tim-share-tip{margin:9px 0 0;color:#52647e;font-size:11px;line-height:1.4}
  .tim-share .tim-share-notice{font-size:12px;margin:6px 0 0;color:#176237;overflow-wrap:anywhere}
  .tim-share-compact .tim-share-btn{padding:8px 12px;border-radius:10px}

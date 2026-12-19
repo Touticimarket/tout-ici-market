@@ -92,7 +92,7 @@ export default function SiteAccessGate({children}:{children:ReactNode}){
  return <main className="tim-auth-entry">
   <style>{`
    html body:has(.tim-auth-entry){background:#f5f8fe!important;margin:0!important}
-   .tim-auth-entry{font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;min-height:100vh;padding:32px 16px;display:grid;place-items:center;background:radial-gradient(circle at 10% 12%,#e6efff 0,transparent 35%),radial-gradient(circle at 87% 90%,#fff5cf 0,transparent 34%),#f5f8fe;color:#092451}
+   .tim-auth-entry{font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;min-height:100vh;padding:32px 16px;display:grid;place-items:center;background:radial-gradient(circle at 10% 12%,#e6efff 0,transparent 35%),radial-gradient(circle at 87% 90%,#ffdb00 0,transparent 34%),#f5f8fe;color:#092451}
    .tim-auth-entry *{box-sizing:border-box}
    .tim-auth-entry .auth-card{width:min(100%,520px);border:1px solid #dfe7f3;border-radius:20px;background:#fff;box-shadow:0 18px 55px #0f317b1c;padding:clamp(23px,4.2vw,38px)}
    .tim-auth-entry .auth-logo{display:block;width:min(270px,80%);height:93px;object-fit:contain;object-position:left center;margin-bottom:12px}
@@ -103,7 +103,7 @@ export default function SiteAccessGate({children}:{children:ReactNode}){
    .tim-auth-entry .mode-row button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #18347715;color:#0637bc}
    .tim-auth-entry label{display:block;font-size:14px;font-weight:800;margin:0 0 13px;color:#122c58}
    .tim-auth-entry label input{display:block;width:100%;margin-top:7px;border-radius:10px;padding:13px 14px;border:1px solid #b9c9e2;font-size:16px;background:#fff;color:#0c2958;min-height:49px}
-   .tim-auth-entry input:focus-visible,.tim-auth-entry button:focus-visible{outline:3px solid #ffdc5e;outline-offset:2px}
+   .tim-auth-entry input:focus-visible,.tim-auth-entry button:focus-visible{outline:3px solid #ffdb00;outline-offset:2px}
    .tim-auth-entry .primary{width:100%;border:0;border-radius:10px;background:#0e3abf;color:#fff;padding:15px;font-size:16px;font-weight:850;cursor:pointer;margin-top:3px;min-height:50px}
    .tim-auth-entry .primary:hover{background:#072e9a}
    .tim-auth-entry button:disabled{opacity:.55;cursor:wait}

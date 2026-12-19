@@ -16,7 +16,7 @@ body:has(.auto-showroom-page[data-auto-showroom]) > .tim-navbar {
 .auto-showroom-page .showroom-hero-copy { padding: clamp(22px, 4vw, 54px); max-width: 880px; }
 .auto-showroom-page h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: 1.05; letter-spacing: -.045em; }
 .auto-showroom-page .showroom-hero p { margin: 10px 0 16px; }
-.auto-showroom-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 9px; background: #ffcf06; color: #082653; font-weight: 800; text-decoration: none; }
+.auto-showroom-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 9px; background: #ffdb00; color: #082653; font-weight: 800; text-decoration: none; }
 .auto-showroom-contact { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding: 18px 22px; background: #fff; border: 1px solid #d5e0ec; border-radius: 14px; }
 .auto-showroom-contact h2 { font-size: 1.2rem; margin: 0 0 3px; }
 .auto-showroom-contact p { margin: 0; }
@@ -49,15 +49,15 @@ body:has(.auto-showroom-page[data-auto-showroom]) > .tim-navbar {
 /* Coordonnées et actions principales, lisibles sur PC et mobile. */
 .auto-showroom-page .showroom-hero p { font-size: clamp(18px,2.1vw,23px); font-weight: 750; }
 .auto-showroom-primary { min-height: 56px; padding: 14px 24px; font-size: 19px; font-weight: 850; }
-.auto-showroom-contact { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; padding: 24px 28px; border-top: 4px solid #ffcf06; box-shadow: 0 4px 16px #0826530c; }
+.auto-showroom-contact { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; padding: 24px 28px; border-top: 4px solid #ffdb00; box-shadow: 0 4px 16px #0826530c; }
 .auto-showroom-contact h2 { font-size: clamp(25px,3vw,34px); font-weight: 850; line-height: 1.2; margin-bottom: 10px; }
 .auto-showroom-contact p { font-size: 19px; font-weight: 700; line-height: 1.55; }
 .auto-showroom-contact .auto-showroom-hours { font-size: 17px; font-weight: 650; margin-top: 7px; }
 .auto-showroom-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 12px; }
 .auto-showroom-actions a { justify-content: center; gap: 10px; min-height: 60px; padding: 13px 16px; font-size: 19px; font-weight: 850; text-align:center; border-radius: 12px; background: #09285a; color: white; border: 2px solid #09285a; }
-.auto-showroom-actions a[href="#vehicules"] { background: #ffcf06; border-color: #ffcf06; color: #09285a; }
+.auto-showroom-actions a[href="#vehicules"] { background: #ffdb00; border-color: #ffdb00; color: #09285a; }
 .auto-showroom-actions a:hover { background:#174c89; color:white; }
-.auto-showroom-actions a[href="#vehicules"]:hover { background:#ffe16b;color:#09285a; }
+.auto-showroom-actions a[href="#vehicules"]:hover { background:#ffdb00;color:#09285a; }
 .auto-showroom-related { font-size: 19px; font-weight: 800; padding: 14px 0; }
 .auto-showroom-network h2 { font-size: 27px; font-weight: 850; }
 .auto-showroom-network li strong { font-size: 19px; font-weight: 800; }
