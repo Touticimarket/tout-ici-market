@@ -968,7 +968,7 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
 
  /* Fond jaune commun à toutes les pages. Les cartes, photos, formulaires,
     boutons, navigations et pied de page conservent leurs couleurs propres. */
- :root{--tim-page-yellow:#f5d76e}
+ :root{--tim-page-yellow:#ffdb00}
  html:root,html:root body:has(.tim-shell){background:#fff!important}
  html:root body .tim-shell.tim-shell:has(.tim-content),
  html:root body #tim-category-shell.tim-shell,
