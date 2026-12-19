@@ -1128,6 +1128,17 @@ html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:12.75%!
 html:root body:has(.tim-shell) header.tim-header.tim-header{justify-content:center!important;flex-wrap:wrap!important}
 html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{margin:0 auto!important;align-self:center!important}
 }
+
+/* Center navigation group on mobile without changing logo or header height. */
+@media(max-width:760px) and (orientation:portrait){
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:center!important;justify-content:center!important;margin-inline:auto!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center>a,.tim-premium-nav-center>details,.tim-premium-nav-right>a:not(.tim-premium-post)){justify-self:center!important;text-align:center!important}
+}
+@media(min-width:600px) and (max-width:999px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:grid!important;grid-template-columns:1fr 1fr 1fr auto!important;justify-items:center!important;align-items:center!important;gap:8px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center,.tim-premium-nav-right){display:contents!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{grid-column:4!important;justify-self:end!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
