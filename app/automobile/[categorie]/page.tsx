@@ -73,7 +73,7 @@ const equipementTabs=[
  {slug:"equipement-velos",label:"Équipements vélos",Icon:Bike,photo:"/auto-reel/velos.svg"},
  {slug:"services-mecaniques",label:"Services de réparation mécanique",Icon:Wrench,photo:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=480&h=280&q=80"},
  {slug:"pneus-jantes",label:"Pneus & Jantes",Icon:Disc3,photo:"https://images.unsplash.com/photo-1760688966178-a3745cc0e722?auto=format&fit=crop&w=720&h=720&q=85"},
- {slug:"pieces-accessoires",label:"Pièces & Accessoires auto",Icon:Armchair,photo:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=480&h=280&q=80"},
+ {slug:"pieces-accessoires",label:"Pièces & Accessoires auto",Icon:Armchair,photo:"/equipents%20pieces%20autos.png"},
  {slug:"entretien-consommables",label:"Entretien & Consommables",Icon:Droplet,photo:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=480&h=280&q=80"}
 ];
 /* Positions identiques à la grille Automobile validée : 5 colonnes x 2 rangées. */
