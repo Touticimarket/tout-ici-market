@@ -199,6 +199,8 @@ export default function AutomobilePage(){
 .auto-home .auto-search-callout-copy strong{font-size:clamp(12px,2.8vw,15px)!important}
 .auto-home .auto-search-callout-copy span{font-size:11px!important;line-height:1.25!important}
 .auto-home .auto-search-callout>a{font-size:12px!important;padding:7px 10px!important;line-height:1.2!important}
+.auto-home .auto-search-callout.auto-search-callout,.auto-home .auto-search-steps.auto-search-steps{display:none!important}
+
 .auto-home .auto-search-callout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;padding:4px 7px!important;gap:3px 6px!important;margin-bottom:4px!important;min-height:0!important}
 .auto-home .auto-search-callout-heading{gap:3px!important;padding:0!important;border:0!important}
 .auto-home .auto-search-callout-heading>span{font-size:20px!important}
