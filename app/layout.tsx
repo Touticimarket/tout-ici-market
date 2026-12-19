@@ -1146,6 +1146,13 @@ html:root body .tim-global-benefits.tim-home-benefits,html:root body:has(main.ti
 html:root body .tim-global-benefits.tim-home-benefits>div{flex:0 0 auto!important;min-width:0!important;font-size:clamp(7px,1.3vw,12px)!important;line-height:1.2!important;padding:0!important;white-space:nowrap!important;border:0!important}
 html:root body .tim-global-benefits.tim-home-benefits>div>strong{font-size:inherit!important;white-space:nowrap!important}
 }
+
+/* Mobile benefits: preserve all five labels on a single line. */
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:2px!important;padding:5px 2px!important;width:calc(100% - 8px)!important;aspect-ratio:auto!important;overflow-x:auto!important}
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div,html:root body:has(main.tim-home) .tim-global-benefits.tim-home-benefits.tim-home-benefits>div{flex:0 0 auto!important;min-width:0!important;min-height:0!important;font-size:clamp(5px,1.45vw,12px)!important;line-height:1.2!important;letter-spacing:-.1px!important;padding:0!important;white-space:nowrap!important;border:0!important}
+html:root body .tim-global-benefits.tim-home-benefits.tim-home-benefits>div>strong{font-size:inherit!important;white-space:nowrap!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
