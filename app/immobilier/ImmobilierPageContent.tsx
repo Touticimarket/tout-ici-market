@@ -44,7 +44,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  const professional=initialTransaction==="Immobilier professionnel";
  const dedicated=initialTransaction!=="Tous";
  const pageTypes=propertyTypes.filter(t=>t==="Tous les biens"||professional===professionalTypes.includes(t));
- const transactionBanner=({"Achat":"biens-immobiliers-a-vendre.png.png","Vente":"biens-immobiliers-a-vendre.png.png","Location":"a louer.png","Colocation":"colocation.png","Viager":"en viager.png","Location-accession":"location accesion.png","Immobilier neuf":"immo neuf.png","Autres transactions":"autres transactions.png"} as Record<string,string>)[initialTransaction];
+ const transactionBanner=({"Immobilier professionnel":"immo pro.png","Achat":"biens-immobiliers-a-vendre.png.png","Vente":"biens-immobiliers-a-vendre.png.png","Location":"a louer.png","Colocation":"colocation.png","Viager":"en viager.png","Location-accession":"location accesion.png","Immobilier neuf":"immo neuf.png","Autres transactions":"autres transactions.png"} as Record<string,string>)[initialTransaction];
  const [transaction,setTransaction]=useState(professional?"Tous":initialTransaction);
  const [keyword,setKeyword]=useState("");const [filtersOpen,setFiltersOpen]=useState(false);const [mapMode,setMapMode]=useState(false);
  const [propertyType,setPropertyType]=useState("Tous les biens");
