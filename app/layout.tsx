@@ -1122,6 +1122,20 @@ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-prem
 html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/93!important}
 html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:12.75%!important}
 }
+
+/* Reversible portrait-only trial: logo and four navigation items on one row. */
+@media(max-width:760px) and (orientation:portrait){
+html:root body:has(.tim-shell) header.tim-header.tim-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;padding:4px 5px!important;min-height:0!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:clamp(72px,25vw,124px)!important;max-width:124px!important;flex:0 0 auto!important;margin:0!important;align-self:center!important}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:50px!important;width:100%!important;height:auto!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex:1 1 0!important;width:auto!important;min-width:0!important;gap:2px!important;align-items:center!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(.tim-premium-nav-center,.tim-premium-nav-right){display:contents!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav :is(a,summary){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:clamp(8px,2.4vw,11px)!important;line-height:1.1!important;min-height:40px!important;padding:2px 0!important;white-space:nowrap!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav svg{width:15px!important;height:15px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{grid-column:auto!important;justify-self:stretch!important;margin:0!important;padding:3px 1px!important;font-size:0!important;min-width:0!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post::before{content:"＋";font-size:16px;line-height:1}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post::after{content:"Déposer";font-size:clamp(8px,2.4vw,11px);line-height:1.1}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
