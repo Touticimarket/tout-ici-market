@@ -1188,7 +1188,6 @@ html:root body #tim-category-shell#tim-category-shell main.immo-v2 .immo-visual-
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){aspect-ratio:60/17!important;height:auto!important;min-height:0!important;max-height:none!important}
 html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>svg.tim-reference-desktop,
 html:root body #tim-category-shell#tim-category-shell main .immo-visual-hero>svg.immo-visual-desktop{overflow:hidden!important}
-html:root body #tim-category-shell#tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.immo-visual-hero,.tim-auto-reference-hero)>.tim-premium-search.tim-premium-search{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;left:0!important;right:0!important;box-sizing:border-box!important}
 }
 `}</style>
     <ExactHomeHeader/>
