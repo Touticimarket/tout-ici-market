@@ -13,13 +13,13 @@ const categories=[
  {name:"Autres véhicules",description:"Tracteurs, engins agricoles et véhicules spécifiques...",slug:"autres-vehicules",image:"https://images.unsplash.com/photo-1689791649990-03f270b73ce3?auto=format&fit=crop&w=1200&q=85"},
 ];
 const equipements=[
- {name:"Équipement caravaning",icon:<Caravan size={33}/>,slug:"equipement-caravaning",photo:"/auto-reel/caravaning.svg"},
- {name:"Équipement nautisme",icon:<Sailboat size={33}/>,slug:"equipement-nautisme",photo:"/auto-reel/nautisme.svg"},
- {name:"Équipements vélos",icon:<Bike size={33}/>,slug:"equipement-velos",photo:"/auto-reel/velos.svg"},
- {name:"Services de réparation mécanique",icon:<Wrench size={33}/>,slug:"services-mecaniques",photo:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=480&h=280&q=80"},
- {name:"Pneus & Jantes",icon:<CircleDot size={33}/>,slug:"pneus-jantes",photo:"https://images.unsplash.com/photo-1760688966178-a3745cc0e722?auto=format&fit=crop&w=720&h=720&q=85"},
- {name:"Pièces & Accessoires auto",icon:<Armchair size={33}/>,slug:"pieces-accessoires",photo:"/equipents%20pieces%20autos.png"},
- {name:"Entretien & Consommables",icon:<Droplet size={33}/>,slug:"entretien-consommables",photo:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=480&h=280&q=80"},
+ {name:"Équipements, pièces et entretien auto",icon:<Armchair size={33}/>,slug:"equipement-auto",photo:"/equipents%20pieces%20autos.png"},
+ {name:"Équipements et accessoires moto",icon:<Wrench size={33}/>,slug:"equipement-moto",photo:"/equipements%20motos.png"},
+ {name:"Équipements nautiques",icon:<Sailboat size={33}/>,slug:"equipement-nautisme",photo:"/equipements%20nautique.png"},
+ {name:"Équipements camping-car et caravaning",icon:<Caravan size={33}/>,slug:"equipement-caravaning",photo:"/eaquipements%20camping%20car%20caravaning.png"},
+ {name:"Équipements vélos et trottinettes",icon:<Bike size={33}/>,slug:"equipement-velos",photo:"/equipements%20velos%20et%20trotinettes.png"},
+ {name:"Pneus et jantes",icon:<CircleDot size={33}/>,slug:"pneus-jantes",photo:"/pneus%20et%20jantes.png"},
+ {name:"Services et réparation mécanique",icon:<Wrench size={33}/>,slug:"services-mecaniques",photo:"/services%20et%20reparation%20mecanique.png"},
 ];
 export default function AutomobilePage(){
  return <main className="auto-home">

@@ -46,14 +46,15 @@ const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "nautisme":{title:"Nautisme",icon:"⛵",dbTypes:["nautisme","bateau","bateaux","jet-ski","voilier"]},
 "vans-amenages":{title:"Vans & Aménagés",icon:"🚐",dbTypes:["van","van-amenage","vans-amenages","fourgon-amenage"]},
 "autres-vehicules":{title:"Autres véhicules",icon:"🚜",dbTypes:["autres-vehicules","tracteur","tracteurs","engin"]},
-"equipement-auto":{title:"Équipement auto",icon:"⚙️",dbTypes:["equipement-auto"]},
-"equipement-caravaning":{title:"Équipement caravaning",icon:"🚍",dbTypes:["equipement-caravaning"]},
-"equipement-nautisme":{title:"Équipement nautisme",icon:"⛵",dbTypes:["equipement-nautisme"]},
-"equipement-velos":{title:"Équipements vélos",icon:"🚲",dbTypes:["equipement-velos"]},
-"services-mecaniques":{title:"Services de réparation mécanique",icon:"🛠️",dbTypes:["services-mecaniques"]},
-"pneus-jantes":{title:"Pneus & Jantes",icon:"⚙️",dbTypes:["pneus-jantes"]},
-"pieces-accessoires":{title:"Pièces & Accessoires auto",icon:"🔧",dbTypes:["pieces-accessoires","equipement-auto"]},
-"entretien-consommables":{title:"Entretien & Consommables",icon:"🧰",dbTypes:["entretien-consommables"]},
+"equipement-auto":{title:"Équipements, pièces et entretien auto",icon:"⚙️",dbTypes:["equipement-auto","pieces-accessoires","entretien-consommables"]},
+"equipement-moto":{title:"Équipements et accessoires moto",icon:"🏍️",dbTypes:["equipement-moto","equipement-motos"]},
+"equipement-caravaning":{title:"Équipements camping-car et caravaning",icon:"🚍",dbTypes:["equipement-caravaning"]},
+"equipement-nautisme":{title:"Équipements nautiques",icon:"⛵",dbTypes:["equipement-nautisme"]},
+"equipement-velos":{title:"Équipements vélos et trottinettes",icon:"🚲",dbTypes:["equipement-velos"]},
+"services-mecaniques":{title:"Services et réparation mécanique",icon:"🛠️",dbTypes:["services-mecaniques"]},
+"pneus-jantes":{title:"Pneus et jantes",icon:"⚙️",dbTypes:["pneus-jantes"]},
+"pieces-accessoires":{title:"Équipements, pièces et entretien auto",icon:"⚙️",dbTypes:["equipement-auto","pieces-accessoires","entretien-consommables"]},
+"entretien-consommables":{title:"Équipements, pièces et entretien auto",icon:"⚙️",dbTypes:["equipement-auto","pieces-accessoires","entretien-consommables"]},
 "autres-equipements":{title:"Autres équipements & services",icon:"⚙️",dbTypes:["autres-equipements"]}
 };
 const vehiculeTabs=[
@@ -68,13 +69,13 @@ const vehiculeTabs=[
  {slug:"autres-vehicules",label:"Autres véhicules",image:"https://images.unsplash.com/photo-1618346976725-71ee4a1ecc89?auto=format&fit=crop&w=960&h=560&q=85"}
 ];
 const equipementTabs=[
- {slug:"equipement-caravaning",label:"Équipement caravaning",Icon:Caravan,photo:"/auto-reel/caravaning.svg"},
- {slug:"equipement-nautisme",label:"Équipement nautisme",Icon:Sailboat,photo:"/auto-reel/nautisme.svg"},
- {slug:"equipement-velos",label:"Équipements vélos",Icon:Bike,photo:"/auto-reel/velos.svg"},
- {slug:"services-mecaniques",label:"Services de réparation mécanique",Icon:Wrench,photo:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=480&h=280&q=80"},
- {slug:"pneus-jantes",label:"Pneus & Jantes",Icon:Disc3,photo:"https://images.unsplash.com/photo-1760688966178-a3745cc0e722?auto=format&fit=crop&w=720&h=720&q=85"},
- {slug:"pieces-accessoires",label:"Pièces & Accessoires auto",Icon:Armchair,photo:"/equipents%20pieces%20autos.png"},
- {slug:"entretien-consommables",label:"Entretien & Consommables",Icon:Droplet,photo:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=480&h=280&q=80"}
+ {slug:"equipement-auto",label:"Équipements, pièces et entretien auto",Icon:Armchair,photo:"/equipents%20pieces%20autos.png"},
+ {slug:"equipement-moto",label:"Équipements et accessoires moto",Icon:Wrench,photo:"/equipements%20motos.png"},
+ {slug:"equipement-nautisme",label:"Équipements nautiques",Icon:Sailboat,photo:"/equipements%20nautique.png"},
+ {slug:"equipement-caravaning",label:"Équipements camping-car et caravaning",Icon:Caravan,photo:"/eaquipements%20camping%20car%20caravaning.png"},
+ {slug:"equipement-velos",label:"Équipements vélos et trottinettes",Icon:Bike,photo:"/equipements%20velos%20et%20trotinettes.png"},
+ {slug:"pneus-jantes",label:"Pneus et jantes",Icon:CircleDot,photo:"/pneus%20et%20jantes.png"},
+ {slug:"services-mecaniques",label:"Services et réparation mécanique",Icon:Wrench,photo:"/services%20et%20reparation%20mecanique.png"},
 ];
 /* Positions identiques à la grille Automobile validée : 5 colonnes x 2 rangées. */
 const tabPhotoPositions={
