@@ -1224,17 +1224,17 @@ html:root body #tim-category-shell#tim-category-shell .tim-premium-search.tim-pr
 /* Logo plus large, sans déformation ni débordement sur le bandeau. */
 @media(min-width:1000px){
 html:root body #tim-exact-header#tim-exact-header .tim-header-logo{overflow:hidden}
-html:root body #tim-exact-header#tim-exact-header .tim-header-logo img{transform:scale(1.17);transform-origin:center}
+html:root body #tim-exact-header#tim-exact-header .tim-header-logo img{transform:scale(1.39,1.17);transform-origin:center}
 }
 @media(max-width:760px) and (orientation:portrait){
 html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(45vw,160px)!important;max-width:160px!important;overflow:hidden}
-html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:60px!important;transform:scale(1.12);transform-origin:center}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:60px!important;transform:scale(1.39,1.12);transform-origin:center}
 }
 
 /* Même agrandissement du logo en mode paysage sur smartphone. */
 @media(max-width:999px) and (orientation:landscape) and (pointer:coarse){
 html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{overflow:hidden}
-html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{transform:scale(1.17);transform-origin:center}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{transform:scale(1.39,1.17);transform-origin:center}
 }
 
 /* Recherche : marges symétriques et profil moins haut, sans réduire le texte des cases. */
