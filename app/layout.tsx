@@ -1205,6 +1205,21 @@ html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-prem
 @media(min-width:600px) and (max-width:999px) and (orientation:landscape) and (pointer:coarse){
 html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:14px!important}
 }
+
+/* Recherche plus compacte : réduction du titre, lisibilité des champs préservée. */
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search,
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search{padding-top:10px!important;padding-bottom:12px!important}
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search h2,
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search h2{font-size:clamp(17px,1.65cqw,26px)!important;margin-bottom:8px!important}
+}
+@media(max-width:999px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search h2,
+html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search h2{font-size:13px!important;line-height:1.2!important;margin-bottom:4px!important}
+html:root body #tim-category-shell#tim-category-shell .tim-premium-search.tim-premium-search form :is(input,select),
+html:root body #tim-category-shell#tim-category-shell main .tim-premium-search.tim-premium-search form :is(input,select){font-size:12px!important}
+html:root body #tim-category-shell#tim-category-shell .tim-premium-search.tim-premium-search input::placeholder{font-size:inherit!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
