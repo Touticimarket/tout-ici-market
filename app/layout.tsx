@@ -1195,6 +1195,16 @@ html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-re
 html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search form{display:grid!important;grid-template-columns:362fr 339fr 383fr 294fr!important;gap:14px!important;height:auto!important;min-height:44px!important}
 html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search form :is(input,select,button){font-size:clamp(13px,1.18cqw,19px)!important;min-height:44px!important}
 }
+
+/* Typographie du bouton de dépôt uniquement, PC et mobile. */
+html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{font-size:clamp(16.5px,1.65vw,25px)!important;font-weight:900!important;-webkit-text-stroke:.25px currentColor}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:18px!important;font-weight:900!important;-webkit-text-stroke:.25px currentColor}
+@media(max-width:760px){
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:16px!important}
+}
+@media(min-width:600px) and (max-width:999px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:14px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
