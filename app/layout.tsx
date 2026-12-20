@@ -5,6 +5,7 @@ import MiaChat from "./components/MiaChat";
 import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
+import PhotoBranding from "./components/PhotoBranding";
 import type {ReactNode} from "react";
 import type { Metadata } from "next";
 import CollapsibleSiteShell from "./components/CollapsibleSiteShell";
@@ -12,8 +13,9 @@ export const metadata:Metadata={
  title:"TOUT ICI ANNONCES — Annonces gratuites pour les particuliers",
  description:"Tout acheter, tout vendre, tout trouver. Site d’annonces gratuites pour les particuliers : automobile, immobilier, maison, loisirs et plus encore.",
  metadataBase:new URL("https://tout-ici-market.vercel.app"),
- openGraph:{title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver. Découvrez les annonces gratuites pour les particuliers.",url:"https://tout-ici-market.vercel.app",siteName:"TOUT ICI ANNONCES",type:"website"},
- twitter:{card:"summary",title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
+ icons:{icon:[{url:"/accueil-valide/logo-tout-ici-annonces-20261220.webp",type:"image/webp"}]},
+ openGraph:{title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver. Découvrez les annonces gratuites pour les particuliers.",url:"https://tout-ici-market.vercel.app",siteName:"TOUT ICI ANNONCES",type:"website",images:[{url:"/accueil-valide/logo-tout-ici-annonces-20261220.webp",width:1672,height:941,alt:"TOUT ICI ANNONCES"}]},
+ twitter:{card:"summary",images:["/accueil-valide/logo-tout-ici-annonces-20261220.webp"],title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
 };
 export default function RootLayout({children}:{children:ReactNode}){
   return <html lang="fr"><body style={{margin:0,background:"#ffffff",fontFamily:"Arial,Helvetica,sans-serif"}}>
@@ -1241,6 +1243,7 @@ html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-re
       {children}
     </CollapsibleSiteShell>
     <PublicationFooter/>
+    <PhotoBranding/>
     <MiaChat/>
     <AudienceMeasurement/>
   </body></html>
