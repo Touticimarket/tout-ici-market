@@ -1257,6 +1257,16 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .t
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search form :is(.tim-premium-keyword,.tim-premium-field,input,select,button){min-height:36px!important;padding-block:3px!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search form .tim-premium-mic{height:28px!important;min-height:28px!important;margin:2px!important}
 }
+
+/* Bloc de recherche mobile : hauteurs explicites, texte et marges inchangés. */
+@media(max-width:760px), (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces']{padding-block:3px!important;min-height:0!important;height:auto!important;max-height:none!important;margin-block:0 6px!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] h2{margin:0 0 3px!important;line-height:1.1!important;min-height:0!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form{height:auto!important;min-height:0!important;max-height:none!important;row-gap:3px!important;align-items:center!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>:is(.tim-premium-keyword,.tim-premium-field,.tim-premium-submit){box-sizing:border-box!important;height:33px!important;min-height:33px!important;max-height:33px!important;padding-block:0!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>div>:is(input,select),html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>.tim-premium-submit{box-sizing:border-box!important;height:33px!important;min-height:33px!important;max-height:33px!important;line-height:1.2!important;padding-block:2px!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell .tim-premium-search.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form .tim-premium-mic{box-sizing:border-box!important;height:27px!important;min-height:27px!important;max-height:27px!important;margin-block:2px!important;padding-block:2px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
