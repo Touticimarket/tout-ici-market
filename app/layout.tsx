@@ -5,7 +5,6 @@ import MiaChat from "./components/MiaChat";
 import TransparentHeaderLogo from "./components/TransparentHeaderLogo";
 import AudienceMeasurement from "./components/AudienceMeasurement";
 import PublicationFooter from "./components/PublicationFooter";
-import PhotoBranding from "./components/PhotoBranding";
 import type {ReactNode} from "react";
 import type { Metadata } from "next";
 import CollapsibleSiteShell from "./components/CollapsibleSiteShell";
@@ -1243,7 +1242,6 @@ html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-re
       {children}
     </CollapsibleSiteShell>
     <PublicationFooter/>
-    <PhotoBranding/>
     <MiaChat/>
     <AudienceMeasurement/>
   </body></html>
