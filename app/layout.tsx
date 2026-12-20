@@ -1231,6 +1231,12 @@ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{
 html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:60px!important;transform:scale(1.12);transform-origin:center}
 }
 
+/* Même agrandissement du logo en mode paysage sur smartphone. */
+@media(max-width:999px) and (orientation:landscape) and (pointer:coarse){
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{overflow:hidden}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{transform:scale(1.17);transform-origin:center}
+}
+
 /* Recherche : marges symétriques et profil moins haut, sans réduire le texte des cases. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-premium-search.tim-premium-search,
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search,
