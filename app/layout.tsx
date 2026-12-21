@@ -1302,7 +1302,10 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:ha
 }
 
 
-html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces']{margin-block:0 8px!important;border:1px solid #d5e0ec!important;overflow:visible!important}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces']{margin-block:0 8px!important;border:1px solid #d5e0ec!important;overflow:visible!important;height:max-content!important;justify-content:flex-start!important;flex-direction:column!important}
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces']{top:auto!important}
+}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>:is(.tim-premium-keyword,.tim-premium-field){display:flex!important;align-items:center!important;background:#fff!important;gap:3px!important;padding-inline:4px!important;border:1px solid #d5e0ec!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>div>:is(input,select){flex:1!important;width:100%!important;border:0!important;background:transparent!important;color:#174e90!important;font-weight:800!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form input::placeholder{color:#174e90!important;font-weight:800!important;opacity:1!important}
