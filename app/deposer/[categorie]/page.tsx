@@ -100,7 +100,7 @@ export default function DeposerCategorie(){
  }
  if(!category)return <main style={{padding:28}}><h1>Catégorie non trouvée</h1><a href="/deposer">Voir toutes les catégories</a></main>;
  if(slug==="automobile"){router.replace("/automobile/deposer");return <p>Redirection vers le dépôt automobile…</p>}
- return <main className="depot-special">
+ return <main className={"depot-special"+(slug==="immobilier"?" depot-special-immo":"")}>
  <style>{`
  .depot-special{font-family:Arial,Helvetica,sans-serif;color:#082455;padding:8px 4px 32px}
  .depot-special *{box-sizing:border-box}
@@ -120,9 +120,31 @@ export default function DeposerCategorie(){
  .depot-special .video-drop{background:#f8fbff;border:2px dashed #adc6e6;padding:20px;border-radius:13px}
  .depot-special .caption{font-size:13px;color:#4f6280}
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
+
+ /* Dépôt immobilier : même largeur et ratio de bandeau que la page de dépôt générale. */
+ .depot-special.depot-special-immo{padding:0 0 32px;font-size:18px;line-height:1.45}
+ .depot-special-immo .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
+ .depot-special-immo .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
+ .depot-special-immo .head p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:0}
+ .depot-special-immo .head a{font-size:18px}
+ .depot-special-immo .steps span{font-size:16px;line-height:1.3}
+ .depot-special-immo .box h2{font-size:28px;line-height:1.25}
+ .depot-special-immo .box label{font-size:18px;line-height:1.4}
+ .depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important;line-height:1.35}
+ .depot-special-immo .box :is(p,small,.caption,.photo-quality){font-size:16px!important;line-height:1.5}
+ .depot-special-immo .box button.main{font-size:19px}
+ @media(max-width:700px){
+ .depot-special-immo .head{aspect-ratio:1024/315;min-height:205px;padding:16px}
+ .depot-special-immo .head h1{font-size:30px}
+ .depot-special-immo .head p,.depot-special-immo .head a{font-size:16px}
+ .depot-special-immo .box{padding:16px}
+ .depot-special-immo .box h2{font-size:24px}
+ .depot-special-immo .box label,.depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:17px!important}
+ .depot-special-immo .steps span{font-size:15px}
+ }
  `}</style>
  {slug==="mode-famille"&&<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Mode & Famille : une famille en ville"/>}
- <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
+ <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{slug==="immobilier"?"Déposer une annonce immobilière":<>{category.icone} Déposer une annonce : {category.nom}</>}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
  <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
