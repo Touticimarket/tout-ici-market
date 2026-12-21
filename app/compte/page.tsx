@@ -2,6 +2,7 @@
 import {usePathname} from "next/navigation";
 import {useEffect,useMemo,useState} from "react";
 import {supabase} from "../lib/supabaseClient";
+import VehicleCover from "../components/VehicleCover";
 import {Search,Heart,MessageSquare,UserRound,Plus,House,CarFront,Ship,BriefcaseBusiness,Sofa,Tag,Home,Eye,CalendarDays,Lightbulb,ChevronDown,ChartNoAxesCombined,Gift,ShieldCheck,LockKeyhole,UsersRound,Headset,LogOut,Settings,Star,Bell,CreditCard,HelpCircle,Pencil,Rocket,MoreVertical,CheckCircle2,ArrowRight} from "lucide-react";
 
 type Ad={id:string;titre:string;prix:number|null;statut:string;photos:string[];created_at:string;source:"auto"|"marketplace";ville:string};
@@ -61,7 +62,7 @@ function ImportedStock({uid}:{uid:string}){
  const chosen=cars.find(c=>c.id===selected);
  const photos=(c:ImportedCar)=>[...(c.photos||[]),...(Array.isArray(c.details_complementaires.photos_supplementaires)?c.details_complementaires.photos_supplementaires:[])];
  const gallery=chosen?photos(chosen):[];
- return <details id="stock" className="ac-box" open={typeof window!=="undefined"&&window.location.hash==="#stock"}><summary>Mon stock importé · {cars.length} véhicules · {cars.filter(c=>c.statut==="brouillon").length} brouillons</summary>
+ return <details id="stock" className="ac-box" open><summary>Mon stock importé · {cars.length} véhicules · {cars.filter(c=>c.statut==="brouillon").length} brouillons</summary>
  {chosen?<article><button onClick={()=>select("")}>← Retour au stock</button><h2>{chosen.titre}</h2><a href={"/compte/annonces/"+chosen.id}>Voir la fiche complète avec les photos →</a>
  <p>Réf. {chosen.details_complementaires.reference_pro} · {chosen.statut} · <strong>{price(chosen.prix)} {chosen.details_complementaires.prix_source_ht?"HT":""}</strong></p>
  {chosen.details_complementaires.controle_import&&<p style={{background:"#fff1b8",padding:14,borderRadius:8}}>{chosen.details_complementaires.controle_import}</p>}
@@ -75,7 +76,7 @@ function ImportedStock({uid}:{uid:string}){
  <label>Rechercher dans le stock<input type="search" value={filter} placeholder="Marque, modèle, référence" onChange={e=>setFilter(e.target.value)}/></label>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(245px,100%),1fr))",gap:12,marginTop:16}}>
  {cars.filter(c=>(c.titre+" "+c.details_complementaires.reference_pro).toLowerCase().includes(filter.trim().toLowerCase())).map(c=><button key={c.id} style={{textAlign:"left"}} onClick={()=>{setIndex(0);select(c.id);document.getElementById("stock")?.scrollIntoView()}}>
- <img loading="lazy" referrerPolicy="no-referrer" src={c.photos[0]} alt="" style={{width:"100%",height:165,objectFit:"contain",display:"block",marginBottom:10}}/>
+ <VehicleCover photos={photos(c)} title={c.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{width:"100%",aspectRatio:"16/10",objectFit:"contain",display:"block",marginBottom:10,background:"#fff",borderRadius:8}}/>
  {c.titre}<br/>{price(c.prix)} {c.details_complementaires.prix_source_ht?"HT":""} · {c.kilometrage.toLocaleString("fr-FR")} km<br/><small>Réf. {c.details_complementaires.reference_pro} · {photos(c).length} photos · {c.statut}</small>
  {c.details_complementaires.controle_import&&<div>À vérifier</div>}</button>)}</div></>}
  </details>
@@ -221,7 +222,7 @@ export default function MonCompte(){
     setAds([...vehicles,...others].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
     setFavCount((favs.data??[]).length);setConversationCount((convos.count??0)+(otherThreads.data?.length??0));setSavedCount(saved.count??0);
     setBusiness(company.data);setThreads(otherThreads.data??[]);
-    if(company.error||otherThreads.error||statistics.error||profile.error)setIssue("Certaines informations sont momentanément indisponibles.");
+    if(company.error||otherThreads.error||statistics.error||profile.error||auto.error||market.error)setIssue("Certaines informations sont momentanément indisponibles.");
     setStats((statistics.data??[]) as Listing[]);
     const ids=(favs.data??[] as Favorite[]).map(x=>x.annonce_id).slice(0,8);
     if(ids.length){
@@ -241,7 +242,7 @@ export default function MonCompte(){
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
  const isPro=!!business||["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
  const cover=garage||(Array.isArray(business?.photos_showroom)&&String(business.photos_showroom[0]).startsWith("https://")?String(business.photos_showroom[0]):"");
- return <main className="tim-account-dashboard">
+ return <main className={"tim-account-dashboard"+(proPage||isPro?" account-professional":"")}>
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
 html body:has(.tim-account-dashboard)>header.tim-header.tim-header{
@@ -512,30 +513,49 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .pro-grid :is(td,th){padding:9px;white-space:nowrap;border-bottom:1px solid #d6e0ef}
 .pro-grid :is(td,th):first-child{text-align:left}
 .pro-grid th{background:#09285a;color:white}
+
+.tim-account-dashboard .account-topbar{min-height:0;padding:5px 4px 8px}
+.tim-account-dashboard.account-professional{font-size:20px;line-height:1.55}
+.account-professional .dash-hero h1{font-size:clamp(34px,4vw,52px)}
+.account-professional .dash-hero p,.account-professional .identity .id-small{font-size:20px}
+.account-professional .identity h2,.account-professional .ac-box h2,.account-professional .panel h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
+.account-professional h3{font-size:25px}
+.account-professional .overview,.account-professional .mia strong{font-size:25px}
+.account-professional .profile-link,.account-professional .account-quick a,.account-professional .panel-header a,.account-professional .ad-actions a{font-size:18px;white-space:normal}
+.account-professional .stat b,.account-professional .pro-kpis strong{font-size:34px}
+.account-professional .stat small,.account-professional .pro-kpis div,.account-professional .pro-grid,.account-professional .ac-info dt,.account-professional .adtext small,.account-professional .account-admetrics,.account-professional .trust small{font-size:18px}
+.account-professional .adtext strong,.account-professional .adtext b,.account-professional .fav-card strong,.account-professional .fav-card b,.account-professional .trust strong,.account-professional .empty,.account-professional .mia p{font-size:20px;white-space:normal}
+.account-professional .mia a,.account-professional .sign-in-notice p,.account-professional .work-content>p{font-size:18px!important}
+.tim-account-dashboard.account-professional :is(.ac-box,.ac-editor) :is(button,input,select,label,summary){font-size:20px}
+.account-professional .panel-header,.account-professional .sign-in-notice{flex-wrap:wrap}
+.account-professional .profile-controls{min-width:0}
+.account-professional .stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.account-professional .adrow{flex-wrap:wrap}
+.account-professional .ad-actions{max-width:none;flex-wrap:wrap}
+.account-professional .ac-info{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.account-professional .pro-listing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.account-professional .ac-box .pro-listing-card{display:block;overflow:hidden;border:1px solid #d5e0ec;border-radius:12px;text-decoration:none;color:#102852}
+.account-professional .pro-listing-card>div{padding:14px}
+.account-professional .pro-listing-card :is(strong,b,small){display:block;font-size:20px}
+.account-professional .pro-listing-card b{color:#104bb2;font-size:24px}
+.account-professional .pro-listing-card small{color:#087044;font-size:17px}
+.account-professional .pro-photo-empty{display:grid;place-items:center;aspect-ratio:16/10;background:#edf4ff;color:#536682}
+@media(max-width:600px){
+.account-professional .profile-controls{flex-wrap:wrap}
+.account-professional .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-professional .stat{flex-wrap:wrap;align-items:flex-start}
+.account-professional .stat small{font-size:17px}
+.account-professional .dash-hero p,.account-professional .identity .id-small{font-size:18px}
+.account-professional .pro-listing-grid{grid-template-columns:1fr}
+.account-professional .profile-link{font-size:17px}
+}
 `}</style>
  <header className="account-topbar">
 
-  <nav className="account-mainnav" aria-label="Rubriques du site">
-<a href="/">Accueil</a><a href="/automobile">Véhicules</a>
-      <a href="/immobilier">Immobilier</a>
-      <a href="/emploi">Emploi</a>
-      <a href="/materiel-pro">Matériel pro</a>
-      <a href="/maison-jardin">Maison, Bricolage &amp; Jardin</a>
-      <a href="/telephones">High-Tech &amp; Électro</a>
-      <a href="/vacances-loisirs">Voyages &amp; Séjours</a>
-      <a href="/loisirs-culture">Loisirs &amp; Culture</a>
-      <a href="/mode-famille">Mode & Famille</a>
-      <a href="/bon-plan">Bon plan</a>
-      <a href="/autres">Autres</a>
-    
-
-
-  </nav>
   <div className="account-quick">
    <a className="profile-link" href={proPage?"/compte":"/compte/pro"}>{proPage?"Mon compte":"Mon compte professionnel"}</a>
    <a className="account-quick-link" href="/favoris"><Heart size={20}/><span>Favoris</span></a>
    <a className="account-quick-link" href="/compte/messages"><MessageSquare size={20}/><span>Messages</span>{conversationCount>0?<span className="count">{conversationCount}</span>:null}</a>
-   <a className="account-post" href="/deposer"><Plus size={16}/>Déposer une annonce</a>
    <a href="/compte/profil" aria-label="Accéder à mon profil" className="tiny-avatar">{avatarUrl&&userId?<img src={avatarUrl} alt="Avatar du compte"/>:<UserRound size={20}/>}</a>
   </div>
  </header>
@@ -550,7 +570,8 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
  <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
  </section>}
- {isPro&&userId&&<ImportedStock uid={userId}/>}
+ {isPro&&userId&&<section className="ac-box pro-live-listings"><div className="panel-header"><h2>Mes annonces publiées</h2><a href="/compte/annonces">Toutes mes annonces →</a></div>{busy?<p>Chargement des annonces…</p>:online.length?<div className="pro-listing-grid">{online.map(a=><a key={a.source+a.id} className="pro-listing-card" href={a.source==="auto"?"/annonce/"+a.id:"/annonces/"+a.id}><VehicleCover photos={a.photos} title={a.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{display:"block",width:"100%",aspectRatio:"16/10",objectFit:"cover",background:"#edf4ff"}}/><div><strong>{a.titre}</strong><b>{price(a.prix)}</b><small>En ligne{a.ville?" · "+a.ville:""}</small></div></a>)}</div>:<p>Aucune annonce publiée actuellement.{ads.some(a=>a.statut==="brouillon")?" Les brouillons restent disponibles dans votre espace de gestion.":""}</p>}</section>}
+  {isPro&&userId&&<ImportedStock uid={userId}/>}
  <section className="dash-hero"><div><h1>{proPage||isPro?"Mon compte professionnel":"Mon compte"}</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
  </section>
@@ -569,7 +590,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  <div className="dash-columns">
  <section className="panel"><div className="panel-header"><h2>Mes annonces</h2><a href="/compte/annonces">Voir toutes mes annonces →</a></div>
  {ads.length===0?<p className="empty">{busy?"Chargement des annonces…":userId?"Vous n’avez pas encore déposé d’annonce.":"Connectez-vous pour retrouver les annonces que vous avez publiées."} <a href={userId?"/deposer":"/compte/profil"} style={{color:"#114bb9",fontWeight:900}}>{userId?"Déposer ma première annonce →":"Se connecter →"}</a></p>:ads.slice(0,4).map(a=><div className="adrow" key={a.source+a.id}>
- {a.photos?.[0]?<img src={a.photos[0]} alt="Photographie de l'annonce" />:<span className="picture-empty">📷</span>}
+ <VehicleCover photos={a.photos} title={a.titre} fallback={<span className="picture-empty">📷</span>}/>
  <div className="adtext"><strong title={a.titre}>{a.titre}</strong><b>{price(a.prix)}</b><small>{isLive(a.statut)?"🟢 En ligne":a.statut} · {a.ville}</small>{a.source==="auto"&&<small style={{display:"block",marginTop:4}}>◉ {adViews(a.id).toLocaleString("fr-FR")} vues suivies</small>}</div>
  <div className="account-admetrics"><span><Eye size={13}/> {adViews(a.id)} vues</span><span><Heart size={13}/> {metricFor(a.id)?.favoris??0} favoris</span><span><MessageSquare size={13}/> {metricFor(a.id)?.recus??0} messages reçus</span></div>
  <div className="ad-actions">{a.source==="auto"&&a.statut==="brouillon"&&<a href={"/compte/annonces/"+a.id}>Fiche et photos</a>}<a href="/compte/annonces"><Pencil size={13}/> Modifier</a><a className={isLive(a.statut)?"boost-action":"reactivate-action"} href="/compte/annonces"><Rocket size={13}/>{isLive(a.statut)?"Booster":"Gérer"}</a><a className="more-action" href={a.source==="auto"?"/annonce/"+a.id:"/compte/annonces"} title="Consulter l’annonce"><MoreVertical size={14}/></a></div>
