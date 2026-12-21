@@ -98,11 +98,11 @@ const price=(v:number|null)=>v==null?"Prix non renseigné":Number(v).toLocaleStr
 const bucket=supabase.storage.from("compte-medias");
 const localDay=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"});
 function Portrait({uid,change,garage=false}:{uid:string;change:(url:string)=>void;garage?:boolean}){
- const [letters,setLetters]=useState(""),[color,setColor]=useState("#1248b7"),[icon,setIcon]=useState(""),[notice,setNotice]=useState(""),[working,setWorking]=useState(false);
+ const [letters,setLetters]=useState(""),[color,setColor]=useState("#1248b7"),[icon,setIcon]=useState(""),[notice,setNotice]=useState(""),[working,setWorking]=useState(false),[hasImage,setHasImage]=useState(false);
  const path=uid+(garage?"/garage.jpg":"/avatar.jpg");
  useEffect(()=>{let active=true;bucket.list(uid,{search:garage?"garage.jpg":"avatar.jpg"}).then(async r=>{
  if(!r.data?.some(o=>uid+"/"+o.name===path))return;
- const {data}=await bucket.createSignedUrl(path,86400);if(active&&data)change(data.signedUrl);
+ const {data}=await bucket.createSignedUrl(path,86400);if(active&&data){change(data.signedUrl);setHasImage(true)}
  });return()=>{active=false}},[path]);
  async function save(file?:File){
  if(working)return;
@@ -125,11 +125,13 @@ function Portrait({uid,change,garage=false}:{uid:string;change:(url:string)=>voi
  const result=await bucket.upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"0"});
  if(result.error)throw Error();
  const {data}=await bucket.createSignedUrl(path,86400);if(!data)throw Error();
- change(data.signedUrl);setNotice("Image enregistrée dans votre compte.");
+ change(data.signedUrl);setHasImage(true);setNotice("Image enregistrée dans votre compte.");
  }catch(e){setNotice(e instanceof Error&&e.message.startsWith("Choisissez")?e.message:"Image non enregistrée. Vérifiez le format puis réessayez.")}finally{setWorking(false)}
  }
- return <details className="ac-editor" open={garage||undefined}><summary>{garage?"Photo du garage ou de l’établissement":"Photo ou avatar"}</summary>
- <label>{garage?"Photo privée du tableau de bord":"Photo de profil"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={working} onChange={e=>{const f=e.target.files?.[0];if(f)void save(f);e.target.value=""}}/></label>
+ async function removeGarage(){if(!garage||working||!hasImage||!confirm("Supprimer cette bannière privée ?"))return;setWorking(true);try{const {data:{user}}=await supabase.auth.getUser();if(!user||user.id!==uid)throw Error();const r=await bucket.remove([path]);if(r.error||!r.data?.length)throw Error();change("");setHasImage(false);setNotice("Bannière supprimée.")}catch{setNotice("Suppression impossible. Réessayez.")}finally{setWorking(false)}}
+ return <details className="ac-editor" open={garage||undefined}><summary>{garage?"Bannière du garage ou de l’établissement":"Photo ou avatar"}</summary>
+ <label>{garage?(hasImage?"Remplacer la bannière (JPG, PNG, WebP)":"Ajouter une bannière privée (JPG, PNG, WebP)"):"Photo de profil"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={working} onChange={e=>{const f=e.target.files?.[0];if(f)void save(f);e.target.value=""}}/></label>
+ {garage&&hasImage&&<button type="button" disabled={working} onClick={()=>void removeGarage()}>Supprimer la bannière privée</button>}
  {!garage&&<><h3>Créer mon avatar</h3><div className="ac-line">
  <span className="ac-preview" style={{background:color}}>{icon||letters.toUpperCase()||"?"}</span>
  <label>Initiales<input maxLength={2} placeholder="AB" value={letters} onChange={e=>{setLetters(e.target.value);setIcon("")}}/></label>
@@ -494,7 +496,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .ac-content{max-height:65vh;overflow:auto;padding:8px}
 .tim-account-dashboard .ac-box a{color:#104bb2;font-weight:750;text-decoration:underline}
 .tim-account-dashboard .ac-garage{
- display:block;width:100%;height:auto;aspect-ratio:3/1;max-height:none;
+ display:block;width:100%;height:clamp(100px,19vw,240px);
  object-fit:cover;object-position:center center;background:#f3f6fb;
  border-radius:12px;margin:14px 0 0;
 }
@@ -562,10 +564,10 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {proPage&&!busy&&!isPro&&<ProSetup uid={userId}/>}
  {isPro&&userId&&cover&&<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>}
  {isPro&&userId&&<section className="ac-box">
- {!cover&&<div className="pro-cover">Ajoutez la photo de votre garage ou établissement ci-dessous</div>}
+ {!cover&&<div className="pro-cover" style={{padding:"14px 12px"}}>Ajoutez une bannière de votre établissement ci-dessous</div>}
  <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
  <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
- <Portrait uid={userId} change={setGarage} garage/>
+ <Portrait key={userId+"/garage"} uid={userId} change={setGarage} garage/>
  {business&&<details><summary>Coordonnées, horaires et informations professionnelles</summary><dl className="ac-info">
  {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
  <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
