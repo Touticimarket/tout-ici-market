@@ -2,7 +2,7 @@
 import {ParcelFields} from "../../components/ParcelDelivery";
 import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../lib/parcelDelivery";
 
-import ListingVideoInput from "../../components/ListingVideoInput";
+import ListingVideoInput, {readVideoDurationSeconds} from "../../components/ListingVideoInput";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
 import {acceptsPropertyTour,propertyTourUrl} from "../../lib/propertyTour";
@@ -68,6 +68,7 @@ export default function DeposerCategorie(){
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
   if(photos.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>10*1024*1024)){setMessage("Les photos doivent être au format JPG, PNG ou WEBP et ne pas dépasser 10 Mo chacune.");return}
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
+  if(slug==="immobilier"&&video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
   setBusy(true);
   const {data:ad,error:insertError}=await supabase.from("annonces_marketplace").insert({
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
@@ -122,25 +123,31 @@ export default function DeposerCategorie(){
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
 
  /* Dépôt immobilier : même largeur et ratio de bandeau que la page de dépôt générale. */
- .depot-special.depot-special-immo{padding:0 0 32px;font-size:18px;line-height:1.45}
+ html:root body .tim-shell.tim-no-sidebar:has(>.tim-content>.depot-special-immo){width:calc(100% - 32px)!important;max-width:1564px!important;padding-inline:0!important;margin-inline:auto!important}
+ .depot-special.depot-special-immo{padding:0 0 32px;font-size:20px;line-height:1.45}
+ .depot-special-immo .listing-video-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .depot-special-immo .listing-video-heading label{flex:1 1 240px;min-width:0}
+ .depot-special-immo .listing-video-option{border:1px solid #d5e0ec;border-radius:10px;padding:10px 14px;background:#f4f8ff;color:#174e90;font-size:17px;font-weight:700}
+ .depot-special-immo .listing-video-option strong{color:#082455}
+ @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content>.depot-special-immo){width:calc(100% - 16px)!important}}
  .depot-special-immo .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
  .depot-special-immo .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
  .depot-special-immo .head p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:0}
  .depot-special-immo .head a{font-size:18px}
- .depot-special-immo .steps span{font-size:16px;line-height:1.3}
- .depot-special-immo .box h2{font-size:28px;line-height:1.25}
- .depot-special-immo .box label{font-size:18px;line-height:1.4}
- .depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important;line-height:1.35}
- .depot-special-immo .box :is(p,small,.caption,.photo-quality){font-size:16px!important;line-height:1.5}
- .depot-special-immo .box button.main{font-size:19px}
+ .depot-special-immo .steps span{font-size:19px;line-height:1.3;flex:1 1 150px;text-align:center}
+ .depot-special-immo .box h2{font-size:32px;line-height:1.25}
+ .depot-special-immo .box label{font-size:20px;line-height:1.4}
+ .depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:20px!important;line-height:1.35}
+ .depot-special-immo .box :is(p,small,.caption,.photo-quality){font-size:18px!important;line-height:1.5}
+ .depot-special-immo .box button.main{font-size:21px}
  @media(max-width:700px){
  .depot-special-immo .head{aspect-ratio:1024/315;min-height:205px;padding:16px}
  .depot-special-immo .head h1{font-size:30px}
  .depot-special-immo .head p,.depot-special-immo .head a{font-size:16px}
  .depot-special-immo .box{padding:16px}
- .depot-special-immo .box h2{font-size:24px}
- .depot-special-immo .box label,.depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:17px!important}
- .depot-special-immo .steps span{font-size:15px}
+ .depot-special-immo .box h2{font-size:26px}
+ .depot-special-immo .box label,.depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important}
+ .depot-special-immo .steps span{font-size:17px;flex:1 1 125px}
  }
  `}</style>
  {slug==="mode-famille"&&<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Mode & Famille : une famille en ville"/>}
@@ -159,7 +166,7 @@ export default function DeposerCategorie(){
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
  </label>}
- <ListingVideoInput file={video} onChange={setVideo} maxMb={100}/>
+ <ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={slug==="immobilier"?20:undefined} showMinuteOption={slug==="immobilier"}/>
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
