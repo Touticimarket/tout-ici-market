@@ -11,12 +11,25 @@ const etapes=[
  {titre:"Vérifiez et prévisualisez",description:"Relisez votre annonce avant publication.",icone:"◉"},
  {titre:"Publiez votre annonce",description:"Confirmez votre dépôt gratuitement.",icone:"✓"}
 ];
+const officialLogo="/accueil-valide/logo-tout-ici-annonces-fond-bandeau.webp";
+// Les photos d'origine restent intactes. Les écrans reprennent exactement le logo de l'en-tête.
+function MiaBanner({suffix}:{suffix:string}){
+ const screen="mia-laptop-"+suffix, phone="mia-phone-"+suffix;
+ return <div className="mia-banner-frame"><svg className="mia-screen-branding" viewBox="0 0 1500 440" role="img" aria-label="MIA vous accompagne : une annonce claire et complète, plus de visibilité et plus de contacts. Logo officiel TOUT ICI ANNONCES sur l’ordinateur et le téléphone.">
+  <defs><clipPath id={screen}><polygon points="1048,194 1338,181 1330,247 1320,250 1308,389 1020,378"/></clipPath><clipPath id={phone}><polygon points="1331,256 1413,259 1400,441 1317,437"/></clipPath></defs>
+  <image href="/depot/mia-bandeau-valide.webp" width="1500" height="500"/>
+  <g clipPath={`url(#${screen})`}><polygon points="1048,194 1338,181 1330,247 1320,250 1308,389 1020,378" fill="#f7f9fa"/><image href={officialLogo} width="270" height="152" transform="matrix(1,-.047,-.12,1,1045,216)"/></g>
+  <g clipPath={`url(#${phone})`}><polygon points="1331,256 1413,259 1400,441 1317,437" fill="#f9fafb"/><image href={officialLogo} width="84" height="47.25" transform="matrix(1,.035,-.08,1,1326,319)"/></g>
+ </svg></div>
+}
 export default function ChoisirCategorie(){
 return <main className="depot-entry">
 <style>{`
 body:has(.depot-entry){background:#f8fafe!important}
 /* Page de dépôt : la liste Rubriques reste compacte à gauche, sans occuper la page. */
-html body:has(.depot-entry) .tim-shell{display:grid!important;grid-template-columns:255px minmax(0,1fr)!important;gap:14px!important;max-width:1800px!important;padding:12px 14px!important;margin:0 auto!important;align-items:start!important}
+html body:has(.depot-entry) .tim-shell{display:grid!important;grid-template-columns:255px minmax(0,1fr)!important;gap:14px!important;max-width:1564px!important;padding:12px 0!important;margin:0 auto!important;align-items:start!important}
+html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-entry){box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;padding:12px 0 25px!important;margin-inline:auto!important}
+@media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-entry){width:calc(100% - 16px)!important;padding:8px 0 25px!important}}
 html body:has(.depot-entry) .tim-sidebar{display:block!important;position:sticky!important;top:12px!important;width:auto!important;max-width:255px!important;padding:8px!important;border-radius:12px!important}
 html body:has(.depot-entry) .tim-sidebar-title{display:block!important;font-size:16px!important;padding:12px 8px!important}
 html body:has(.depot-entry) .tim-sidebar a:not(.tim-auto-sidebar-post){min-height:53px!important;padding:10px 7px!important;gap:9px!important;font-size:clamp(14px,1.05vw,17px)!important;line-height:1.25!important}
@@ -145,13 +158,14 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
   max-height:none!important;object-fit:cover!important;
   object-position:center top!important;margin:0!important;padding:0!important;
 }
+ .depot-entry .reference-top .depot-hero-branding{display:block;width:100%;height:auto;aspect-ratio:1024/315} .depot-entry .mia-banner-frame .mia-screen-branding{display:block;width:100%;height:100%}
  .depot-entry .cards.depot-home-tiles{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}
 .depot-entry .depot-home-tiles .card{position:relative!important;display:block!important;aspect-ratio:1.55!important;width:100%!important;overflow:hidden!important;border-radius:10px!important;background:#174e90!important;border:0!important}
 .depot-entry .depot-home-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - 38px);background:white;overflow:hidden}
 .depot-entry .depot-home-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#174e90;color:#ffdb00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px;line-height:1.1}
 @media(max-width:760px){.depot-entry .cards.depot-home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `}</style>
-<div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><img src="/depot/reference-haut.webp" alt="Publiez votre annonce en quelques minutes : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers" /></div>
+<div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><svg className="depot-hero-branding" viewBox="0 0 1024 315" role="img" aria-label="Publiez votre annonce en quelques minutes sur TOUT ICI ANNONCES : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers"><defs><linearGradient id="depot-brand-bg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#052044"/><stop offset="1" stopColor="#092d49"/></linearGradient><linearGradient id="depot-brand-mask" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="white" stopOpacity="0"/><stop offset=".18" stopColor="white"/><stop offset=".82" stopColor="white"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient><mask id="depot-brand-fade"><rect x="201" y="191" width="94" height="22" fill="url(#depot-brand-mask)"/></mask></defs><image href="/depot/reference-haut.webp" width="1024" height="315"/><rect x="201" y="191" width="94" height="22" fill="url(#depot-brand-bg)" mask="url(#depot-brand-fade)"/><text x="202" y="207" fontFamily="Arial, Helvetica, sans-serif" fontSize="15.3" fontWeight="bold" fontStyle="italic" fill="#fff">ANNONCES</text></svg></div>
 <section className="depot-reference-steps" aria-label="Les cinq étapes pour déposer votre annonce">
   <h2>Déposez maintenant votre annonce.</h2>
   <p>Consultez les rubriques ci-dessous, choisissez votre catégorie et publiez votre annonce en toute simplicité.</p>
@@ -163,11 +177,11 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 <div className="cards depot-home-tiles">{naturalHomeTiles.map(([label,href,x,y,w],i)=><Link className="card" href={depotOrder[i]==="automobile"?"/automobile/deposer":"/deposer/"+depotOrder[i]} key={href} aria-label={label}><svg className="depot-home-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="depot-home-label">{label}</span></Link>)}</div>
 </section>
 <div className="approved-lower">
-<div className="mia-banner-frame"><img src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une conseillère souriante avec un casque téléphonique, une annonce claire et complète, plus de visibilité et plus de contacts. Le logo officiel TOUT ICI ANNONCES apparaît sur l'ordinateur et le téléphone." /></div>
+<MiaBanner suffix="pc"/>
 <img src="/depot/garanties-reference.webp" alt="Paiement sécurisé, support 7 jours sur 7, annonces vérifiées, zéro commission et communauté fiable" />
 </div>
 <div className="mobile-lower">
-<div className="mia-banner-frame"><img className="mia-approved-mobile" src="/depot/mia-bandeau-valide.webp" alt="MIA vous accompagne : une annonce claire et complète, plus de visibilité et plus de contacts." /></div>
+<MiaBanner suffix="mobile"/>
 <div className="trust"><div><b>🔒 CONFIDENTIALITÉ</b>Gardez la maîtrise de vos informations</div><div><b>📷 PHOTOS & VIDÉO</b>Présentez votre bien simplement</div><div><b>✓ INFORMATIONS EXACTES</b>Relisez vos informations avant publication</div><div><b>♡ GRATUIT POUR LES PARTICULIERS</b>Déposez gratuitement votre annonce</div></div></div>
 <p style={{textAlign:"center",fontSize:14,margin:"18px 0"}}><a href="/reglement-annonces">Règlement général des annonces et produits interdits</a></p></main>;
 }
