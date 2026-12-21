@@ -123,13 +123,13 @@ export default function DeposerCategorie(){
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
 
  /* Dépôt immobilier : même largeur et ratio de bandeau que la page de dépôt générale. */
- html:root body .tim-shell.tim-no-sidebar:has(>.tim-content>.depot-special-immo){width:calc(100% - 32px)!important;max-width:1564px!important;padding-inline:0!important;margin-inline:auto!important}
+ html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-immo){width:calc(100% - 32px)!important;max-width:1564px!important;padding-inline:0!important;margin-inline:auto!important}
  .depot-special.depot-special-immo{padding:0 0 32px;font-size:20px;line-height:1.45}
  .depot-special-immo .listing-video-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
  .depot-special-immo .listing-video-heading label{flex:1 1 240px;min-width:0}
  .depot-special-immo .listing-video-option{border:1px solid #d5e0ec;border-radius:10px;padding:10px 14px;background:#f4f8ff;color:#174e90;font-size:17px;font-weight:700}
  .depot-special-immo .listing-video-option strong{color:#082455}
- @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content>.depot-special-immo){width:calc(100% - 16px)!important}}
+ @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-immo){width:calc(100% - 16px)!important}}
  .depot-special-immo .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
  .depot-special-immo .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
  .depot-special-immo .head p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:0}
