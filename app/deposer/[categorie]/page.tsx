@@ -11,8 +11,8 @@ import {optimizeListingPhoto} from "../../lib/photoQuality";
 import {useEffect,useMemo,useState} from "react";
 import {useParams,usePathname,useRouter} from "next/navigation";
 import {supabase} from "../../lib/supabaseClient";
-import {depotCategories,getDepotCategory,modeFamilleStorageCategory,natureGroup,natureSubcategories} from "../categories";
-import UniformCategoryBanner from "../../components/UniformCategoryBanner";
+import {depotCategories,getDepotCategory,modeFamilleStorageCategory,natureGroup,natureSubcategories,categoryDetailFields,metierOptions,marketplaceConditions} from "../categories";
+
 import StayFields from "../../components/StayFields";
 import {natureRulesVersion} from "../../lib/natureRules";
 import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/stayAvailability";
@@ -26,6 +26,8 @@ export default function DeposerCategorie(){
  const routeSlug=typeof params.categorie==="string"?params.categorie:pathname==="/deposer/mode-famille"?"mode-famille":"";
  const slug=["mode-accessoires","famille"].includes(routeSlug)?"mode-famille":routeSlug;
  const category=getDepotCategory(slug);
+ const standardBanner=["immobilier","emploi-services","materiel-pro","maison-bricolage-jardin","tv-telephonie-informatique","loisirs-voyages","loisirs-culture","mode-famille","autres"].includes(slug);
+ const bannerTitle=slug==="emploi-services"?"Publiez votre offre d’emploi en quelques minutes":slug==="immobilier"?"Déposez votre annonce immobilière en quelques minutes":"Déposez votre annonce "+(category?.nom??"")+" en quelques minutes";
  const {options:brandOptions}=useMarketplaceBrands(slug,!!category?.champs.some(field=>field.key==="marque"));
  const brands=useMemo(()=>brandOptions.map(({nom})=>({id:nom,nom})),[brandOptions]);
  const [photos,setPhotos]=useState<File[]>([]);
@@ -50,7 +52,7 @@ export default function DeposerCategorie(){
  const [stay,setStay]=useState<StaySettings>(emptyStay);
  const propertyTour=acceptsPropertyTour(slug,sousCategorie);
  const seasonal=isStay(slug,sousCategorie,fields.transaction);
- const travel=slug==="loisirs-voyages"&&["Voyages","Croisières","Week-ends et courts séjours"].includes(sousCategorie);
+ const travel=slug==="loisirs-voyages"&&["Voyages","Croisières","Week-ends et courts séjours","Séjours tout compris","Circuits touristiques","Séjours bien-être et thalassothérapie","Parcs de loisirs et séjours en famille","Séjours au ski","Dernière minute"].includes(sousCategorie);
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  const [natureConfirmed,setNatureConfirmed]=useState(false);
  const nature=slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie);
@@ -74,7 +76,7 @@ export default function DeposerCategorie(){
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
   if(photos.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>10*1024*1024)){setMessage("Les photos doivent être au format JPG, PNG ou WEBP et ne pas dépasser 10 Mo chacune.");return}
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
-  if(slug==="immobilier"&&video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
+  if(standardBanner&&video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
   setBusy(true);
   let immoData:Record<string,unknown>={};
   if(slug==="immobilier"){
@@ -94,7 +96,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -115,13 +117,13 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
  if(!category)return <main style={{padding:28}}><h1>Catégorie non trouvée</h1><a href="/deposer">Voir toutes les catégories</a></main>;
  if(slug==="automobile"){router.replace("/automobile/deposer");return <p>Redirection vers le dépôt automobile…</p>}
- return <main className={"depot-special"+(slug==="immobilier"?" depot-special-immo":"")}>
+ return <main className={"depot-special"+(standardBanner?" depot-special-standard":"")+(slug==="immobilier"?" depot-special-immo":"")}>
  <style>{`
  .depot-special{font-family:Arial,Helvetica,sans-serif;color:#082455;padding:8px 4px 32px}
  .depot-special *{box-sizing:border-box}
@@ -140,82 +142,84 @@ export default function DeposerCategorie(){
  .depot-special button.main{background:#ffdb00;color:#082455;border:0;border-radius:11px;padding:14px 21px;font-weight:900;font-size:16px;cursor:pointer}
  .depot-special .video-drop{background:#f8fbff;border:2px dashed #adc6e6;padding:20px;border-radius:13px}
  .depot-special .caption{font-size:13px;color:#4f6280}
+ .depot-approved-hero{margin:0 0 12px;width:100%}.depot-approved-hero .depot-back-category{display:inline-block;margin:0 0 8px;color:#174e90;font-size:15px;font-weight:650}.depot-approved-hero img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:12px}.depot-approved-hero h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ @media(max-width:700px){.depot-approved-hero h1{position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin:9px 0 0;font-size:clamp(20px,5vw,27px);line-height:1.2;color:#082455}.depot-approved-hero img{border-radius:8px}}
+
  @media(max-width:700px){.depot-special .row{grid-template-columns:1fr}}
 
  /* Dépôt immobilier : même largeur et ratio de bandeau que la page de dépôt générale. */
- html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-immo){width:calc(100% - 32px)!important;max-width:1564px!important;padding-inline:0!important;margin-inline:auto!important}
- .depot-special.depot-special-immo{padding:0 0 32px;font-size:20px;line-height:1.45}
- .depot-special-immo .listing-video-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
- .depot-special-immo .listing-video-heading label{flex:1 1 240px;min-width:0}
- .depot-special-immo .listing-video-option{border:1px solid #d5e0ec;border-radius:10px;padding:10px 14px;background:#f4f8ff;color:#174e90;font-size:17px;font-weight:700}
- .depot-special-immo .listing-video-option strong{color:#082455}
- .depot-special-immo .immo-video-highlight{margin:18px 0 22px;padding:clamp(16px,2vw,24px);background:#174e90;color:#fff;border-radius:14px;border:1px solid #174e90}
- .depot-special-immo .immo-video-highlight .listing-video-heading{gap:16px;align-items:center}
- .depot-special-immo .immo-video-highlight .listing-video-heading label{font-size:clamp(19px,1.8vw,25px);line-height:1.3;font-weight:800;gap:12px;margin:0;color:#fff}
- .depot-special-immo .immo-video-highlight input[type="file"]{display:block;width:100%;font-size:16px;color:#fff}
- .depot-special-immo .immo-video-highlight input[type="file"]::file-selector-button{background:#fff;color:#174e90;font-size:17px;font-weight:750;border:0;border-radius:8px;padding:10px 16px;margin-right:10px;cursor:pointer}
- .depot-special-immo .immo-video-highlight .listing-video-option{background:#ffdb00;border:0;color:#174e90;padding:14px 20px;text-align:center;min-width:190px;font-size:17px}
- .depot-special-immo .immo-video-highlight .listing-video-option strong{display:block;color:#082455;font-size:clamp(23px,2vw,30px);line-height:1.25}
- .depot-special-immo .immo-video-highlight p{color:#fff;margin:12px 0 0}
- .depot-special-immo .immo-video-highlight p[role="alert"]{background:#fff;color:#a21c1c;padding:8px 12px;border-radius:8px}
- @media(max-width:700px){.depot-special-immo .immo-video-highlight .listing-video-option{width:100%;min-width:0}.depot-special-immo .immo-video-highlight .listing-video-heading label{flex-basis:100%}}
+ html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-standard){width:calc(100% - 32px)!important;max-width:1564px!important;padding-inline:0!important;margin-inline:auto!important}
+ .depot-special.depot-special-standard{padding:0 0 32px;font-size:20px;line-height:1.45}
+ .depot-special-standard .listing-video-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .depot-special-standard .listing-video-heading label{flex:1 1 240px;min-width:0}
+ .depot-special-standard .listing-video-option{border:1px solid #d5e0ec;border-radius:10px;padding:10px 14px;background:#f4f8ff;color:#174e90;font-size:17px;font-weight:700}
+ .depot-special-standard .listing-video-option strong{color:#082455}
+ .depot-special-standard .immo-video-highlight{margin:18px 0 22px;padding:clamp(16px,2vw,24px);background:#174e90;color:#fff;border-radius:14px;border:1px solid #174e90}
+ .depot-special-standard .immo-video-highlight .listing-video-heading{gap:16px;align-items:center}
+ .depot-special-standard .immo-video-highlight .listing-video-heading label{font-size:clamp(19px,1.8vw,25px);line-height:1.3;font-weight:800;gap:12px;margin:0;color:#fff}
+ .depot-special-standard .immo-video-highlight input[type="file"]{display:block;width:100%;font-size:16px;color:#fff}
+ .depot-special-standard .immo-video-highlight input[type="file"]::file-selector-button{background:#fff;color:#174e90;font-size:17px;font-weight:750;border:0;border-radius:8px;padding:10px 16px;margin-right:10px;cursor:pointer}
+ .depot-special-standard .immo-video-highlight .listing-video-option{background:#ffdb00;border:0;color:#174e90;padding:14px 20px;text-align:center;min-width:190px;font-size:17px}
+ .depot-special-standard .immo-video-highlight .listing-video-option strong{display:block;color:#082455;font-size:clamp(23px,2vw,30px);line-height:1.25}
+ .depot-special-standard .immo-video-highlight p{color:#fff;margin:12px 0 0}
+ .depot-special-standard .immo-video-highlight p[role="alert"]{background:#fff;color:#a21c1c;padding:8px 12px;border-radius:8px}
+ @media(max-width:700px){.depot-special-standard .immo-video-highlight .listing-video-option{width:100%;min-width:0}.depot-special-standard .immo-video-highlight .listing-video-heading label{flex-basis:100%}}
 
- @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-immo){width:calc(100% - 16px)!important}}
- .depot-special-immo .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
- .depot-special-immo .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
- .depot-special-immo .head p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:0}
- .depot-special-immo .head a{font-size:18px}
- .depot-special-immo .steps span{font-size:19px;line-height:1.3;flex:1 1 150px;text-align:center}
- .depot-special-immo .box h2{font-size:32px;line-height:1.25}
- .depot-special-immo .box label{font-size:20px;line-height:1.4}
- .depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:20px!important;line-height:1.35}
- .depot-special-immo .box :is(p,small,.caption,.photo-quality){font-size:18px!important;line-height:1.5}
- .depot-special-immo .box button.main{font-size:21px}
- .depot-special-immo .immo-depot-criteria{margin:24px 0 18px}
- .depot-special-immo .immo-depot-options{border:1px solid #d5e0ec;border-radius:10px;margin:12px 0;padding:0 16px 10px;background:#f8fbff}
- .depot-special-immo .immo-depot-options summary{padding:14px 0;color:#174e90;font-size:21px;font-weight:800;cursor:pointer}
- .depot-special-immo .immo-depot-options summary span{font-size:15px;font-weight:600;margin-left:12px}
- .depot-special-immo .immo-depot-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 14px}
- .depot-special-immo .immo-depot-options-grid label{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:18px;margin:6px 0}
- .depot-special-immo .immo-depot-options-grid input{width:20px;height:20px;margin-top:3px;flex-shrink:0;accent-color:#174e90}
+ @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-standard){width:calc(100% - 16px)!important}}
+ .depot-special-standard .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
+ .depot-special-standard .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
+ .depot-special-standard .head p{font-size:clamp(17px,1.65vw,23px);line-height:1.4;margin:0}
+ .depot-special-standard .head a{font-size:18px}
+ .depot-special-standard .steps span{font-size:19px;line-height:1.3;flex:1 1 150px;text-align:center}
+ .depot-special-standard .box h2{font-size:32px;line-height:1.25}
+ .depot-special-standard .box label{font-size:20px;line-height:1.4}
+ .depot-special-standard .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:20px!important;line-height:1.35}
+ .depot-special-standard .box :is(p,small,.caption,.photo-quality){font-size:18px!important;line-height:1.5}
+ .depot-special-standard .box button.main{font-size:21px}
+ .depot-special-standard .immo-depot-criteria{margin:24px 0 18px}
+ .depot-special-standard .immo-depot-options{border:1px solid #d5e0ec;border-radius:10px;margin:12px 0;padding:0 16px 10px;background:#f8fbff}
+ .depot-special-standard .immo-depot-options summary{padding:14px 0;color:#174e90;font-size:21px;font-weight:800;cursor:pointer}
+ .depot-special-standard .immo-depot-options summary span{font-size:15px;font-weight:600;margin-left:12px}
+ .depot-special-standard .immo-depot-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 14px}
+ .depot-special-standard .immo-depot-options-grid label{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:18px;margin:6px 0}
+ .depot-special-standard .immo-depot-options-grid input{width:20px;height:20px;margin-top:3px;flex-shrink:0;accent-color:#174e90}
 
  @media(max-width:700px){
- .depot-special-immo .head{aspect-ratio:1024/315;min-height:205px;padding:16px}
- .depot-special-immo .head h1{font-size:30px}
- .depot-special-immo .head p,.depot-special-immo .head a{font-size:16px}
- .depot-special-immo .box{padding:16px}
- .depot-special-immo .box h2{font-size:26px}
- .depot-special-immo .box label,.depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important}
- .depot-special-immo .steps span{font-size:17px;flex:1 1 125px}
+ .depot-special-standard .head{aspect-ratio:1024/315;min-height:205px;padding:16px}
+ .depot-special-standard .head h1{font-size:30px}
+ .depot-special-standard .head p,.depot-special-standard .head a{font-size:16px}
+ .depot-special-standard .box{padding:16px}
+ .depot-special-standard .box h2{font-size:26px}
+ .depot-special-standard .box label,.depot-special-standard .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important}
+ .depot-special-standard .steps span{font-size:17px;flex:1 1 125px}
  }
  `}</style>
- {slug==="mode-famille"&&<UniformCategoryBanner imageSrc="/accueil-originales/mode-famille.webp" alt="Mode & Famille : une famille en ville"/>}
- <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{slug==="immobilier"?"Déposer une annonce immobilière":<>{category.icone} Déposer une annonce : {category.nom}</>}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
+ {standardBanner?<header className="depot-approved-hero"><a className="depot-back-category" href="/deposer">← Choisir une autre catégorie</a><img src={"/depot/rubriques/"+slug+".webp"} alt={bannerTitle+" — TOUT ICI ANNONCES"}/><h1>{bannerTitle}</h1></header>:<header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>}
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(slug==="immobilier"){const nextPro=professionalTypes.includes(next);const valid=new Set(declarativeImmoGroups(nextPro).flatMap(g=>g.choices));setImmoOptions(prev=>prev.filter(x=>valid.has(x)));setFields(prev=>{const out={...prev};const tx=nextPro?professionalTransactions.slice(1):transactions.slice(1);if(out.transaction&&!tx.includes(out.transaction))delete out.transaction;if(!nextPro)for(const f of immoPreciseFields)if(!["charges","taxe_fonciere","rentabilite","depot_garantie","loyer_mensuel","revenus_locatifs"].includes(f.key))delete out[f.key];return out});}setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(slug==="emploi-services")setFields(prev=>({...prev,metier:""}));if(slug==="autres"&&!["Accessoires pour animaux","Services animaliers"].includes(next))setFields(prev=>({...prev,espece:""}));if(slug==="immobilier"){const nextPro=professionalTypes.includes(next);const valid=new Set(declarativeImmoGroups(nextPro).flatMap(g=>g.choices));setImmoOptions(prev=>prev.filter(x=>valid.has(x)));setFields(prev=>{const out={...prev};const tx=nextPro?professionalTransactions.slice(1):transactions.slice(1);if(out.transaction&&!tx.includes(out.transaction))delete out.transaction;if(!nextPro)for(const f of immoPreciseFields)if(!["charges","taxe_fonciere","rentabilite","depot_garantie","loyer_mensuel","revenus_locatifs"].includes(f.key))delete out[f.key];return out});}setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
  {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#ffdb00",border:"1px solid #ffdb00",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
  <OrderedPhotos files={photos} onChange={setPhotos}/>
- {slug==="immobilier"&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/></div>}
+ {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/></div>}
  <TourInputs value={tourInputs} onChange={setTourInputs}/>
  {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
  </label>}
- {slug!=="immobilier"&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100}/>}
+ {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100}/>}
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
- <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
+ <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>
  <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
  {eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
- <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>
- {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{(slug==="immobilier"&&ch.key==="transaction"?(professionalImmo?professionalTransactions.slice(1):transactions.slice(1)):ch.options)?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
+ <div className="row">{slug==="emploi-services"?<label>Métier<select value={fields.metier??""} onChange={e=>setFields(x=>({...x,metier:e.target.value}))}><option value="">Non renseigné</option>{metierOptions(sousCategorie).map(m=><option key={m}>{m}</option>)}<option>Autre métier</option></select></label>:<label>État<select value={etat} onChange={e=>setEtat(e.target.value)}>{marketplaceConditions.map(e=><option key={e}>{e}</option>)}</select></label>}
+ {categoryDetailFields(category,sousCategorie).map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{(slug==="immobilier"&&ch.key==="transaction"?(professionalImmo?professionalTransactions.slice(1):transactions.slice(1)):ch.options)?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
  </div>
  {slug==="immobilier"&&<div className="immo-depot-criteria">
   <h2>Caractéristiques et équipements du bien</h2>
@@ -233,7 +237,7 @@ export default function DeposerCategorie(){
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{slug==="loisirs-voyages"&&sousCategorie==="Location saisonnière"?"Location saisonnière et séjour":sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
  <p style={{whiteSpace:"pre-wrap"}}>{description||"Votre description apparaîtra ici."}</p>
- <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p>{slug==="immobilier"&&immoOptions.length>0&&<p><strong>Équipements : </strong>{immoOptions.join(" · ")}</p>}</div>
+ <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p>{slug==="immobilier"&&immoOptions.length>0&&<p><strong>Équipements : </strong>{immoOptions.join(" · ")}</p>}{standardBanner&&slug!=="immobilier"&&<p>{categoryDetailFields(category,sousCategorie).filter(f=>fields[f.key]).map(f=>f.label+" : "+fields[f.key]).join(" · ")}{slug==="emploi-services"&&fields.metier?" · "+fields.metier:""}</p>}</div>
  <label style={{flexDirection:"row",alignItems:"start",fontWeight:500}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> <span>Je confirme l'exactitude de mon annonce et le respect du <a href="/reglement-annonces" target="_blank" rel="noopener noreferrer">règlement général des annonces</a> et de la législation applicable.</span></label>
  </section>
  <section className="box"><h2>5. Publiez votre annonce</h2>

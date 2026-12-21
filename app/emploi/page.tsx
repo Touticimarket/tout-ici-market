@@ -1,21 +1,8 @@
 import CategoryReferenceHero from "../components/CategoryReferenceHero";
 import MarketplaceCategoryResults from "../components/MarketplaceCategoryResults";
-const categories=[
- {nom:"Commerce & Vente",id:"commerce-vente",icone:"▣",sous:["Vendeur","Commercial","Conseiller de vente","Chef des ventes","Directeur commercial","Responsable commercial","Technico-commercial","Chargé d’affaires","Business developer","Responsable grands comptes","Chef de rayon","Directeur de magasin","Acheteur","Assistant commercial","Responsable export","Merchandiseur"]},
- {nom:"Administratif",id:"administratif",icone:"▤",sous:["Assistant administratif","Secrétaire","Comptable","Gestionnaire de paie","Assistant RH","Contrôleur de gestion","Juriste","Office manager"]},
- {nom:"BTP & Construction",id:"btp-construction",icone:"⚒",sous:["Maçon","Électricien","Conducteur de travaux","Plombier","Charpentier","Couvreur","Architecte","Chef de chantier","Peintre","Carreleur"]},
- {nom:"Santé & Social",id:"sante-social",icone:"✚",sous:["Infirmier","Aide-soignant","Auxiliaire de vie","Médecin","Pharmacien","Éducateur spécialisé","Psychologue"]},
- {nom:"Transport & Logistique",id:"transport-logistique",icone:"▰",sous:["Chauffeur","Préparateur de commandes","Cariste","Conducteur routier","Magasinier","Responsable logistique","Exploitant transport"]},
- {nom:"Informatique & Numérique",id:"informatique-numerique",icone:"▣",sous:["Développeur","Support informatique","Data analyst","Administrateur systèmes","Ingénieur cybersécurité","Chef de projet","UX designer"]},
- {nom:"Hôtellerie & Restauration",id:"hotellerie-restauration",icone:"♨",sous:["Cuisinier","Serveur","Réceptionniste","Chef de cuisine","Barman","Gouvernant","Directeur hôtelier"]},
- {nom:"Industrie",id:"industrie",icone:"⚙",sous:["Technicien","Maintenance","Production","Soudeur","Automaticien","Ingénieur industriel","Responsable qualité"]},
- {nom:"Services à la personne",id:"services-personne",icone:"♧",sous:["Aide à domicile","Agent de ménage","Garde d’enfants","Auxiliaire de vie","Assistant familial"]},
- {nom:"Agriculture",id:"agriculture",icone:"♣",sous:["Saisonnier","Élevage","Maraîchage","Viticulteur","Conducteur agricole","Horticulteur"]},
- {nom:"Intérim",id:"interim",icone:"◷",sous:["Missions rapides","Courte durée","Manutentionnaire","Agent de production"]},
- {nom:"Alternance",id:"alternance",icone:"◇",sous:["Apprentissage","Stage","Contrat de professionnalisation"]}
-];
-const contrats=["Tous les contrats","CDI","CDD","Intérim","Alternance","Apprentissage","Contrat de professionnalisation","Stage","Saisonnier","Étudiant","Freelance/Indépendant","Autre"];
-export default async function EmploiPage({searchParams}:{searchParams:Promise<{categorie?:string;q?:string;ville?:string;contrat?:string}>}){ const p=await searchParams;const selected=categories.find(c=>c.id===p.categorie);
+import {getDepotCategory} from "../deposer/categories";
+import {emploiSectors as categories,emploiContracts as contrats,emploiWorkTimes} from "../lib/emploiCriteria";
+export default async function EmploiPage({searchParams}:{searchParams:Promise<{categorie?:string;q?:string;ville?:string;contrat?:string;temps?:string}>}){ const p=await searchParams;const allSectors=[...categories,...(getDepotCategory("emploi-services")?.sousCategories??[]).filter(n=>!categories.some(c=>c.nom===n)).map(n=>({nom:n,id:n,icone:"▣",sous:[]}))];const selected=allSectors.find(c=>c.id===p.categorie);
  return <main className="emploi-reel">
  <style>{`
  .emploi-reel{max-width:1800px;margin:0 auto;padding:10px 20px 38px;background:#fff;color:#0b285e;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
@@ -54,23 +41,23 @@ export default async function EmploiPage({searchParams}:{searchParams:Promise<{c
  `}</style>
  <CategoryReferenceHero slug="emploi-services"/><div style={{margin:"12px 0",textAlign:"right"}}><a href="/emploi/annuaire" style={{display:"inline-block",background:"#ffdb00",color:"#174e90",padding:"10px 16px",borderRadius:8,fontWeight:800}}>Annuaire des agences et cabinets de recrutement</a></div>
  <form className="emploi-form" action="/emploi" method="GET" role="search">
-  <label className="emploi-sector-label">Choisissez votre sous-catégorie<select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select></label><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
+  <label className="emploi-sector-label">Choisissez votre sous-catégorie<select name="categorie" aria-label="Choisissez votre secteur professionnel" defaultValue={selected?.id||""}><option value="">Tous les secteurs professionnels</option>{allSectors.map(c=><option key={c.id} value={c.id}>{c.nom}</option>)}</select></label><input defaultValue={p.q||""} name="q" type="search" aria-label="Mots-clés" placeholder="Que recherchez-vous ?"/>
   <input defaultValue={p.ville||""} name="ville" type="search" aria-label="Département, ville ou code postal" placeholder="Département (ex. 68), ville"/>
-  <select defaultValue={p.contrat||contrats[0]} name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select>
+  <select defaultValue={p.contrat||contrats[0]} name="contrat" aria-label="Type de contrat">{contrats.map(c=><option key={c} value={c}>{c}</option>)}</select><select name="temps" aria-label="Temps de travail" defaultValue={p.temps||""}><option value="">Tous les temps de travail</option>{emploiWorkTimes.map(t=><option key={t}>{t}</option>)}</select>
   <button type="submit">⌕ Rechercher</button>
  </form>
- <nav className="emploi-actions" aria-label="Services emploi"><a href="/compte"><strong>Espace candidat</strong><span>Accédez à votre compte et à vos annonces favorites.</span></a><a href="/deposer"><strong>Vous recrutez ?</strong><span>Déposez une offre d’emploi et présentez votre besoin.</span></a><a href="/emploi/annuaire"><strong>Agences et cabinets</strong><span>Découvrez notre annuaire de professionnels du recrutement.</span></a></nav>\n <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
-  <a href={"/emploi?"+new URLSearchParams({q:p.q||"",ville:p.ville||"",contrat:p.contrat||""}).toString()} aria-current={!selected?"page":undefined}><span>▣</span> Tous les emplois <span>›</span></a>
-  {categories.map(c=><a href={"/emploi?"+new URLSearchParams({categorie:c.id,q:p.q||"",ville:p.ville||"",contrat:p.contrat||""}).toString()} key={c.id} aria-current={selected?.id===c.id?"page":undefined}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
+ <nav className="emploi-actions" aria-label="Services emploi"><a href="/compte"><strong>Espace candidat</strong><span>Accédez à votre compte et à vos annonces favorites.</span></a><a href="/deposer/emploi-services"><strong>Vous recrutez ?</strong><span>Déposez une offre d’emploi et présentez votre besoin.</span></a><a href="/emploi/annuaire"><strong>Agences et cabinets</strong><span>Découvrez notre annuaire de professionnels du recrutement.</span></a></nav>\n <div className="emploi-body"><aside className="emploi-left" aria-label="Catégories Emploi"><h2>Catégories</h2><div>
+  <a href={"/emploi?"+new URLSearchParams({q:p.q||"",ville:p.ville||"",contrat:p.contrat||"",temps:p.temps||""}).toString()} aria-current={!selected?"page":undefined}><span>▣</span> Tous les emplois <span>›</span></a>
+  {categories.map(c=><a href={"/emploi?"+new URLSearchParams({categorie:c.id,q:p.q||"",ville:p.ville||"",contrat:p.contrat||"",temps:p.temps||""}).toString()} key={c.id} aria-current={selected?.id===c.id?"page":undefined}><span>{c.icone}</span>{c.nom}<span>›</span></a>)}
  </div></aside><div>
-  <h1 className="emploi-section-title">{selected?selected.nom:"Explorez les offres d’emploi par secteur"}</h1>{selected&&<section className="emploi-notice"><h2>Les métiers du secteur</h2><div className="emploi-chips">{selected.sous.map(m=><a key={m} href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:m,ville:p.ville||"",contrat:p.contrat||""}).toString()}>{m}</a>)}</div></section>}
+  <h1 className="emploi-section-title">{selected?selected.nom:"Explorez les offres d’emploi par secteur"}</h1>{selected&&<section className="emploi-notice"><h2>Les métiers du secteur</h2><div className="emploi-chips">{selected.sous.map(m=><a key={m} href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:m,ville:p.ville||"",contrat:p.contrat||"",temps:p.temps||""}).toString()}>{m}</a>)}</div></section>}
   {!selected&&<div className="emploi-grid">{categories.map((c,i)=><article className="emploi-card" key={c.id}>
    <a className="emploi-photo" href={"/emploi?categorie="+encodeURIComponent(c.id)} role="img" aria-label={"Photo du secteur "+c.nom} style={{backgroundPosition:((i%4)*100/3).toFixed(4)+"% "+(Math.floor(i/4)*50)+"%"}}/>
    <a className="emploi-card-title" href={"/emploi?categorie="+encodeURIComponent(c.id)}><span>{c.icone}</span><strong>{c.nom}</strong><span>›</span></a>
    
   </article>)}</div>}
-  <MarketplaceCategoryResults slug="emploi-services" hideFilters sectorAliases={Object.fromEntries(categories.map(c=>[c.id,c.nom]))}/>
- {selected&&<section className="emploi-notice"><h2>Élargir votre recherche</h2><a href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:p.q||"",contrat:p.contrat||""}).toString()}>Toute la France</a><h3>Autres secteurs professionnels</h3><div className="emploi-chips">{categories.filter(c=>c.id!==selected.id).map(c=><a key={c.id} href={"/emploi?"+new URLSearchParams({categorie:c.id,ville:p.ville||"",contrat:p.contrat||""}).toString()}>{c.nom}</a>)}</div></section>}
+  <MarketplaceCategoryResults slug="emploi-services" hideFilters sectorAliases={Object.fromEntries(allSectors.map(c=>[c.id,c.nom]))}/>
+ {selected&&<section className="emploi-notice"><h2>Élargir votre recherche</h2><a href={"/emploi?"+new URLSearchParams({categorie:selected.id,q:p.q||"",contrat:p.contrat||"",temps:p.temps||""}).toString()}>Toute la France</a><h3>Autres secteurs professionnels</h3><div className="emploi-chips">{categories.filter(c=>c.id!==selected.id).map(c=><a key={c.id} href={"/emploi?"+new URLSearchParams({categorie:c.id,ville:p.ville||"",contrat:p.contrat||"",temps:p.temps||""}).toString()}>{c.nom}</a>)}</div></section>}
  </div></div>
  </main>;
 }
