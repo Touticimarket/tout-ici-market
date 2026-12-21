@@ -333,6 +333,8 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  .immo-transaction .transaction-top-fields button{border:0;border-radius:9px;padding:13px 18px;font-weight:850;background:#ffdb00;color:#174e90;min-height:48px}
  .immo-transaction .transaction-layout{display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);gap:18px;align-items:start}
  .immo-transaction .professional-global-search{position:relative;z-index:2;margin-top:clamp(-24px,-1.5vw,-10px)}
+ .immo-transaction .transaction-hero:not(:has(>img))>.professional-global-search{margin-inline:calc(-1 * clamp(16px,2.4vw,36px));margin-top:0}
+ @media(max-width:760px){.immo-transaction .transaction-hero:not(:has(>img))>.professional-global-search{margin-inline:-14px}}
  .immo-transaction .professional-global-search .tim-premium-search{position:relative!important;inset:auto!important;width:calc(100% - 20px)!important;margin:8px auto!important;height:auto!important;max-height:none!important;background:#174e90!important;box-sizing:border-box!important;overflow:visible!important}\n .immo-transaction .transaction-sidebar{min-width:0}
  .immo-transaction .transaction-sidebar .immo-search{margin:0;max-width:none;padding:17px;background:#fff;border:1px solid #e4e9ef;border-radius:14px}
  .immo-transaction .transaction-sidebar h2{font-size:22px;margin:0 0 18px;color:#174e90}
