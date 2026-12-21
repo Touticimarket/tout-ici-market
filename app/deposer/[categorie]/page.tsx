@@ -129,6 +129,17 @@ export default function DeposerCategorie(){
  .depot-special-immo .listing-video-heading label{flex:1 1 240px;min-width:0}
  .depot-special-immo .listing-video-option{border:1px solid #d5e0ec;border-radius:10px;padding:10px 14px;background:#f4f8ff;color:#174e90;font-size:17px;font-weight:700}
  .depot-special-immo .listing-video-option strong{color:#082455}
+ .depot-special-immo .immo-video-highlight{margin:18px 0 22px;padding:clamp(16px,2vw,24px);background:#174e90;color:#fff;border-radius:14px;border:1px solid #174e90}
+ .depot-special-immo .immo-video-highlight .listing-video-heading{gap:16px;align-items:center}
+ .depot-special-immo .immo-video-highlight .listing-video-heading label{font-size:clamp(19px,1.8vw,25px);line-height:1.3;font-weight:800;gap:12px;margin:0;color:#fff}
+ .depot-special-immo .immo-video-highlight input[type="file"]{display:block;width:100%;font-size:16px;color:#fff}
+ .depot-special-immo .immo-video-highlight input[type="file"]::file-selector-button{background:#fff;color:#174e90;font-size:17px;font-weight:750;border:0;border-radius:8px;padding:10px 16px;margin-right:10px;cursor:pointer}
+ .depot-special-immo .immo-video-highlight .listing-video-option{background:#ffdb00;border:0;color:#174e90;padding:14px 20px;text-align:center;min-width:190px;font-size:17px}
+ .depot-special-immo .immo-video-highlight .listing-video-option strong{display:block;color:#082455;font-size:clamp(23px,2vw,30px);line-height:1.25}
+ .depot-special-immo .immo-video-highlight p{color:#fff;margin:12px 0 0}
+ .depot-special-immo .immo-video-highlight p[role="alert"]{background:#fff;color:#a21c1c;padding:8px 12px;border-radius:8px}
+ @media(max-width:700px){.depot-special-immo .immo-video-highlight .listing-video-option{width:100%;min-width:0}.depot-special-immo .immo-video-highlight .listing-video-heading label{flex-basis:100%}}
+
  @media(max-width:760px){html:root body .tim-shell.tim-no-sidebar:has(>.tim-content .depot-special-immo){width:calc(100% - 16px)!important}}
  .depot-special-immo .head{width:100%;aspect-ratio:1024/315;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,40px);border-radius:0}
  .depot-special-immo .head h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:12px 0;font-weight:800}
@@ -161,12 +172,13 @@ export default function DeposerCategorie(){
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
  <OrderedPhotos files={photos} onChange={setPhotos}/>
+ {slug==="immobilier"&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/></div>}
  <TourInputs value={tourInputs} onChange={setTourInputs}/>
  {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
  </label>}
- <ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={slug==="immobilier"?20:undefined} showMinuteOption={slug==="immobilier"}/>
+ {slug!=="immobilier"&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100}/>}
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder="Décrivez précisément votre bien" value={titre} onChange={e=>setTitre(e.target.value)}/></label>
