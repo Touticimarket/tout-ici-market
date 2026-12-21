@@ -1,4 +1,5 @@
 "use client";
+import {declarativeImmoGroups,professionalTypes,immoPreciseFields,transactions,professionalTransactions} from "../../lib/immoCriteria";
 import {ParcelFields} from "../../components/ParcelDelivery";
 import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../lib/parcelDelivery";
 
@@ -41,6 +42,11 @@ export default function DeposerCategorie(){
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
  const [fields,setFields]=useState<Record<string,string>>({});
+ const [immoOptions,setImmoOptions]=useState<string[]>([]);
+ const professionalImmo=slug==="immobilier"&&professionalTypes.includes(sousCategorie);
+ const immoGroups=declarativeImmoGroups(professionalImmo);
+ const immoExtraFields=immoPreciseFields.filter(f=>!category?.champs.some(ch=>ch.key===f.key)&&(professionalImmo||f.key==="rentabilite"||f.key==="depot_garantie"||f.key==="loyer_mensuel"||f.key==="revenus_locatifs"));
+ const toggleImmoOption=(choice:string)=>setImmoOptions(previous=>{if(previous.includes(choice))return previous.filter(x=>x!==choice);const opposite:Record<string,string>={"Meublé":"Non meublé","Non meublé":"Meublé","Libre":"Occupé","Occupé":"Libre"};return [...previous.filter(x=>x!==opposite[choice]),choice]});
  const [stay,setStay]=useState<StaySettings>(emptyStay);
  const propertyTour=acceptsPropertyTour(slug,sousCategorie);
  const seasonal=isStay(slug,sousCategorie,fields.transaction);
@@ -70,11 +76,25 @@ export default function DeposerCategorie(){
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
   if(slug==="immobilier"&&video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
   setBusy(true);
+  let immoData:Record<string,unknown>={};
+  if(slug==="immobilier"){
+   const allowed=new Set(immoGroups.flatMap(g=>g.choices));
+   const selected=immoOptions.filter(x=>allowed.has(x));
+   if(etat==="Neuf"&&!selected.includes("Neuf"))selected.push("Neuf");
+   immoData={equipements:selected};
+   const {data:profile}=await supabase.from("profiles").select("type_compte").eq("id",user.id).maybeSingle();
+   const kind=String(profile?.type_compte||"").toLowerCase();
+   if(kind==="professionnel"||kind==="particulier")immoData.type_vendeur=kind;
+   if(kind==="professionnel"){
+    const {data:pro}=await supabase.from("comptes_professionnels").select("type_pro").eq("user_id",user.id).maybeSingle();
+    if(/agence immobili|immobilier|immobilière|immobiliere/i.test(String(pro?.type_pro||"")))immoData.agence_specialisee=true;
+   }
+  }
   const {data:ad,error:insertError}=await supabase.from("annonces_marketplace").insert({
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat,...shipping,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -95,7 +115,7 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat,...shipping,...fields,...taxFields,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -151,6 +171,14 @@ export default function DeposerCategorie(){
  .depot-special-immo .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:20px!important;line-height:1.35}
  .depot-special-immo .box :is(p,small,.caption,.photo-quality){font-size:18px!important;line-height:1.5}
  .depot-special-immo .box button.main{font-size:21px}
+ .depot-special-immo .immo-depot-criteria{margin:24px 0 18px}
+ .depot-special-immo .immo-depot-options{border:1px solid #d5e0ec;border-radius:10px;margin:12px 0;padding:0 16px 10px;background:#f8fbff}
+ .depot-special-immo .immo-depot-options summary{padding:14px 0;color:#174e90;font-size:21px;font-weight:800;cursor:pointer}
+ .depot-special-immo .immo-depot-options summary span{font-size:15px;font-weight:600;margin-left:12px}
+ .depot-special-immo .immo-depot-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 14px}
+ .depot-special-immo .immo-depot-options-grid label{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:18px;margin:6px 0}
+ .depot-special-immo .immo-depot-options-grid input{width:20px;height:20px;margin-top:3px;flex-shrink:0;accent-color:#174e90}
+
  @media(max-width:700px){
  .depot-special-immo .head{aspect-ratio:1024/315;min-height:205px;padding:16px}
  .depot-special-immo .head h1{font-size:30px}
@@ -165,7 +193,7 @@ export default function DeposerCategorie(){
  <header className={"head"+(slug==="mode-famille"?" head-mode-family":"")}><a href="/deposer">← Choisir une autre catégorie</a><h1>{slug==="immobilier"?"Déposer une annonce immobilière":<>{category.icone} Déposer une annonce : {category.nom}</>}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
- <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
+ <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(slug==="immobilier"){const nextPro=professionalTypes.includes(next);const valid=new Set(declarativeImmoGroups(nextPro).flatMap(g=>g.choices));setImmoOptions(prev=>prev.filter(x=>valid.has(x)));setFields(prev=>{const out={...prev};const tx=nextPro?professionalTransactions.slice(1):transactions.slice(1);if(out.transaction&&!tx.includes(out.transaction))delete out.transaction;if(!nextPro)for(const f of immoPreciseFields)if(!["charges","taxe_fonciere","rentabilite","depot_garantie","loyer_mensuel","revenus_locatifs"].includes(f.key))delete out[f.key];return out});}setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
  {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#ffdb00",border:"1px solid #ffdb00",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
@@ -187,15 +215,25 @@ export default function DeposerCategorie(){
  <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
  <div className="row"><label>État<select value={etat} onChange={e=>setEtat(e.target.value)}><option>Occasion</option><option>Neuf</option><option>Reconditionné</option><option>Non applicable</option></select></label>
- {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{ch.options?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
+ {category.champs.map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{(slug==="immobilier"&&ch.key==="transaction"?(professionalImmo?professionalTransactions.slice(1):transactions.slice(1)):ch.options)?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
  </div>
+ {slug==="immobilier"&&<div className="immo-depot-criteria">
+  <h2>Caractéristiques et équipements du bien</h2>
+  <p>Choisissez les options qui correspondent à votre bien. Elles seront utilisées dans les filtres de recherche immobilière.</p>
+  {immoGroups.map((group,i)=><details className="immo-depot-options" key={group.title} open={i===0?true:undefined}>
+   <summary>{group.title} <span>{group.choices.filter(x=>immoOptions.includes(x)).length} sélectionné(s)</span></summary>
+   <div className="immo-depot-options-grid">{group.choices.map(choice=><label key={choice}><input type="checkbox" checked={immoOptions.includes(choice)} onChange={()=>toggleImmoOption(choice)}/>{choice}</label>)}</div>
+  </details>)}
+  <details className="immo-depot-options"><summary>Informations financières et surfaces complémentaires</summary><div className="row">{immoExtraFields.map(f=><label key={f.key}>{f.label}<input type={f.type} min={f.type==="number"?"0":undefined} step={f.type==="number"?"any":undefined} value={fields[f.key]??""} onChange={e=>setFields(old=>({...old,[f.key]:e.target.value}))}/></label>)}</div></details>
+  <p className="caption">La classe DPE est renseignée dans les informations du bien. Le type de vendeur, les photos, la vidéo, la date de publication et les baisses de prix sont déterminés par les données de l'annonce ou du compte. La vérification ne se déclare pas soi-même.</p>
+ </div>}
  {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
  {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
  </section>
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{slug==="loisirs-voyages"&&sousCategorie==="Location saisonnière"?"Location saisonnière et séjour":sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
  <p style={{whiteSpace:"pre-wrap"}}>{description||"Votre description apparaîtra ici."}</p>
- <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p></div>
+ <p className="caption">{photos.length} photo(s){video?" · 1 vidéo":""}</p>{slug==="immobilier"&&immoOptions.length>0&&<p><strong>Équipements : </strong>{immoOptions.join(" · ")}</p>}</div>
  <label style={{flexDirection:"row",alignItems:"start",fontWeight:500}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> <span>Je confirme l'exactitude de mon annonce et le respect du <a href="/reglement-annonces" target="_blank" rel="noopener noreferrer">règlement général des annonces</a> et de la législation applicable.</span></label>
  </section>
  <section className="box"><h2>5. Publiez votre annonce</h2>

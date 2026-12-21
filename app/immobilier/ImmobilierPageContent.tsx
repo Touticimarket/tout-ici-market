@@ -1,4 +1,5 @@
 "use client";
+import {transactions,professionalTypes,propertyTypes,optionGroups,professionalGroups,professionalTransactions,immoSearchTags} from "../lib/immoCriteria";
 import {immoPriceStyle} from "../components/immoPriceStyle";
 
 import ImmoEstimateBanner from "../components/ImmoEstimateBanner";
@@ -17,22 +18,9 @@ import type {SearchCenter} from "../components/AroundMeButton";
 import {SEARCH_RADIUS_OPTIONS,distanceKm} from "../lib/searchRadius";
 import {ArrowRight, Bath, BedDouble, Building2, CheckCircle2, ChevronDown, ChevronUp, Heart, House, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, X} from "lucide-react";
 
-type Property={demo?:boolean;href?:string;agency?:string;id:string;title:string;city:string;postal:string;transaction:string;type:string;price:number|null;previousPrice?:number|null;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];created:string;updated?:string;code:string};
-const transactions=["Tous","Vente","Location","Colocation","Location saisonnière","Viager","Location-accession","Immobilier neuf","Autres transactions"];
-const professionalTypes=["Commerce","Bureaux","Local commercial ou professionnel","Fonds de commerce","Droit au bail","Entrepôt","Local industriel","Atelier","Terrain professionnel","Immeuble de rapport","Cabinet médical ou paramédical"];
-const propertyTypes=["Tous les biens","Appartement","Maison","Villa","Studio","Duplex","Loft","Terrain","Parking / garage","Immeuble","Commerce","Bureaux","Local commercial ou professionnel",...professionalTypes.slice(3),"Autres biens"];
+type Property={demo?:boolean;href?:string;agency?:string;id:string;title:string;description?:string;city:string;postal:string;transaction:string;type:string;price:number|null;previousPrice?:number|null;area:number;rooms:number;beds:number;photo:string;tags:string[];dpe:string;outdoor:string[];created:string;updated?:string;code:string};
 const positive=(v:unknown)=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:0};
 const record=(v:unknown):Record<string,unknown>=>v&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
-const optionGroups=[
-{title:"Type de transaction",choices:transactions.slice(1)},
-{title:"Type de bien",choices:propertyTypes.slice(1)},
-{title:"Extérieurs & confort",choices:["Balcon","Terrasse","Jardin","Piscine","Garage","Parking privé","Ascenseur","Climatisation","Cheminée / poêle","Dépendance","Suite parentale","Dressing","Buanderie","Cellier","Cuisine équipée","Cuisine ouverte","Salle de bains supplémentaire","WC séparés","Sous-sol","Cave","Combles aménagés","Véranda","Pergola","Jardin clôturé","Terrain arboré","Piscine chauffée","Fibre optique","Borne de recharge","Plain-pied","Accessible PMR"]},
-{title:"Énergie & construction",choices:["DPE A","DPE B","DPE C","DPE D","DPE E","DPE F","DPE G","Rénové","Travaux à prévoir","Neuf","Double vitrage","Chauffage électrique","Pompe à chaleur","Gaz","Exposition sud","Exposition est-ouest","Isolation renforcée","Chauffage au sol","Panneaux solaires","Logement BBC","RE2020"]},
-{title:"Location & investissement",choices:["Meublé","Non meublé","Colocation acceptée","Disponible immédiatement","Charges comprises","Copropriété","Vendu loué","Taxe foncière précisée","Rentabilité affichée","Location saisonnière autorisée","Investissement locatif","Sans vis-à-vis","Faibles charges"]},
-{title:"Annonces & vendeur",choices:["Particulier","Professionnel","Avec photos","Avec vidéo","Annonce vérifiée","Baisse de prix","Publiée cette semaine"]}
-];
-const professionalGroups=[{"title":"Budget et conditions financières","choices":["Prix HT précisé","Prix TTC précisé","Loyer mensuel précisé","Loyer annuel précisé","Charges précisées","Dépôt de garantie précisé","Taxe foncière précisée"]},{"title":"Surfaces et aménagements","choices":["Surface commerciale précisée","Surface de bureaux précisée","Surface de stockage précisée","Réserve","Hauteur sous plafond précisée"]},{"title":"Emplacement et visibilité","choices":["Centre-ville","Zone commerciale","Zone industrielle","Vitrine","Axe passant"]},{"title":"Accessibilité et stationnement","choices":["Accessible PMR","Parking privé","Accès poids lourds","Quai de livraison"]},{"title":"Équipements et sécurité","choices":["Fibre optique","Climatisation","Chauffage","Alarme","Vidéosurveillance","Rideau métallique"]},{"title":"Bail et exploitation","choices":["Bail commercial 3/6/9","Bail professionnel","Libre","Occupé","Activités autorisées précisées","Extraction"]},{"title":"État et performance énergétique","choices":["Neuf","Rénové","Bon état","Travaux à prévoir","DPE A","DPE B","DPE C","DPE D","DPE E","DPE F","DPE G"]},{"title":"Investissement et rentabilité","choices":["Revenus locatifs précisés","Rentabilité affichée","Vendu loué","Immeuble de rapport"]},{"title":"Annonces et vendeurs","choices":["Particulier","Professionnel","Agence spécialisée","Avec photos","Avec vidéo","Baisse de prix"]}];
-const professionalTransactions=["Tous","Vente","Location","Cession","Autres transactions"];
 function eur(n:number){return new Intl.NumberFormat("fr-FR").format(n)+" €";}
 function normalize(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
 const referencePostals:Record<string,string>={"Ingersheim":"68040","Ungersheim":"68190","Biesheim":"68600","Wintzenheim":"68920","Bennwihr":"68630","Metzeral":"68380"};
@@ -64,7 +52,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  const [rooms,setRooms]=useState(0);const [beds,setBeds]=useState(0);
  const [advanced,setAdvanced]=useState(false);const [chosen,setChosen]=useState<string[]>([]);
  const [sort,setSort]=useState("recent");const [properties,setProperties]=useState<Property[]>([]);const [loading,setLoading]=useState(true);const [loadError,setLoadError]=useState("");const [truncated,setTruncated]=useState(false);
- useEffect(()=>{let active=true;async function load(){setLoading(true);setLoadError("");try{const result=await supabase.from("annonces_marketplace").select("id,titre,ville,code_postal,sous_categorie,prix,prix_precedent,caracteristiques,photos,created_at,updated_at").eq("categorie","immobilier").eq("statut","publiee").order("created_at",{ascending:false}).limit(1000);if(result.error)throw result.error;if(!active)return;setTruncated((result.data||[]).length===1000);setProperties((result.data||[]).map(a=>{const c=record(a.caracteristiques),loc=record(c.localisation);const raw=String(c.transaction||"Autres transactions");const transaction=classifyTransaction(raw);const type=classifyType(String(a.sous_categorie||""));const tags=Array.isArray(c.equipements)?c.equipements.filter((x):x is string=>typeof x==="string"):[];if(typeof c.video_url==="string"&&c.video_url)tags.push("Avec vidéo");if(Date.now()-Date.parse(a.created_at)<7*86400000)tags.push("Publiée cette semaine");return {id:a.id,title:a.titre,city:a.ville||"",postal:a.code_postal||"",transaction,type,price:typeof a.prix==="number"?a.prix:null,previousPrice:typeof a.prix_precedent==="number"?a.prix_precedent:null,area:positive(c.surface),rooms:positive(c.pieces),beds:positive(c.chambres),photo:Array.isArray(a.photos)?a.photos[0]||"":"",tags,dpe:String(c.classe_energie||"—"),outdoor:[],created:a.created_at,updated:a.updated_at||a.created_at,code:String(loc.code||"")}}));}catch{if(active)setLoadError("Impossible de charger les annonces. Réessayez dans quelques instants.")}finally{if(active)setLoading(false)}}void load();return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;async function load(){setLoading(true);setLoadError("");try{const result=await supabase.from("annonces_marketplace").select("id,titre,description,ville,code_postal,sous_categorie,prix,prix_precedent,caracteristiques,photos,video_url,created_at,updated_at").eq("categorie","immobilier").eq("statut","publiee").order("created_at",{ascending:false}).limit(1000);if(result.error)throw result.error;if(!active)return;setTruncated((result.data||[]).length===1000);setProperties((result.data||[]).map(a=>{const c=record(a.caracteristiques),loc=record(c.localisation);const raw=String(c.transaction||"Autres transactions");const transaction=classifyTransaction(raw);const type=classifyType(String(a.sous_categorie||""));const tags=immoSearchTags(c,a);return {id:a.id,title:a.titre,description:a.description||"",city:a.ville||"",postal:a.code_postal||"",transaction,type,price:typeof a.prix==="number"?a.prix:null,previousPrice:typeof a.prix_precedent==="number"?a.prix_precedent:null,area:positive(c.surface),rooms:positive(c.pieces),beds:positive(c.chambres),photo:Array.isArray(a.photos)?a.photos[0]||"":"",tags,dpe:String(c.classe_energie||"—"),outdoor:[],created:a.created_at,updated:a.updated_at||a.created_at,code:String(loc.code||"")}}));}catch{if(active)setLoadError("Impossible de charger les annonces. Réessayez dans quelques instants.")}finally{if(active)setLoading(false)}}void load();return()=>{active=false}},[]);
  const [showDemo,setShowDemo]=useState(true);
  const demoProperties=useMemo<Property[]>(()=>[...referenceRows.map((r,i)=>{const detail=verifiedDetails[i]?.fields??{};const tags=["Professionnel",...Object.entries(detail).filter(([k,v])=>v==="Oui"&&optionGroups.some(g=>g.choices.includes(k))).map(([k])=>k)];return {id:"ref-"+i,title:r.title,city:r.city,postal:referencePostals[r.city]||towns.find(t=>t[0]===r.city)?.[1]||"",transaction:"Vente",type:propertyTypes.slice(1).find(t=>normalize(r.title).startsWith(normalize(t)+" "))||"Appartement",price:r.price,area:r.area,rooms:r.rooms??0,beds:r.beds??positive(detail["Chambres"]),photo:referenceGallery(i)[0],tags,dpe:detail["DPE"]||"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens/references?bien="+i,agency:r.agency}}),...specimens.map(r=>({id:"demo-"+r.id,title:r.title,city:r.city,postal:r.postal,transaction:"Vente",type:classifyType(r.type),price:r.price,area:r.area,rooms:r.rooms,beds:0,photo:r.photo,tags:[],dpe:"—",outdoor:[],created:"",code:"",demo:true,href:"/immobilier/specimens?bien="+encodeURIComponent(r.id),agency:agencyName(r.agency)}))],[]);
  const stock=useMemo(()=>(showDemo?[...properties,...demoProperties]:properties).filter(p=>professional===professionalTypes.includes(p.type)),[showDemo,properties,demoProperties,professional]);
@@ -88,7 +76,7 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
  const visible=useMemo(()=>{
    let items=stock.filter(p=>{
      if(!matchesTransaction(p.transaction,transaction))return false;
-     if(keyword.trim()&&!normalize([p.title,p.type,p.city,p.postal,...p.tags].join(" ")).includes(normalize(keyword.trim())))return false;
+     if(keyword.trim()&&!normalize([p.title,p.description||"",p.type,p.city,p.postal,...p.tags].join(" ")).includes(normalize(keyword.trim())))return false;
      if(!matchesType(p.type,propertyType))return false;
      if(rayon==="france"){
        if(!matchesPlace(p,location))return false;
@@ -108,9 +96,10 @@ export default function ImmobilierPage({initialTransaction="Tous"}:{initialTrans
      const selectedTransactions=chosen.filter(x=>transactionOptions.includes(x));const selectedTypes=chosen.filter(x=>typeOptions.includes(x));
      if(selectedTransactions.length&&!selectedTransactions.some(x=>matchesTransaction(p.transaction,x)))return false;
      if(selectedTypes.length&&!selectedTypes.some(x=>matchesType(p.type,x)))return false;
+     const selectedDpe=chosen.filter(x=>x.startsWith("DPE "));if(selectedDpe.length&&!selectedDpe.some(x=>p.dpe===x.slice(4)))return false;
      if(!chosen.every(x=>{
        if(transactionOptions.includes(x)||typeOptions.includes(x))return true;
-       if(x.startsWith("DPE "))return p.dpe===x.slice(4);
+       if(x.startsWith("DPE "))return true;
        if(x==="Avec photos")return Boolean(p.photo);
        return p.tags.includes(x);
      }))return false;
