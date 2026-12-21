@@ -35,14 +35,7 @@ function Report({listings,ads}:{listings:Listing[];ads:Ad[]}){
  <label>Audience<select value={period} onChange={e=>setPeriod(Number(e.target.value))}><option value={0}>Tout l’historique</option><option value={1}>Aujourd’hui</option>{[7,30,90,365].map(d=><option key={d} value={d}>{d} derniers jours</option>)}</select></label>
  </div>
  <p><b>{shown.length+missing.length} annonce(s)</b> · {shown.filter(a=>isLive(a.statut||"")).length+missing.length} en ligne · {shown.filter(a=>/^vendu/i.test(a.statut)).length} vendues</p>
- <div className="panel-header"><h3>Détail par annonce</h3><a href="/compte/annonces">Toutes mes annonces →</a></div><h4 style={{fontSize:24,margin:"8px 0 16px"}}>Mes annonces publiées et historique</h4>
- {!shown.length&&!missing.length&&<p>{listings.length?"Aucune annonce ne correspond aux filtres.":"Les annonces publiées depuis ce compte apparaîtront ici."}</p>}
- {ordered.map(a=><details key={a.source+a.id} className="pro-entry"><summary><div className="pro-report-card"><VehicleCover photos={byId.get(a.id)?.photos??[]} title={a.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:8}}/><div><strong>{a.titre}</strong><b>{price(a.prix)}</b><span>{a.ville} · {isLive(a.statut)?"En ligne":a.statut}</span><span style={{display:"block",marginTop:8,color:"#274764",fontWeight:500}}>{a.categorie} · {a.statut} · {countMetric(a.mesures,"vue")} vues · {countMetric(a.mesures,"clic")} clics · {countMetric(a.mesures,"telephone")} clics téléphone · {a.recus} messages reçus · {a.favoris} favoris</span><span className="pro-report-open">Afficher les statistiques de cette annonce</span></div></div></summary>
- <p>Réf. {a.id} · Déposée le {new Date(a.created_at).toLocaleDateString("fr-FR")} {a.source==="auto"&&a.statut==="brouillon"&&<a href={"/compte/annonces/"+a.id}>Fiche et photos →</a>} {a.source!=="general"&&isLive(a.statut||"")&&<a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a>}</p>
- <div className="pro-kpis">{Object.entries(metrics).map(([k,label])=><div key={k}><strong>{countMetric(a.mesures,k)}</strong>{label}</div>)}</div>
- <p>{a.conversations} conversations · {a.recus} messages reçus · {a.envoyes} réponses envoyées · {a.questions} questions · {a.favoris} favoris</p>
- {a.mesures.length?<>{breakdown(a.mesures,"jour")}{breakdown(a.mesures,"appareil")}{breakdown(a.mesures,"origine")}</>:<p>Aucune interaction mesurée sur cette période.</p>}
- </details>)}{missing.map(a=><article key={a.id} className="pro-entry"><div className="pro-report-card"><VehicleCover photos={a.photos} title={a.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:8}}/><div><strong>{a.titre}</strong><b>{price(a.prix)}</b><span>En ligne · {a.ville}</span><p>Statistiques momentanément indisponibles.</p><a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a></div></div></article>)}<h3>Statistiques globales des annonces</h3>{missing.length>0&&<p>Les annonces sans statistiques disponibles ne sont pas incluses dans les totaux ci-dessous.</p>}
+<h3>Statistiques globales des annonces</h3><div className="pro-kpis"><div><strong>{shown.filter(a=>isLive(a.statut)).length+missing.length}</strong>Annonces actives</div><div><strong>{shown.filter(a=>/^vendu/i.test(a.statut)).length}</strong>Annonces vendues</div></div>{missing.length>0&&<p>Les annonces sans statistiques disponibles ne sont pas incluses dans les totaux ci-dessous.</p>}
  <div className="pro-kpis">{highlights.map(k=><div key={k}><strong>{countMetric(all,k).toLocaleString("fr-FR")}</strong>{metrics[k]}</div>)}</div>
  <section aria-label="Analyse des consultations" style={{background:"#fff",border:"1px solid #d5e0ec",borderRadius:12,padding:12,margin:"12px 0"}}>
  <h3>Évolution des consultations</h3>
@@ -52,6 +45,14 @@ function Report({listings,ads}:{listings:Listing[];ads:Ad[]}){
  </section>
  <p>Audience mesurée avec accord. Les clics téléphone indiquent une intention d’appel. Favoris actuels et échanges cumulés, indépendamment de la période choisie.</p>
  {all.length>0&&<details><summary>Audience globale par jour, écran et provenance</summary>{breakdown(all,"jour")}{breakdown(all,"appareil")}{breakdown(all,"origine")}</details>}
+<section id="pro-annonces"> <div className="panel-header"><h3>Détail par annonce</h3><a href="/compte/annonces">Toutes mes annonces →</a></div><h4 style={{fontSize:24,margin:"8px 0 16px"}}>Mes annonces publiées et historique</h4>
+ {!shown.length&&!missing.length&&<p>{listings.length?"Aucune annonce ne correspond aux filtres.":"Les annonces publiées depuis ce compte apparaîtront ici."}</p>}
+ {ordered.map(a=><details key={a.source+a.id} className="pro-entry"><summary><div className="pro-report-card"><VehicleCover photos={byId.get(a.id)?.photos??[]} title={a.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:8}}/><div><strong>{a.titre}</strong><b>{price(a.prix)}</b><span>{a.ville} · {isLive(a.statut)?"En ligne":a.statut}</span><span style={{display:"block",marginTop:8,color:"#274764",fontWeight:500}}>{a.categorie} · {a.statut} · {countMetric(a.mesures,"vue")} vues · {countMetric(a.mesures,"clic")} clics · {countMetric(a.mesures,"telephone")} clics téléphone · {a.recus} messages reçus · {a.favoris} favoris</span><span className="pro-report-open">Afficher les statistiques de cette annonce</span></div></div></summary>
+ <p>Réf. {a.id} · Déposée le {new Date(a.created_at).toLocaleDateString("fr-FR")} {a.source==="auto"&&a.statut==="brouillon"&&<a href={"/compte/annonces/"+a.id}>Fiche et photos →</a>} {a.source!=="general"&&isLive(a.statut||"")&&<a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a>}</p>
+ <div className="pro-kpis">{Object.entries(metrics).map(([k,label])=><div key={k}><strong>{countMetric(a.mesures,k)}</strong>{label}</div>)}</div>
+ <p>{a.conversations} conversations · {a.recus} messages reçus · {a.envoyes} réponses envoyées · {a.questions} questions · {a.favoris} favoris</p>
+ {a.mesures.length?<>{breakdown(a.mesures,"jour")}{breakdown(a.mesures,"appareil")}{breakdown(a.mesures,"origine")}</>:<p>Aucune interaction mesurée sur cette période.</p>}
+ </details>)}{missing.map(a=><article key={a.id} className="pro-entry"><div className="pro-report-card"><VehicleCover photos={a.photos} title={a.titre} fallback={<span className="pro-photo-empty">Photo indisponible</span>} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:8}}/><div><strong>{a.titre}</strong><b>{price(a.prix)}</b><span>En ligne · {a.ville}</span><p>Statistiques momentanément indisponibles.</p><a href={(a.source==="auto"?"/annonce/":"/annonces/")+a.id}>Voir l’annonce →</a></div></div></article>)}</section>
 </div>
 }
 type ImportedCar={id:string;titre:string;prix:number;marque:string;modele:string;finition:string;kilometrage:number;annee:number;carburant:string;boite:string;photos:string[];options:string[];description:string;statut:string;details_complementaires:{reference_pro?:string;source_url?:string;prix_source_ht?:number;photos_supplementaires?:string[];controle_import?:string}};
@@ -165,7 +166,7 @@ function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:b
  useEffect(()=>{if(uid)void refresh()},[uid]);
  const kind=tab==="Achats"?"achat":"vente",rows=ops.filter(o=>o.nature===kind);
  const sum=(records:Operation[])=>records.reduce((n,r)=>n+Number(r.montant),0);
- return <section className="ac-box" aria-label="Activité du compte">
+ return <section id={pro?"pro-activite":undefined} className="ac-box" aria-label="Activité du compte">
  <div className="ac-tabs">{["Achats","Ventes","Messages","Factures",...(pro?["Statistiques"]:[])].map(label=><button key={label} aria-expanded={tab===label} onClick={()=>setTab(tab===label?"":label)}>{label}</button>)}</div>
  {warning&&<p role="alert">{warning}</p>}
  {tab&&<div className="ac-content"><h2>Mes {tab.toLowerCase()}</h2>
@@ -564,6 +565,8 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .account-professional .pro-entry summary{list-style:none;padding:5px}
 .account-professional .pro-entry summary::-webkit-details-marker{display:none}
 @media(max-width:600px){.account-professional .pro-report-card{grid-template-columns:1fr;gap:8px}.account-professional .pro-report-card>img,.account-professional .pro-report-card>.pro-photo-empty{max-height:210px}}
+
+.account-professional .pro-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.account-professional .pro-shortcuts a{padding:10px 14px;border:1px solid #d5e0ec;border-radius:8px;text-decoration:none;background:#fff}.account-professional .pro-shortcuts a:last-child{background:#ffdb00;color:#09285a;border-color:#ffdb00}.account-professional .pro-kpis div{background:#fff;border:1px solid #d5e0ec;border-top:3px solid #174e90}.account-professional #pro-annonces{margin-top:24px;scroll-margin-top:20px}.account-professional .pro-entry{background:#fff}.account-professional .ac-garage{height:clamp(150px,22vw,300px)}
 `}</style>
  <header className="account-topbar">
 
@@ -580,6 +583,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
  {!cover&&<div className="pro-cover" style={{padding:"14px 12px"}}>Ajoutez une bannière de votre établissement ci-dessous</div>}
  <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
  <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
+ <nav className="pro-shortcuts" aria-label="Accès professionnels"><a href="#pro-activite">Statistiques</a><a href="#pro-annonces">Mes annonces</a><a href="/compte/professionnel">Ma vitrine</a><a href="/compte/messages">Messages</a><a href="/deposer">+ Déposer une annonce</a></nav>
  <Portrait key={userId+"/garage"} uid={userId} change={setGarage} garage/>
  {business&&<details><summary>Coordonnées, horaires et informations professionnelles</summary><dl className="ac-info">
  {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
