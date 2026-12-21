@@ -301,6 +301,8 @@ html:root body #tim-category-shell main.tim-home .tim-mobile-home-benefits{displ
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1592/250!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:relative!important;inset:auto!important;width:94%!important;max-width:none!important;margin:0 auto 10px!important;padding:8px 12px!important;box-sizing:border-box!important;min-height:0!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search h2{font-size:clamp(14px,2vw,26px)!important;margin:0 0 6px!important}
+/* Accueil uniquement : léger espace entre le titre de recherche et les champs. */
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] h2{margin-bottom:8px!important}
 
 @media(max-width:760px){
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{height:clamp(125px,36vw,270px)!important;aspect-ratio:auto!important;background:#fff}
