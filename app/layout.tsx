@@ -1197,13 +1197,14 @@ html:root body #tim-category-shell#tim-category-shell main.tim-home .tim-home-re
 }
 
 /* Typographie du bouton de dépôt uniquement, PC et mobile. */
-html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{font-size:clamp(16.5px,1.65vw,25px)!important;font-weight:900!important;-webkit-text-stroke:.25px currentColor}
-html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:18px!important;font-weight:900!important;-webkit-text-stroke:.25px currentColor}
+html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{box-sizing:border-box;font-size:clamp(14px,1.35vw,22px)!important;font-weight:700!important;-webkit-text-stroke:0;line-height:1.15;padding-inline:6px;gap:6px;text-align:center}
+html:root body #tim-exact-header#tim-exact-header .tim-header-deposit svg{flex-shrink:0;width:clamp(18px,1.65vw,25px);height:clamp(18px,1.65vw,25px)}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{box-sizing:border-box;max-width:100%;font-size:16px!important;font-weight:700!important;-webkit-text-stroke:0;line-height:1.2;text-align:center;justify-content:center}
 @media(max-width:760px){
-html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:16px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:15px!important}
 }
 @media(min-width:600px) and (max-width:999px) and (orientation:landscape) and (pointer:coarse){
-html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:14px!important}
+html:root body:has(.tim-shell) header.tim-header .tim-premium-home-nav .tim-premium-post{font-size:12px!important}
 }
 
 /* Recherche plus compacte : réduction du titre, lisibilité des champs préservée. */
