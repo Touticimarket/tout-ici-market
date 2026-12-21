@@ -5,7 +5,7 @@ import GlobalSearch from "./GlobalSearch";
 const banners:Record<string,{label:string;asset:string;w:number;h:number;top:number;left:number;right:number;bottom:number}>={
   "tv-telephonie-informatique": {
     "label": "High-Tech & Électro",
-    "asset": "/accueil-valide/high-tech-reference-17dec.webp",
+    "asset": "/bandeaux-epures/high-tech.webp",
     "w": 1601,
     "h": 777,
     "top": 588,
@@ -15,7 +15,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "loisirs-culture": {
     "label": "Loisirs & Culture",
-    "asset": "/accueil-valide/loisirs-v2-reference-17dec.webp",
+    "asset": "/bandeaux-epures/loisirs-culture.webp",
     "w": 1794,
     "h": 877,
     "top": 648,
@@ -25,7 +25,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "loisirs-voyages": {
     "label": "Voyages & Séjours",
-    "asset": "/accueil-valide/voyages-sejours-reference-17dec.webp",
+    "asset": "/bandeaux-epures/voyages-sejours.webp",
     "w": 1597,
     "h": 781,
     "top": 591,
@@ -35,7 +35,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "mode-famille": {
     "label": "Mode & Famille",
-    "asset": "/accueil-valide/mode-famille-reference-17dec.webp",
+    "asset": "/bandeaux-epures/mode-famille.webp",
     "w": 1597,
     "h": 787,
     "top": 595,
@@ -45,7 +45,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "materiel-pro": {
     "label": "Matériel Pro",
-    "asset": "/accueil-valide/materiel-pro-reference-17dec.webp",
+    "asset": "/bandeaux-epures/materiel-pro.webp",
     "w": 1596,
     "h": 780,
     "top": 589,
@@ -55,7 +55,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "maison-bricolage-jardin": {
     "label": "Maison & Bricolage",
-    "asset": "/accueil-valide/maison-bricolage-reference-17dec.webp",
+    "asset": "/bandeaux-epures/maison-bricolage.webp",
     "w": 1600,
     "h": 780,
     "top": 588,
@@ -65,7 +65,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "emploi-services": {
     "label": "Emploi",
-    "asset": "/accueil-valide/emploi-reference-17dec.webp",
+    "asset": "/bandeaux-epures/emploi.webp",
     "w": 1595,
     "h": 775,
     "top": 583,
@@ -75,12 +75,12 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "autres": {
     "label": "Autres et bons plans",
-    "asset": "/autres-et-bons-plans-final.png.png",
+    "asset": "/bandeaux-epures/autres.webp",
     "w": 2112, "h": 704, "top": 501, "left": 34, "right": 2079, "bottom": 698
   },
   "bons-plans": {
     "label": "Bons plans",
-    "asset": "/accueil-valide/bons-plans-reference-17dec.webp",
+    "asset": "/bandeaux-epures/autres.webp",
     "w": 1796,
     "h": 876,
     "top": 647,
@@ -147,8 +147,8 @@ export default function CategoryReferenceHero({slug}:{slug:string}){
  }
  @media(max-width:560px){.tim-category-reference-hero .tim-premium-search form{grid-template-columns:1fr}.tim-category-reference-hero .tim-premium-search h2{gap:6px}.tim-category-reference-hero .tim-premium-search h2 span{width:18px}}
  `}</style>
- <svg className="tim-reference-desktop" width={b.w} height={b.h} viewBox={`0 0 ${b.w} ${b.h}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h}/></svg>
- <svg className="tim-reference-mobile" width={b.w} height={b.top} viewBox={`0 0 ${b.w} ${b.top}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h}/></svg>
+ <svg className="tim-reference-desktop" width={b.w} height={b.h} viewBox={`0 0 ${b.w} ${b.h}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h} preserveAspectRatio="xMidYMid slice"/></svg>
+ <svg className="tim-reference-mobile" width={b.w} height={b.top} viewBox={`0 0 ${b.w} ${b.top}`} role="img" aria-label={b.label}><image href={b.asset} width={b.w} height={b.h} preserveAspectRatio="xMidYMid slice"/></svg>
  <GlobalSearch home initialCategory={slug} initialCategoryLabel={b.label}/>
  </header>;
 }

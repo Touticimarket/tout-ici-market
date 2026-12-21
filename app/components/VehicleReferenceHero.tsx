@@ -1,7 +1,7 @@
 import GlobalSearch from "./GlobalSearch";
 function VehicleArt({mobile=false}:{mobile?:boolean}){
  const height=mobile?592:775;
- return <svg className={mobile?"tim-auto-visual-mobile":"tim-auto-visual-desktop"} width="1587" height={height} viewBox={`0 0 1587 ${height}`} role="img" aria-label="Automobiles & Véhicules — concession et véhicules" preserveAspectRatio="xMidYMid meet"><image href="/accueil-valide/vehicules-visuel-valide.webp" width="1587" height="775" preserveAspectRatio="none"/></svg>;
+ return <svg className={mobile?"tim-auto-visual-mobile":"tim-auto-visual-desktop"} width="1587" height={height} viewBox={`0 0 1587 ${height}`} role="img" aria-label="Automobiles & Véhicules — concession et véhicules" preserveAspectRatio="xMidYMid meet"><image href="/bandeaux-epures/automobile.webp" width="1587" height="775" preserveAspectRatio="none"/></svg>;
 }
 export default function VehicleReferenceHero(){
  return <header className="tim-auto-reference-hero" aria-label="Automobiles & Véhicules"><style>{` .auto-home .tim-auto-reference-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}

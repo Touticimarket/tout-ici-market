@@ -321,7 +321,7 @@ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-p
     <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-reference-block">
     <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
-      <svg className="tim-reference-desktop tim-home-photo-only" viewBox="0 0 1728 648" width="1728" height="648" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href="/accueil-final.webp.png" width="1728" height="864"/></svg>
+      <svg className="tim-reference-desktop tim-home-photo-only" viewBox="0 0 1728 648" width="1728" height="648" role="img" aria-label="Tout vendre, tout trouver, tout ici"><image href="/bandeaux-epures/accueil.webp" width="1728" height="864"/></svg>
       <GlobalSearch home/>
     </div>
 
