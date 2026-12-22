@@ -947,7 +947,16 @@ html body .tim-shell,html body .tim-content{min-width:0!important;max-width:100%
  .tim-premium-nav-right>a{font-size:clamp(17px,1.4vw,23px)}
  .tim-premium-nav-right .tim-premium-post{margin-left:0}
  html:root body:has(.tim-shell) header.tim-header a.tim-logo{position:relative;isolation:isolate}
- html:root body:has(.tim-shell) header.tim-header a.tim-logo::before{content:"";position:absolute;z-index:-1;inset:auto 4% 0;height:32%;background:radial-gradient(ellipse at center,#fff 0%,#ffffffe6 25%,#ffffff00 73%);pointer-events:none}
+ /* Masque d'affichage : conserver le logo d'origine et laisser apparaître le jaune du bandeau autour du dessin. */
+ #tim-exact-header .tim-header-logo img,header.tim-header .tim-logo img,html body:has(.tim-home) .tim-exact-home-logo{
+  -webkit-mask-image:url("/accueil-valide/logo-horizontal-masque-fond.svg");
+  mask-image:url("/accueil-valide/logo-horizontal-masque-fond.svg");
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  mask-mode:alpha;
+ }
+ html:root body:has(.tim-shell) header.tim-header a.tim-logo::before{content:none!important;}
  @media(max-width:1100px){.tim-premium-nav-right{flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
  @media(max-width:600px){.tim-premium-nav-right>a{font-size:16px}}
  
