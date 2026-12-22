@@ -11,7 +11,7 @@ const etapes=[
  {titre:"Vérifiez et prévisualisez",description:"Relisez votre annonce avant publication.",icone:"◉"},
  {titre:"Publiez votre annonce",description:"Confirmez votre dépôt gratuitement.",icone:"✓"}
 ];
-const officialLogo="/accueil-valide/logo-tout-ici-annonces-fond-bandeau.webp";
+const officialLogo="/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp";
 // Les photos d'origine restent intactes. Les écrans reprennent exactement le logo de l'en-tête.
 function MiaBanner({suffix}:{suffix:string}){
  const screen="mia-laptop-"+suffix, phone="mia-phone-"+suffix;

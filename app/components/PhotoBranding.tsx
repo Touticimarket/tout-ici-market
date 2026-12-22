@@ -2,7 +2,7 @@
 import {useEffect,useRef} from "react";
 
 // Display-only branding: never alters an uploaded photo or its source URL.
-const logo="/accueil-valide/logo-tout-ici-annonces-20261220.webp";
+const logo="/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp";
 const photoSelector=".tim-content img, .tim-content svg:has(image), [role='dialog'] img, [aria-modal='true'] img";
 const excluded=/logo|favicon|avatar|picto|icone|icon|\bdpe\b|\bges\b|qr.?code|flag|carte de visite|placeholder|sprite|leaflet|mapbox|openstreetmap/i;
 export default function PhotoBranding(){
@@ -32,7 +32,7 @@ export default function PhotoBranding(){
      const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
      left+=(rect.width-w)/2;right=left+w;top+=(rect.height-h)/2;bottom=top+h;
     }
-    const width=Math.min(105,Math.max(31,(right-left)*.20)),height=width*941/1672;
+    const width=Math.min(105,Math.max(31,(right-left)*.20)),height=width*513/1536;
     const pad=Math.min(7,(right-left)*.035);
     const x=right-width-pad,y=top+pad;
     if(x<0||y<0||x+width>vw||y+height>vh||y+height>bottom)continue;

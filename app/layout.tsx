@@ -12,9 +12,9 @@ export const metadata:Metadata={
  title:"TOUT ICI ANNONCES — Annonces gratuites pour les particuliers",
  description:"Tout acheter, tout vendre, tout trouver. Site d’annonces gratuites pour les particuliers : automobile, immobilier, maison, loisirs et plus encore.",
  metadataBase:new URL("https://tout-ici-market.vercel.app"),
- icons:{icon:[{url:"/accueil-valide/logo-tout-ici-annonces-20261220.webp",type:"image/webp"}]},
- openGraph:{title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver. Découvrez les annonces gratuites pour les particuliers.",url:"https://tout-ici-market.vercel.app",siteName:"TOUT ICI ANNONCES",type:"website",images:[{url:"/accueil-valide/logo-tout-ici-annonces-20261220.webp",width:1672,height:941,alt:"TOUT ICI ANNONCES"}]},
- twitter:{card:"summary",images:["/accueil-valide/logo-tout-ici-annonces-20261220.webp"],title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
+ icons:{icon:[{url:"/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp",type:"image/webp"}]},
+ openGraph:{title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver. Découvrez les annonces gratuites pour les particuliers.",url:"https://tout-ici-market.vercel.app",siteName:"TOUT ICI ANNONCES",type:"website",images:[{url:"/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp",width:1536,height:513,alt:"TOUT ICI ANNONCES"}]},
+ twitter:{card:"summary",images:["/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp"],title:"TOUT ICI ANNONCES — Annonces gratuites",description:"Tout acheter, tout vendre, tout trouver."}
 };
 export default function RootLayout({children}:{children:ReactNode}){
   return <html lang="fr"><body style={{margin:0,background:"#ffffff",fontFamily:"Arial,Helvetica,sans-serif"}}>
@@ -1228,7 +1228,7 @@ html:root body #tim-exact-header#tim-exact-header .tim-header-logo{overflow:hidd
 html:root body #tim-exact-header#tim-exact-header .tim-header-logo img{transform:scale(1);transform-origin:center}
 }
 @media(max-width:760px) and (orientation:portrait){
-html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(45vw,160px)!important;max-width:160px!important;overflow:hidden}
+html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(52vw,180px)!important;max-width:180px!important;overflow:hidden}
 html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:60px!important;transform:scale(.95);transform-origin:center}
 }
 

@@ -214,7 +214,7 @@ export default async function HomePage(){
 
 
       /* Logo de l’accueil : retouche nette, sans retoucher les autres éléments. */
-      html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-tout-ici-annonces-fond-bandeau.webp");background-size:contain;background-position:center;background-repeat:no-repeat}
+      html body:has(.tim-home) .tim-exact-home-logo{background-image:url("/accueil-valide/logo-tout-ici-annonces-horizontal-20261222.webp");background-size:contain;background-position:center;background-repeat:no-repeat}
       html body:has(.tim-home) .tim-exact-home-logo svg{opacity:0}
       /* Photos autonomes : une seule ressource préchargée, aucun décalage de mise en page. */
       html body .tim-home section[aria-labelledby="tim-categories-title"]{padding-top:5px!important}
