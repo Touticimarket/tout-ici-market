@@ -3,7 +3,7 @@ import type {ReactNode,FormEvent} from "react";
 import {Search,RotateCcw} from "lucide-react";
 export default function VehicleQuickSearch({children,onSearch,onReset,count,total,specimens=0,countStatus,notice,advanced,footer}:{children:ReactNode;onSearch:()=>void;onReset?:()=>void;count?:number|null;total?:number;specimens?:number;countStatus?:string;notice?:ReactNode;advanced?:ReactNode;footer?:ReactNode}){
  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();onSearch();}
- return <section id="tim-vehicle-search" className="tim-vehicle-quick" aria-label="Recherche rapide">
+ return <section id="tim-vehicle-search" className="tim-vehicle-quick tim-filter-surface" aria-label="Recherche rapide">
  <style>{`
  html body .tim-vehicle-quick{box-sizing:border-box;position:relative;width:100%;margin:0 0 15px;padding:clamp(14px,1.5vw,22px);border:1px solid #dce5f1;border-radius:16px;background:#fff;box-shadow:0 3px 14px #15365f12;color:#174e90}
  html body .tim-vehicle-quick *{box-sizing:border-box}
@@ -34,7 +34,7 @@ export default function VehicleQuickSearch({children,onSearch,onReset,count,tota
  
 @media(max-width:760px){html body .tim-vehicle-quick{padding:14px!important;border-radius:12px}html body .tim-vehicle-quick input:not([type=checkbox]),html body .tim-vehicle-quick select{font-size:16px!important;min-height:46px!important}html body .tim-vehicle-quick label{font-size:15px!important}html body .tim-vehicle-quick .tim-quick-actions button{min-height:48px;width:100%}html body .tim-vehicle-quick .tim-quick-actions .tim-quick-submit{min-width:0}}
 `}</style>
- <h2>Recherche rapide</h2>
+ <h2 className="tim-filter-title">Recherche rapide</h2>
  {(total!==undefined||countStatus)&&<p role="status" aria-live="polite" aria-atomic="true" style={{margin:"0 0 16px",fontWeight:700}}>
    {countStatus || <>
      <strong style={{fontSize:"1.3em"}}>{count?.toLocaleString("fr-FR")} véhicule{count===1?"":"s"} restant{count===1?"":"s"}</strong> sur {total?.toLocaleString("fr-FR")} au départ
