@@ -191,8 +191,7 @@ function Activity({uid,threads,pro,stats,ads}:{uid:string;threads:Thread[];pro:b
 }
 export default function MonCompte(){
  const proPage=usePathname()==="/compte/pro";
- const [business,setBusiness]=useState<Record<string,unknown>|null>(null),[garage,setGarage]=useState(""),[threads,setThreads]=useState<Thread[]>([]);
- const info:Record<string,string>={type_pro:"Activité",adresse:"Adresse",code_postal:"Code postal",ville:"Ville",pays:"Pays",telephone:"Téléphone",telephone_public:"Téléphone public",email:"E-mail",site_web:"Site internet",interlocuteur_public:"Interlocuteur",horaires:"Horaires",langues_parlees:"Langues",marques_distribuees:"Marques",siret:"SIRET",tva_intracom:"TVA intracommunautaire",nombre_avis:"Avis",note_moyenne:"Note moyenne",description:"Présentation"};
+ const [business,setBusiness]=useState<Record<string,unknown>|null>(null),[threads,setThreads]=useState<Thread[]>([]);
  const [userId,setUserId]=useState("");const [email,setEmail]=useState("");const [person,setPerson]=useState<Profile|null>(null);const [avatarUrl,setAvatarUrl]=useState("");
  const [ads,setAds]=useState<Ad[]>([]);const [favCount,setFavCount]=useState(0);const [favorites,setFavorites]=useState<FavAd[]>([]);const [conversationCount,setConversationCount]=useState(0);const [savedCount,setSavedCount]=useState(0);const [stats,setStats]=useState<Listing[]>([]);
  const [busy,setBusy]=useState(true);const [issue,setIssue]=useState("");const [signingOut,setSigningOut]=useState(false);
@@ -243,7 +242,6 @@ export default function MonCompte(){
  const displayName=[person?.prenom,person?.nom].filter(Boolean).join(" ")||email.split("@")[0]||"Mon compte";
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
  const isPro=!!business||["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
- const cover=garage||(Array.isArray(business?.photos_showroom)&&String(business.photos_showroom[0]).startsWith("https://")?String(business.photos_showroom[0]):"");
  return <main className="tim-account-dashboard">
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
@@ -551,16 +549,6 @@ html body:has(.tim-account-dashboard){background:#fff!important}
   </div>
  </header>
  {proPage&&!busy&&!isPro&&<ProSetup uid={userId}/>}
- {isPro&&userId&&cover&&<img className="ac-garage" src={cover} alt="Photo de votre établissement" referrerPolicy="no-referrer"/>}
- {isPro&&userId&&<section className="ac-box">
- {!cover&&<div className="pro-cover" style={{padding:"14px 12px"}}>Ajoutez une bannière de votre établissement ci-dessous</div>}
- <h2>{String(business?.nom_entreprise||"Mon établissement")}</h2>
- <a href="/compte/professionnel">Gérer ma vitrine professionnelle →</a>
- <Portrait key={userId+"/garage"} uid={userId} change={setGarage} garage/>
- {business&&<details><summary>Coordonnées, horaires et informations professionnelles</summary><dl className="ac-info">
- {Object.entries(info).filter(([k])=>business[k]!=null&&business[k]!=="").map(([k,label])=><div key={k}><dt>{label}</dt><dd>{String(business[k])}</dd></div>)}
- <div><dt>Visibilité de la vitrine</dt><dd>{business.profil_public?"Publique":"Privée"}</dd></div></dl></details>}
- </section>}
  {isPro&&userId&&<ImportedStock uid={userId}/>}
  <section className="dash-hero"><div><h1>{proPage||isPro?"Mon compte professionnel":"Mon compte"}</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
  <div className="identity">{avatarUrl&&userId?<img className="avatar" src={avatarUrl} alt="Photo du compte" referrerPolicy="no-referrer" />:<div className="avatar">{userId?initials:"♙"}</div>}<div style={{minWidth:0,flex:1}}><h2>{userId?displayName:"Votre espace personnel"}</h2><div className="id-small">{userId?(isPro?"Compte professionnel":"Compte particulier"):"Connectez-vous pour retrouver votre profil"}{userId&&<div>{email}</div>}{userId&&person?.created_at&&<div>Membre depuis {new Date(person.created_at).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>}</div></div><div className="profile-controls"><a className="profile-link" href="/compte/profil">{userId?"✎ Modifier le profil":"Se connecter"}</a><a className="profile-link" href="/compte/profil">♧ Sécurité du compte</a></div></div>
