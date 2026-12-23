@@ -99,6 +99,28 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  .market-ad .actions{display:flex;flex-direction:column;gap:9px}
  .market-ad .actions a{padding:12px 15px;border-radius:9px;background:#ffdb00;color:#0a1f4d;font-weight:800;text-decoration:none;text-align:center}
  @media(max-width:750px){.market-ad .columns{grid-template-columns:1fr}.market-ad .columns>div,.market-ad .columns>aside{min-width:0}.market-ad .panel{padding:12px}.market-ad .columns:has(.tim-stay-calendar)>aside{display:flex;flex-direction:column}.market-ad .columns:has(.tim-stay-calendar) .tim-stay-calendar{order:0}}
+ 
+ /* Typographie des fiches de toutes les rubriques, sans modifier le gabarit. */
+ html body .market-ad{font-size:18px;line-height:1.55}
+ html body .market-ad h2{font-size:clamp(23px,1.8vw,27px);line-height:1.3;overflow-wrap:anywhere}
+ html body .market-ad h3{font-size:20px;line-height:1.35}
+ html body .market-ad :is(dt,label,small){font-size:16px!important;line-height:1.45}
+ html body .market-ad dd{font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+ html body .market-ad :is(p,li,summary,a,button){overflow-wrap:anywhere}
+ html body .market-ad :is(button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px;max-width:100%;box-sizing:border-box}
+ html body .market-ad :is(.columns>div,.columns>aside,.panel,dl>div){min-width:0}
+ html body .market-ad .tim-immo-dossier{font-size:17px;line-height:1.55}
+ html body .market-ad .tim-immo-dossier .id-source{font-size:15px}
+ html body .market-ad .tim-market-gallery :is(.mg-label,.mg-count,.mg-zoom){font-size:15px;line-height:1.4}
+ html body .market-ad .tim-stay-calendar :is(.stay-week,.stay-legend,.stay-notice){font-size:14px;line-height:1.45}
+ html body .market-ad .tim-stay-calendar .stay-line{font-size:16px}
+ html body .market-ad :is([style*="font-size:12px"],[style*="font-size: 12px"],[style*="font-size:13px"],[style*="font-size: 13px"],[style*="font-size:14px"],[style*="font-size: 14px"]){font-size:16px!important;line-height:1.5}
+ @media(max-width:750px){
+ html body .market-ad{font-size:17px}
+ html body .market-ad dd{font-size:18px}
+ html body .market-ad .columns{grid-template-columns:minmax(0,1fr)}
+ }
+ @media(max-width:380px){html body .market-ad dl{grid-template-columns:minmax(0,1fr)!important}}
  `}</style>
  <a href={categoryPages[a.categorie]??"/"} style={{color:"#52637a",fontSize:13,textDecoration:"none"}}>‹ Retour aux annonces{category?" · "+category.nom:""}</a>
  <div style={a.categorie==="immobilier"?{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,flexWrap:"wrap"}:undefined}><h1>{a.titre}</h1>{a.categorie==="immobilier"&&<RealAgencyLogo ownerId={a.user_id}/>}</div>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}

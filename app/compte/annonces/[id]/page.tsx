@@ -67,6 +67,13 @@ function Fiche({id}:{id:string}){
  .em-private dd{font-weight:bold;margin:0}
  .em-private ul{columns:2;padding-left:22px}.em-private li{break-inside:avoid;padding:3px}
  @media(max-width:760px){.em-private .em-columns{display:flex;flex-direction:column;align-items:stretch;gap:0}.em-private .em-photo{height:68vw}.em-private ul{columns:1}}
+ 
+ .em-private{font-size:18px;line-height:1.55}
+ .em-private h2{font-size:23px;line-height:1.35}
+ .em-private dt,.em-private small{font-size:16px;line-height:1.45}
+ .em-private dd{font-size:19px;overflow-wrap:anywhere}
+ .em-private .em-photo button.em-expand{font-size:16px}
+ @media(max-width:760px){.em-private{font-size:17px}.em-private dd{font-size:18px}}
  `}</style>
  <div className="em-nav"><a href="/compte/annonces#brouillons">← Mes annonces</a><span>Aperçu privé · {car.statut}</span><a href="/compte/pro#stock">Stock professionnel →</a></div>
  <div className="em-columns"><div style={{minWidth:0}}>
