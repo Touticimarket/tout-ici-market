@@ -1459,6 +1459,78 @@ html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.tim-
 html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface button:disabled.tim-filter-action{
   opacity:.75;cursor:wait;
 }
+
+/* Annonces : hiérarchie typographique commune, sans changement de bannière ni de photos. */
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-body,.vs-card-info,.mc-card-copy,.property-body,.vehicles-sub .ads>article,.tim-global-ad-card,.home-discovery-text,.immo-discovery-content,.dealer-ad,.stock-body,.dealer-stock-card) {
+  font-size:18px!important;line-height:1.5;min-width:0;overflow-wrap:anywhere;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-body,.vs-card-info,.mc-card-copy,.property-body,.vehicles-sub .ads>article,.tim-global-ad-card,.dealer-ad,.stock-body) h3 {
+  font-size:clamp(22px,1.8vw,26px)!important;
+  font-weight:800!important;line-height:1.3!important;
+  white-space:normal!important;overflow-wrap:anywhere;max-height:none!important;
+  -webkit-line-clamp:unset!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-body,.vs-card-info,.mc-card-copy,.property-body,.vehicles-sub .ads>article,.tim-global-ad-card,.dealer-ad,.stock-body) h3>a{
+  font-size:inherit!important;line-height:inherit!important;white-space:normal!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-body .price,.vs-card-bottom>strong,.mc-card-copy>.tim-price,.immo-v2 .property-body .price,.vehicles-sub .ads>article .price,.tim-global-ad-card>div>strong,.home-discovery-text>.tim-price,.immo-discovery-content>.tim-price,.dealer-ad>div>strong,.stock-body .stock-price,.dealer-stock-card b){
+  font-size:clamp(26px,2.1vw,31px)!important;
+  line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere;max-width:100%;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(
+ .cars-facts span,.cars-location,.cars-location span,.cars-ad-body>a,
+ .vs-card-info p,.vs-facts span,.vs-card-bottom span,.mc-card-copy p,.mc-card-copy .mc-unit,
+ .immo-v2 .property-body .location,.immo-v2 .property-body .details,.immo-v2 .property-body .details span,
+ .immo-v2 .property-body p,.vehicles-sub .ads>article p,.stock-body p,.stock-body .stock-link,
+ .tim-global-ad-card p,.dealer-ad small,.dealer-stock-card small
+){
+  font-size:17px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere;min-width:0;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-actions>a,.cars-ad-actions button,.cars-ad-actions summary,.vehicles-sub .ads>article>a:not(:first-child)){
+  font-size:17px!important;line-height:1.4!important;white-space:normal!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-facts svg,.cars-location svg,.vs-facts svg,.vs-card-bottom svg,.property-body svg){flex-shrink:0}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-card .specimen-cover-label,.property .tags span,.property-body>small,.tim-global-ad-card small,.mc-card .mc-video,.stock-stamp){
+  font-size:15px!important;line-height:1.4!important;white-space:normal!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.home-discovery-text,.immo-discovery-content)>b{
+  font-size:21px!important;line-height:1.3!important;font-weight:800!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+html:root body :is(.tim-shell,#tim-category-shell) :is(.home-discovery-text,.immo-discovery-content)>small{
+  font-size:16px!important;line-height:1.45!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .immo-v2 .property-body .property-bottom{flex-wrap:wrap}
+html:root body :is(.tim-shell,#tim-category-shell) .immo-v2 .property-body .price{text-align:left}
+html:root body :is(.tim-shell,#tim-category-shell) .dealer-stock-card strong{font-size:21px!important;line-height:1.3;overflow-wrap:anywhere}
+html:root body :is(.tim-account-dashboard,.ads-account) .adrow :is(.adtext strong,.adtext b)>*{font-size:inherit}
+html:root body :is(.tim-account-dashboard,.ads-account) .adrow :is(.adtext strong,.adtext b,div>strong){font-size:19px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere}
+html:root body :is(.tim-account-dashboard,.ads-account) .adrow :is(.adtext small,.account-admetrics span,div>p,.status){font-size:16px!important;line-height:1.4!important}
+html:root body :is(.tim-account-dashboard,.ads-account) .adrow :is(.ad-actions a,.ad-actions button){font-size:16px!important;white-space:normal!important}
+/* Fiches détaillées : priorité à la lecture des caractéristiques et des services. */
+html:root body :is(.premium-auto-ad,.market-ad,.em-private){font-size:20px!important;line-height:1.6!important}
+html:root body .premium-auto-ad :is(.content>.panel h2,.tim-overview-pair>.panel h2,.tim-dealer-rail>.panel h2,#ad-garantie h2,#ad-assurance h2),
+html:root body .market-ad h2,html:root body .em-private h2{font-size:clamp(26px,1.9vw,29px)!important;line-height:1.3!important;overflow-wrap:anywhere}
+html:root body .premium-auto-ad :is(.detail small,.tim-overview-pair .primary-panel .detail small),
+html:root body .market-ad :is(dt,label),html:root body .em-private dt{font-size:18px!important;line-height:1.45!important}
+html:root body .premium-auto-ad :is(.detail strong,.primary-panel .detail strong,.tim-overview-pair .primary-panel .detail strong),
+html:root body .market-ad dd,html:root body .em-private dd{font-size:21px!important;line-height:1.4!important;overflow-wrap:anywhere}
+html:root body .premium-auto-ad :is(.option,.equipment-group h3,.content>.panel p,#ad-description p,#ad-garantie p,#ad-assurance p){font-size:20px!important;line-height:1.6!important}
+html:root body .premium-auto-ad :is(#ad-garantie button,#ad-assurance button,.tim-credit-fields label,.tim-credit-intro,.tim-credit-duration,.tim-credit-payment small,.tim-credit-payment>div,.tim-credit-totals div,.tim-credit-options button,.tim-credit-reset){font-size:18px!important;line-height:1.45!important}
+html:root body .premium-auto-ad :is(.tim-credit-note,.tim-credit-warning,#ad-garantie small,#ad-assurance small){font-size:16px!important;line-height:1.55!important}
+html:root body .premium-auto-ad .tim-credit-payment strong{font-size:clamp(35px,3vw,44px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+html:root body .premium-auto-ad .tim-price-head .seller-price{font-size:clamp(34px,3.8vw,52px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+html:root body .premium-auto-ad :is(.seller .action,.demo-contact,.demo-phone,.seller-actions button,.tim-ad-tabs a){font-size:18px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere}
+html:root body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+html:root body .premium-auto-ad .tim-credit-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:root body .premium-auto-ad .tim-credit-totals div{flex-wrap:wrap}
+html:root body .premium-auto-ad .tim-credit-totals dd{max-width:100%;margin-left:auto}
+html:root body .market-ad .columns :is(input:not([type=checkbox]):not([type=radio]),select,textarea,button){font-size:18px}
+@media(max-width:760px){
+ html:root body :is(.tim-shell,#tim-category-shell) :is(.cars-ad-body,.vs-card-info,.mc-card-copy,.property-body,.vehicles-sub .ads>article,.tim-global-ad-card,.dealer-ad,.stock-body) h3{font-size:22px!important}
+ html:root body .premium-auto-ad .tim-credit-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:root body :is(.premium-auto-ad,.market-ad,.em-private){font-size:19px!important}
+ html:root body :is(.tim-shell,#tim-category-shell) .cars-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
