@@ -245,7 +245,7 @@ export default function MonCompte(){
  const displayName=[person?.prenom,person?.nom].filter(Boolean).join(" ")||email.split("@")[0]||"Mon compte";
  const initials=[person?.prenom?.[0],person?.nom?.[0]].filter(Boolean).join("").toUpperCase()||"👤";
  const isPro=!!business||["pro","professionnel","entreprise"].includes((person?.type_compte??"").toLowerCase());
- return <main className="tim-account-dashboard">
+ return <main className={"tim-account-dashboard"+(proPage||isPro?" account-professional":"")}>
  <style>{`
 /* Page Mon compte uniquement — référence visuelle reçue, sans menu de rubriques à gauche. */
 html body:has(.tim-account-dashboard)>header.tim-header.tim-header{
@@ -542,6 +542,21 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 .tim-account-dashboard .dash-columns.pro-single-column{grid-template-columns:1fr}
 .tim-account-dashboard .pro-stock-count{margin:8px 0;color:#425875}
 @media(max-width:500px){.tim-account-dashboard .pro-unified-summary{grid-template-columns:1fr;gap:10px}.tim-account-dashboard .pro-unified-photo{aspect-ratio:16/10;max-height:230px}.tim-account-dashboard .pro-unified-row{padding:10px}}
+
+
+/* Compte pro : même largeur utile que l'accueil, l'immobilier et le bandeau commun. */
+html:root body .tim-shell.tim-account-shell:has(.tim-account-dashboard.account-professional){
+ box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1200px!important;margin-inline:auto!important;padding-inline:0!important;
+}
+html:root body .tim-shell.tim-account-shell:has(.tim-account-dashboard.account-professional)>.tim-content{min-width:0!important;width:100%!important;padding-inline:0!important;margin-inline:0!important}
+html:root body .tim-account-dashboard.account-professional{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:auto!important;padding-inline:0!important}
+html:root body .tim-account-dashboard.account-professional :is(.dash-hero,.workarea,.ac-box,.ac-editor,.panel,.trust){min-width:0;max-width:100%}
+@media(min-width:1051px){
+ html:root body .tim-shell.tim-account-shell:has(.tim-account-dashboard.account-professional){max-width:1564px!important}
+}
+@media(max-width:760px){
+ html:root body .tim-shell.tim-account-shell:has(.tim-account-dashboard.account-professional){width:calc(100% - 16px)!important}
+}
 
 `}</style>
  {!proPage&&!isPro&&<header className="account-topbar">
