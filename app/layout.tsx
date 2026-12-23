@@ -1566,8 +1566,9 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :i
  display:flow-root!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-home-reference-hero>svg.tim-home-photo-only{
- clip-path:inset(0 0 15% 0);
- margin-bottom:calc(-100cqw * 648 / 1728 * .15)!important;
+ clip-path:inset(8% 0 7% 0);
+ margin-top:calc(-100cqw * 648 / 1728 * .08)!important;
+ margin-bottom:calc(-100cqw * 648 / 1728 * .07)!important;
 }
 @media(min-width:901px){
  html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>svg:is(.tim-reference-desktop,.tim-auto-visual-desktop,.immo-visual-desktop){
