@@ -544,7 +544,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
 @media(max-width:500px){.tim-account-dashboard .pro-unified-summary{grid-template-columns:1fr;gap:10px}.tim-account-dashboard .pro-unified-photo{aspect-ratio:16/10;max-height:230px}.tim-account-dashboard .pro-unified-row{padding:10px}}
 
 `}</style>
- <header className="account-topbar">
+ {!proPage&&!isPro&&<header className="account-topbar">
 
   <nav className="account-mainnav" aria-label="Rubriques du site">
 <a href="/">Accueil</a><a href="/automobile">Véhicules</a>
@@ -569,7 +569,7 @@ html body:has(.tim-account-dashboard){background:#fff!important}
    <a className="account-post" href="/deposer"><Plus size={16}/>Déposer une annonce</a>
    <a href="/compte/profil" aria-label="Accéder à mon profil" className="tiny-avatar">{avatarUrl&&userId?<img src={avatarUrl} alt="Avatar du compte"/>:<UserRound size={20}/>}</a>
   </div>
- </header>
+ </header>}
  {proPage&&!busy&&!isPro&&<ProSetup uid={userId}/>}
 
  <section className="dash-hero"><div><h1>{proPage||isPro?"Mon compte professionnel":"Mon compte"}</h1><p>Gérez facilement vos annonces, messages et favoris au même endroit.</p></div>
