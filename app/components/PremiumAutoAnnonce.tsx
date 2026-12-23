@@ -539,7 +539,9 @@ export default function PremiumAutoAnnonce(p:Props){
  html body .premium-auto-ad .tim-ad-tabs a{font-size:16px!important;overflow-wrap:anywhere}
  html body .premium-auto-ad .detail strong{font-size:18px!important}
  }
- @media(max-width:380px){html body .premium-auto-ad .details,html body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:minmax(0,1fr)!important}}
+ html body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important}
+ html body .premium-auto-ad .detail>div{overflow-wrap:break-word}
+  @media(max-width:380px){html body .premium-auto-ad .details,html body .premium-auto-ad .tim-overview-pair .primary-panel .details{grid-template-columns:minmax(0,1fr)!important}}
 `}</style>
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
