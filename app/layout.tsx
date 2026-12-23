@@ -1534,29 +1534,29 @@ html:root body .market-ad .columns :is(input:not([type=checkbox]):not([type=radi
 
 /* Logo plus visible : mêmes proportions, même navigation, bandeau légèrement rehaussé. */
 @media(min-width:1000px){
- html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/140!important}
- html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:20%!important;left:4px!important;height:calc(100% - 8px)!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/158!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:26%!important;left:-2.2%!important;height:calc(100% - 6px)!important}
  html:root body #tim-exact-header#tim-exact-header .tim-header-logo img{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important}
- html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{height:49%!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{height:43.5%!important}
  html:root body #tim-exact-header#tim-exact-header .tim-header-hit[aria-label="Tout Ici Annonces"]{width:21%!important}
 }
 @media(min-width:1000px) and (max-width:1100px) and (orientation:landscape) and (pointer:coarse){
- html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/116!important}
- html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:17%!important}
- html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{height:45%!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-frame{aspect-ratio:1648/135!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-logo{width:21.2%!important;left:-1.6%!important}
+ html:root body #tim-exact-header#tim-exact-header .tim-header-deposit{height:39%!important}
 }
 @media(max-width:760px) and (orientation:portrait){
  html:root body:has(.tim-shell) header.tim-header.tim-header{padding:6px 8px!important;gap:4px!important}
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(65vw,235px)!important;max-width:235px!important;margin:0 auto!important;align-self:center!important}
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{width:100%!important;height:auto!important;max-height:80px!important;object-fit:contain!important;transform:none!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(85vw,300px)!important;max-width:300px!important;margin:0 auto!important;align-self:center!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{width:100%!important;height:auto!important;max-height:101px!important;object-fit:contain!important;transform:none!important}
 }
 @media(max-width:999px) and (orientation:landscape) and (pointer:coarse){
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(39vw,154px)!important;max-width:154px!important}
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:54px!important;transform:none!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(39vw,180px)!important;max-width:180px!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:61px!important;transform:none!important}
 }
 @media(min-width:761px) and (max-width:999px) and (pointer:fine){
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(46vw,410px)!important;max-width:100%!important}
- html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:140px!important;object-fit:contain!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(48vw,430px)!important;max-width:100%!important}
+ html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:145px!important;object-fit:contain!important}
 }
 `}</style>
     <ExactHomeHeader/>
