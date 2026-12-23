@@ -1559,55 +1559,51 @@ html:root body .market-ad .columns :is(input:not([type=checkbox]):not([type=radi
  html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:145px!important;object-fit:contain!important}
 }
 
-/* Bandeaux publics : 15 % moins hauts, cadrage de la partie basse uniquement.
-   Les SVG/photos d'origine et la largeur du cadre restent strictement inchangés.
-   La recherche reste dans son propre espace, sans réduire ses champs. */
+/* Bandeaux publics : cadre panoramique compact, photo entière et recherche indépendante.
+   L'image originale reste intacte ; seules les marges latérales sont habillées. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero){
- display:flow-root!important;
+ display:flow-root!important;overflow:visible!important;height:auto!important;max-height:none!important;
 }
-html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-home-reference-hero>svg.tim-home-photo-only{
- clip-path:inset(8% 0 7% 0);
- margin-top:calc(-100cqw * 648 / 1728 * .08)!important;
- margin-bottom:calc(-100cqw * 648 / 1728 * .07)!important;
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo{
+ position:relative!important;display:block!important;isolation:isolate;overflow:hidden!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:3.65 / 1!important;margin:0 auto 6px!important;padding:0!important;border-radius:12px;
+ background-color:#eef3f8;background-size:0 0;background-repeat:no-repeat;
 }
-@media(min-width:901px){
- html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>svg:is(.tim-reference-desktop,.tim-auto-visual-desktop,.immo-visual-desktop){
-  clip-path:inset(0 0 15% 0);
-  margin-bottom:calc(-100cqw * var(--tim-hero-desktop-ratio,.488) * .15)!important;
- }
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo::before{
+ content:"";position:absolute;inset:-24px;z-index:-1;background-image:inherit;background-size:cover;
+ background-position:center;filter:blur(24px);opacity:.28;pointer-events:none;
 }
-@media(max-width:900px){
- html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>svg:is(.tim-reference-mobile,.tim-auto-visual-mobile,.immo-visual-mobile){
-  clip-path:inset(0 0 15% 0);
-  margin-bottom:calc(-100cqw * var(--tim-hero-mobile-ratio,.369) * .15)!important;
- }
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo>img{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:none!important;min-height:0!important;object-fit:contain!important;
+ object-position:center!important;clip-path:none!important;filter:none!important;transform:none!important;
+ margin:0!important;padding:0!important;aspect-ratio:auto!important;
 }
-html body .tim-category-reference-hero[aria-label="High-Tech & Électro"]{--tim-hero-desktop-ratio:calc(777 / 1601);--tim-hero-mobile-ratio:calc(588 / 1601)}
-html body .tim-category-reference-hero[aria-label="Loisirs & Culture"]{--tim-hero-desktop-ratio:calc(877 / 1794);--tim-hero-mobile-ratio:calc(648 / 1794)}
-html body .tim-category-reference-hero[aria-label="Voyages & Séjours"]{--tim-hero-desktop-ratio:calc(781 / 1597);--tim-hero-mobile-ratio:calc(591 / 1597)}
-html body .tim-category-reference-hero[aria-label="Mode & Famille"]{--tim-hero-desktop-ratio:calc(787 / 1597);--tim-hero-mobile-ratio:calc(595 / 1597)}
-html body .tim-category-reference-hero[aria-label="Matériel Pro"]{--tim-hero-desktop-ratio:calc(780 / 1596);--tim-hero-mobile-ratio:calc(589 / 1596)}
-html body .tim-category-reference-hero[aria-label="Maison & Bricolage"]{--tim-hero-desktop-ratio:calc(780 / 1600);--tim-hero-mobile-ratio:calc(588 / 1600)}
-html body .tim-category-reference-hero[aria-label="Emploi"]{--tim-hero-desktop-ratio:calc(775 / 1595);--tim-hero-mobile-ratio:calc(583 / 1595)}
-html body .tim-category-reference-hero[aria-label="Autres et bons plans"]{--tim-hero-desktop-ratio:calc(704 / 2112);--tim-hero-mobile-ratio:calc(501 / 2112)}
-html body .tim-category-reference-hero[aria-label="Bons plans"]{--tim-hero-desktop-ratio:calc(876 / 1796);--tim-hero-mobile-ratio:calc(647 / 1796)}
-html body .tim-auto-reference-hero{--tim-hero-desktop-ratio:calc(775 / 1587);--tim-hero-mobile-ratio:calc(592 / 1587)}
-html body .immo-visual-hero{--tim-hero-desktop-ratio:calc(813 / 1672);--tim-hero-mobile-ratio:calc(580 / 1672)}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>.tim-premium-search.tim-premium-search{
+ position:relative!important;inset:auto!important;margin:0 auto 8px!important;max-height:none!important;height:auto!important;
+}
 @media(max-width:760px){
- html body :is(.tim-auto-reference-hero,.immo-visual-hero){--tim-hero-mobile-ratio:calc(611 / 1672)}
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo{aspect-ratio:3.2 / 1!important;border-radius:8px;margin-bottom:4px!important}
 }
-/* Même réduction pour les photos d'entrée des sous-rubriques. */
+/* Même gabarit pour les bandeaux simples des sous-rubriques. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
- height:calc(100cqw * .85 / 3)!important;min-height:calc(100cqw * .85 / 3)!important;max-height:calc(100cqw * .85 / 3)!important;aspect-ratio:60/17!important;
+ height:calc(100cqw / 3.65)!important;min-height:calc(100cqw / 3.65)!important;max-height:calc(100cqw / 3.65)!important;aspect-ratio:3.65 / 1!important;
+}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):not(.tim-photo-feature)>img{
+ object-fit:contain!important;object-position:center!important;clip-path:none!important;transform:none!important;
 }
 @media(max-width:760px){
  html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
-  height:calc(100cqw * 611 / 1672 * .85)!important;min-height:calc(100cqw * 611 / 1672 * .85)!important;max-height:calc(100cqw * 611 / 1672 * .85)!important;aspect-ratio:1672/519.35!important;
+  height:calc(100cqw / 3.2)!important;min-height:calc(100cqw / 3.2)!important;max-height:calc(100cqw / 3.2)!important;aspect-ratio:3.2 / 1!important;
  }
 }
 html:root body #tim-category-shell#tim-category-shell .immo-transaction .transaction-hero>img{
- aspect-ratio:60/17!important;height:auto!important;object-fit:contain!important;
+ aspect-ratio:3.65 / 1!important;height:auto!important;object-fit:contain!important;
 }
+/* Le pied de page suit exactement les bords du contenu commun. */
+html:root body footer.tim-publication-footer{width:calc(100% - 32px)!important;max-width:1564px!important;margin:16px auto 0!important;box-sizing:border-box!important;overflow:hidden;border-radius:0}
+@media(max-width:760px){html:root body footer.tim-publication-footer{width:calc(100% - 16px)!important}}
 
 `}</style>
     <ExactHomeHeader/>

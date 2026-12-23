@@ -1,8 +1,5 @@
 import GlobalSearch from "./GlobalSearch";
-function VehicleArt({mobile=false}:{mobile?:boolean}){
- const height=mobile?592:775;
- return <svg className={mobile?"tim-auto-visual-mobile":"tim-auto-visual-desktop"} width="1587" height={height} viewBox={`0 0 1587 ${height}`} role="img" aria-label="Automobiles & Véhicules — concession et véhicules" preserveAspectRatio="xMidYMid meet"><image href="/bandeaux-epures/automobile.webp" width="1587" height="775" preserveAspectRatio="none"/></svg>;
-}
+function VehicleArt(){return <div className="tim-compact-hero-photo" style={{backgroundImage:"url(/bandeaux-epures/automobile.webp)"}}><img src="/bandeaux-epures/automobile.webp" alt="Automobiles &amp; Véhicules — concession et véhicules" fetchPriority="high"/></div>;}
 export default function VehicleReferenceHero(){
  return <header className="tim-auto-reference-hero" aria-label="Automobiles & Véhicules"><style>{` .auto-home .tim-auto-reference-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
  .auto-home .tim-auto-reference-hero>svg{display:block;width:100%;height:auto;aspect-ratio:1587/592}
@@ -61,5 +58,5 @@ export default function VehicleReferenceHero(){
  .tim-auto-reference-hero{container-type:inline-size}
  .tim-auto-reference-hero .tim-premium-search{border:1px solid #d5e0ec}
  @media(min-width:901px){.tim-auto-reference-hero .tim-premium-field select{font-size:clamp(12px,1.45cqw,24px)!important}}
- `}</style><h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Automobiles &amp; Véhicules</h1><VehicleArt/><VehicleArt mobile/><GlobalSearch home initialCategory="automobile" initialCategoryLabel="Automobiles & Véhicules"/></header>
+ `}</style><h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Automobiles &amp; Véhicules</h1><VehicleArt/><GlobalSearch home initialCategory="automobile" initialCategoryLabel="Automobiles & Véhicules"/></header>
 }
