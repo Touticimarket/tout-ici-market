@@ -1,4 +1,3 @@
-import "./search-filter-theme.css";
 import ExactHomeHeader from "./components/ExactHomeHeader";
 import SiteBenefits from "./components/SiteBenefits";
 import GlobalSearch from "./components/GlobalSearch";
@@ -1326,6 +1325,105 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:ha
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form .tim-premium-field>svg{display:none!important}
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell:not(:has(main.tim-home)) section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces']{margin-block:0 6px!important}
 }
+
+/* Recherche rapide — palette validée : jaune #FFDF46 et bleu marine #092855.
+   Limité aux panneaux de filtres, indépendant des en-têtes et des annonces. */
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface {
+  background: #ffdf46 !important;
+  color: #092855 !important;
+  border: 1px solid #e8c729 !important;
+  border-radius: 12px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface > .tim-filter-title {
+  background: #092855 !important;
+  color: #fff !important;
+  border-radius: 8px;
+  padding: 12px 14px !important;
+  margin: 0 0 14px !important;
+  font-size: clamp(20px, 1.65vw, 25px) !important;
+  font-weight: 850 !important;
+  line-height: 1.3 !important;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(label,legend,.field-title) {
+  color: #092855 !important;
+  font-weight: 750;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]),select,textarea) {
+  background: #fff !important;
+  color: #092855 !important;
+  border-color: #b6a559 !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.tim-quick-submit,.search-btn,.search-actions .primary,.emploi-form>button[type=submit],.pd-buttons button[type=submit]) {
+  background: #092855 !important;
+  border-color: #092855 !important;
+  color: #fff !important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .emploi-form.tim-filter-surface>button[type=submit] {
+  background:#092855!important;color:white!important;border-color:#092855!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel.tim-filter-surface {
+  padding: 8px;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel.tim-filter-surface > summary.tim-filter-title {
+  cursor: pointer;
+  margin-bottom: 8px!important;
+  font-size: 20px!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel .tim-vehicle-quick.tim-filter-surface {
+  background: transparent !important;
+  border: 0!important;
+  box-shadow: none!important;
+  padding: 8px!important;
+  margin: 0!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel .tim-vehicle-quick > .tim-filter-title {
+  display:none!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel .tim-more-filter-link {
+  background:#fff!important;color:#092855!important;border-color:#b6a559!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.tim-quick-advanced>summary,.tim-advanced-groups>details>summary,.immo-accordion>summary,.travel-type details>summary) {
+  background: #fff !important;
+  color: #092855 !important;
+  border-color: #d3b942 !important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.tim-advanced-groups>details,.immo-accordion) {
+  background:#fff8d7!important;border-color:#d3b942!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .emploi-form .tim-filter-title {
+  grid-column:1/-1;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-global-filter {
+  padding:14px;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-global-filter > .tim-filter-title {
+  flex: 0 0 100%;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-global-filter :is(input:not([type=checkbox]),select) {
+  border:1px solid #b6a559;
+  border-radius:7px;
+  padding:9px;
+  font-size:16px;
+  max-width:100%;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .emploi-left {
+  background:#ffdf46!important;border-color:#e8c729!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .emploi-left>h2 {
+  background:#092855!important;color:#fff!important;
+}
+@media(max-width:760px){
+  html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface>.tim-filter-title{font-size:20px!important;}
+  html:root body :is(.tim-shell,#tim-category-shell) .tim-global-filter>label{max-width:100%;overflow-wrap:anywhere;}
+}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
