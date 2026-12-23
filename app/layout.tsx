@@ -1558,6 +1558,56 @@ html:root body .market-ad .columns :is(input:not([type=checkbox]):not([type=radi
  html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo{width:min(48vw,430px)!important;max-width:100%!important}
  html:root body:has(.tim-shell) header.tim-header.tim-header a.tim-logo.tim-logo img{max-height:145px!important;object-fit:contain!important}
 }
+
+/* Bandeaux publics : 15 % moins hauts, cadrage de la partie basse uniquement.
+   Les SVG/photos d'origine et la largeur du cadre restent strictement inchangés.
+   La recherche reste dans son propre espace, sans réduire ses champs. */
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero){
+ display:flow-root!important;
+}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-home-reference-hero>svg.tim-home-photo-only{
+ clip-path:inset(0 0 15% 0);
+ margin-bottom:calc(-100cqw * 648 / 1728 * .15)!important;
+}
+@media(min-width:901px){
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>svg:is(.tim-reference-desktop,.tim-auto-visual-desktop,.immo-visual-desktop){
+  clip-path:inset(0 0 15% 0);
+  margin-bottom:calc(-100cqw * var(--tim-hero-desktop-ratio,.488) * .15)!important;
+ }
+}
+@media(max-width:900px){
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>svg:is(.tim-reference-mobile,.tim-auto-visual-mobile,.immo-visual-mobile){
+  clip-path:inset(0 0 15% 0);
+  margin-bottom:calc(-100cqw * var(--tim-hero-mobile-ratio,.369) * .15)!important;
+ }
+}
+html body .tim-category-reference-hero[aria-label="High-Tech & Électro"]{--tim-hero-desktop-ratio:calc(777 / 1601);--tim-hero-mobile-ratio:calc(588 / 1601)}
+html body .tim-category-reference-hero[aria-label="Loisirs & Culture"]{--tim-hero-desktop-ratio:calc(877 / 1794);--tim-hero-mobile-ratio:calc(648 / 1794)}
+html body .tim-category-reference-hero[aria-label="Voyages & Séjours"]{--tim-hero-desktop-ratio:calc(781 / 1597);--tim-hero-mobile-ratio:calc(591 / 1597)}
+html body .tim-category-reference-hero[aria-label="Mode & Famille"]{--tim-hero-desktop-ratio:calc(787 / 1597);--tim-hero-mobile-ratio:calc(595 / 1597)}
+html body .tim-category-reference-hero[aria-label="Matériel Pro"]{--tim-hero-desktop-ratio:calc(780 / 1596);--tim-hero-mobile-ratio:calc(589 / 1596)}
+html body .tim-category-reference-hero[aria-label="Maison & Bricolage"]{--tim-hero-desktop-ratio:calc(780 / 1600);--tim-hero-mobile-ratio:calc(588 / 1600)}
+html body .tim-category-reference-hero[aria-label="Emploi"]{--tim-hero-desktop-ratio:calc(775 / 1595);--tim-hero-mobile-ratio:calc(583 / 1595)}
+html body .tim-category-reference-hero[aria-label="Autres et bons plans"]{--tim-hero-desktop-ratio:calc(704 / 2112);--tim-hero-mobile-ratio:calc(501 / 2112)}
+html body .tim-category-reference-hero[aria-label="Bons plans"]{--tim-hero-desktop-ratio:calc(876 / 1796);--tim-hero-mobile-ratio:calc(647 / 1796)}
+html body .tim-auto-reference-hero{--tim-hero-desktop-ratio:calc(775 / 1587);--tim-hero-mobile-ratio:calc(592 / 1587)}
+html body .immo-visual-hero{--tim-hero-desktop-ratio:calc(813 / 1672);--tim-hero-mobile-ratio:calc(580 / 1672)}
+@media(max-width:760px){
+ html body :is(.tim-auto-reference-hero,.immo-visual-hero){--tim-hero-mobile-ratio:calc(611 / 1672)}
+}
+/* Même réduction pour les photos d'entrée des sous-rubriques. */
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+ height:calc(100cqw * .85 / 3)!important;min-height:calc(100cqw * .85 / 3)!important;max-height:calc(100cqw * .85 / 3)!important;aspect-ratio:60/17!important;
+}
+@media(max-width:760px){
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
+  height:calc(100cqw * 611 / 1672 * .85)!important;min-height:calc(100cqw * 611 / 1672 * .85)!important;max-height:calc(100cqw * 611 / 1672 * .85)!important;aspect-ratio:1672/519.35!important;
+ }
+}
+html:root body #tim-category-shell#tim-category-shell .immo-transaction .transaction-hero>img{
+ aspect-ratio:60/17!important;height:auto!important;object-fit:contain!important;
+}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
