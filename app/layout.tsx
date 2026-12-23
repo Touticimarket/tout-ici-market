@@ -1424,6 +1424,41 @@ html:root body :is(.tim-shell,#tim-category-shell) .emploi-left>h2 {
   html:root body :is(.tim-shell,#tim-category-shell) .tim-global-filter>label{max-width:100%;overflow-wrap:anywhere;}
 }
 
+
+/* Contraste des actions et des accordéons sur les fonds jaunes. */
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(
+  .tim-more-filter-link,.tim-more-filter,.tim-search-summary>button,
+  .tim-quick-actions>button,.tim-quick-advanced>summary,
+  .tim-advanced-groups>details>summary,.immo-accordion>summary,
+  .immo-more-filters-button,.search-actions>button,.mc-tools>button,
+  .pd-buttons>button,.transaction-mobile-filter,.travel-type details>summary,
+  .tim-filter-action
+){
+  background:#092855!important;
+  color:#fff!important;
+  border-color:#092855!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .cars-filter-panel .tim-more-filter-link,
+html:root body :is(.tim-shell,#tim-category-shell) .tim-search-summary.tim-filter-surface>button,
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface .tim-advanced-groups>details[open]>summary,
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface .immo-accordion[open]>summary,
+html:root body :is(.tim-shell,#tim-category-shell) .immo-transaction .transaction-mobile-filter,
+html:root body :is(.tim-shell,#tim-category-shell) .immo-transaction .transaction-view .tim-filter-action{
+  background:#092855!important;color:#fff!important;border-color:#092855!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.number-pills,.travel-chips,.travel-binary) button[aria-pressed=true]{
+  background:#092855!important;color:#fff!important;border-color:#092855!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface .tim-filter-action[aria-pressed=true]{
+  background:#174e90!important;color:#fff!important;border-color:#092855!important;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(button,summary).tim-filter-action:focus-visible,
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface :is(.tim-more-filter-link,.tim-quick-advanced>summary,.tim-advanced-groups>details>summary,.immo-accordion>summary):focus-visible{
+  outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #092855;
+}
+html:root body :is(.tim-shell,#tim-category-shell) .tim-filter-surface button:disabled.tim-filter-action{
+  opacity:.75;cursor:wait;
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">

@@ -17,8 +17,8 @@ export default function AroundMeButton({onLocate,onClear,active}:{onLocate:(cent
   );
  };
  return <div style={{display:"flex",flexDirection:"column",gap:7}}>
-  <button type="button" onClick={active?()=>{onClear();setMessage("");}:locate} disabled={pending}
-   aria-pressed={active} style={{padding:"10px 12px",minHeight:44,borderRadius:9,border:"1px solid #ffdb00",background:active?"#ffdb00":"#ffdb00",color:"#082d62",fontSize:15,fontWeight:800,cursor:pending?"wait":"pointer"}}>
+  <button type="button" className="tim-filter-action" onClick={active?()=>{onClear();setMessage("");}:locate} disabled={pending}
+   aria-pressed={active} style={{padding:"10px 12px",minHeight:44,borderRadius:9,border:"1px solid #092855",background:active?"#174e90":"#092855",color:"#fff",fontSize:15,fontWeight:800,cursor:pending?"wait":"pointer"}}>
    {pending?"Localisation en cours…":active?"✓ Autour de moi — Désactiver":"◎ Autour de moi — Utiliser ma position"}
   </button>
   {message&&<small role="status" style={{fontSize:12,lineHeight:1.35,color:"#405574"}}>{message}</small>}

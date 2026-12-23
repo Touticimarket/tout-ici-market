@@ -19,7 +19,7 @@ export default function SaveSearchButton({categorie,criteres,titre}:Props){
   setBusy(false);
  }
  return <div style={{display:"flex",flexDirection:"column",gap:6}}>
- <button type="button" onClick={save} disabled={busy} style={{padding:"12px 15px",border:0,borderRadius:12,color:"#082657",background:"#ffdb00",fontWeight:800,cursor:"pointer"}}>{busy?"Enregistrement…":"☆ Sauvegarder ma recherche"}</button>
+ <button type="button" className="tim-filter-action" onClick={save} disabled={busy} style={{padding:"12px 15px",border:0,borderRadius:12,color:"#fff",background:"#092855",fontWeight:800,cursor:"pointer"}}>{busy?"Enregistrement…":"☆ Sauvegarder ma recherche"}</button>
  <a href="/compte/recherches" style={{fontSize:13,color:"#0a4f9b",fontWeight:700}}>Mes recherches enregistrées →</a>
  {message&&<p role="status" style={{fontSize:12,margin:0,color:"#204677"}}>{message} {message.startsWith("Connectez")&&<a href="/compte" style={{marginLeft:5}}>Mon compte</a>}</p>}
  </div>;
