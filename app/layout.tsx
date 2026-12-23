@@ -1633,6 +1633,19 @@ html:root body main.premium-auto-ad .breadcrumb{margin-bottom:6px!important}
  html:root body main.premium-auto-ad .title-block h1.tim-listing-title,html:root body main.market-ad .tim-listing-title{padding:10px 12px!important;border-radius:8px!important}
 }
 
+/* Les fiches de référence immobilières en phase de test suivent aussi le cadre commun. */
+html:root body:has(main.refdemo>div>h1) .tim-shell.tim-shell.tim-no-sidebar{
+ box-sizing:border-box!important;width:100%!important;max-width:1596px!important;margin:0 auto!important;padding:8px 16px 24px!important;
+}
+html:root body main.refdemo:has(>div>h1){box-sizing:border-box!important;width:100%!important;max-width:1564px!important;margin:0 auto!important;padding:0 0 24px!important}
+html:root body main.refdemo>div:has(>h1),html:root body main.em-private h1{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:8px 0 12px!important;
+ padding:12px 16px!important;background:#fffbea!important;border:1px solid #e8d77f!important;border-left:5px solid #ffdb00!important;border-radius:10px!important;
+}
+html:root body main.refdemo>div:has(>h1)>h1{margin:0!important;min-width:0;flex:1;overflow-wrap:anywhere;font-size:clamp(25px,3vw,39px)!important;line-height:1.2!important}
+html:root body main.premium-auto-ad .top-card>.actions:empty{display:none!important}
+@media(max-width:760px){html:root body:has(main.refdemo>div>h1) .tim-shell.tim-shell.tim-no-sidebar{padding:6px 8px 18px!important}}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
