@@ -12,14 +12,27 @@ import {sellerTypeFor} from "../../lib/professionalProfile";
 import { useEffect, useRef, useState } from "react";
 import BrandAutocomplete from "../../components/BrandAutocomplete";
 import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
-import {equipmentOptions} from "../../lib/vehicleEquipment";
 import {loadVehicleCatalogue} from "../../lib/vehicleCatalogue";
 import { supabase } from "../../lib/supabaseClient";
 import {FranceLocation, OrderedPhotos, type Commune} from "./PhotosLocalisation";
 
 type Item = { id: string; nom: string };
 
-const optionsAuto = equipmentOptions("voitures");
+const carCharacteristicsOptions=["Cuir","Semi-cuir","Alcantara","Climatisation","Clim auto","Clim bizone","Clim quatre zones","Transmission intégrale"];
+function characteristicEquipment(v:ExtraValues){
+ const result:string[]=[];
+ if(v.sellerie==="Cuir"||v.sellerie==="Cuir et Alcantara")result.push("Cuir");
+ if(v.sellerie==="Semi-cuir (mixte)")result.push("Semi-cuir");
+ if(v.sellerie==="Alcantara"||v.sellerie==="Cuir et Alcantara")result.push("Alcantara");
+ if(v.climatisation&&v.climatisation!=="Sans climatisation"){
+  result.push("Climatisation");
+  if(v.climatisation.startsWith("Automatique"))result.push("Clim auto");
+  if(v.climatisation==="Automatique bizone")result.push("Clim bizone");
+  if(v.climatisation==="Automatique quatre zones")result.push("Clim quatre zones");
+ }
+ if(v.transmission==="Transmission intégrale (4x4 / AWD)")result.push("Transmission intégrale");
+ return result;
+}
 
 export default function DeposerAutoPage() {
   const [marques, setMarques] = useState<Item[]>([]);
@@ -189,7 +202,7 @@ export default function DeposerAutoPage() {
       nombre_portes: form.nombre_portes ? Number(form.nombre_portes) : null,
       nombre_places: form.nombre_places ? Number(form.nombre_places) : null,
       carrosserie: form.carrosserie || null,
-      options,
+      options:[...new Set([...options,...characteristicEquipment(extraValues)])],
       statut: "brouillon",
       mia_verifie: false,
     }).select("id").single();
@@ -378,7 +391,7 @@ export default function DeposerAutoPage() {
           </div>
           {immatMessage&&<p className="immat-status" role="status">{immatMessage}</p>}
         </div>
-        <VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis}/><h3 style={{color:"#0b2c69",margin:"0 0 16px"}}>2. Marque, modèle et caractéristiques</h3><VehicleExtraFields value={{...extraValues,tva_recuperable:tva}} onChange={(k,v)=>k==="tva_recuperable"?setTva(v):extraField(k,v)}/>
+        <VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis}/><h3 style={{color:"#0b2c69",margin:"0 0 16px"}}>2. Marque, modèle et caractéristiques</h3>
         <div className="fields">
           <label className="field">Marque *
             <BrandAutocomplete brands={marques} value={form.marqueId} onChange={choisirMarque} label="Marque automobile" allLabel="Toutes les marques" placeholder="Tapez une lettre ou ouvrez la liste"/>
@@ -399,7 +412,7 @@ export default function DeposerAutoPage() {
               <input type="text" value={form.motorisation} onChange={e=>setForm({...form,motorisation:e.target.value})} placeholder="Ex. 320d 190 ch, 1.5 BlueHDi 130, électrique 150 kW" disabled={!form.modeleId}/>:
               <select value={form.motorisation} onChange={e=>{
                 const m=motorisations.find(m=>m.nom===e.target.value);
-                setForm({...form,motorisation:m?.nom||"",carburant:m?.carburant||form.carburant,boite:m?.boite||form.boite,puissance_ch:String(m?.puissance_ch||form.puissance_ch)});
+                setForm({...form,motorisation:m?.nom||"",carburant:m?.carburant||form.carburant,boite:m?.boite||form.boite,puissance_ch:String(m?.puissance_ch||form.puissance_ch)});extraField("puissance_kw",m?.puissance_kw!=null?String(m.puissance_kw):"");
               }} disabled={!form.modeleId}>
                 <option value="">Choisir une motorisation (à vérifier avec la carte grise)</option>
                 {motorisations.map(m=><option key={m.id} value={m.nom}>{m.nom}</option>)}
@@ -408,9 +421,7 @@ export default function DeposerAutoPage() {
               {motorisationLibre?"Revenir aux motorisations proposées":"Motorisation absente ? Saisie libre"}
             </button>}
           </label>
-          <label className="field">Année *
-            <input type="number" value={form.annee} min="1900" max="2100" placeholder="Ex. 2021" onChange={e=>setForm({...form,annee:e.target.value})}/>
-          </label>
+
           <label className="field">Kilométrage *
             <input type="number" value={form.kilometrage} min="0" placeholder="Ex. 65000" onChange={e=>setForm({...form,kilometrage:e.target.value})}/>
           </label>
@@ -455,6 +466,10 @@ export default function DeposerAutoPage() {
           </label>
 
         </div>
+        {!extraValues.premiere_immatriculation&&<div className="fields" style={{marginTop:18}}><label className="field">Année de première mise en circulation (si date exacte inconnue) *
+            <input type="number" value={form.annee} min="1900" max="2100" placeholder="Ex. 2021" onChange={e=>setForm({...form,annee:e.target.value})}/>
+          </label></div>}
+        <VehicleExtraFields carCharacteristics showTax={false} value={{...extraValues,tva_recuperable:tva}} onChange={(k,v)=>{extraField(k,v);if(k==="premiere_immatriculation"&&v)setForm(old=>({...old,annee:v.slice(0,4)}));}}/>
         <div className="fields" style={{marginTop:18}}>
           <label className="field">État du véhicule
             <select value={etat} onChange={e=>setEtat(e.target.value)}>{["0 km","À réparer","Neuf","Non roulant","Pour pièces","Occasion","Reconditionné"].map(v=><option key={v}>{v}</option>)}</select>
@@ -465,6 +480,7 @@ export default function DeposerAutoPage() {
           <label className="field">TVA récupérable
             <select value={tva} onChange={e=>setTva(e.target.value)}><option value="non">Non</option><option value="oui">Oui</option></select>
           </label>
+          <label className="field">Taux de TVA applicable (%) {tva==="oui"?"*":"(si applicable)"}<input type="number" min="0" max="100" step="0.01" value={extraValues.taux_tva||""} placeholder="Ex. 20" onChange={e=>extraField("taux_tva",e.target.value)}/></label>
         </div>
         <div className="checkbox-row">
           <label><input type="checkbox" checked={carnet} onChange={e=>setCarnet(e.target.checked)}/> Carnet d’entretien</label>
@@ -476,7 +492,7 @@ export default function DeposerAutoPage() {
             </section>
       <section className="form-section" id="etape-2">
         <h2 className="section-title"><span className="section-number">2</span> Équipements et options</h2>
-        <VehicleEquipmentPicker slug="voitures" selected={options} onChange={setOptions}/>
+        <VehicleEquipmentPicker slug="voitures" selected={options} onChange={setOptions} exclude={carCharacteristicsOptions}/>
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(1)}>← Précédent</button><button type="button" onClick={()=>aller(3)}>Suivant : photos →</button></div>
       </section>
       <section className="form-section" id="etape-3">
@@ -518,7 +534,7 @@ export default function DeposerAutoPage() {
           <div>Marque / modèle : {form.marque||"À compléter"} — {form.modele||"À compléter"}</div>
           <div>Année : {form.annee||"—"} · Kilométrage : {form.kilometrage||"—"} km · Énergie : {form.carburant||"—"}</div>
           <div>État : {etat} · Garantie : {garantieMois?garantieMois+" mois":"Non renseignée"} · TVA récupérable : {tva==="oui"?"Oui":"Non"}</div>
-          <div>Équipements : {options.length} sélectionnés · Photos : {photos.length}/20 · Vidéo : {video?"Oui":"Non"}</div>
+          <div>Équipements : {new Set([...options,...characteristicEquipment(extraValues)]).size} sélectionnés · Photos : {photos.length}/20 · Vidéo : {video?"Oui":"Non"}</div>
           <div>Prix : {form.prix?Number(form.prix).toLocaleString("fr-FR")+" €":"À compléter"}</div>
           <div>Localisation : {localisation?localisation.nom+" ("+localisation.codePostal+")":"À sélectionner — France uniquement"}</div>
         </div>

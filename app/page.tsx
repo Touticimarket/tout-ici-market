@@ -308,11 +308,11 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.ti
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{height:clamp(125px,36vw,270px)!important;aspect-ratio:auto!important;background:#fff}
 }
 
-html:root body #tim-category-shell main.tim-home .tim-home-reference-hero{background:#e5e0d7;padding-bottom:8px;overflow:hidden}
+html:root body #tim-category-shell main.tim-home .tim-home-reference-hero{background:#fff;padding-bottom:0;overflow:hidden}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>svg.tim-home-photo-only{height:auto!important;aspect-ratio:1728/648!important;width:100%!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero>.tim-premium-search{position:relative!important;inset:auto!important;width:94%!important;margin:0 auto!important;background:#174e90!important;border-radius:12px!important;padding:8px!important}
 @media(max-width:760px){
-html:root body #tim-category-shell main.tim-home .tim-home-reference-hero{background:#e5e0d7;padding-bottom:8px}
+html:root body #tim-category-shell main.tim-home .tim-home-reference-hero{background:#fff;padding-bottom:0}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;height:auto!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form :is(input,select,button){font-size:12px!important;min-width:0!important;max-width:100%!important}
 html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-premium-search form>*{min-width:0!important;grid-column:auto!important}

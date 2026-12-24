@@ -1,7 +1,7 @@
 "use client";
 import {vehicleEquipment} from "../lib/vehicleEquipment";
-export default function VehicleEquipmentPicker({slug,selected,onChange}:{slug:string;selected:string[];onChange:(items:string[])=>void}){
- const groups=vehicleEquipment(slug);if(!groups.length)return null;
+export default function VehicleEquipmentPicker({slug,selected,onChange,exclude=[]}:{slug:string;selected:string[];onChange:(items:string[])=>void;exclude?:readonly string[]}){
+ const groups=vehicleEquipment(slug).map(g=>({...g,items:g.items.filter(i=>!exclude.includes(i))})).filter(g=>g.items.length);if(!groups.length)return null;
  return <div className="tim-equip-picker">
  <style>{`
  .tim-equip-picker{display:grid;gap:6px;min-width:0;width:100%}
