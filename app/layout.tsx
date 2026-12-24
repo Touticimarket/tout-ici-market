@@ -1610,6 +1610,10 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-she
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-vehicle-banner-v4.tim-banner-equipment.tim-banner-custom>img.tim-banner-photo{
  object-fit:contain!important;object-position:center!important;
 }
+/* La recherche ne masque pas les illustrations d’équipement. */
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-banner-equipment + .tim-category-search-anchor .tim-category-global-search.tim-category-global-search{
+ margin-top:0!important;
+}
 /* Le pied de page suit exactement les bords du contenu commun. */
 html:root body footer.tim-publication-footer{width:calc(100% - 32px)!important;max-width:1564px!important;margin:16px auto 0!important;box-sizing:border-box!important;overflow:hidden;border-radius:0}
 @media(max-width:760px){html:root body footer.tim-publication-footer{width:calc(100% - 16px)!important}}
