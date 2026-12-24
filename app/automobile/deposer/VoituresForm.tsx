@@ -420,6 +420,28 @@ export default function DeposerAutoPage() {
         .depot-auto .video-offers label{font-weight:800}
         @media(max-width:800px){.depot-auto .section-title{font-size:27px}.depot-auto .intro h2{font-size:31px}.depot-auto .form-section h3{font-size:23px}.depot-auto .field,.depot-auto .form-section label{font-size:19px}.depot-auto .form-section select,.depot-auto .form-section input:not([type=checkbox]):not([type=radio]):not([type=file]),.depot-auto .form-section textarea{font-size:19px!important}.depot-auto .video-prices{grid-template-columns:1fr}}
         @media(max-width:520px){.depot-auto .section-title{font-size:25px}.depot-auto .intro h2{font-size:29px}.depot-auto .section-number{width:37px;height:37px;font-size:20px}.depot-auto .intro{padding:18px}.depot-auto .video-offers{padding:14px}.depot-auto .video-free,.depot-auto .video-minute{padding:13px}.depot-auto .video-callout{padding:15px}.depot-auto .video-offers input[type=file]{font-size:16px}.depot-auto .video-offers input[type=file]::file-selector-button{font-size:16px;padding:11px}.depot-auto .tim-equip-picker .tim-equip-group>summary{font-size:20px!important}}
+
+        /* Gabarit identique au bandeau général de Tout Ici Annonces. */
+        html:root body:has(main.depot-auto) .tim-shell.tim-shell.tim-no-sidebar{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1564px!important;margin-inline:auto!important;padding-inline:0!important}
+        html:root body:has(main.depot-auto) .tim-shell.tim-shell.tim-no-sidebar>.tim-content{width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:0!important}
+        .depot-auto{width:100%;max-width:1564px;margin-inline:auto}
+        .depot-auto .banner,.depot-auto .video-callout,.depot-auto .page-grid{width:100%;max-width:100%}
+        .depot-auto .banner img{width:100%;height:auto;object-fit:contain}
+        .depot-auto .depot-progress{background:#ffdb00;border:1px solid #e6bf00;color:#082b60;border-radius:14px;box-shadow:0 4px 15px #082b6010}
+        .depot-auto .depot-progress h3{color:#082b60;font-weight:900;margin:0 0 15px}
+        .depot-auto .progress-link{background:#fff1a3;color:#082b60;border:1px solid #dcb900;border-radius:9px;margin-bottom:8px;padding:13px 10px;overflow-wrap:anywhere}
+        .depot-auto .progress-link:hover{background:#fff7c6}
+        .depot-auto .progress-link .step-dot{background:#fff8ce;color:#082b60;border:1px solid #c7a800}
+        .depot-auto .progress-link.active{background:#082b60;color:#ffdb00;border-color:#082b60;box-shadow:0 2px 6px #082b6022}
+        .depot-auto .progress-link.active .step-dot{background:#ffdb00;border-color:#ffdb00;color:#082b60}
+        .depot-auto .progress-link:focus-visible{outline:3px solid #082b60;outline-offset:2px}
+        .depot-auto .depot-progress>div{background:#fff8cf!important;border:1px solid #e1c236}
+        .depot-auto .intro h2,.depot-auto .section-title{background:#082b60;color:#ffdb00!important;border-radius:11px;padding:15px 19px;font-weight:900;line-height:1.25}
+        .depot-auto .intro h2{margin-bottom:15px}
+        .depot-auto .section-title{margin-bottom:22px}
+        .depot-auto .section-number{background:#ffdb00;color:#082b60}
+        @media(max-width:760px){html:root body:has(main.depot-auto) .tim-shell.tim-shell.tim-no-sidebar{width:calc(100% - 16px)!important}.depot-auto .intro h2,.depot-auto .section-title{padding:12px 14px}}
+        @media(max-width:520px){.depot-auto .depot-progress{padding:14px}.depot-auto .intro h2,.depot-auto .section-title{padding:11px 12px}}
       `}</style>
       <div className="deposit-breadcrumb"><a href="/deposer">← Choisir une autre catégorie</a><span>Automobile &amp; Véhicules</span></div>
       <section className="banner" aria-label="Déposez votre annonce automobile en quelques minutes — BMW et encart MIA">
