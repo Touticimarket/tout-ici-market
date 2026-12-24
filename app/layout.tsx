@@ -1560,58 +1560,58 @@ html:root body .market-ad .columns :is(input:not([type=checkbox]):not([type=radi
 }
 
 /* Photographies publiques panoramiques à pleine largeur, sans bandes latérales.
-   Le cadrage vertical est centré sur les sujets ; les fichiers originaux ne sont pas modifiés. */
+   Chaque image a le même ratio 3:1 et reste visible entièrement ; les originaux sont conservés. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero){
  display:flow-root!important;overflow:visible!important;height:auto!important;max-height:none!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo{
  position:relative!important;display:block!important;isolation:isolate;overflow:hidden!important;
  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
- aspect-ratio:3.25 / 1!important;margin:0 auto 6px!important;padding:0!important;border-radius:12px;
+ aspect-ratio:3 / 1!important;margin:0 auto 6px!important;padding:0!important;border-radius:12px;
  background-color:#eef3f8;background-image:none!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo>img{
  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
- max-width:100%!important;max-height:none!important;min-height:0!important;object-fit:cover!important;
- object-position:center 36%!important;clip-path:none!important;filter:none!important;transform:none!important;
+ max-width:100%!important;max-height:none!important;min-height:0!important;object-fit:contain!important;
+ object-position:center!important;clip-path:none!important;filter:none!important;transform:none!important;
  margin:0!important;padding:0!important;aspect-ratio:auto!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.tim-home .tim-compact-hero-photo>img{
- object-position:center 29%!important;
+ object-position:center!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main.immo-v2 .tim-compact-hero-photo>img{
- object-position:center 43%!important;
+ object-position:center!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell main :is(.tim-home-reference-hero,.tim-category-reference-hero,.tim-auto-reference-hero,.immo-visual-hero)>.tim-premium-search.tim-premium-search{
  position:relative!important;inset:auto!important;margin:0 auto 8px!important;max-height:none!important;height:auto!important;
 }
 @media(max-width:760px){
- html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo{aspect-ratio:3.05 / 1!important;border-radius:8px;margin-bottom:4px!important}
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell main .tim-compact-hero-photo{aspect-ratio:3 / 1!important;border-radius:8px;margin-bottom:4px!important}
 }
 /* Même gabarit pour les bandeaux simples des sous-rubriques. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
- height:calc(100cqw / 3.25)!important;min-height:calc(100cqw / 3.25)!important;max-height:calc(100cqw / 3.25)!important;aspect-ratio:3.25 / 1!important;
+ height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;aspect-ratio:3 / 1!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):not(.tim-photo-feature)>img{
- object-fit:cover!important;object-position:center 42%!important;clip-path:none!important;transform:none!important;
+ object-fit:contain!important;object-position:center!important;clip-path:none!important;transform:none!important;
 }
 @media(max-width:760px){
  html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4):is(.tim-uniform-banner,.vs-banner,.tim-vehicle-banner-v4){
-  height:calc(100cqw / 3.05)!important;min-height:calc(100cqw / 3.05)!important;max-height:calc(100cqw / 3.05)!important;aspect-ratio:3.05 / 1!important;
+  height:calc(100cqw / 3)!important;min-height:calc(100cqw / 3)!important;max-height:calc(100cqw / 3)!important;aspect-ratio:3 / 1!important;
  }
 }
 html:root body #tim-category-shell#tim-category-shell .immo-transaction .transaction-hero>img{
- aspect-ratio:3.25 / 1!important;height:auto!important;object-fit:cover!important;object-position:center 42%!important;
+ aspect-ratio:3 / 1!important;height:auto!important;object-fit:contain!important;object-position:center!important;
 }
 /* Images panoramiques d’équipement : conservation exacte du titre et du cadrage. */
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-vehicle-banner-v4.tim-banner-equipment.tim-banner-custom{
- height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2048 / 682!important;
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:3 / 1!important;
 }
 html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-vehicle-banner-v4.tim-banner-equipment.tim-banner-custom>img.tim-banner-photo{
  object-fit:contain!important;object-position:center!important;
 }
 /* La recherche ne masque pas les illustrations d’équipement. */
-html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-banner-equipment + .tim-category-search-anchor .tim-category-global-search.tim-category-global-search{
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main :is(.tim-vehicle-banner-v4,.tim-uniform-banner,.vs-banner) + .tim-category-search-anchor .tim-category-global-search.tim-category-global-search{
  margin-top:0!important;
 }
 /* Le pied de page suit exactement les bords du contenu commun. */

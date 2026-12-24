@@ -1,5 +1,5 @@
 import GlobalSearch from "./GlobalSearch";
-function VehicleArt(){return <div className="tim-compact-hero-photo" style={{backgroundImage:"url(/bandeaux-epures/automobile.webp)"}}><img src="/bandeaux-epures/automobile.webp" alt="Automobiles &amp; Véhicules — concession et véhicules" fetchPriority="high"/></div>;}
+function VehicleArt(){return <div className="tim-compact-hero-photo" style={{backgroundImage:"url(/bandeaux-panoramiques/automobile.webp)"}}><img src="/bandeaux-panoramiques/automobile.webp" alt="Automobiles &amp; Véhicules — concession et véhicules" fetchPriority="high"/></div>;}
 export default function VehicleReferenceHero(){
  return <header className="tim-auto-reference-hero" aria-label="Automobiles & Véhicules"><style>{` .auto-home .tim-auto-reference-hero{position:relative;width:100%;margin:0 auto 0;border-radius:12px 12px 0 0;overflow:hidden;background:#d5e9f4}
  .auto-home .tim-auto-reference-hero>svg{display:block;width:100%;height:auto;aspect-ratio:1587/592}

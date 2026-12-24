@@ -321,7 +321,7 @@ html:root body #tim-category-shell main.tim-home .tim-home-reference-hero .tim-p
     <link rel="preload" as="image" href={naturalHomeAsset}/>
     <div className="tim-home-reference-block">
     <div className="tim-home-reference-hero" aria-label="Tout vendre, tout trouver, tout ici">
-      <div className="tim-compact-hero-photo" style={{backgroundImage:"url(/bandeaux-epures/accueil.webp)"}}><img src="/bandeaux-epures/accueil.webp" alt="Tout vendre, tout trouver, tout ici" fetchPriority="high"/></div>
+      <div className="tim-compact-hero-photo" style={{backgroundImage:"url(/bandeaux-panoramiques/accueil.webp)"}}><img src="/bandeaux-panoramiques/accueil.webp" alt="Tout vendre, tout trouver, tout ici" fetchPriority="high"/></div>
       <GlobalSearch home/>
     </div>
 

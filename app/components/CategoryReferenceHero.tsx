@@ -5,7 +5,7 @@ import GlobalSearch from "./GlobalSearch";
 const banners:Record<string,{label:string;asset:string;w:number;h:number;top:number;left:number;right:number;bottom:number}>={
   "tv-telephonie-informatique": {
     "label": "High-Tech & Électro",
-    "asset": "/bandeaux-epures/high-tech.webp",
+    "asset": "/bandeaux-panoramiques/high-tech.webp",
     "w": 1601,
     "h": 777,
     "top": 588,
@@ -15,7 +15,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "loisirs-culture": {
     "label": "Loisirs & Culture",
-    "asset": "/bandeaux-epures/loisirs-culture.webp",
+    "asset": "/bandeaux-panoramiques/loisirs-culture.webp",
     "w": 1794,
     "h": 877,
     "top": 648,
@@ -25,7 +25,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "loisirs-voyages": {
     "label": "Voyages & Séjours",
-    "asset": "/bandeaux-epures/voyages-sejours.webp",
+    "asset": "/bandeaux-panoramiques/voyages-sejours.webp",
     "w": 1597,
     "h": 781,
     "top": 591,
@@ -35,7 +35,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "mode-famille": {
     "label": "Mode & Famille",
-    "asset": "/bandeaux-epures/mode-famille.webp",
+    "asset": "/bandeaux-panoramiques/mode-famille.webp",
     "w": 1597,
     "h": 787,
     "top": 595,
@@ -45,7 +45,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "materiel-pro": {
     "label": "Matériel Pro",
-    "asset": "/bandeaux-epures/materiel-pro.webp",
+    "asset": "/bandeaux-panoramiques/materiel-pro.webp",
     "w": 1596,
     "h": 780,
     "top": 589,
@@ -55,7 +55,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "maison-bricolage-jardin": {
     "label": "Maison & Bricolage",
-    "asset": "/bandeaux-epures/maison-bricolage.webp",
+    "asset": "/bandeaux-panoramiques/maison-bricolage.webp",
     "w": 1600,
     "h": 780,
     "top": 588,
@@ -65,7 +65,7 @@ const banners:Record<string,{label:string;asset:string;w:number;h:number;top:num
   },
   "emploi-services": {
     "label": "Emploi",
-    "asset": "/bandeaux-epures/emploi.webp",
+    "asset": "/bandeaux-panoramiques/emploi.webp",
     "w": 1595,
     "h": 775,
     "top": 583,
