@@ -52,25 +52,25 @@ const configs:Record<string,Config>={
  "autres-vehicules":{title:"Autres véhicules",description:"Tracteurs, machines et véhicules spécifiques.",image:"/auto-reel/autres-vehicules.svg",
   choices:[{name:"Tracteur agricole",dbType:"tracteur"},{name:"Engin spécialisé",dbType:"engin"},{name:"Autre véhicule",dbType:"autres-vehicules"}],
   extras:[{name:"heures",label:"Heures d’utilisation"},{name:"usage",label:"Usage principal"}]},
- "pieces-accessoires":{title:"Pièces & accessoires auto",description:"Pièces détachées, accessoires automobiles et équipements.",image:"/auto-reel/equipement-auto-icone.svg",
+ "pieces-accessoires":{title:"Pièces & accessoires auto",description:"Pièces détachées, accessoires automobiles et équipements.",image:"/equipements-hd/auto.webp",
   choices:[{name:"Pièce détachée",dbType:"pieces-accessoires"},{name:"Équipement auto",dbType:"equipement-auto"},{name:"Accessoire",dbType:"pieces-accessoires"}],
   extras:[{name:"compatibilite",label:"Véhicules compatibles"},{name:"reference",label:"Référence constructeur (OEM)"}]},
- "equipement-caravaning":{title:"Équipement caravaning",description:"Auvents, mobilier, panneaux solaires et équipement de camping.",image:"/auto-reel/caravaning.svg",
+ "equipement-caravaning":{title:"Équipement caravaning",description:"Auvents, mobilier, panneaux solaires et équipement de camping.",image:"/equipements-hd/caravaning.webp",
   choices:[{name:"Équipement caravaning",dbType:"equipement-caravaning"}],
   extras:[{name:"compatibilite",label:"Modèle compatible"}]},
- "equipement-nautisme":{title:"Équipement nautisme",description:"Accessoires bateau, accastillage et équipements nautiques.",image:"/auto-reel/nautisme.svg",
+ "equipement-nautisme":{title:"Équipement nautisme",description:"Accessoires bateau, accastillage et équipements nautiques.",image:"/equipements-hd/nautisme.webp",
   choices:[{name:"Équipement nautique",dbType:"equipement-nautisme"}],
   extras:[{name:"compatibilite",label:"Compatibilité"}]},
- "equipement-velos":{title:"Équipements vélos",description:"Casques, pièces et accessoires pour vélos.",image:"/auto-reel/velos.svg",
+ "equipement-velos":{title:"Équipements vélos",description:"Casques, pièces et accessoires pour vélos.",image:"/equipements-hd/velos.webp",
   choices:[{name:"Équipement vélo",dbType:"equipement-velos"}],
   extras:[{name:"compatibilite",label:"Compatibilité et taille"}]},
- "pneus-jantes":{title:"Pneus & Jantes",description:"Pneus auto, pneus moto, jantes et roues complètes.",image:"/auto-reel/equipement-auto-icone.svg",
+ "pneus-jantes":{title:"Pneus & Jantes",description:"Pneus auto, pneus moto, jantes et roues complètes.",image:"/equipements-hd/pneus.webp",
   choices:[{name:"Pneu",dbType:"pneus-jantes"},{name:"Jante",dbType:"pneus-jantes"},{name:"Roue complète",dbType:"pneus-jantes"}],
   extras:[{name:"dimensions",label:"Dimensions des pneus ou jantes"},{name:"entraxe",label:"Entraxe et déport"}]},
- "entretien-consommables":{title:"Entretien & consommables",description:"Huiles, filtres et produits d’entretien.",image:"/auto-reel/equipement-auto-icone.svg",
+ "entretien-consommables":{title:"Entretien & consommables",description:"Huiles, filtres et produits d’entretien.",image:"/equipements-hd/entretien.webp",
   choices:[{name:"Produit d’entretien",dbType:"entretien-consommables"},{name:"Consommable",dbType:"entretien-consommables"}],
   extras:[{name:"reference",label:"Référence constructeur (OEM)"}]},
- "services-mecaniques":{title:"Services de réparation mécanique",description:"Prestations et services d'entretien ou réparation de véhicules.",image:"/auto-reel/services-mecaniques-icone.svg",
+ "services-mecaniques":{title:"Services de réparation mécanique",description:"Prestations et services d'entretien ou réparation de véhicules.",image:"/equipements-hd/services.webp",
   choices:[{name:"Réparation",dbType:"services-mecaniques"},{name:"Entretien",dbType:"services-mecaniques"},{name:"Diagnostic",dbType:"services-mecaniques"}],
   extras:[{name:"service",label:"Prestation détaillée"},{name:"zone",label:"Zone d’intervention"}]}
 };
@@ -188,9 +188,11 @@ export default function DeposerVehiculeSpecialise(){
   .depot-vehicule-type .recap{display:grid;grid-template-columns:160px 1fr;gap:9px;font-size:15px}
   .depot-vehicule-type .recap b{color:#0a3975}
   @media(max-width:780px){.depot-vehicule-type .steps{display:flex;overflow-x:auto}.depot-vehicule-type .steps button{flex:0 0 112px}.depot-vehicule-type .fields{grid-template-columns:1fr}.depot-vehicule-type .top img{width:100px;height:75px}.depot-vehicule-type .recap{grid-template-columns:1fr}}
+   .depot-vehicule-type .top.top-equipment{flex-direction:column;align-items:stretch}
+  .depot-vehicule-type .top.top-equipment img{width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain;border-radius:10px}
  `}</style>
  <a className="back" href="/automobile/deposer">← Choisir un autre type de véhicule</a>
- <header className="top"><img src={config.image} alt=""/><div><h1>Déposer une annonce — {config.title}</h1><p>{config.description} • Dépôt guidé en 7 étapes, sans publicité.</p></div></header>
+ <header className={"top"+(config.image.startsWith("/equipements-hd/")?" top-equipment":"")}><img src={config.image} alt=""/><div><h1>Déposer une annonce — {config.title}</h1><p>{config.description} • Dépôt guidé en 7 étapes, sans publicité.</p></div></header>
  <nav className="steps" aria-label="Étapes du dépôt">{stepLabels.map((name,i)=><button key={name} type="button" className={i===stage?"active":""} onClick={()=>{setStage(i);setNotice("");}}>{i+1}. {name}</button>)}</nav>
  <section className="panel">
  {stage===0&&<><h2>1. Quel véhicule ou équipement proposez-vous ?</h2>{!isEquipment&&<><VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis} serial={["velos","nautisme","remorques"].includes(slug)}/><VehicleExtraFields value={extraValues} onChange={extraField}/></>}<div className="fields">

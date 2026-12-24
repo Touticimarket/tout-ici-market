@@ -11,9 +11,9 @@ const groups=[
  {slug:"autres-vehicules",name:"Autres véhicules",details:"Tracteurs et engins spécifiques"}
 ];
 const accessories=[
- ["pieces-accessoires","Pièces & accessoires auto"],["equipement-caravaning","Équipement caravaning"],
- ["equipement-nautisme","Équipement nautisme"],["equipement-velos","Équipements vélos"],
- ["pneus-jantes","Pneus & Jantes"],["entretien-consommables","Entretien & consommables"],["services-mecaniques","Services de réparation"]
+ ["pieces-accessoires","Pièces & accessoires auto","/equipements-hd/auto.webp"],["equipement-caravaning","Équipement caravaning","/equipements-hd/caravaning.webp"],
+ ["equipement-nautisme","Équipement nautisme","/equipements-hd/nautisme.webp"],["equipement-velos","Équipements vélos","/equipements-hd/velos.webp"],
+ ["pneus-jantes","Pneus & Jantes","/equipements-hd/pneus.webp"],["entretien-consommables","Entretien & consommables","/equipements-hd/entretien.webp"],["services-mecaniques","Services de réparation","/equipements-hd/services.webp"]
 ];
 export default function DeposerVehiculeAccueil(){
  return <main className="vehicle-depot-chooser">
@@ -42,10 +42,13 @@ export default function DeposerVehiculeAccueil(){
   /* Les petites photos conservent leur cadrage dans leur vignette. */
   .vehicle-depot-chooser .card-picture{display:block;width:100%;aspect-ratio:1.72/1;min-height:110px;background-color:#eff5fb;object-fit:cover;object-position:center}
   .vehicle-depot-chooser .card-body{min-height:105px}
+   .vehicle-depot-chooser .accessories a{display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0;min-width:0}
+  .vehicle-depot-chooser .accessories a img{display:block;width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain}
+  .vehicle-depot-chooser .accessories a span{display:block;padding:13px 15px}
  `}</style>
  <header className="intro"><a href="/deposer">← Retour au choix des catégories</a><h1>Déposer une annonce — Automobile & véhicules</h1><p>Choisissez d'abord votre type de véhicule. Chaque rubrique ouvre son propre formulaire, avec des informations adaptées à votre annonce. Aucune publicité sur ces pages.</p></header>
  <h2>Quel véhicule souhaitez-vous vendre ?</h2>
  <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><img className="card-picture" src={"/vehicules-vignettes-hd/"+g.slug+".webp"} alt="" decoding="async"/><div className="card-body"><h3>{g.name} <ChevronRight size={17}/></h3><p>{g.details}</p></div></a>)}</div>
- <h2>Équipements, pièces & services</h2><div className="accessories">{accessories.map(([slug,label])=><a href={"/automobile/deposer/"+slug} key={slug}>{label} ›</a>)}</div>
+ <h2>Équipements, pièces & services</h2><div className="accessories">{accessories.map(([slug,label,photo])=><a href={"/automobile/deposer/"+slug} key={slug}><img src={photo} alt="" decoding="async" loading="lazy"/><span>{label} ›</span></a>)}</div>
  </main>
 }

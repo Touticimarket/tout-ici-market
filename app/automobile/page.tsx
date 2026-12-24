@@ -13,13 +13,13 @@ const categories=[
  {name:"Autres véhicules",description:"Tracteurs, engins agricoles et véhicules spécifiques...",slug:"autres-vehicules"},
 ];
 const equipements=[
- {name:"Équipements, pièces et entretien auto",icon:<Armchair size={33}/>,slug:"equipement-auto",photo:"/equipents%20pieces%20autos.png"},
- {name:"Équipements et accessoires moto",icon:<Wrench size={33}/>,slug:"equipement-moto",photo:"/equipements%20motos.png"},
- {name:"Équipements nautiques",icon:<Sailboat size={33}/>,slug:"equipement-nautisme",photo:"/equipements%20nautique.png"},
- {name:"Équipements camping-car et caravaning",icon:<Caravan size={33}/>,slug:"equipement-caravaning",photo:"/eaquipements%20camping%20car%20caravaning.png"},
- {name:"Équipements vélos et trottinettes",icon:<Bike size={33}/>,slug:"equipement-velos",photo:"/equipements%20velos%20et%20trotinettes.png"},
- {name:"Pneus et jantes",icon:<CircleDot size={33}/>,slug:"pneus-jantes",photo:"/pneus%20et%20jantes.png"},
- {name:"Services et réparation mécanique",icon:<Wrench size={33}/>,slug:"services-mecaniques",photo:"/services%20et%20reparation%20mecanique.png"},
+ {name:"Équipements, pièces et entretien auto",icon:<Armchair size={33}/>,slug:"equipement-auto",photo:"/equipements-hd/auto.webp"},
+ {name:"Équipements et accessoires moto",icon:<Wrench size={33}/>,slug:"equipement-moto",photo:"/equipements-hd/moto.webp"},
+ {name:"Équipements nautiques",icon:<Sailboat size={33}/>,slug:"equipement-nautisme",photo:"/equipements-hd/nautisme.webp"},
+ {name:"Équipements camping-car et caravaning",icon:<Caravan size={33}/>,slug:"equipement-caravaning",photo:"/equipements-hd/caravaning.webp"},
+ {name:"Équipements vélos et trottinettes",icon:<Bike size={33}/>,slug:"equipement-velos",photo:"/equipements-hd/velos.webp"},
+ {name:"Pneus et jantes",icon:<CircleDot size={33}/>,slug:"pneus-jantes",photo:"/equipements-hd/pneus.webp"},
+ {name:"Services et réparation mécanique",icon:<Wrench size={33}/>,slug:"services-mecaniques",photo:"/equipements-hd/services.webp"},
 ];
 export default function AutomobilePage(){
  return <main className="auto-home">
@@ -253,6 +253,7 @@ html body .auto-home .tile-photo img,html body .auto-home .equip-tile .equip-pho
 
 html body .auto-home .tile-title>span:first-child,html body .auto-home .equip-tile>span:last-child{color:#ffdb00!important;background:#174e90!important;border-radius:5px;padding:4px 7px!important}
  html body .auto-home .tile-photo img.vehicle-category-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important;padding:0!important}
+ html body .auto-home .equip-tile img.equip-photo{aspect-ratio:2048/682!important;height:auto!important;object-fit:contain!important;background:transparent!important;flex:0 0 auto!important}
  `}</style>
  <VehicleBanner slug="accueil"/>
  

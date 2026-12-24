@@ -69,13 +69,13 @@ const vehiculeTabs=[
  {slug:"autres-vehicules",label:"Autres véhicules",image:"https://images.unsplash.com/photo-1618346976725-71ee4a1ecc89?auto=format&fit=crop&w=960&h=560&q=85"}
 ];
 const equipementTabs=[
- {slug:"equipement-auto",label:"Équipements, pièces et entretien auto",Icon:Armchair,photo:"/equipents%20pieces%20autos.png"},
- {slug:"equipement-moto",label:"Équipements et accessoires moto",Icon:Wrench,photo:"/equipements%20motos.png"},
- {slug:"equipement-nautisme",label:"Équipements nautiques",Icon:Sailboat,photo:"/equipements%20nautique.png"},
- {slug:"equipement-caravaning",label:"Équipements camping-car et caravaning",Icon:Caravan,photo:"/eaquipements%20camping%20car%20caravaning.png"},
- {slug:"equipement-velos",label:"Équipements vélos et trottinettes",Icon:Bike,photo:"/equipements%20velos%20et%20trotinettes.png"},
- {slug:"pneus-jantes",label:"Pneus et jantes",Icon:CircleDot,photo:"/pneus%20et%20jantes.png"},
- {slug:"services-mecaniques",label:"Services et réparation mécanique",Icon:Wrench,photo:"/services%20et%20reparation%20mecanique.png"},
+ {slug:"equipement-auto",label:"Équipements, pièces et entretien auto",Icon:Armchair,photo:"/equipements-hd/auto.webp"},
+ {slug:"equipement-moto",label:"Équipements et accessoires moto",Icon:Wrench,photo:"/equipements-hd/moto.webp"},
+ {slug:"equipement-nautisme",label:"Équipements nautiques",Icon:Sailboat,photo:"/equipements-hd/nautisme.webp"},
+ {slug:"equipement-caravaning",label:"Équipements camping-car et caravaning",Icon:Caravan,photo:"/equipements-hd/caravaning.webp"},
+ {slug:"equipement-velos",label:"Équipements vélos et trottinettes",Icon:Bike,photo:"/equipements-hd/velos.webp"},
+ {slug:"pneus-jantes",label:"Pneus et jantes",Icon:CircleDot,photo:"/equipements-hd/pneus.webp"},
+ {slug:"services-mecaniques",label:"Services et réparation mécanique",Icon:Wrench,photo:"/equipements-hd/services.webp"},
 ];
 /* Positions identiques à la grille Automobile validée : 5 colonnes x 2 rangées. */
 const tabPhotoPositions={
@@ -683,7 +683,8 @@ html body .vehicles-sub .tim-vehicle-quick .filter-group .filters{grid-template-
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo,html body .vehicles-sub .vehicle-equipment-tab .vehicle-equipment-photo{width:100%!important;height:auto!important;aspect-ratio:15/8!important;flex:0 0 auto!important;object-fit:contain!important;object-position:center!important;padding:0!important;transform:none!important}
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo-exact{background-size:500% 200%!important}
 html body .vehicles-sub .vehicle-tab .vehicle-tab-photo:not(.vehicle-tab-photo-exact){background-size:contain!important;background-position:center!important}
-`}</style>
+html body .vehicles-sub .vehicle-equipment-tab img.vehicle-equipment-photo{aspect-ratio:2048/682!important;height:auto!important;object-fit:contain!important;background:transparent!important;flex:0 0 auto!important}
+ `}</style>
 <VehicleBanner slug={slug} title={category.title}/>
 <VehicleCategoryNav query={motCle} onQueryChange={setMotCle} onSearch={()=>document.getElementById("tim-vehicle-results")?.scrollIntoView({block:"start",behavior:"smooth"})}/>
 

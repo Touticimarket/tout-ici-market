@@ -1603,6 +1603,13 @@ html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-she
 html:root body #tim-category-shell#tim-category-shell .immo-transaction .transaction-hero>img{
  aspect-ratio:3.25 / 1!important;height:auto!important;object-fit:cover!important;object-position:center 42%!important;
 }
+/* Images panoramiques d’équipement : conservation exacte du titre et du cadrage. */
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-vehicle-banner-v4.tim-banner-equipment.tim-banner-custom{
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2048 / 682!important;
+}
+html:root body #tim-category-shell#tim-category-shell.tim-category-shell.tim-shell[data-banner-standard]>.tim-content main .tim-vehicle-banner-v4.tim-banner-equipment.tim-banner-custom>img.tim-banner-photo{
+ object-fit:contain!important;object-position:center!important;
+}
 /* Le pied de page suit exactement les bords du contenu commun. */
 html:root body footer.tim-publication-footer{width:calc(100% - 32px)!important;max-width:1564px!important;margin:16px auto 0!important;box-sizing:border-box!important;overflow:hidden;border-radius:0}
 @media(max-width:760px){html:root body footer.tim-publication-footer{width:calc(100% - 16px)!important}}
