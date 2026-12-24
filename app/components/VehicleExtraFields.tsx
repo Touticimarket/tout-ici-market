@@ -1,4 +1,5 @@
 "use client";
+import {automobileCharacteristics} from "../lib/automobileCharacteristics";
 import {technicalSpecs,batterySpecs,additionalPayload} from "../lib/vehicleAdditionalSpecs";
 export type ExtraValues=Record<string,string>;
 const numbers=[["batterie_capacite_kwh","Capacité de la batterie (kWh)",0.01,10000],["batterie_soh","État de santé SOH (%)",0,100],["autonomie_km","Autonomie déclarée (km)",1,100000],["batterie_garantie_mois","Garantie batterie (mois)",0,1200],["recharge_ac_kw","Recharge AC (kW)",0.01,10000],["recharge_dc_kw","Recharge DC (kW)",0.01,10000]] as const;
@@ -7,18 +8,18 @@ export function vehicleExtraPayload(v:ExtraValues){const n=(k:string)=>v[k]?.tri
 export default function VehicleExtraFields({value,onChange,showBattery=true,showTax=true,carCharacteristics=false}:{value:ExtraValues;onChange:(k:string,v:string)=>void;showBattery?:boolean;showTax?:boolean;carCharacteristics?:boolean}){
  const spec=(k:string,l:string)=><label key={k}>{l}<input maxLength={500} value={value[k]||""} onChange={e=>onChange(k,e.target.value)}/></label>;
  const select=(k:string,l:string)=><label>{l}<select value={value[k]||""} onChange={e=>onChange(k,e.target.value)}><option value="">Non renseigné</option><option value="oui">Oui</option><option value="non">Non</option></select></label>;
- const choices=(k:string,l:string,items:string[])=><label className="field">{l}<select value={value[k]||""} onChange={e=>onChange(k,e.target.value)}><option value="">Non renseigné</option>{items.map(i=><option key={i} value={i}>{i}</option>)}</select></label>;
+ const choices=(k:string,l:string,items:readonly string[])=><label className="field">{l}<select value={value[k]||""} onChange={e=>onChange(k,e.target.value)}><option value="">Non renseigné</option>{items.map(i=><option key={i} value={i}>{i}</option>)}</select></label>;
  const number=(k:string,l:string,step=1)=><label className="field">{l}<input type="number" min="0" step={step} value={value[k]||""} onChange={e=>onChange(k,e.target.value)}/></label>;
  return <div style={{gridColumn:"1/-1",display:"grid",gap:10,margin:"12px 0"}}>{carCharacteristics?<div className="fields">
  <label className="field">Première mise en circulation<input type="date" value={value.premiere_immatriculation||""} onChange={e=>onChange("premiere_immatriculation",e.target.value)}/></label>
- {choices("transmission","Transmission",["Traction","Propulsion","Transmission intégrale (4x4 / AWD)"])}
- {choices("norme_euro","Norme Euro",["Pré-Euro / aucune","Euro 1","Euro 2","Euro 3","Euro 4","Euro 5","Euro 5a","Euro 5b","Euro 6","Euro 6a","Euro 6b","Euro 6c","Euro 6d-TEMP","Euro 6d-TEMP-EVAP","Euro 6d-TEMP-ISC","Euro 6d-TEMP-EVAP-ISC","Euro 6d","Euro 6d-ISC","Euro 6d-ISC-FCM","Euro 6e","Euro 6e-bis","Euro 6e-bis-FCM","Euro 7","Non applicable (100 % électrique)","Autre norme"])}
+ {choices("transmission",automobileCharacteristics.transmission.label,automobileCharacteristics.transmission.values)}
+ {choices("norme_euro",automobileCharacteristics.norme_euro.label,automobileCharacteristics.norme_euro.values)}
  {choices("origine_vehicule","Origine du véhicule",["National (France)","Importé"])}
  {number("nombre_proprietaires","Nombre de propriétaires (titulaire actuel compris)")}
- {choices("disponibilite","Disponibilité",["Immédiate","Dans une semaine","Dans deux semaines","Dans trois semaines","Dans un mois","Dans deux mois","Sur commande","À convenir"])}
+ {choices("disponibilite",automobileCharacteristics.disponibilite.label,automobileCharacteristics.disponibilite.values)}
  {number("puissance_kw","Puissance (kW)",0.1)}
- {choices("sellerie","Sellerie intérieure",["Tissu","Velours","Cuir","Similicuir","Semi-cuir (mixte)","Alcantara","Cuir et Alcantara","Tissu et similicuir","Microfibre","Autre"])}
- {choices("climatisation","Climatisation",["Sans climatisation","Manuelle","Automatique monozone","Automatique bizone","Automatique trois zones","Automatique quatre zones"])}
+ {choices("sellerie",automobileCharacteristics.sellerie.label,automobileCharacteristics.sellerie.values)}
+ {choices("climatisation",automobileCharacteristics.climatisation.label,automobileCharacteristics.climatisation.values)}
  {number("poids_kg","Poids (kg)")}
  {number("remorque_freinee_kg","Charge remorquée freinée (kg)")}
  {number("remorque_non_freinee_kg","Charge remorquée non freinée (kg)")}

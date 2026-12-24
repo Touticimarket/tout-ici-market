@@ -1,5 +1,6 @@
 "use client";
 import VehicleBanner from "../../components/VehicleBanner";
+import {automobileCharacteristics,readAutomobileFilters,matchesAutomobileCharacteristics,type AutomobileFilters,type AutomobileCharacteristic} from "../../lib/automobileCharacteristics";
 import {useEffect,useMemo,useRef,useState} from "react";
 import SaveSearchButton from "../../components/SaveSearchButton";
 import FavoriteAnnonceButton,{recordAutoEvent} from "../../components/FavoriteAnnonceButton";
@@ -33,7 +34,7 @@ import {isRegionalVehicle, regionalVehicleHref, regionalVehicles} from "../../li
 const oldTestId="f5e52f36-abef-41ce-b0ee-db277bd6da06";
 const isSpecimen=(id:string)=>id.startsWith(specimenPrefix);
 const adHref=(id:string)=>isSpecimen(id)?specimenHref(id):isRegionalVehicle(id)?regionalVehicleHref(id):"/annonce/"+id;
-type Annonce=VehicleHistory & {id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
+type Annonce=VehicleHistory & {transmission?:string|null;norme_euro?:string|null;id:string;marque:string|null;modele:string|null;finition:string|null;prix:number|null;annee:number|null;kilometrage:number|null;ville:string|null;carburant:string|null;boite:string|null;puissance_ch:number|null;departement:string|null;options:string[]|null;description:string|null;photos?:string[]|null;code_postal?:string|null;couleur?:string|null;nombre_portes?:number|null;nombre_places?:number|null;carrosserie?:string|null;latitude?:number|null;longitude?:number|null;type_vendeur?:string|null};
 const categories:Record<string,{title:string;icon:string;dbTypes:string[]}>={
 "voitures":{title:"Automobile",icon:"🚘",dbTypes:["voiture","voitures","automobile"]},
 "utilitaires":{title:"Utilitaires",icon:"🚐",dbTypes:["utilitaire","utilitaires"]},
@@ -148,7 +149,9 @@ const [displayMode,setDisplayMode]=useState<"grid"|"list">("list");
 const [typeVendeur,setTypeVendeur]=useState("");const [rayon,setRayon]=useState("france");const [commune,setCommune]=useState<CommuneOption|null>(null);const [myPosition,setMyPosition]=useState<SearchCenter|null>(null);
 const [origineVehicule,setOrigineVehicule]=useState("");
 const [proprietaires,setProprietaires]=useState("");
-const reset=()=>{setReference("");setOrigineVehicule("");setProprietaires("");setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
+const [carFilters,setCarFilters]=useState<AutomobileFilters>({});
+const setCarFilter=(key:keyof AutomobileFilters,value:string)=>setCarFilters(old=>({...old,[key]:value}));
+const reset=()=>{setCarFilters({});setReference("");setOrigineVehicule("");setProprietaires("");setMarqueId("");setModeleId("");setFinitionId("");setPrixMin("");setPrixMax("");setAnneeMin("");setAnneeMax("");setKmMin("");setKmMax("");setCarburant("");setBoite("");setVille("");setTri("recent");setPuissanceMin("");setPuissanceMax("");setDepartement("");setMotCle("");setEquipements([]);setCouleur("");setPortes("");setPlaces("");setCarrosserie("");setTypeVendeur("");setRayon("france");setCommune(null);setMyPosition(null)};
 const [loading,setLoading]=useState(true);const [error,setError]=useState("");
 const restoreModelId=useRef("");const restoreFinitionId=useRef("");
 const freeQuery=useRef("");
@@ -171,7 +174,7 @@ useEffect(()=>{
  setCarburant(read("carburant"));setBoite(read("boite"));setVille(read("ville"));setDepartement(read("departement"));
  setPuissanceMin(read("puissanceMin"));setPuissanceMax(read("puissanceMax"));setMotCle(read("motCle"));setReference(read("reference"));
  setCouleur(requestedColor||read("couleur"));setPortes(read("portes"));setPlaces(read("places"));setCarrosserie(read("carrosserie"));
- setOrigineVehicule(read("origineVehicule"));setProprietaires(read("proprietaires"));
+ setOrigineVehicule(read("origineVehicule"));setProprietaires(read("proprietaires"));setCarFilters(readAutomobileFilters(x.carFilters));
  setTypeVendeur(read("typeVendeur"));setRayon(read("rayon")||"france");
  if(x.commune&&typeof x.commune==="object"){const c=x.commune as CommuneOption;if(typeof c.latitude==="number"&&typeof c.longitude==="number")setCommune(c);}
  if(Array.isArray(x.equipements))setEquipements(x.equipements.filter((e):e is string=>typeof e==="string"));
@@ -182,7 +185,7 @@ useEffect(()=>{if(!category){setLoading(false);return;}let mounted=true;
 async function loadListings(){
  const rows:Annonce[]=[]; const pageSize=200;
  for(let start=0;;start+=pageSize){
-  const {data,error}=await supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur,vehicule_importe,premiere_main,details_complementaires").eq("statut","publiee").neq("id",oldTestId).in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).order("id").range(start,start+pageSize-1);
+  const {data,error}=await supabase.from("annonces_auto").select("id,marque,modele,finition,prix,annee,kilometrage,ville,carburant,boite,puissance_ch,departement,options,description,couleur,nombre_portes,nombre_places,carrosserie,photos,code_postal,latitude,longitude,type_vendeur,vehicule_importe,premiere_main,details_complementaires,transmission,norme_euro").eq("statut","publiee").neq("id",oldTestId).in("type_vehicule",category.dbTypes).order("created_at",{ascending:false}).order("id").range(start,start+pageSize-1);
   if(error||!mounted)return {data:rows,error};
   rows.push(...(data??[]));
   if((data?.length??0)<pageSize)return {data:rows,error:null};
@@ -212,7 +215,7 @@ void loadFinitions();return()=>{mounted=false;};},[modeleId,catalogueKind]);
 const finition=(finitions.find(x=>x.id===finitionId)?.nom||optionName(finitionId)).toLocaleLowerCase("fr");
 const marque=marques.find(x=>x.id===marqueId)?.nom??optionName(marqueId);
 const modele=modeles.find(x=>x.id===modeleId)?.nom??optionName(modeleId);
-const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune]);
+const criteres=useMemo(()=>({marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune,carFilters}),[marqueId,modeleId,finitionId,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,puissanceMin,puissanceMax,carburant,boite,ville,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune,carFilters]);
 
 const bmwDemoId="b9a2c202-8c6b-4dd1-9cab-b5c27c217465";
 const bmwDemo:Annonce={id:bmwDemoId,marque:"BMW",modele:"iX1",finition:"xDrive30 xLine",prix:35450,annee:null,kilometrage:null,ville:"Koblenz (Allemagne)",carburant:"Électrique",boite:"Automatique",puissance_ch:null,departement:null,options:[],description:"Annonce de test, démonstration uniquement, non à vendre.",photos:["https://img.classistatic.de/api/v1/mo-prod/images/09/095c1f6c-99d8-4d00-9ed1-8a57b775c790?rule=mo-1600"],code_postal:"DE-56073",couleur:"Blanc",nombre_portes:null,nombre_places:null,carrosserie:"SUV",latitude:null,longitude:null,type_vendeur:"professionnel"};
@@ -231,6 +234,7 @@ const truckModels=slug==="camions"?(Object.entries(truckModelsByBrand).find(([na
 const stockModels=searchOptions([...modeles,...truckModels.map(nom=>({id:stockOptionPrefix+nom,nom}))],marque?stock.filter(a=>sameBrand(a.marque,marque)).map(a=>a.modele):[],norm,modeleId);
 const stockFinitions=searchOptions(finitions,modele?stock.filter(a=>sameBrand(a.marque,marque)&&norm(a.modele)===norm(modele)).map(a=>a.finition):[],norm,finitionId);
 const filtered=useMemo(()=>stock.filter(a=>
+(slug!=="voitures"||matchesAutomobileCharacteristics(a,carFilters))&&
 (!origineVehicule||historyValue(a,"origineVehicule")===origineVehicule)&&
 (!proprietaires||historyValue(a,"proprietaires")===proprietaires)&&
 (!typeVendeur||a.type_vendeur===typeVendeur)&&
@@ -258,12 +262,14 @@ matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (!boite||norm(a.boite)===norm(boite))&&
 (rayon!=="france"||!ville||a.ville?.toLocaleLowerCase("fr").includes(ville.toLocaleLowerCase("fr")))
 ).sort((a,b)=>tri==="prix-asc"?(a.prix??Infinity)-(b.prix??Infinity):tri==="prix-desc"?(b.prix??0)-(a.prix??0):tri==="annee-desc"?(b.annee??0)-(a.annee??0):0),
-[stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune,myPosition]);
+[stock,marque,modele,finition,prixMin,prixMax,anneeMin,anneeMax,kmMin,kmMax,carburant,boite,ville,tri,puissanceMin,puissanceMax,departement,motCle,reference,equipements,couleur,portes,places,carrosserie,origineVehicule,proprietaires,typeVendeur,rayon,commune,myPosition,carFilters,slug]);
 const displayCount=filtered.length;
 const demoCount=filtered.filter(a=>!publishedIds.has(a.id)).length;
 const countStatus=loading?"Chargement des véhicules…":listingsUnavailable?"Nombre de véhicules indisponible.":rayon!=="france"&&!myPosition&&!commune?"Choisissez une commune pour appliquer le rayon.":"";
 if(!category)return <main style={{padding:40}}><h1>Catégorie introuvable</h1><a href="/automobile">Retour aux catégories</a></main>;
+const carChoice=(key:AutomobileCharacteristic)=><label>{automobileCharacteristics[key].label}<select value={carFilters[key]??""} onChange={e=>setCarFilter(key,e.target.value)}><option value="">Tous / indifférent</option>{automobileCharacteristics[key].values.map(v=><option key={v}>{v}</option>)}</select></label>;
 const selectedCriteria=[
+ ...Object.entries(automobileCharacteristics).map(([key,field])=>({label:field.label,value:carFilters[key as AutomobileCharacteristic]??""})),{label:"Puissance (kW)",value:[carFilters.puissanceKwMin?"De "+carFilters.puissanceKwMin:"",carFilters.puissanceKwMax?"À "+carFilters.puissanceKwMax:""].filter(Boolean).join(" ")},
  {label:"Origine du véhicule",value:origineVehicule},{label:"Nombre de propriétaires",value:proprietaires},
  {label:"Marque",value:marque},
  {label:"Modèle",value:modele},
@@ -283,12 +289,15 @@ const searchForm=(
 <label>Nombre de places<select value={places} onChange={e=>setPlaces(e.target.value)}><option value="">Toutes</option>{[2,3,4,5,6,7,8,9].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
 </div></details>
 <details className="filter-group"><summary>Motorisation</summary><div className="filters">
+{slug==="voitures"&&<>{carChoice("transmission")}{carChoice("norme_euro")}</>}
 <label>Énergie<select value={carburant} onChange={e=>setCarburant(e.target.value)}><option value="">Toutes les énergies</option>{["Essence","Diesel","Hybride","Hybride rechargeable","Électrique","GPL"].map(x=><option key={x}>{x}</option>)}</select></label>
 <label>Boîte de vitesses<select value={boite} onChange={e=>setBoite(e.target.value)}><option value="">Toutes</option><option>Automatique</option><option>Manuelle</option></select></label>
 <label>Puissance minimum (ch)<input type="number" min="0" placeholder="Puissance min." value={puissanceMin} onChange={e=>setPuissanceMin(e.target.value)}/></label>
 <label>Puissance maximum (ch)<input type="number" min="0" placeholder="Puissance max." value={puissanceMax} onChange={e=>setPuissanceMax(e.target.value)}/></label>
+{slug==="voitures"&&<><label>Puissance minimum (kW)<input type="number" min="0" step="0.1" value={carFilters.puissanceKwMin??""} onChange={e=>setCarFilter("puissanceKwMin",e.target.value)}/></label><label>Puissance maximum (kW)<input type="number" min="0" step="0.1" value={carFilters.puissanceKwMax??""} onChange={e=>setCarFilter("puissanceKwMax",e.target.value)}/></label></>}
 </div></details>
 
+{slug==="voitures"&&<details className="filter-group"><summary>Intérieur et disponibilité</summary><div className="filters">{carChoice("sellerie")}{carChoice("climatisation")}{carChoice("disponibilite")}</div></details>}
 <details className="filter-group"><summary>Options et équipements{equipements.length?" ("+equipements.length+")":""}</summary><div className="filters">
 {vehicleEquipment(slug).length?<VehicleEquipmentPicker slug={slug} selected={equipements} onChange={setEquipements}/>:<div className="equip-list">{listeEquipements.map(e=><label key={e}><input type="checkbox" checked={equipements.includes(e)} onChange={()=>toggleEquipement(e)}/>{e}</label>)}</div>}
 </div></details>
