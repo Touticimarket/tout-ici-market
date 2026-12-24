@@ -3,7 +3,7 @@ import {ParcelFields} from "../../../components/ParcelDelivery";
 import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../../lib/parcelDelivery";
 
 import {vehicleColors} from "../../../lib/vehicleColors";
-import ListingVideoInput from "../../../components/ListingVideoInput";
+import ListingVideoInput,{readVideoDurationSeconds} from "../../../components/ListingVideoInput";
 import TourInputs from "../../../components/TourInputs";
 import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
@@ -111,6 +111,7 @@ export default function DeposerVehiculeSpecialise(){
   if(f.km&&Number(f.km)<0){setNotice("Le kilométrage ne peut pas être négatif.");return;}
   if(!confirm){setNotice("Confirmez l’exactitude des informations avant publication.");return;}
   if(!location){setNotice("La localisation est obligatoire.");return;}
+  if(video){try{if(await readVideoDurationSeconds(video)>20){setStage(2);setNotice("La vidéo gratuite doit durer 20 secondes maximum.");return;}}catch{setStage(2);setNotice("Impossible de vérifier la durée de la vidéo. Choisissez un autre fichier.");return;}}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setNotice("Connectez-vous à votre compte pour publier cette annonce.");return;}
   const identification=(!isEquipment?identityError(immatriculation,chassis):"")||validateExtra(extraValues);if(identification){setNotice(identification);setStage(0);return;}
@@ -190,7 +191,17 @@ export default function DeposerVehiculeSpecialise(){
   @media(max-width:780px){.depot-vehicule-type .steps{display:flex;overflow-x:auto}.depot-vehicule-type .steps button{flex:0 0 112px}.depot-vehicule-type .fields{grid-template-columns:1fr}.depot-vehicule-type .top img{width:100px;height:75px}.depot-vehicule-type .recap{grid-template-columns:1fr}}
    .depot-vehicule-type .top.top-equipment{flex-direction:column;align-items:stretch}
   .depot-vehicule-type .top.top-equipment img{width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain;border-radius:10px}
- `}</style>
+ 
+ .depot-vehicule-type .steps button{background:#ffdb00!important;border-color:#e6bf00!important;color:#082b60!important;font-size:16px;min-height:48px}
+ .depot-vehicule-type .steps button.active{background:#082b60!important;color:#ffdb00!important;border-color:#082b60!important}
+ .depot-vehicule-type .panel h2,.depot-vehicule-type .panel h3{background:#082b60!important;color:#ffdb00!important;padding:14px 18px;border-radius:10px;font-weight:900;line-height:1.25}
+ .depot-vehicule-type .panel h3{font-size:21px}
+ .depot-vehicule-type .listing-video-heading{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:15px}
+ .depot-vehicule-type .listing-video-heading label{flex:1 1 240px;min-width:0}
+ .depot-vehicule-type .listing-video-option{background:#ffdb00;color:#082b60;padding:14px;border-radius:12px;text-align:center;flex:1 1 220px}
+ .depot-vehicule-type .listing-video-option strong{display:block;font-size:23px}
+ @media(max-width:600px){.depot-vehicule-type .panel h2,.depot-vehicule-type .panel h3{padding:10px 12px}}
+`}</style>
  <a className="back" href="/automobile/deposer">← Choisir un autre type de véhicule</a>
  <header className={"top"+(config.image.startsWith("/equipements-hd/")?" top-equipment":"")}><img src={config.image} alt=""/><div><h1>Déposer une annonce — {config.title}</h1><p>{config.description} • Dépôt guidé en 7 étapes, sans publicité.</p></div></header>
  <nav className="steps" aria-label="Étapes du dépôt">{stepLabels.map((name,i)=><button key={name} type="button" className={i===stage?"active":""} onClick={()=>{setStage(i);setNotice("");}}>{i+1}. {name}</button>)}</nav>
@@ -211,7 +222,7 @@ export default function DeposerVehiculeSpecialise(){
  {vehicleEquipment(slug).length>0&&<div style={{gridColumn:"1 / -1"}}><h3>Équipements et options</h3><VehicleEquipmentPicker slug={slug} selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/></div>}
  {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}
  </div></>}
- {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200}/></>}
+ {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={20} showMinuteOption/></>}
  {stage===3&&eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  {stage===3&&<><h2>4. Décrivez votre annonce</h2><div className="fields">{renderField("titre","Titre de l’annonce",config.title+" — marque et modèle")}{renderField("prix","Prix demandé (€)","","number")}</div><label style={{marginTop:16}}>Description<textarea value={f.description||""} placeholder="État, historique, équipements, précisions sur la vente..." onChange={e=>field("description",e.target.value)}/></label></>}
  {stage===4&&<><h2>5. Localisation et coordonnées</h2><p>Choisissez une commune française dans la liste.</p><FranceLocation selected={location} onChange={setLocation}/><div className="fields" style={{marginTop:18}}>{renderField("email","E-mail de contact","","email")}{renderField("telephone","Téléphone de contact","","tel")}</div></>}

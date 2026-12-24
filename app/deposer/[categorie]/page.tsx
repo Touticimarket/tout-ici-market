@@ -76,7 +76,7 @@ export default function DeposerCategorie(){
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
   if(photos.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>10*1024*1024)){setMessage("Les photos doivent être au format JPG, PNG ou WEBP et ne pas dépasser 10 Mo chacune.");return}
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
-  if(standardBanner&&video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
+  if(video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
   setBusy(true);
   let immoData:Record<string,unknown>={};
   if(slug==="immobilier"){
@@ -193,7 +193,11 @@ export default function DeposerCategorie(){
  .depot-special-standard .box label,.depot-special-standard .box :is(input:not([type="checkbox"]):not([type="file"]),select,textarea){font-size:18px!important}
  .depot-special-standard .steps span{font-size:17px;flex:1 1 125px}
  }
- `}</style>
+ 
+ .depot-special .steps span{background:#ffdb00!important;border:1px solid #e6bf00;color:#082b60!important;font-weight:850;font-size:clamp(16px,1.4vw,19px);border-radius:10px;padding:12px 14px}
+ .depot-special .box h2{background:#082b60!important;color:#ffdb00!important;border-radius:11px;padding:14px 18px;font-weight:900;line-height:1.25}
+ @media(max-width:600px){.depot-special .box h2{font-size:clamp(21px,5.7vw,26px);padding:11px 13px}.depot-special .steps span{font-size:16px;padding:10px}}
+`}</style>
  {standardBanner?<header className="depot-approved-hero"><a className="depot-back-category" href="/deposer">← Choisir une autre catégorie</a><img src={"/depot/rubriques/"+slug+".webp"} alt={bannerTitle+" — TOUT ICI ANNONCES"}/><h1>{bannerTitle}</h1></header>:<header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>}
  <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
@@ -210,7 +214,7 @@ export default function DeposerCategorie(){
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
  </label>}
- {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100}/>}
+ {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/>}
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>

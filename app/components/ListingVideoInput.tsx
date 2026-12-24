@@ -34,7 +34,7 @@ export default function ListingVideoInput({file,onChange,maxMb,disabled=false,ma
   setPreview(url);
   return ()=>URL.revokeObjectURL(url);
  },[file]);
- const inputLabel=<label>{maxDurationSeconds?"Ajouter une vidéo — "+maxDurationSeconds+" secondes maximum (gratuite)":"Vidéo de l’annonce (facultative)"}
+ const inputLabel=<label>{maxDurationSeconds?"Ajouter une vidéo — "+maxDurationSeconds+" secondes maximum (gratuite pour les particuliers)":"Vidéo de l’annonce (facultative)"}
    <input type="file" accept="video/mp4,video/webm,video/quicktime" disabled={disabled||checking} onChange={async event=>{
     const selected=event.currentTarget.files?.[0];
     event.currentTarget.value="";
@@ -56,8 +56,8 @@ export default function ListingVideoInput({file,onChange,maxMb,disabled=false,ma
    }}/>
   </label>;
  return <div>
-  {showMinuteOption?<div className="listing-video-heading">{inputLabel}<div className="listing-video-option">Option à venir : <strong>1 minute — 1 €</strong></div></div>:inputLabel}
-  <p>{maxDurationSeconds?"Durée gratuite : "+maxDurationSeconds+" secondes maximum.":"Une vidéo de présentation de 45 secondes convient."} MP4, WebM ou MOV, jusqu’à {maxMb} Mo.</p>
+  {showMinuteOption?<div className="listing-video-heading">{inputLabel}<div className="listing-video-option"><img src="/video/piece-deux-euros.webp" width={112} height={75} alt="Pièce de 2 euros" style={{display:"block",margin:"0 auto",maxWidth:"100%",objectFit:"contain"}}/><strong>1 minute — 2 € seulement</strong><span style={{display:"block",fontWeight:800}}>Pour un maximum d’efficacité !</span><small style={{display:"block"}}>Prochainement disponible</small></div></div>:inputLabel}
+  <p>{maxDurationSeconds?"Durée gratuite pour les particuliers : "+maxDurationSeconds+" secondes maximum.":"Une vidéo de présentation de 45 secondes convient."} MP4, WebM ou MOV, jusqu’à {maxMb} Mo.</p>
   {checking&&<p role="status">Vérification de la durée…</p>}
   {error&&<p role="alert">{error}</p>}
   {file&&<div>{preview&&<video controls playsInline preload="metadata" aria-label="Aperçu de votre vidéo" src={preview} style={{width:"100%",maxHeight:320}}/>}

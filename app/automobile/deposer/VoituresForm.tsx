@@ -16,7 +16,7 @@ import {loadVehicleCatalogue} from "../../lib/vehicleCatalogue";
 import { supabase } from "../../lib/supabaseClient";
 import {FranceLocation, OrderedPhotos, type Commune} from "./PhotosLocalisation";
 
-const FREE_VIDEO_SECONDS=25;
+const FREE_VIDEO_SECONDS=20;
 type Item = { id: string; nom: string };
 
 const carCharacteristicsOptions=["Cuir","Semi-cuir","Alcantara","Climatisation","Clim auto","Clim bizone","Clim quatre zones","Transmission intégrale"];
@@ -415,6 +415,9 @@ export default function DeposerAutoPage() {
         .depot-auto .video-minute{background:#ffdf00;border:1px solid #e4ba00;color:#092b60}
         .depot-auto .video-minute small{display:block;font-weight:700;color:#082b60}
         .depot-auto .video-coin{width:63px;height:63px;border:5px solid #d5ab35;background:#ffed9a;box-shadow:inset 0 0 0 2px #ad945a;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:23px;font-weight:900;color:#65501c}
+        .depot-auto .video-coin-photo{display:block;width:135px;height:108px;object-fit:contain;flex:0 0 135px;filter:drop-shadow(0 3px 4px #082b6040)}
+        .depot-auto .video-slogan{display:block;font-size:19px;font-weight:850;line-height:1.3;margin:4px 0}
+        @media(max-width:520px){.depot-auto .video-coin-photo{width:93px;height:80px;flex-basis:93px}.depot-auto .video-slogan{font-size:17px}}
         .depot-auto .video-offers input[type=file]{font:inherit;width:100%;max-width:100%;margin:12px 0;white-space:normal}
         .depot-auto .video-offers input[type=file]::file-selector-button{border:0;border-radius:9px;background:#084bd8;color:white;font-size:18px;font-weight:800;padding:13px;margin:0 10px 6px 0;cursor:pointer}
         .depot-auto .video-offers label{font-weight:800}
@@ -447,9 +450,9 @@ export default function DeposerAutoPage() {
       <section className="banner" aria-label="Déposez votre annonce automobile en quelques minutes — BMW et encart MIA">
         <img src="/bandeau-depot-bmw-annonces.webp" alt="Déposez votre annonce automobile en quelques minutes, visuel BMW et informations MIA" />
       </section>
-      <button type="button" className="video-callout" onClick={()=>aller(3)} aria-label="Nouveau : votre vidéo gratuite, 25 secondes maximum. Découvrir les offres vidéo">
-        <span className="video-promo-free"><span className="video-new">NOUVEAU</span><strong>VOTRE VIDÉO GRATUITE*</strong><small>* Jusqu’à {FREE_VIDEO_SECONDS} secondes. Ajoutez votre vidéo →</small></span>
-        <span className="video-promo-paid"><span className="video-coin" aria-hidden="true">1 €</span><span><strong>1 MINUTE · 1 € SEULEMENT</strong><small>Prochainement disponible</small></span></span>
+      <button type="button" className="video-callout" onClick={()=>aller(3)} aria-label="Nouveau : vidéo gratuite de 20 secondes pour les particuliers. Découvrir les offres vidéo">
+        <span className="video-promo-free"><span className="video-new">NOUVEAU</span><strong>VOTRE VIDÉO GRATUITE*</strong><small>* Jusqu’à {FREE_VIDEO_SECONDS} secondes gratuites pour les particuliers. Ajoutez votre vidéo →</small></span>
+        <span className="video-promo-paid"><img className="video-coin-photo" src="/video/piece-deux-euros.webp" alt="Pièce de 2 euros" width={150} height={100}/><span><strong>1 MINUTE · 2 € SEULEMENT</strong><span className="video-slogan">Pour un maximum d’efficacité !</span><small>Prochainement disponible</small></span></span>
       </button>
       <div className="page-grid">
        <aside className="depot-progress" aria-label="Étapes du dépôt automobile">
@@ -590,7 +593,7 @@ export default function DeposerAutoPage() {
         <h2 className="section-title"><span className="section-number">3</span> Photos et vidéo du véhicule</h2>
         <div className="video-offers">
           <h3>Ajoutez une vidéo à votre annonce</h3>
-          <div className="video-prices"><div className="video-free"><div><span className="video-new">NOUVEAU</span><strong>VOTRE VIDÉO GRATUITE*</strong><span>* Jusqu’à {FREE_VIDEO_SECONDS} secondes · 0 €</span></div></div><div className="video-minute"><span className="video-coin" aria-hidden="true">1 €</span><div><strong>1 MINUTE · 1 € SEULEMENT</strong><small>Prochainement disponible</small></div></div></div>
+          <div className="video-prices"><div className="video-free"><div><span className="video-new">NOUVEAU</span><strong>VOTRE VIDÉO GRATUITE*</strong><span>* Jusqu’à {FREE_VIDEO_SECONDS} secondes · 0 € pour les particuliers</span></div></div><div className="video-minute"><img className="video-coin-photo" src="/video/piece-deux-euros.webp" alt="Pièce de 2 euros" width={150} height={100}/><div><strong>1 MINUTE · 2 € SEULEMENT</strong><span className="video-slogan">Pour un maximum d’efficacité !</span><small>Prochainement disponible</small></div></div></div>
           <ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={FREE_VIDEO_SECONDS}/>
         </div>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
