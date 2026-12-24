@@ -1,6 +1,6 @@
 "use client";
 import {vehicleColors} from "../../lib/vehicleColors";
-import ListingVideoInput from "../../components/ListingVideoInput";
+import ListingVideoInput,{readVideoDurationSeconds} from "../../components/ListingVideoInput";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
@@ -16,6 +16,7 @@ import {loadVehicleCatalogue} from "../../lib/vehicleCatalogue";
 import { supabase } from "../../lib/supabaseClient";
 import {FranceLocation, OrderedPhotos, type Commune} from "./PhotosLocalisation";
 
+const FREE_VIDEO_SECONDS=20;
 type Item = { id: string; nom: string };
 
 const carCharacteristicsOptions=["Cuir","Semi-cuir","Alcantara","Climatisation","Clim auto","Clim bizone","Clim quatre zones","Transmission intégrale"];
@@ -66,7 +67,7 @@ export default function DeposerAutoPage() {
   const [email,setEmail]=useState("");
   const [confirm,setConfirm]=useState(false);
   const [etape,setEtape]=useState(1);
-  const etapes=["Véhicule","Équipements & options","Photos & vidéo","Description","Localisation & coordonnées","Récapitulatif","Publication"];
+  const etapes=["Véhicule","Équipements & options","Photos & vidéo gratuite","Description","Localisation & coordonnées","Récapitulatif","Publication"];
   const aller=(n:number)=>{setEtape(n);document.getElementById("etape-"+n)?.scrollIntoView({behavior:"smooth",block:"start"});};
 
   const [form, setForm] = useState({
@@ -159,6 +160,7 @@ export default function DeposerAutoPage() {
     }
     const identification=identityError(immatriculation,chassis)||validateExtra({...extraValues,tva_recuperable:tva});if(identification){setMessage(identification);aller(1);return;}
     if(!confirm){setMessage("Confirmez les informations et les conditions avant publication.");aller(7);return;}
+    if(video){try{if(await readVideoDurationSeconds(video)>FREE_VIDEO_SECONDS){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");aller(3);return;}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Choisissez un autre fichier.");aller(3);return;}}
     const { data: userData } = await supabase.auth.getUser();
 
     if (!userData.user) {
@@ -239,9 +241,9 @@ export default function DeposerAutoPage() {
         .depot-auto .deposit-breadcrumb{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 13px;margin:0 0 11px;background:#f1f7ff;border:1px solid #dce8f6;border-radius:11px;font-size:14px;font-weight:800;color:#09265b}
         .depot-auto .deposit-breadcrumb a{color:#0a4ba1;text-decoration:none}
         .depot-auto .deposit-breadcrumb a:hover{text-decoration:underline}
-        .depot-auto .banner{width:100%;min-height:210px;background:linear-gradient(90deg,rgba(0,25,65,.9),rgba(0,41,98,.14)),url("/bandeau-depot-bmw.webp") center/cover;display:flex;align-items:center;padding:30px clamp(16px,3vw,48px);border-radius:15px;overflow:hidden}
+        .depot-auto .banner{width:100%;min-height:210px;background:linear-gradient(90deg,rgba(0,25,65,.9),rgba(0,41,98,.14)),url("/bandeau-depot-bmw-annonces.webp") center/cover;display:flex;align-items:center;padding:30px clamp(16px,3vw,48px);border-radius:15px;overflow:hidden}
         .depot-auto .banner{display:block!important;min-height:0!important;height:auto!important;padding:0!important;background:none!important;border-radius:13px;overflow:hidden;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,24,68,.16)}
-        .depot-auto .banner img{display:block;width:100%;height:auto;aspect-ratio:3.4 / 1;object-fit:cover;object-position:center center;image-rendering:auto}
+        .depot-auto .banner img{display:block;width:100%;height:auto;object-fit:contain;object-position:center center;image-rendering:auto}
                 .depot-auto .banner-copy{max-width:520px;color:white}
         .depot-auto .banner h1{font-size:clamp(26px,3vw,42px);line-height:1.13;margin:0 0 12px}
         .depot-auto .banner p{font-size:18px;line-height:1.45;margin:0}
@@ -299,7 +301,7 @@ export default function DeposerAutoPage() {
         .depot-auto select,.depot-auto .field input,.depot-auto textarea{min-height:36px;padding:9px;font-size:13px;border-radius:7px}
         .depot-auto .immat-lookup{margin-bottom:12px;padding:13px;border-radius:9px}
         .depot-auto .immat-lookup h3{font-size:15px}
-        .depot-auto .banner{min-height:205px;margin-bottom:10px;background-image:linear-gradient(90deg,rgba(0,16,48,.91),rgba(0,21,62,.12)),url("/bandeau-depot-bmw.webp");background-position:center;background-size:cover}
+        .depot-auto .banner{min-height:205px;margin-bottom:10px;background-image:linear-gradient(90deg,rgba(0,16,48,.91),rgba(0,21,62,.12)),url("/bandeau-depot-bmw-annonces.webp");background-position:center;background-size:cover}
         .depot-auto .banner-copy{max-width:570px}
         .depot-auto .banner h1{font-size:clamp(24px,2.9vw,39px)}
         .depot-auto .depot-main{min-width:0}
@@ -355,10 +357,63 @@ export default function DeposerAutoPage() {
         @media(max-width:1250px){.depot-auto .page-grid{grid-template-columns:205px minmax(0,1fr)}.depot-auto .fields,.depot-auto .equip-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:800px){.depot-auto .page-grid{grid-template-columns:1fr}.depot-auto .depot-progress{position:static}.depot-auto .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:520px){.depot-auto .fields,.depot-auto .equip-list{grid-template-columns:1fr}.depot-auto .form-section{padding:19px}.depot-auto .section-title{font-size:22px}.depot-auto .intro h2{font-size:25px}.depot-auto .field{font-size:17px}}
+
+        /* Typographie du dépôt automobile uniquement. */
+        .depot-auto{font-size:20px;line-height:1.55}
+        .depot-auto .intro h2{font-size:36px;font-weight:900;line-height:1.2}
+        .depot-auto .intro p,.depot-auto .form-section p{font-size:19px!important;line-height:1.55}
+        .depot-auto .section-title{font-size:31px;font-weight:900;line-height:1.25;color:#082b60}
+        .depot-auto .section-number{font-size:23px;width:46px;height:46px}
+        .depot-auto .form-section h3{font-size:25px;font-weight:850;line-height:1.3}
+        .depot-auto .field,.depot-auto .form-section label{font-size:20px;line-height:1.4}
+        .depot-auto .field{min-width:0}
+        .depot-auto .form-section select,.depot-auto .form-section input:not([type=checkbox]):not([type=radio]):not([type=file]),.depot-auto .form-section textarea{font-size:20px!important;max-width:100%;min-height:56px}
+        .depot-auto .form-section input::placeholder,.depot-auto textarea::placeholder{font-size:18px}
+        .depot-auto .form-section small{font-size:17px!important;line-height:1.5}
+        .depot-auto .form-section details>summary{font-size:21px!important;font-weight:800;line-height:1.4;cursor:pointer;padding:15px 16px}
+        .depot-auto .tim-equip-picker{gap:12px}
+        .depot-auto .tim-equip-picker .tim-equip-group{border-radius:11px;border-color:#cbd9ee;background:#f8fbff}
+        .depot-auto .tim-equip-picker .tim-equip-group>summary{color:#082b60;background:#edf3ff;border-radius:10px;min-height:58px}
+        .depot-auto .tim-equip-picker .tim-equip-group>summary:hover{background:#e2edff}
+        .depot-auto .tim-equip-picker .tim-equip-group>summary:focus-visible{outline:3px solid #134cc8;outline-offset:2px}
+        .depot-auto .tim-equip-picker .tim-equip-options{padding:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+        .depot-auto .tim-equip-picker .tim-equip-options>label{font-size:19px!important;font-weight:600!important;min-height:45px;padding:8px;align-items:center!important}
+        .depot-auto .tim-equip-picker .tim-equip-options input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;flex-basis:22px}
+        .depot-auto .checkbox-row label{font-size:19px}
+        .depot-auto .depot-progress h3{font-size:23px}
+        .depot-auto .progress-link{font-size:18px}
+        .depot-auto .depot-progress>div{font-size:16px!important;line-height:1.45}
+        .depot-auto .form-section button{font-size:18px;line-height:1.35}
+        .depot-auto .form-section .publish{font-size:23px}
+        .depot-auto .form-section button[role=option]{font-size:19px!important}
+        .depot-auto .form-section [role=listbox] span,.depot-auto .form-section [role=listbox] div{font-size:16px!important}
+        .depot-auto .form-section button[style*="font-size: 12px"]{font-size:17px!important}
+        .depot-auto .ordered-photos .photo-quality,.depot-auto .ordered-photos .photo>div[style*="font-size"]{font-size:16px!important}
+        .depot-auto .ordered-photos .photo button{font-size:18px;min-height:42px}
+        .depot-auto .ordered-photos .add{font-size:20px;line-height:1.4}
+        .depot-auto .video-callout{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#082b60;color:#fff;border:0;border-radius:14px;width:100%;padding:18px 20px;margin-top:18px;text-align:left;cursor:pointer}
+        .depot-auto .video-callout strong{display:block;font-size:clamp(23px,3vw,30px);color:#ffdc00;font-weight:900;line-height:1.2}
+        .depot-auto .video-callout span{display:block;font-size:18px;line-height:1.4}
+        .depot-auto .video-callout .video-arrow{font-size:28px}
+        .depot-auto .video-offers{border:2px solid #f2cf00;border-radius:16px;padding:20px;margin:0 0 24px;background:#fffbea}
+        .depot-auto .video-offers h3{font-size:28px;margin:0 0 12px;color:#082b60}
+        .depot-auto .video-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+        .depot-auto .video-free,.depot-auto .video-minute{min-width:0;display:flex;align-items:center;gap:13px;border-radius:12px;padding:16px}
+        .depot-auto .video-free{background:#082b60;color:#fff}
+        .depot-auto .video-free strong,.depot-auto .video-minute strong{display:block;line-height:1.25;font-size:25px;font-weight:900}
+        .depot-auto .video-free strong{color:#ffdc00}
+        .depot-auto .video-minute{background:#fff;border:1px solid #e6d993;color:#092b60}
+        .depot-auto .video-minute small{display:block;font-weight:600;color:#546476}
+        .depot-auto .video-coin{width:63px;height:63px;border:5px solid #d5ab35;background:#ffed9a;box-shadow:inset 0 0 0 2px #ad945a;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:23px;font-weight:900;color:#65501c}
+        .depot-auto .video-offers input[type=file]{font:inherit;width:100%;max-width:100%;margin:12px 0;white-space:normal}
+        .depot-auto .video-offers input[type=file]::file-selector-button{border:0;border-radius:9px;background:#084bd8;color:white;font-size:18px;font-weight:800;padding:13px;margin:0 10px 6px 0;cursor:pointer}
+        .depot-auto .video-offers label{font-weight:800}
+        @media(max-width:800px){.depot-auto .section-title{font-size:27px}.depot-auto .intro h2{font-size:31px}.depot-auto .form-section h3{font-size:23px}.depot-auto .field,.depot-auto .form-section label{font-size:19px}.depot-auto .form-section select,.depot-auto .form-section input:not([type=checkbox]):not([type=radio]):not([type=file]),.depot-auto .form-section textarea{font-size:19px!important}.depot-auto .video-prices{grid-template-columns:1fr}}
+        @media(max-width:520px){.depot-auto .section-title{font-size:25px}.depot-auto .intro h2{font-size:29px}.depot-auto .section-number{width:37px;height:37px;font-size:20px}.depot-auto .intro{padding:18px}.depot-auto .video-offers{padding:14px}.depot-auto .video-free,.depot-auto .video-minute{padding:13px}.depot-auto .video-callout{padding:15px}.depot-auto .video-offers input[type=file]{font-size:16px}.depot-auto .video-offers input[type=file]::file-selector-button{font-size:16px;padding:11px}.depot-auto .tim-equip-picker .tim-equip-group>summary{font-size:20px!important}}
       `}</style>
       <div className="deposit-breadcrumb"><a href="/deposer">← Choisir une autre catégorie</a><span>Automobile &amp; Véhicules</span></div>
       <section className="banner" aria-label="Déposez votre annonce automobile en quelques minutes — BMW et encart MIA">
-        <img src="/bandeau-depot-bmw.webp" alt="Déposez votre annonce automobile en quelques minutes, visuel BMW et informations MIA" />
+        <img src="/bandeau-depot-bmw-annonces.webp" alt="Déposez votre annonce automobile en quelques minutes, visuel BMW et informations MIA" />
       </section>
       <div className="page-grid">
        <aside className="depot-progress" aria-label="Étapes du dépôt automobile">
@@ -375,6 +430,7 @@ export default function DeposerAutoPage() {
        <div className="intro">
         <h2>Présentez votre véhicule</h2>
         <p>Renseignez la marque, le modèle et la finition, puis les caractéristiques de votre voiture. Les listes utilisent notre base automobile.</p>
+        <button type="button" className="video-callout" onClick={()=>aller(3)}><span><strong>VIDÉO GRATUITE</strong><span>Présentez votre véhicule en vidéo — 20 secondes offertes.</span></span><span className="video-arrow" aria-hidden="true">→</span></button>
         <div className="step-navigation" aria-label="Navigation entre les sept étapes">{etapes.map((nom,i)=><button type="button" className={etape===i+1?"active":""} key={nom} onClick={()=>aller(i+1)}>{i+1}. {nom}</button>)}</div>
       </div>
       <section className="form-section" id="etape-1">
@@ -403,7 +459,7 @@ export default function DeposerAutoPage() {
             {finitionLibre?
               <input type="text" value={form.finition} onChange={e=>setForm({...form,finition:e.target.value,finitionId:"",motorisation:""})} placeholder="Saisir la finition exacte" disabled={!form.modeleId}/>:
               <BrandAutocomplete brands={finitions} value={form.finitionId} onChange={choisirFinition} label="Finition automobile" allLabel="Toutes les finitions" placeholder={form.modeleId?"Tapez une finition ou parcourez la liste":"Choisissez d’abord un modèle"} disabled={!form.modeleId}/>}
-            <button type="button" disabled={!form.modeleId} onClick={()=>{setFinitionLibre(v=>!v);setMotorisationLibre(false);setForm(old=>({...old,finition:"",finitionId:"",motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:12,padding:"4px 0",cursor:"pointer"}}>
+            <button type="button" disabled={!form.modeleId} onClick={()=>{setFinitionLibre(v=>!v);setMotorisationLibre(false);setForm(old=>({...old,finition:"",finitionId:"",motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:17,padding:"4px 0",cursor:"pointer"}}>
               {finitionLibre?"Revenir aux finitions proposées":"Finition absente ? Saisie libre"}
             </button>
           </label>
@@ -417,7 +473,7 @@ export default function DeposerAutoPage() {
                 <option value="">Choisir une motorisation (à vérifier avec la carte grise)</option>
                 {motorisations.map(m=><option key={m.id} value={m.nom}>{m.nom}</option>)}
               </select>}
-            {!finitionLibre&&motorisations.length>0&&<button type="button" disabled={!form.modeleId} onClick={()=>{setMotorisationLibre(v=>!v);setForm(old=>({...old,motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:12,padding:"4px 0",cursor:"pointer"}}>
+            {!finitionLibre&&motorisations.length>0&&<button type="button" disabled={!form.modeleId} onClick={()=>{setMotorisationLibre(v=>!v);setForm(old=>({...old,motorisation:""}));}} style={{alignSelf:"flex-start",border:0,background:"transparent",color:"#1557a1",fontSize:17,padding:"4px 0",cursor:"pointer"}}>
               {motorisationLibre?"Revenir aux motorisations proposées":"Motorisation absente ? Saisie libre"}
             </button>}
           </label>
@@ -497,8 +553,13 @@ export default function DeposerAutoPage() {
       </section>
       <section className="form-section" id="etape-3">
         <h2 className="section-title"><span className="section-number">3</span> Photos et vidéo du véhicule</h2>
+        <div className="video-offers">
+          <h3>Ajoutez une vidéo à votre annonce</h3>
+          <div className="video-prices"><div className="video-free"><div><strong>VIDÉO GRATUITE</strong><span>20 secondes maximum · 0 €</span></div></div><div className="video-minute"><span className="video-coin" aria-hidden="true">1 €</span><div><strong>1 minute · 1 € seulement</strong><small>Option à venir</small></div></div></div>
+          <ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={FREE_VIDEO_SECONDS}/>
+        </div>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
-        <TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200}/>
+        <TourInputs value={tourInputs} onChange={setTourInputs}/>
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(2)}>← Précédent</button><button type="button" onClick={()=>aller(4)}>Suivant : description →</button></div>
       </section>
       <section className="form-section" id="etape-4">
@@ -553,7 +614,7 @@ export default function DeposerAutoPage() {
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(6)}>← Modifier le récapitulatif</button></div>
       </section>
       </div></div>
-      <p style={{fontSize:11,textAlign:"right",margin:"12px 20px",color:"#627489"}}>
+      <p style={{fontSize:15,textAlign:"right",margin:"12px 20px",color:"#627489"}}>
         Modèles complémentaires : <a href="https://vehiclesdb.com" rel="noopener noreferrer">VehiclesDB</a> (CC BY 4.0) · <a href="/donnees-vehicules">Sources et crédits</a>
       </p>
     </main>
