@@ -16,7 +16,7 @@ import VehicleCategoryNav from "../../components/VehicleCategoryNav";
 import VehicleQuickSearch from "../../components/VehicleQuickSearch";
 import VehicleResultsLayout from "../../components/VehicleResultsLayout";
 import VehicleEquipmentPicker from "../../components/VehicleEquipmentPicker";
-import {vehicleEquipment} from "../../lib/vehicleEquipment";
+import {vehicleEquipment,matchesEquipment} from "../../lib/vehicleEquipment";
 import {type VehicleHistory,historyValue,origins,ownerCounts,brandKey,sameBrand,norm,matchesModel,configs as dedicatedVehicleConfigs} from "../../lib/vehicleSearchFilters";
 import {supabase} from "../../lib/supabaseClient";
 import ShareLinks from "../../components/ShareLinks";
@@ -253,7 +253,7 @@ const filtered=useMemo(()=>stock.filter(a=>
 (!departement||a.departement?.toLocaleLowerCase("fr").includes(departement.toLocaleLowerCase("fr")))&&
 (!reference.trim()||matchesPartReference(a.description,a.modele,reference))&&
 (!motCle||norm(motCle).split(/\s+/).filter(Boolean).every(word=>norm([a.marque,a.modele,a.finition,a.description,a.carburant,a.boite,a.couleur].filter(Boolean).join(" ")).includes(word)))&&
-equipements.every(e=>a.options?.some(o=>o.toLocaleLowerCase("fr")===e.toLocaleLowerCase("fr")))&&
+matchesEquipment(a.options,equipements)&&
 matchesVehicleColor(recordedVehicleColor(a.couleur,a.description),couleur)&&
 (!portes||a.nombre_portes===Number(portes))&&
 (!places||a.nombre_places===Number(places))&&

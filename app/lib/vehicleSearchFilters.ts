@@ -1,4 +1,4 @@
-import {readEquipment} from "./vehicleEquipment";
+import {readEquipment,matchesEquipment} from "./vehicleEquipment";
 import {matchesVehicleColor,recordedVehicleColor,vehicleColors} from "./vehicleColors";
 export const accidentLabels=["Accidenté déclaré","Non accidenté déclaré","Historique non renseigné"];
 export function accidentStatus(a:{titre?:string|null;description?:string|null;non_accidente?:boolean|null}){
@@ -79,7 +79,7 @@ export type Criteria=Record<string,string>;
 const typeAliases:Record<string,string[]>={moto:['motos'],scooter:['scooters'],quad:['quads'],'camping-car':['camping-cars','caravaning'],'van amenage':['van','van-amenage'],'minibus amenage':['vans-amenages'],'fourgon amenage':['fourgon-amenage'],'velo electrique':['vae'],'bateau a moteur':['bateau','bateaux'],'jet-ski':['jet ski'],'autre remorque':['remorques']};
 export function matches(a:Listing,fields:Filter[],f:Criteria){
  for(const x of fields){const val=fieldValue(a,x.key);if(x.kind==='range'){const min=f[x.key+'Min'],max=f[x.key+'Max'];if(min||max){const n=numeric(val);if(n===null||(min&&n<Number(min))||(max&&n>Number(max)))return false;}}else if(f[x.key]){const wanted=norm(f[x.key]),actual=norm(val);if(x.kind==='text'){if(x.key==='marque'){if(!sameBrand(actual,wanted))return false;}else if(x.key==='modele'?!matchesModel(actual,wanted):!actual.includes(wanted))return false;}else if(x.key==='couleur'){if(!matchesVehicleColor(String(val??''),f.couleur))return false;}else if(x.key==='type'){if(actual!==wanted&&!(typeAliases[wanted]??[]).includes(actual)&&!(wanted==='camping-car'&&actual.startsWith('camping-car ')))return false;}else if(actual!==wanted)return false;}}
- const wantedEquipment=readEquipment(f.equipements);if(wantedEquipment.length&&!wantedEquipment.every(e=>a.options?.some(o=>norm(o)===norm(e))))return false;
+ const wantedEquipment=readEquipment(f.equipements);if(!matchesEquipment(a.options,wantedEquipment))return false;
  const q=norm(f.q);const words=q.split(/\s+/).filter(Boolean);const searchable=norm([a.titre,a.marque,a.modele,a.finition,a.description,...(a.options??[]),...fields.map(field=>fieldValue(a,field.key))].join(' '));if(q&&!words.every(word=>searchable.includes(word)))return false;
  const city=norm(f.ville);if(city&&!norm([a.ville,a.code_postal,a.departement].join(' ')).includes(city))return false;
  return true;
