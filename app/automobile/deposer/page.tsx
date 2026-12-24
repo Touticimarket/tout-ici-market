@@ -45,10 +45,14 @@ export default function DeposerVehiculeAccueil(){
    .vehicle-depot-chooser .accessories a{display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0;min-width:0}
   .vehicle-depot-chooser .accessories a img{display:block;width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain}
   .vehicle-depot-chooser .accessories a span{display:block;padding:13px 15px}
+   /* Les titres des catégories reprennent le bleu et le jaune des vignettes du catalogue. */
+  .vehicle-depot-chooser .card h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:850}
+  .vehicle-depot-chooser .card h3 span{display:inline-block;min-width:0;background:#174e90;color:#ffdb00;border-radius:5px;padding:4px 7px;line-height:1.26;overflow-wrap:break-word}
+  .vehicle-depot-chooser .card h3 svg{flex-shrink:0;color:#09295e}
  `}</style>
  <header className="intro"><a href="/deposer">← Retour au choix des catégories</a><h1>Déposer une annonce — Automobile & véhicules</h1><p>Choisissez d'abord votre type de véhicule. Chaque rubrique ouvre son propre formulaire, avec des informations adaptées à votre annonce. Aucune publicité sur ces pages.</p></header>
  <h2>Quel véhicule souhaitez-vous vendre ?</h2>
- <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><img className="card-picture" src={"/vehicules-vignettes-hd/"+g.slug+".webp"} alt="" decoding="async"/><div className="card-body"><h3>{g.name} <ChevronRight size={17}/></h3><p>{g.details}</p></div></a>)}</div>
+ <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><img className="card-picture" src={"/vehicules-vignettes-hd/"+g.slug+".webp"} alt="" decoding="async"/><div className="card-body"><h3><span>{g.name}</span><ChevronRight size={17} aria-hidden="true"/></h3><p>{g.details}</p></div></a>)}</div>
  <h2>Équipements, pièces & services</h2><div className="accessories">{accessories.map(([slug,label,photo])=><a href={"/automobile/deposer/"+slug} key={slug}><img src={photo} alt="" decoding="async" loading="lazy"/><span>{label} ›</span></a>)}</div>
  </main>
 }
