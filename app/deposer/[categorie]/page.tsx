@@ -3,7 +3,7 @@ import {declarativeImmoGroups,professionalTypes,immoPreciseFields,transactions,p
 import {ParcelFields} from "../../components/ParcelDelivery";
 import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../lib/parcelDelivery";
 
-import ListingVideoInput, {readVideoDurationSeconds} from "../../components/ListingVideoInput";
+import ListingVideoInput, {readVideoDurationSeconds,FREE_VIDEO_SECONDS} from "../../components/ListingVideoInput";
 import TourInputs from "../../components/TourInputs";
 import {addTour,type TourInput} from "../../lib/virtualTour";
 import {acceptsPropertyTour,propertyTourUrl} from "../../lib/propertyTour";
@@ -76,7 +76,7 @@ export default function DeposerCategorie(){
   if(!user){setMessage("Connectez-vous pour déposer une annonce.");return}
   if(photos.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>10*1024*1024)){setMessage("Les photos doivent être au format JPG, PNG ou WEBP et ne pas dépasser 10 Mo chacune.");return}
   if(video&&(!["video/mp4","video/webm","video/quicktime"].includes(video.type)||video.size>100*1024*1024)){setMessage("La vidéo doit être au format MP4, WEBM ou MOV, et ne pas dépasser 100 Mo.");return}
-  if(video){try{if(await readVideoDurationSeconds(video)>20){setMessage("La vidéo gratuite doit durer 20 secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
+  if(video){try{if(await readVideoDurationSeconds(video)>FREE_VIDEO_SECONDS){setMessage("La vidéo gratuite doit durer "+FREE_VIDEO_SECONDS+" secondes maximum.");return}}catch{setMessage("Impossible de vérifier la durée de la vidéo. Veuillez choisir un autre fichier.");return}}
   setBusy(true);
   let immoData:Record<string,unknown>={};
   if(slug==="immobilier"){
@@ -199,7 +199,8 @@ export default function DeposerCategorie(){
  @media(max-width:600px){.depot-special .box h2{font-size:clamp(21px,5.7vw,26px);padding:11px 13px}.depot-special .steps span{font-size:16px;padding:10px}}
 `}</style>
  {standardBanner?<header className="depot-approved-hero"><a className="depot-back-category" href="/deposer">← Choisir une autre catégorie</a><img src={"/depot/rubriques/"+slug+".webp"} alt={bannerTitle+" — TOUT ICI ANNONCES"}/><h1>{bannerTitle}</h1></header>:<header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>}
- <div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
+ <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
+<div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
  <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(slug==="emploi-services")setFields(prev=>({...prev,metier:""}));if(slug==="autres"&&!["Accessoires pour animaux","Services animaliers"].includes(next))setFields(prev=>({...prev,espece:""}));if(slug==="immobilier"){const nextPro=professionalTypes.includes(next);const valid=new Set(declarativeImmoGroups(nextPro).flatMap(g=>g.choices));setImmoOptions(prev=>prev.filter(x=>valid.has(x)));setFields(prev=>{const out={...prev};const tx=nextPro?professionalTransactions.slice(1):transactions.slice(1);if(out.transaction&&!tx.includes(out.transaction))delete out.transaction;if(!nextPro)for(const f of immoPreciseFields)if(!["charges","taxe_fonciere","rentabilite","depot_garantie","loyer_mensuel","revenus_locatifs"].includes(f.key))delete out[f.key];return out});}setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
  {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#ffdb00",border:"1px solid #ffdb00",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
@@ -208,13 +209,13 @@ export default function DeposerCategorie(){
  <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
  <OrderedPhotos files={photos} onChange={setPhotos}/>
- {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/></div>}
+ {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/></div>}
  <TourInputs value={tourInputs} onChange={setTourInputs}/>
  {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
  </label>}
- {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={20} showMinuteOption/>}
+ {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/>}
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>

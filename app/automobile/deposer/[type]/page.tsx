@@ -3,7 +3,7 @@ import {ParcelFields} from "../../../components/ParcelDelivery";
 import {emptyParcel,acceptsParcel,parcelError,readParcel} from "../../../lib/parcelDelivery";
 
 import {vehicleColors} from "../../../lib/vehicleColors";
-import ListingVideoInput,{readVideoDurationSeconds} from "../../../components/ListingVideoInput";
+import ListingVideoInput,{readVideoDurationSeconds,FREE_VIDEO_SECONDS} from "../../../components/ListingVideoInput";
 import TourInputs from "../../../components/TourInputs";
 import {addTour,type TourInput} from "../../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../../lib/photoQuality";
@@ -111,7 +111,7 @@ export default function DeposerVehiculeSpecialise(){
   if(f.km&&Number(f.km)<0){setNotice("Le kilométrage ne peut pas être négatif.");return;}
   if(!confirm){setNotice("Confirmez l’exactitude des informations avant publication.");return;}
   if(!location){setNotice("La localisation est obligatoire.");return;}
-  if(video){try{if(await readVideoDurationSeconds(video)>20){setStage(2);setNotice("La vidéo gratuite doit durer 20 secondes maximum.");return;}}catch{setStage(2);setNotice("Impossible de vérifier la durée de la vidéo. Choisissez un autre fichier.");return;}}
+  if(video){try{if(await readVideoDurationSeconds(video)>FREE_VIDEO_SECONDS){setStage(2);setNotice("La vidéo gratuite doit durer "+FREE_VIDEO_SECONDS+" secondes maximum.");return;}}catch{setStage(2);setNotice("Impossible de vérifier la durée de la vidéo. Choisissez un autre fichier.");return;}}
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setNotice("Connectez-vous à votre compte pour publier cette annonce.");return;}
   const identification=(!isEquipment?identityError(immatriculation,chassis):"")||validateExtra(extraValues);if(identification){setNotice(identification);setStage(0);return;}
@@ -204,7 +204,8 @@ export default function DeposerVehiculeSpecialise(){
 `}</style>
  <a className="back" href="/automobile/deposer">← Choisir un autre type de véhicule</a>
  <header className={"top"+(config.image.startsWith("/equipements-hd/")?" top-equipment":"")}><img src={config.image} alt=""/><div><h1>Déposer une annonce — {config.title}</h1><p>{config.description} • Dépôt guidé en 7 étapes, sans publicité.</p></div></header>
- <nav className="steps" aria-label="Étapes du dépôt">{stepLabels.map((name,i)=><button key={name} type="button" className={i===stage?"active":""} onClick={()=>{setStage(i);setNotice("");}}>{i+1}. {name}</button>)}</nav>
+ <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
+<nav className="steps" aria-label="Étapes du dépôt">{stepLabels.map((name,i)=><button key={name} type="button" className={i===stage?"active":""} onClick={()=>{setStage(i);setNotice("");}}>{i+1}. {name}</button>)}</nav>
  <section className="panel">
  {stage===0&&<><h2>1. Quel véhicule ou équipement proposez-vous ?</h2>{!isEquipment&&<><VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis} serial={["velos","nautisme","remorques"].includes(slug)}/><VehicleExtraFields value={extraValues} onChange={extraField}/></>}<div className="fields">
  <label>Type de {isEquipment?"produit ou service":"véhicule"}<select value={subtype} onChange={e=>setSubtype(e.target.value)}><option value="">Choisir une sous-catégorie</option>{config.choices.map(c=><option key={c.name}>{c.name}</option>)}</select></label>
@@ -222,7 +223,7 @@ export default function DeposerVehiculeSpecialise(){
  {vehicleEquipment(slug).length>0&&<div style={{gridColumn:"1 / -1"}}><h3>Équipements et options</h3><VehicleEquipmentPicker slug={slug} selected={readEquipment(f.options)} onChange={v=>field("options",v.join(", "))}/></div>}
  {renderField("options","Équipements sélectionnés ou supplémentaires (séparés par des virgules)","Ex. ABS, attelage, GPS")}
  </div></>}
- {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={20} showMinuteOption/></>}
+ {stage===2&&<><h2>3. Photos et vidéo</h2><p>Jusqu'à 20 photos : vous pouvez les réorganiser avant la publication.</p><OrderedPhotos files={photos} onChange={setPhotos}/><TourInputs value={tourInputs} onChange={setTourInputs}/><ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/></>}
  {stage===3&&eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  {stage===3&&<><h2>4. Décrivez votre annonce</h2><div className="fields">{renderField("titre","Titre de l’annonce",config.title+" — marque et modèle")}{renderField("prix","Prix demandé (€)","","number")}</div><label style={{marginTop:16}}>Description<textarea value={f.description||""} placeholder="État, historique, équipements, précisions sur la vente..." onChange={e=>field("description",e.target.value)}/></label></>}
  {stage===4&&<><h2>5. Localisation et coordonnées</h2><p>Choisissez une commune française dans la liste.</p><FranceLocation selected={location} onChange={setLocation}/><div className="fields" style={{marginTop:18}}>{renderField("email","E-mail de contact","","email")}{renderField("telephone","Téléphone de contact","","tel")}</div></>}
