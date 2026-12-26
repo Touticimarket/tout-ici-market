@@ -9,7 +9,7 @@ export async function GET(req:NextRequest){
  const code=(req.nextUrl.searchParams.get("code")||"").toUpperCase();if(!/^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(code))return NextResponse.json({error:"Code INSEE invalide"},{status:400});
  const covered=!/^(57|67|68|976)/.test(code);
  const results=await Promise.allSettled([covered?rows(DVF,"code_geo",code):Promise.resolve([]),...RENT.map(([,id])=>rows(id,"INSEE_C",code))]);
- const dvf=results[0].status==="fulfilled"?results[0].value[0]:undefined;
+ const dvf=results[0].status==="fulfilled"?results[0].value.find(x=>x.echelle_geo==="commune"):undefined;
  const sales=dvf?[["Appartement","appartement"],["Maison","maison"]].map(([type,key])=>({type,median:value(dvf["med_prix_m2_whole_"+key]),mean:value(dvf["moy_prix_m2_whole_"+key]),count:value(dvf["nb_ventes_whole_"+key])})).filter(x=>x.median!==null&&x.median>0&&x.count!==null&&x.count>=5):[];
  const rents=RENT.flatMap(([type],i)=>{const r=results[i+1];if(r.status!=="fulfilled"||!r.value[0])return [];const x=r.value[0],median=value(x.loypredm2);return median!==null&&median>0?[{type,median,lower:value(x["lwr.IPm2"]),upper:value(x["upr.IPm2"]),count:value(x.nbobs_com),r2:value(x.R2_adj)}]:[]});
  return NextResponse.json({code,covered,sales,rents,salesStatus:!covered?"non_couvert":results[0].status==="rejected"?"indisponible":sales.length?"ok":"insuffisant",rentsStatus:results.slice(1).some(r=>r.status==="rejected")?"partiel":rents.length?"ok":"absent",sourceDate:new Date().toISOString()},{headers:{"Cache-Control":sales.length||rents.length?"public, max-age=3600, s-maxage=86400":"no-store"}});
