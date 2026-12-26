@@ -19,6 +19,7 @@ import {emptyStay,isStay,units,validateStay,type StaySettings} from "../../lib/s
 import {OrderedPhotos,FranceLocation,type Commune} from "../../automobile/deposer/PhotosLocalisation";
 
 import BrandAutocomplete from "../../components/BrandAutocomplete";
+import ImmoPublicDossier from "../../components/ImmoPublicDossier";
 import {useMarketplaceBrands} from "../../lib/marketplaceBrands";
 
 export default function DeposerCategorie(){
@@ -238,6 +239,7 @@ export default function DeposerCategorie(){
  </div>}
  {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
  {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
+ {slug==="immobilier"&&(localisation?<ImmoPublicDossier key={localisation.code} deposit compact code={localisation.code} city={localisation.nom} postal={localisation.codePostal} price={Number(prix)>0?Number(prix):null} surface={Number(fields.surface)>0?Number(fields.surface):null} transaction={fields.transaction||""} propertyType={sousCategorie} dpe={fields.classe_energie||""} ges={fields.classe_ges||""} dpeNumber={fields.numero_dpe||""}/>:<p style={{background:"#fff4c4",borderRadius:8,padding:12}}>Après sélection de la commune, le dossier immobilier (marché, ventes, risques, urbanisme et diagnostic renseigné) se charge automatiquement. La publication ne dépend pas de la disponibilité des sources.</p>)}
  </section>
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{slug==="loisirs-voyages"&&sousCategorie==="Location saisonnière"?"Location saisonnière et séjour":sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
