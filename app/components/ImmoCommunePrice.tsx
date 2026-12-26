@@ -56,6 +56,7 @@ export default function ImmoCommunePrice({code="",city,postal="",propertyType,pr
    </div>:<p style={{margin:0}}>{sell&&result&&!result.covered?"Prix de vente communal indisponible : ce territoire n’est pas couvert par DVF.":(sell&&result?.salesStatus==="indisponible")||(rent&&result?.rentsStatus==="partiel")?"Source temporairement indisponible.":"Pas assez de références fiables pour ce type de bien."}</p>}
    {ref&&<small style={{fontSize:12,lineHeight:1.5,color:"#526781"}}>{source} {sell&&result?.sourceDate&&!Number.isNaN(Date.parse(result.sourceDate))?"Consulté le "+new Date(result.sourceDate).toLocaleDateString("fr-FR")+".":""} Indicateur communal, pas une estimation du bien.</small>}
    {!ref&&sell&&result&&!result.covered&&<small style={{color:"#526781"}}>Aucun prix de marché non vérifié n’est affiché. Une autre source autorisée sera nécessaire.</small>}
+   {sell&&<a href="#immo-ventes-recentes" style={{fontWeight:750,color:"#174e90",textDecoration:"underline"}}>Voir les dernières ventes réalisées →</a>}
    <a href="#immo-marche" style={{fontWeight:750,color:"#174e90",textDecoration:"underline"}}>Consulter les données du marché sur cette page →</a>
   </div>
  </section>;
