@@ -1657,6 +1657,27 @@ html:root body main.refdemo>div:has(>h1)>h1{margin:0!important;min-width:0;flex:
 html:root body main.premium-auto-ad .top-card>.actions:empty{display:none!important}
 @media(max-width:760px){html:root body:has(main.refdemo>div>h1) .tim-shell.tim-shell.tim-no-sidebar{padding:6px 8px 18px!important}}
 
+
+/* Alignement des fiches de toutes les rubriques sur la référence automobile. */
+html:root body main.refdemo{font-size:20px!important;line-height:1.55!important}
+html:root body :is(main.refdemo>div:has(>h1)>h1,main.market-ad .tim-listing-title h1){font-size:clamp(29px,3.8vw,45px)!important}
+html:root body main.refdemo h2{font-size:clamp(26px,1.9vw,29px)!important;line-height:1.3!important;overflow-wrap:anywhere}
+html:root body :is(main.refdemo,main.market-ad) h3{font-size:20px!important;line-height:1.35!important;overflow-wrap:anywhere}
+html:root body main.refdemo :is(dt,label){font-size:18px!important;line-height:1.45!important;overflow-wrap:anywhere}
+html:root body main.refdemo dd{font-size:21px!important;line-height:1.4!important;overflow-wrap:anywhere}
+html:root body :is(main.refdemo,main.market-ad) :is(.panel>p,.panel>ul,.panel>ol){font-size:20px!important;line-height:1.55!important;overflow-wrap:anywhere}
+html:root body :is(main.refdemo,main.market-ad) :is(.split>div,.split>aside,.columns>div,.columns>aside,dl>div){min-width:0}
+html:root body main.refdemo :is(button:not(.mg-zoom),select){font-size:18px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html:root body :is(main.refdemo .tim-reference-price,main.market-ad .price){font-size:clamp(34px,3.8vw,52px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+html:root body main.refdemo .grid>article h3{font-size:22px!important}
+html:root body main.refdemo .grid>article>p{font-size:18px!important;overflow-wrap:anywhere}
+html:root body main.refdemo .grid>article>p>strong{font-size:24px!important}
+html:root body main.refdemo .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+@media(max-width:760px){
+ html:root body main.refdemo{font-size:19px!important}
+ html:root body :is(main.refdemo,main.market-ad) :is(.panel>p,.panel>ul,.panel>ol){font-size:19px!important}
+ html:root body main.refdemo dd{font-size:20px!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
