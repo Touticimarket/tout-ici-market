@@ -1,5 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
+import PropertyNearbyMap from "./PropertyNearbyMap";
+import {NeighborhoodLinks} from "./ImmoExtraDetails";
 import {getPublicPro} from "../lib/professionalProfile";
 type Point={lat:number;lon:number;label:string;kind:"professional"|"property"|"mairie"|"centre"};
 type CommunePoint={lat:number;lon:number};
@@ -29,8 +31,7 @@ export default function PublicLocationMap({locality,ownerId,publicAddress,proper
   <h2>Localisation sur la carte</h2>
   {busy&&<p role="status">Recherche du point de localisation…</p>}
   {displayed?<><strong>{displayed.label}</strong><p style={{fontSize:18}}>{displayed.kind==="property"?"Adresse exacte du bien, publiée par l’annonceur.":displayed.kind==="professional"?"Adresse professionnelle publique géocodée.":property?"Localisation approximative : centre ou mairie de la commune du bien. L’adresse exacte n’est pas confirmée.":"Repère sur le centre ou la mairie de la commune, et non l’adresse du vendeur."}</p></>:!busy?<p role="status">{query?"Carte de recherche de la commune : aucun point précis n’a pu être confirmé.":"Localisation non renseignée : carte générale de la France."}{error&&" "+error+"."}</p>:null}
-  <iframe title={"Carte — "+(displayed?.label||locality||"France")} src={src} loading="lazy" referrerPolicy="no-referrer" allowFullScreen style={{width:"100%",height:expanded?560:340,border:0,borderRadius:8}}/>
-  {displayed||!query?<p style={{fontSize:12}}>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>:null}
+  {property&&displayed?<PropertyNearbyMap key={displayed.lat+","+displayed.lon+","+displayed.kind} point={displayed} expanded={expanded} fallbackSrc={src} locality={locality}/>:<><iframe title={"Carte — "+(displayed?.label||locality||"France")} src={src} loading="lazy" referrerPolicy="no-referrer" allowFullScreen style={{width:"100%",height:expanded?560:340,border:0,borderRadius:8}}/>{displayed||!query?<p style={{fontSize:12}}>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>:null}{property&&!busy&&<NeighborhoodLinks city={locality}/>}</>}
   <div style={{display:"flex",gap:10,flexWrap:"wrap"}}><button type="button" onClick={()=>X(!expanded)} style={{padding:10,border:"1px solid #ccd9eb",borderRadius:8,background:"white"}}>{expanded?"Réduire la carte":"Agrandir la carte"}</button>{(displayed||query)&&<a href={"https://www.google.com/maps/"+(displayed?"dir/?api=1&destination=":"search/?api=1&query=")+encodeURIComponent(destination)} target="_blank" rel="noopener noreferrer" style={{padding:10,background:"#ffdb00",color:"#082b60",fontWeight:800,borderRadius:8}}>{displayed?"Itinéraire Google Maps ↗":"Rechercher la commune sur la carte ↗"}</a>}</div>
  </section>
 }

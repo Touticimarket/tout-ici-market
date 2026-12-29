@@ -1,0 +1,26 @@
+.tim-nearby{min-width:0;color:#082b60}
+.tim-nearby-filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tim-nearby-filters button,.tim-nearby-links a,.tim-nearby button:not(.tim-nearby-list button){display:inline-flex;align-items:center;gap:6px;border:1px solid #ccd9eb;background:white;color:#082b60;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px;text-align:left}
+.tim-nearby-filters button[aria-pressed=true]{background:#082b60;color:#ffdb00;border-color:#082b60}
+.tim-nearby-dot,.tim-nearby-icon>span,.tim-nearby-origin>span,.tim-nearby-origin-legend{display:inline-grid;place-items:center;flex:none;color:white;width:22px;height:22px;border-radius:50%;font-weight:800;font-size:12px;line-height:1}
+.tim-nearby-icon>span,.tim-nearby-origin>span{width:100%;height:100%;border:2px solid white;box-shadow:0 1px 5px #0006;box-sizing:border-box;font-size:13px}
+.tim-nearby-origin>span,.tim-nearby-origin-legend{background:#082b60;color:#ffdb00}
+.tim-nearby-map{width:100%;background:#eef3f8;border-radius:9px;overflow:hidden;isolation:isolate;z-index:0}
+.tim-nearby .leaflet-container,.tim-nearby .leaflet-container *{box-sizing:content-box}
+.tim-nearby .leaflet-container .leaflet-marker-icon span{box-sizing:border-box}
+.tim-nearby .leaflet-container img{max-width:none!important;max-height:none!important}
+.tim-nearby-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
+.tim-nearby-list{list-style:none;padding:0;margin:10px 0;max-height:300px;overflow:auto;border:1px solid #d5e0ec;border-radius:8px}
+.tim-nearby-list li{margin:0;border-bottom:1px solid #d5e0ec}
+.tim-nearby-list li:last-child{border-bottom:0}
+.tim-nearby-list button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:white;color:#082b60;border:0;padding:10px;cursor:pointer;min-height:44px}
+.tim-nearby-list button:hover,.tim-nearby-list button:focus-visible{background:#fff0a3}
+.tim-nearby-list button>span{min-width:0;overflow-wrap:anywhere}
+.tim-nearby-list small{display:block;color:#526781}
+.tim-nearby-list b{flex:none}
+.tim-nearby-links>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tim-nearby-links summary{cursor:pointer}
+.tim-nearby-note{color:#526781}
+.tim-nearby .leaflet-container .leaflet-control-attribution{font-size:11px!important;line-height:1.2}
+.tim-nearby .leaflet-container .leaflet-control-attribution a{font-size:inherit!important}
+.tim-nearby .leaflet-container .leaflet-control-zoom a{font-size:22px!important;line-height:30px}
