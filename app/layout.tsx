@@ -1934,6 +1934,31 @@ html:root body main.tim-estimation small{font-size:16px!important}
   }
 }
 
+
+/* Descriptif du bien en tête et dans le détail : présentation commune à toutes les fiches immobilières. */
+@layer timUniformReadability {
+ body .tim-content .tim-immo-description {
+   margin:14px 0 18px !important;min-width:0!important;max-width:100%!important;
+   border:1px solid #e8ca45!important;border-radius:13px!important;
+   background:#fff0a3!important;color:#082b60!important;padding:0!important;overflow:hidden;
+ }
+ body .tim-content .tim-immo-description>h2 {
+   margin:0!important;padding:13px 18px!important;display:block!important;background:#082b60!important;color:#ffdb00!important;
+   font-size:clamp(23px,2.1vw,30px)!important;font-weight:850!important;line-height:1.25!important;
+ }
+ body .tim-content .tim-immo-description>p {
+   margin:0!important;padding:17px 18px!important;color:#082b60!important;
+   font-size:clamp(20px,1.55vw,23px)!important;line-height:1.55!important;white-space:pre-wrap;
+   overflow-wrap:anywhere!important;
+ }
+ body .tim-content .tim-credito-novo {
+   display:inline!important;font-size:clamp(25px,2.2vw,32px)!important;color:#ffdb00!important;font-weight:950!important;
+   letter-spacing:-.3px!important;
+ }
+ body .tim-content .tim-credito-note {font-size:17px!important;color:#082b60!important;line-height:1.4!important;}
+ body .tim-content .tim-immo-demo-note {font-size:18px!important;color:#526781!important;margin:10px 0!important;}
+}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
