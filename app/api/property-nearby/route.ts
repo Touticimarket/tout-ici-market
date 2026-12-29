@@ -18,10 +18,51 @@ function categories(tags:Record<string,string>):NearbyCategory[]{
  if(amenity==="doctors"||health==="doctor")result.add("medecin");
  return [...result];
 }
+
+const ignQueries:Record<NearbyCategory,string>={
+ maternelle:"école maternelle,ecole maternelle,école primaire,ecole primaire",
+ elementaire:"école élémentaire,ecole élémentaire,école primaire,ecole primaire",
+ college:"collège,college",
+ lycee:"lycée,lycee,lycée professionnel,lycée agricole",
+ universite:"université,universite",
+ gare:"gare ferroviaire,gare voyageurs,gare",
+ hopital:"hôpital,hopital,établissement hospitalier,hôpital spécialisé",
+ medecin:"médecin,medecin,cabinet médical"
+};
+type IgnFeature={id?:string;geometry?:{coordinates?:number[]};properties?:{id?:string;label?:string;name?:string;toponym?:string;category?:string|string[];type?:string}};
+async function ignNearby(lat:number,lon:number){
+ const rows=await Promise.all(nearbyCategories.map(async category=>{
+  try{
+   const url=new URL("https://data.geopf.fr/geocodage/reverse");url.searchParams.set("index","poi");url.searchParams.set("lat",lat.toFixed(4));url.searchParams.set("lon",lon.toFixed(4));url.searchParams.set("category",ignQueries[category.id]);url.searchParams.set("limit","6");
+   const r=await fetch(url,{next:{revalidate:86400},signal:AbortSignal.timeout(8000),headers:{"Accept":"application/json"}});
+   if(!r.ok)throw Error("IGN HTTP "+r.status);
+   const json=await r.json() as {features?:IgnFeature[]};if(!Array.isArray(json.features))throw Error("Réponse IGN invalide");
+   const items:NearbyPlace[]=[];
+   for(const f of json.features){
+    const p=f.properties||{},[b,a]=f.geometry?.coordinates||[];
+    if(typeof a!=="number"||typeof b!=="number"||!Number.isFinite(a)||!Number.isFinite(b))continue;
+    const meters=nearbyDistance(lat,lon,a,b);if(meters>nearbyRadius)continue;
+    const name=String(p.name||p.label||p.toponym||category.label+" (nom non renseigné)").slice(0,200);
+    if(category.id==="gare"&&/routiere|bus|tramway|metro/i.test(normalize(name)))continue;
+    const id="ign/"+(p.id||f.id||a.toFixed(5)+"/"+b.toFixed(5)+"/"+normalize(name));
+    items.push({id,name,categories:[category.id],lat:a,lon:b,meters});
+   }
+   return {ok:true,items};
+  }catch{return {ok:false,items:[] as NearbyPlace[]};}
+ }));
+ const ok=rows.filter(x=>x.ok).length;
+ if(!ok)return null;
+ const merged=new Map<string,NearbyPlace>();for(const row of rows)for(const p of row.items){const existing=merged.get(p.id);if(existing){existing.categories=[...new Set([...existing.categories,...p.categories])];}else merged.set(p.id,p);}
+ return {items:[...merged.values()].sort((a,b)=>a.meters-b.meters),radius:nearbyRadius,source:"IGN – Géoplateforme / BD TOPO",partial:ok<nearbyCategories.length};
+}
+
 export async function GET(req:NextRequest){
  const query=req.nextUrl.searchParams,rawLat=query.get("lat"),rawLon=query.get("lon");
  const lat=Number(rawLat),lon=Number(rawLon);
  if(!rawLat?.trim()||!rawLon?.trim()||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return NextResponse.json({error:"Coordonnées invalides"},{status:400});
+ // La source publique IGN est prioritaire pour éviter les limitations des instances Overpass.
+ const ign=await ignNearby(lat,lon);
+ if(ign&&ign.items.length>0)return NextResponse.json(ign,{headers:{"Cache-Control":ign.partial?"no-store":"public, s-maxage=86400, stale-while-revalidate=3600"}});
  // Grille arrondie pour mutualiser le cache des recherches proches. Seul le repère public est utilisé.
  const centerLat=Number(lat.toFixed(4)),centerLon=Number(lon.toFixed(4));
  const around="(around:"+nearbyRadius+","+centerLat+","+centerLon+")";
@@ -49,5 +90,5 @@ export async function GET(req:NextRequest){
    items.push(item);for(const c of item.categories)counts[c]=(counts[c]||0)+1;
   }
   return NextResponse.json({items,radius:nearbyRadius,source:"OpenStreetMap"},{headers:{"Cache-Control":"public, s-maxage=86400, stale-while-revalidate=3600"}});
- }catch(error){console.warn("property-nearby:",error instanceof Error?error.name:"unknown");return NextResponse.json({error:"Les données de proximité sont temporairement indisponibles."},{status:503,headers:{"Cache-Control":"no-store"}});}
+ }catch(error){console.warn("property-nearby:",error instanceof Error?error.name:"unknown");if(ign)return NextResponse.json(ign,{headers:{"Cache-Control":"no-store"}});return NextResponse.json({error:"Les données de proximité sont temporairement indisponibles."},{status:503,headers:{"Cache-Control":"no-store"}});}
 }

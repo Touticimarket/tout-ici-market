@@ -6,15 +6,15 @@ type Point={lat:number;lon:number;label:string;kind:string};
 type Filter=NearbyCategory|"all";
 export default function PropertyNearbyMap({point,expanded,fallbackSrc,locality}:{point:Point;expanded:boolean;fallbackSrc:string;locality:string}){
  const {lat,lon,label,kind}=point;
- const [items,setItems]=useState<NearbyPlace[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[filter,setFilter]=useState<Filter>("all"),[retry,setRetry]=useState(0),[mapFailed,setMapFailed]=useState(false),[tileError,setTileError]=useState(false);
+ const [items,setItems]=useState<NearbyPlace[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[filter,setFilter]=useState<Filter>("all"),[retry,setRetry]=useState(0),[mapFailed,setMapFailed]=useState(false),[tileError,setTileError]=useState(false),[source,setSource]=useState(""),[partial,setPartial]=useState(false);
  const host=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),markers=useRef(new Map<string,Marker>());
  const visible=useMemo(()=>filter==="all"?items:items.filter(x=>x.categories.includes(filter)),[items,filter]);
  useEffect(()=>{
   let active=true;const controller=new AbortController();
-  setItems([]);setLoading(true);setError("");setFilter("all");
+  setItems([]);setLoading(true);setError("");setFilter("all");setSource("");setPartial(false);
   fetch("/api/property-nearby?"+new URLSearchParams({lat:String(lat),lon:String(lon)}),{signal:controller.signal})
-   .then(async r=>{const data=await r.json();if(!r.ok||!Array.isArray(data.items))throw Error(data.error||"Services indisponibles");return data.items as NearbyPlace[];})
-   .then(results=>{if(active)setItems(results);})
+   .then(async r=>{const data=await r.json();if(!r.ok||!Array.isArray(data.items))throw Error(data.error||"Services indisponibles");return data as {items:NearbyPlace[];source?:string;partial?:boolean};})
+   .then(results=>{if(active){setItems(results.items);setSource(results.source||"");setPartial(!!results.partial);}})
    .catch(()=>{if(active)setError("Les services à proximité sont momentanément indisponibles.");})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;controller.abort();};
@@ -62,6 +62,7 @@ export default function PropertyNearbyMap({point,expanded,fallbackSrc,locality}:
   <p className="tim-nearby-legend"><span aria-hidden="true" className="tim-nearby-origin-legend">●</span>{kind==="property"?"Bien immobilier":"Centre de la commune"} · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
   {mapFailed||tileError?<p role="status">Le fond de carte rencontre un problème de chargement. Les liens de recherche restent disponibles.</p>:null}
   {loading?<p role="status">Recherche des services à proximité…</p>:error?<div role="status"><p>{error}</p><button type="button" onClick={()=>setRetry(x=>x+1)}>Réessayer</button></div>:visible.length?<ul className="tim-nearby-list">{visible.map(p=><li key={p.id}><button type="button" onClick={()=>selectPlace(p)} disabled={mapFailed}><span><strong>{p.name}</strong><small>{p.categories.map(c=>nearbyCategories.find(x=>x.id===c)?.label).join(" · ")}</small></span><b>{nearbyFormat(p.meters)}</b></button></li>)}</ul>:<p role="status">Aucun établissement de cette catégorie n’a été identifié dans les données disponibles à moins de 5 km.</p>}
+  {source&&<p className="tim-nearby-note">Source des établissements : {source}.{partial?" Certaines catégories sont temporairement indisponibles.":""}</p>}
   <p className="tim-nearby-note">Données cartographiques indicatives, non exhaustives. Jusqu’à six établissements proches par catégorie ; les niveaux scolaires non identifiés ne sont pas classés.</p>
   <details className="tim-nearby-links"><summary>Rechercher d’autres établissements sur OpenStreetMap</summary><div>{nearbyCategories.map(c=><a key={c.id} href={sourceLink(c.label)} target="_blank" rel="noopener noreferrer">{c.label} ↗</a>)}</div></details>
  </div>;
