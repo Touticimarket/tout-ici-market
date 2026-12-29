@@ -27,11 +27,11 @@ export async function GET(req:NextRequest){
  const around="(around:"+nearbyRadius+","+centerLat+","+centerLon+")";
  const q="[out:json][timeout:12];(nwr"+around+'["amenity"~"^(school|university|hospital|doctors)$"];nwr'+around+'["healthcare"~"^(hospital|doctor)$"];nwr'+around+'["railway"~"^(station|halt)$"];);out center;';
  try{
-  const url=new URL("https://overpass-api.de/api/interpreter");url.searchParams.set("data",q);
+  const url=new URL("https://overpass.private.coffee/api/interpreter");url.searchParams.set("data",q);
   const response=await fetch(url,{next:{revalidate:86400},signal:AbortSignal.timeout(16000),headers:{"Accept":"application/json"}});
-  if(!response.ok)throw Error("Source indisponible");
+  if(!response.ok){console.warn("property-nearby: source HTTP",response.status);throw Error("Source indisponible");}
   const data=await response.json() as {elements?:OsmElement[];remark?:string};
-  if(!Array.isArray(data.elements)||data.remark)throw Error("Réponse incomplète");
+  if(!Array.isArray(data.elements)||data.remark){console.warn("property-nearby: réponse source incomplète");throw Error("Réponse incomplète");}
   const possible:NearbyPlace[]=[];
   for(const item of data.elements){
    const tags=item.tags||{},types=categories(tags),a=item.lat??item.center?.lat,b=item.lon??item.center?.lon;
@@ -49,5 +49,5 @@ export async function GET(req:NextRequest){
    items.push(item);for(const c of item.categories)counts[c]=(counts[c]||0)+1;
   }
   return NextResponse.json({items,radius:nearbyRadius,source:"OpenStreetMap"},{headers:{"Cache-Control":"public, s-maxage=86400, stale-while-revalidate=3600"}});
- }catch{return NextResponse.json({error:"Les données de proximité sont temporairement indisponibles."},{status:503,headers:{"Cache-Control":"no-store"}});}
+ }catch(error){console.warn("property-nearby:",error instanceof Error?error.name:"unknown");return NextResponse.json({error:"Les données de proximité sont temporairement indisponibles."},{status:503,headers:{"Cache-Control":"no-store"}});}
 }
