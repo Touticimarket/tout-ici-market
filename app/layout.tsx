@@ -1973,6 +1973,19 @@ html:root body main.tim-estimation small{font-size:16px!important}
  body .tim-content :is(.tim-media-feature,.tim-auto-video-feature) .tim-media-action {display:inline-flex!important;align-items:center!important;gap:8px!important;background:#082b60!important;color:white!important;border:0!important;border-radius:8px!important;font-size:19px!important;font-weight:850!important;min-height:44px!important;padding:10px 15px!important;cursor:pointer!important;white-space:normal!important;text-align:left!important;}
  body .tim-content .tim-virtual-embedded {border:0!important;background:transparent!important;padding:0!important;margin:8px 0!important;}
  @media(max-width:700px){body .tim-content .tim-media-grid {grid-template-columns:1fr!important;}}
+
+ /* Présentation immobilière compacte, sans réduire les médias eux-mêmes. */
+ body .tim-content .tim-property-media {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:9px 0!important;align-items:start!important;}
+ body .tim-content .tim-property-media .tim-media-grid {display:contents!important;}
+ body .tim-content .tim-property-media .tim-media-feature {padding:8px 11px!important;border-radius:8px!important;}
+ body .tim-content .tim-property-media .tim-media-feature>h2 {font-size:clamp(16px,1.3vw,18px)!important;gap:6px!important;margin:0 0 5px!important;line-height:1.3!important;}
+ body .tim-content .tim-property-media .tim-media-promo {font-size:14px!important;padding:5px 8px!important;margin:4px 0!important;line-height:1.35!important;}
+ body .tim-content .tim-property-media .tim-media-status {font-size:15px!important;line-height:1.4!important;margin:4px 0!important;}
+ body .tim-content .tim-property-media .tim-media-action {font-size:15px!important;padding:7px 10px!important;}
+ body .tim-content .tim-property-media>:not(.tim-media-feature):not(.tim-media-grid) {grid-column:1/-1!important;}
+ body .tim-content .tim-property-media:has(> .tim-media-feature>video) {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ body .tim-content .tim-property-media:has(> .tim-media-feature>video)>.tim-media-feature {grid-column:1/-1!important;}
+ @media(max-width:700px){body .tim-content .tim-property-media,body .tim-content .tim-property-media:has(> .tim-media-feature>video) {grid-template-columns:minmax(0,1fr)!important;}}
 }
 
 `}</style>

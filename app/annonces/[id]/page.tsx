@@ -8,7 +8,7 @@ import {acceptsParcel} from "../../lib/parcelDelivery";
 import ListingVideoEditor from "../../components/ListingVideoEditor";
 import ListingPriceInfo from "../../components/ListingPriceInfo";
 import PublicLocationMap from "../../components/PublicLocationMap";
-import {RealAgencyIdentity,RealAgencyLogo} from "../../components/ImmoAgencyIdentity";
+import {RealAgencyIdentity} from "../../components/ImmoAgencyIdentity";
 import ImmoListingNav from "../../components/ImmoListingNav";
 import ImmoListingTools from "../../components/ImmoListingTools";
 import {ImmoFacts,AgencyMore,NeighborhoodLinks} from "../../components/ImmoExtraDetails";
@@ -125,7 +125,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  @media(max-width:380px){html body .market-ad dl{grid-template-columns:minmax(0,1fr)!important}}
  `}</style>
  <a href={categoryPages[a.categorie]??"/"} style={{color:"#52637a",fontSize:13,textDecoration:"none"}}>‹ Retour aux annonces{category?" · "+category.nom:""}</a>
- <div className="tim-listing-title"><h1>{a.titre}</h1>{a.categorie==="immobilier"&&<RealAgencyLogo ownerId={a.user_id}/>}</div>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
+ <div className="tim-listing-title"><h1>{a.titre}</h1></div>{a.categorie==="immobilier"&&<div className="keyfacts">{[special.transaction,a.sous_categorie,Number(special.surface)>0?special.surface+" m²":null,Number(special.pieces)>0?special.pieces+" pièces":null,Number(special.chambres)>0?special.chambres+" chambres":null,[a.ville,a.code_postal].filter(Boolean).join(" · ")].filter(Boolean).map((v,i)=><span key={i}>{String(v)}</span>)}</div>}
  {a.categorie==="immobilier"&&<><ImmoDescription description={a.description||""}/><ImmoListingTools title={a.titre} id={a.id}/><ImmoListingNav/></>}
  {a.categorie==="immobilier"&&<section className="panel immo-media-top" id="immo-logement"><MarketplacePhotoGallery photos={a.photos||[]} title={a.titre} wide/><PropertyMedia videoUrl={video} tourUrl={tourUrl} planUrl={typeof special.plan_url==="string"?special.plan_url:""} virtualTour={<VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} embedded showUnavailable={!tourUrl}/>} videoEditor={<ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/>} guidedTour={<GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>}/></section>}
  <div className="columns"><div>
