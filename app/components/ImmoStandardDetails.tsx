@@ -6,5 +6,5 @@ const used=new Set(Object.values(groups).flat());const render=(items:[string,str
 
 const general=["Type de bien","Transaction","Commune","Code postal","Surface annoncée","Pièces","Chambres","Prix au m²","Prix relevé","Surface du terrain","Honoraires","Charges de copropriété","Taxe foncière"];
 const normalized={...fields};for(const k of general){if(!normalized[k])normalized[k]="Non renseigné";}
-return <section className="tim-immo-standard-details"><h2>Caractéristiques générales</h2>{render(Object.entries(normalized).filter(([k])=>!used.has(k)))}<h2>Équipements et prestations</h2>{Object.entries(groups).map(([name,keys])=><section key={name}><h3>{name}</h3>{render(keys.map(k=>[k,normalized[k]||"Non renseigné"]))}</section>)}<p>Non renseigné ne signifie pas absent. Informations à confirmer auprès du vendeur.</p></section>;
+return <section className="tim-immo-standard-details"><details open className="tim-immo-accordion"><summary>Caractéristiques générales</summary>{render(Object.entries(normalized).filter(([k])=>!used.has(k)))}</details><h2>Équipements et prestations</h2>{Object.entries(groups).map(([name,keys])=><details key={name} className="tim-immo-accordion"><summary>{name}</summary>{render(keys.map(k=>[k,normalized[k]||"Non renseigné"]))}</details>)}<p>Non renseigné ne signifie pas absent. Informations à confirmer auprès du vendeur.</p></section>;
 }

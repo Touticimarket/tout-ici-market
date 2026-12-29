@@ -44,8 +44,8 @@ export default function ImmoCommunePrice({code="",city,postal="",propertyType,pr
  const delta=sell&&transaction.toLowerCase()!=="immobilier neuf"&&!demo&&perM2!==null&&ref?100*(perM2/ref.median-1):null;
  const unit=rent?"€/m²/mois":"€/m²";
  const source=sell?"DGFiP / data.gouv.fr — Statistiques DVF, licence ouverte 2.0, dix semestres disponibles (neuf et ancien).":"ANIL — Carte des loyers d’annonce, T3 2025, estimations charges comprises.";
- return <section className="tim-commune-price" aria-label={"Prix immobilier à "+city} style={{border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",margin:"0 0 16px",overflow:"hidden",color:"#082b60"}}>
-  <div style={{background:"#082b60",color:"#ffdb00",fontSize:19,fontWeight:850,padding:"13px 15px"}}>Prix au m² à {city||"la commune"}</div>
+ return <details open className="tim-commune-price tim-immo-accordion" aria-label={"Prix immobilier à "+city} style={{border:"1px solid #d5e0ec",borderRadius:12,background:"#fff",margin:"0 0 16px",overflow:"hidden",color:"#082b60"}}>
+  <summary className="tim-finance-heading" style={{background:"#082b60",color:"#ffdb00",fontSize:19,fontWeight:850,padding:"13px 15px"}}>Prix au m² à {city||"la commune"}</summary>
   <div style={{padding:15,display:"grid",gap:12}}>
    {perM2!==null&&<div><div style={{fontWeight:650,fontSize:14}}>{demo?"Prix de l’exemple":rent?"Loyer demandé":"Prix demandé du bien"}</div><strong style={{fontSize:25,lineHeight:1.25}}>{money(perM2,rent?2:0)} {unit}</strong></div>}
    {busy?<p role="status" style={{margin:0}}>Chargement des références communales…</p>:error?<p role="status" style={{margin:0}}>{error}</p>:!kind?<p style={{margin:0}}>Aucune catégorie de référence comparable pour ce type de bien.</p>:ref?<div style={{background:"#f1f6fc",padding:"12px",borderRadius:9}}>
@@ -59,5 +59,5 @@ export default function ImmoCommunePrice({code="",city,postal="",propertyType,pr
    {sell&&<a href="#immo-ventes-recentes" style={{fontWeight:750,color:"#174e90",textDecoration:"underline"}}>Voir les dernières ventes réalisées →</a>}
    <a href="#immo-marche" style={{fontWeight:750,color:"#174e90",textDecoration:"underline"}}>Consulter les données du marché sur cette page →</a>
   </div>
- </section>;
+ </details>;
 }

@@ -1861,6 +1861,79 @@ html:root body main.tim-estimation small{font-size:16px!important}
   body .tim-content :is(p,a,span,div,strong,b,small,label,td,th,button,summary)[style*="font-size: 16px"]:not(:is([class*="price"],[class*="prix"],[class*="icon"],[class*="marker"],[class*="map"],[class*="logo"])) {font-size:var(--tim-small) !important;}
 }
 
+
+/* Cartes professionnelles et informations immobilières : jaune lisible, bleu foncé et rubriques repliables. */
+@layer timUniformReadability {
+  body .tim-content .tim-pro-yellow-card {
+    background:#fff0a3 !important;color:#082b60 !important;border:1px solid #e8ca45 !important;
+    border-radius:14px !important;box-sizing:border-box !important;max-width:100% !important;
+    padding:clamp(14px,1.35vw,22px) !important;overflow-wrap:anywhere;line-height:1.5 !important;
+  }
+  body .tim-content .tim-pro-yellow-card :is(p,small,.seller-hint,span,div:not([class]),label) {
+    color:#082b60 !important;font-size:19px !important;line-height:1.45 !important;
+  }
+  body .tim-content .tim-pro-yellow-card :is(.tim-pro-name,.tim-seller-model) {
+    font-size:clamp(23px,2.1vw,30px) !important;line-height:1.22 !important;font-weight:850 !important;
+    color:#082b60 !important;overflow-wrap:anywhere;
+  }
+  body .tim-content .tim-pro-yellow-card .tim-pro-eyebrow {
+    display:inline-block !important;background:#082b60 !important;color:#fff !important;
+    border-radius:6px;padding:5px 8px;font-size:16px !important;font-weight:800 !important;line-height:1.35 !important;
+  }
+  body .tim-content .tim-pro-yellow-card img {background:#fff;border-radius:8px;padding:4px;box-sizing:border-box;}
+  body .tim-content .tim-pro-yellow-card :is(a,button):not(.tim-pro-yellow-action):not(.demo-contact):not(.demo-phone) {overflow-wrap:anywhere;}
+  body .tim-content .tim-pro-yellow-card :is(.tim-pro-yellow-action,.seller-profile-link,.demo-contact) {
+    background:#082b60 !important;color:#fff !important;font-weight:850 !important;min-height:44px !important;
+    font-size:19px !important;border:1px solid #082b60 !important;white-space:normal !important;
+  }
+  body .tim-content .tim-pro-yellow-card :is(.tim-pro-yellow-action,.seller-profile-link,.demo-contact) span {color:#fff !important;}
+  body .tim-content .tim-pro-yellow-card a:not(:is(.tim-pro-yellow-action,.seller-profile-link,.demo-contact)) {font-size:19px !important;color:#082b60 !important;}
+  body .tim-content .tim-pro-yellow-card button.action {background:#fff !important;color:#082b60 !important;font-size:18px !important;white-space:normal !important;}
+
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works,.tim-commune-price) {
+    background:#fff0a3 !important;border:1px solid #e8ca45 !important;color:#082b60 !important;
+    box-sizing:border-box !important;min-width:0 !important;max-width:100% !important;overflow-wrap:anywhere;
+  }
+  body .tim-content .tim-finance-works {background:#fff7ce !important;}
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works) :is(input:not([type=checkbox]),select) {
+    box-sizing:border-box !important;width:100% !important;min-width:0 !important;background:#fff !important;color:#082b60 !important;
+    font-size:19px !important;min-height:44px !important;border:1px solid #b4a75d !important;border-radius:8px !important;padding:9px !important;
+  }
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works) :is(label,dt,dd,small,p) {
+    font-size:19px !important;line-height:1.45 !important;
+  }
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works) dl>div {
+    display:grid !important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) !important;gap:8px !important;
+    border-bottom:1px solid #dec76a;padding:8px 0;
+  }
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works) dd {margin:0 !important;text-align:right;font-weight:850;}
+  body .tim-content :is(.tim-immo-finance,.tim-finance-works) [aria-live] strong {font-size:28px !important;}
+  body .tim-content .tim-commune-price>div>div>div {font-size:19px !important;line-height:1.35 !important;}
+  body .tim-content .tim-commune-price small {color:#082b60 !important;font-size:18px !important;}
+  body .tim-content .tim-commune-price>div>div[style*="background"] {background:#fff8d5 !important;}
+  body .tim-content .tim-immo-accordion {min-width:0;max-width:100%;margin-block:12px;border:1px solid #d5e0ec;border-radius:11px;}
+  body .tim-content .tim-immo-standard-details .tim-immo-accordion {padding:0 !important;background:white !important;}
+  body .tim-content .tim-immo-standard-details .tim-immo-accordion dl {padding:0 12px;}
+  body .tim-content .tim-immo-accordion>summary {
+    display:flex !important;align-items:center;justify-content:space-between;gap:12px;list-style:none !important;
+    cursor:pointer;background:#082b60 !important;color:#ffdb00 !important;line-height:1.3 !important;
+    font-size:clamp(20px,1.7vw,24px) !important;font-weight:850 !important;padding:13px 15px !important;border-radius:9px;
+  }
+  body .tim-content .tim-immo-accordion>summary::-webkit-details-marker {display:none;}
+  body .tim-content .tim-immo-accordion>summary::after {
+    content:"+";display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid #ffdb00;
+    color:#ffdb00;border-radius:50%;font-size:23px;font-weight:800;line-height:1;
+  }
+  body .tim-content .tim-immo-accordion[open]>summary::after {content:"−";}
+  body .tim-content .tim-immo-accordion>summary:focus-visible {outline:3px solid #174e90;outline-offset:3px;}
+  body .tim-content .tim-immo-accordion[open]>summary {margin-bottom:10px;}
+  body .tim-content .tim-commune-price>summary {border-radius:0;}
+  @media(max-width:600px){
+    body .tim-content .tim-pro-yellow-card :is(p,small,.seller-hint,span,div:not([class]),label) {font-size:18px !important;}
+    body .tim-content :is(.tim-immo-finance,.tim-finance-works) :is(label,dt,dd,small,p) {font-size:18px !important;}
+  }
+}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
