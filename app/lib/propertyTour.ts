@@ -1,5 +1,5 @@
-export function acceptsPropertyTour(category: string, subcategory: string): boolean {
- return category === "immobilier" || (category === "loisirs-voyages" && ["Location saisonnière", "Vacances & Locations"].includes(subcategory));
+export function acceptsPropertyTour(category: string, _subcategory: string): boolean {
+ return category === "immobilier";
 }
 
 export function propertyTourUrl(value: unknown): string | null {

@@ -1,3 +1,4 @@
+import FavoriteAnnonceButton from "../../components/FavoriteAnnonceButton";
 import PropertyMedia from "../../components/PropertyMedia";
 import ImmoDescription from "../../components/ImmoDescription";
 import ImmoStandardDetails from "../../components/ImmoStandardDetails";
@@ -16,7 +17,7 @@ import ImmoEnergyPanel from "../../components/ImmoEnergyPanel";
 import ImmoFinance from "../../components/ImmoFinance";
 import GuidedPhotoTour from "../../components/GuidedPhotoTour";
 import VirtualTour from "../../components/VirtualTour";
-import {acceptsPropertyTour,propertyTourUrl} from "../../lib/propertyTour";
+import {propertyTourUrl} from "../../lib/propertyTour";
 import {createClient} from "@supabase/supabase-js";
 import {supabaseUrl,supabasePublicKey} from "../../lib/supabasePublicConfig";
 import {notFound} from "next/navigation";
@@ -70,9 +71,7 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  const travel=a.categorie==="loisirs-voyages"&&a.sous_categorie==="Voyages";
  const storedVideo=a.video_url||special.video_url;
  const video=typeof storedVideo==="string"&&storedVideo.startsWith((process.env.NEXT_PUBLIC_SUPABASE_URL??"")+"/storage/v1/object/public/annonces-marketplace-videos/")?storedVideo:null;
- const propertyTour=acceptsPropertyTour(a.categorie,a.sous_categorie);
- const tourUrl=propertyTour?propertyTourUrl(special.visite_virtuelle_url):null;
- const virtualTour=<VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]}/>;
+ const tourUrl=a.categorie==="immobilier"?propertyTourUrl(special.visite_virtuelle_url):null;
  const details=Object.entries(special).filter(([k,v])=>!["taux_tva","tva_recuperable","video_url","localisation","sejour","panorama_urls","visite_virtuelle_url","adresse_bien_publique"].includes(k)&&displayDetail(v)!=="");
  if(a.categorie==="automobile"||a.categorie==="nautisme"){
   const key=norm(a.sous_categorie);
@@ -129,17 +128,17 @@ export default async function MarketplaceAnnoncePage({params}:Props){
  {a.categorie==="immobilier"&&<><ImmoDescription description={a.description||""}/><ImmoListingTools title={a.titre} id={a.id}/><ImmoListingNav/></>}
  {a.categorie==="immobilier"&&<section className="panel immo-media-top" id="immo-logement"><MarketplacePhotoGallery photos={a.photos||[]} title={a.titre} wide/><PropertyMedia videoUrl={video} tourUrl={tourUrl} planUrl={typeof special.plan_url==="string"?special.plan_url:""} virtualTour={<VirtualTour type="market" id={a.id} ownerId={a.user_id} legacyUrls={Array.isArray(special.panorama_urls)?special.panorama_urls.filter((x):x is string=>typeof x==="string"):[]} embedded showUnavailable={!tourUrl}/>} videoEditor={<ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/>} guidedTour={<GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>}/></section>}
  <div className="columns"><div>
- {a.categorie!=="immobilier"&&<> <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffdb00",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}{tourUrl&&<a href={tourUrl} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:"#ffdb00",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:700,margin:"0 8px 12px 0",textDecoration:"none"}}>Ouvrir la visite virtuelle ↗</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
- <GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>{propertyTour&&virtualTour}
+ {a.categorie!=="immobilier"&&<> <section className="panel">{video&&<a href="#annonce-video" style={{display:"inline-flex",background:"#ffdb00",color:"#10243f",padding:"12px 18px",borderRadius:7,fontWeight:650,marginBottom:12,textDecoration:"none"}}>▶ Voir la vidéo de l’annonce</a>}<MarketplacePhotoGallery photos={a.photos||[]} title={a.titre}/></section>
+ <GuidedPhotoTour photos={a.photos||[]} title={a.titre}/>
  <ListingVideoEditor id={a.id} ownerId={a.user_id} market hasVideo={!!video}/>
  {video&&<section className="panel" id="annonce-video"><h2>Vidéo de l’annonce</h2><video controls preload="metadata" playsInline src={video}>Votre navigateur ne prend pas en charge les vidéos.</video></section>}
- {!propertyTour&&virtualTour}
+ 
 </>}
  {a.categorie==="immobilier"?<ImmoDescription description={a.description||""}/>:<section className="panel"><h2>Description</h2><p style={{whiteSpace:"pre-wrap",lineHeight:1.65}}>{a.description}</p></section>}
  {a.categorie==="immobilier"?<section className="panel"><ImmoStandardDetails fields={{...Object.fromEntries(details.map(([k,v])=>[category?.champs.find(f=>f.key===k)?.label??k.replace(/_/g," "),displayDetail(v)])),...Object.fromEntries((Array.isArray(special.equipements)?special.equipements:[]).filter((x):x is string=>typeof x==="string").map(x=>[x,"Oui (déclaré)"])), "Type de bien":a.sous_categorie,"Transaction":String(special.transaction??""),"Commune":a.ville,"Code postal":a.code_postal??"","Surface annoncée":Number(special.surface)>0?special.surface+" m²":"","Pièces":String(special.pieces??""),"Chambres":String(special.chambres??""),"Prix relevé":a.prix===null?"Non renseigné":a.prix.toLocaleString("fr-FR")+" €","Prix au m²":a.prix!==null&&Number(special.surface)>0&&/^(vente|achat|immobilier neuf)$/i.test(String(special.transaction))?Math.round(a.prix/Number(special.surface)).toLocaleString("fr-FR")+" €/m²":"Non renseigné","Salle de bains":String(special.salles_de_bain??""),"Surface du terrain":Number(special.surface_terrain)>0?special.surface_terrain+" m²":"","Année de construction":String(special.annee_construction??""),"DPE":String(special.classe_energie??""),"GES":String(special.classe_ges??""),"Numéro du DPE":String(special.numero_dpe??""),"Dépenses énergétiques estimées":String(special.depenses_energetiques??"")}}/></section>:details.length>0&&<section className="panel"><h2>Caractéristiques</h2><dl>{details.map(([k,v])=><div key={k}><dt>{category?.champs.find(f=>f.key===k)?.label??k.replace(/_/g," ")}</dt><dd>{displayDetail(v)}</dd></div>)}</dl></section>}
  {a.categorie==="immobilier"&&<><ImmoFacts reference={String(special.reference_agence??special.reference??"")} published={a.created_at} updated={String(special.date_mise_a_jour??"")} price={a.prix} previous={a.prix_precedent} energy={String(special.depenses_energetiques??"")}/><ImmoEnergyPanel dpe={String(special.classe_energie??"")} ges={String(special.classe_ges??"")} number={String(special.numero_dpe??"")} code={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""}/><div id="immo-quartier"><PublicLocationMap property locality={[a.ville,a.code_postal].filter(Boolean).join(" · ")} publicAddress={typeof special.adresse_bien_publique==="string"?special.adresse_bien_publique:""} communeCode={typeof special.localisation==="object"&&special.localisation!==null&&"code" in special.localisation&&typeof special.localisation.code==="string"?special.localisation.code:""} communePoint={typeof special.localisation==="object"&&special.localisation!==null&&"latitude" in special.localisation&&"longitude" in special.localisation&&typeof special.localisation.latitude==="number"&&typeof special.localisation.longitude==="number"?{lat:special.localisation.latitude,lon:special.localisation.longitude}:undefined}/></div><NeighborhoodLinks city={a.ville} postal={a.code_postal||""}/></>}
  </div><aside>
- <section className="panel"><div className="price" style={a.categorie==="immobilier"?immoDetailPriceStyle:undefined}>{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><ListingPriceInfo price={a.prix} previous={a.prix_precedent} tax={tax}/>{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
+ <section className="panel"><div className="price" style={a.categorie==="immobilier"?immoDetailPriceStyle:undefined}>{a.prix==null?"Prix non renseigné":a.prix.toLocaleString("fr-FR")+" €"}</div><ListingPriceInfo price={a.prix} previous={a.prix_precedent} tax={tax}/>{a.categorie!=="immobilier"&&<FavoriteAnnonceButton annonceId={a.id} detail/>}{seasonal&&<p style={{fontWeight:700,color:"#405470",margin:"5px 0 10px"}}>{stay?units[stay.unit]:"Unité du tarif non renseignée"}</p>}
  <p style={{fontWeight:800}}>{category?.nom??a.categorie} · {a.sous_categorie}</p>
  <p>📍 {a.ville}{a.code_postal?" ("+a.code_postal+")":""}</p>
  <p style={{fontSize:12,color:"#586981"}}>Annonce publiée le {new Date(a.created_at).toLocaleDateString("fr-FR")}</p></section>

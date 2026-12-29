@@ -119,7 +119,7 @@ export default function DeposerCategorie(){
    if(error){setMessage("Brouillon sauvegardé ; impossible d'envoyer la vidéo : "+error.message);setBusy(false);return}
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
-   if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
+   if(propertyTour&&tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
   const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement,...(slug==='immobilier'?{latitude:localisation.latitude,longitude:localisation.longitude}:{})}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
@@ -131,7 +131,7 @@ export default function DeposerCategorie(){
  <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
  <OrderedPhotos files={photos} onChange={setPhotos}/>
  {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/></div>}
- <TourInputs value={tourInputs} onChange={setTourInputs}/>
+ {propertyTour&&<TourInputs value={tourInputs} onChange={setTourInputs}/>}
  {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
   <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
   <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>

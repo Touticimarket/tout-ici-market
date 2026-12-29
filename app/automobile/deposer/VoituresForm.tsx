@@ -1,8 +1,6 @@
 "use client";
 import {vehicleColors} from "../../lib/vehicleColors";
 import ListingVideoInput,{readVideoDurationSeconds,FREE_VIDEO_SECONDS} from "../../components/ListingVideoInput";
-import TourInputs from "../../components/TourInputs";
-import {addTour,type TourInput} from "../../lib/virtualTour";
 import {optimizeListingPhoto} from "../../lib/photoQuality";
 import VehicleIdentityFields,{identityError,registerVehicleIdentity} from "../../components/VehicleIdentityFields";
 import VehicleExtraFields,{vehicleExtraPayload,validateExtra,type ExtraValues} from "../../components/VehicleExtraFields";
@@ -55,7 +53,6 @@ export default function DeposerAutoPage() {
   const [localisation, setLocalisation] = useState<Commune|null>(null);
   const [publicationEnCours,setPublicationEnCours] = useState(false);
   const [video,setVideo]=useState<File|null>(null);
- const [tourInputs,setTourInputs]=useState<TourInput[]>([]);
   const [titre,setTitre]=useState("");
   const [etat,setEtat]=useState("Occasion");
   const [garantieMois,setGarantieMois]=useState("");
@@ -227,7 +224,6 @@ export default function DeposerAutoPage() {
       if(videoError){setMessage("Annonce en brouillon : échec de la vidéo : "+videoError.message);setPublicationEnCours(false);return;}
       videoUrl=supabase.storage.from("annonces-auto-videos").getPublicUrl(key).data.publicUrl;
     }
-   if(tourInputs.length){try{await addTour("auto",draft.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setPublicationEnCours(false);return}}
     const {error:publishError}=await supabase.from("annonces_auto").update({photos:uploaded,video_url:videoUrl,statut:"publiee"}).eq("id",draft.id).eq("user_id",userData.user.id);
     setPublicationEnCours(false);
     setMessage(publishError?"Brouillon enregistré, mais publication non terminée : "+publishError.message:"Annonce publiée avec succès ✅");
@@ -597,7 +593,7 @@ export default function DeposerAutoPage() {
           <ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={FREE_VIDEO_SECONDS}/>
         </div>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
-        <TourInputs value={tourInputs} onChange={setTourInputs}/>
+        
         <div className="step-actions"><button className="previous" type="button" onClick={()=>aller(2)}>← Précédent</button><button type="button" onClick={()=>aller(4)}>Suivant : description →</button></div>
       </section>
       <section className="form-section" id="etape-4">
