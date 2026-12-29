@@ -125,6 +125,44 @@ export default function DeposerCategorie(){
  }
  if(!category)return <main style={{padding:28}}><h1>Catégorie non trouvée</h1><a href="/deposer">Voir toutes les catégories</a></main>;
  if(slug==="automobile"){router.replace("/automobile/deposer");return <p>Redirection vers le dépôt automobile…</p>}
+ const photoSection=(
+ <section className="box"><h2>{slug==="immobilier"?"3":"2"}. Ajoutez vos photos et/ou une vidéo</h2>
+ <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
+ <OrderedPhotos files={photos} onChange={setPhotos}/>
+ {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/></div>}
+ <TourInputs value={tourInputs} onChange={setTourInputs}/>
+ {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
+  <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
+  <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
+ </label>}
+ {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/>}
+ </section>
+ );
+ const informationSection=(
+ <section className="box"><h2>{slug==="immobilier"?"2":"3"}. Renseignez les informations</h2>
+ <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>
+ <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":slug==="immobilier"?"Prix demandé ou loyer en euros *":"Prix en euros (laisser vide si non applicable)"}<input required={slug==="immobilier"||seasonal} type="number" min={slug==="immobilier"?"0.01":"0"} step="0.01" placeholder={slug==="immobilier"?"Ex. 250000":"Ex. 150"} value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
+ {eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
+ <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
+ <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
+ <div className="row">{slug==="emploi-services"?<label>Métier<select value={fields.metier??""} onChange={e=>setFields(x=>({...x,metier:e.target.value}))}><option value="">Non renseigné</option>{metierOptions(sousCategorie).map(m=><option key={m}>{m}</option>)}<option>Autre métier</option></select></label>:<label>État<select value={etat} onChange={e=>setEtat(e.target.value)}>{marketplaceConditions.map(e=><option key={e}>{e}</option>)}</select></label>}
+ {categoryDetailFields(category,sousCategorie).map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{(slug==="immobilier"&&ch.key==="transaction"?(professionalImmo?professionalTransactions.slice(1):transactions.slice(1)):ch.options)?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
+ </div>
+ {slug==="immobilier"&&<div className="immo-depot-criteria">
+  <h2>Caractéristiques et équipements du bien</h2>
+  <p>Choisissez les options qui correspondent à votre bien. Elles seront utilisées dans les filtres de recherche immobilière.</p>
+  {immoGroups.map((group,i)=><details className="immo-depot-options" key={group.title} open={i===0?true:undefined}>
+   <summary>{group.title} <span>{group.choices.filter(x=>immoOptions.includes(x)).length} sélectionné(s)</span></summary>
+   <div className="immo-depot-options-grid">{group.choices.map(choice=><label key={choice}><input type="checkbox" checked={immoOptions.includes(choice)} onChange={()=>toggleImmoOption(choice)}/>{choice}</label>)}</div>
+  </details>)}
+  <details className="immo-depot-options"><summary>Informations financières et surfaces complémentaires</summary><div className="row">{immoExtraFields.map(f=><label key={f.key}>{f.label}<input type={f.type} min={f.type==="number"?"0":undefined} step={f.type==="number"?"any":undefined} value={fields[f.key]??""} onChange={e=>setFields(old=>({...old,[f.key]:e.target.value}))}/></label>)}</div></details>
+  <p className="caption">La classe DPE est renseignée dans les informations du bien. Le type de vendeur, les photos, la vidéo, la date de publication et les baisses de prix sont déterminés par les données de l'annonce ou du compte. La vérification ne se déclare pas soi-même.</p>
+ </div>}
+ {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
+ {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
+ {slug==="immobilier"&&(localisation?<ImmoPublicDossier key={localisation.code} deposit compact code={localisation.code} city={localisation.nom} postal={localisation.codePostal} price={Number(prix)>0?Number(prix):null} surface={Number(fields.surface)>0?Number(fields.surface):null} transaction={fields.transaction||""} propertyType={sousCategorie} dpe={fields.classe_energie||""} ges={fields.classe_ges||""} dpeNumber={fields.numero_dpe||""}/>:<p style={{background:"#fff4c4",borderRadius:8,padding:12}}>Après sélection de la commune, le dossier immobilier (marché, ventes, risques, urbanisme et diagnostic renseigné) se charge automatiquement. La publication ne dépend pas de la disponibilité des sources.</p>)}
+ </section>
+ );
  return <main className={"depot-special"+(standardBanner?" depot-special-standard":"")+(slug==="immobilier"?" depot-special-immo":"")}>
  <style>{`
  .depot-special{font-family:Arial,Helvetica,sans-serif;color:#082455;padding:8px 4px 32px}
@@ -199,49 +237,24 @@ export default function DeposerCategorie(){
  .depot-special .steps span{background:#ffdb00!important;border:1px solid #e6bf00;color:#082b60!important;font-weight:850;font-size:clamp(16px,1.4vw,19px);border-radius:10px;padding:12px 14px}
  .depot-special .box h2{background:#082b60!important;color:#ffdb00!important;border-radius:11px;padding:14px 18px;font-weight:900;line-height:1.25}
  @media(max-width:600px){.depot-special .box h2{font-size:clamp(21px,5.7vw,26px);padding:11px 13px}.depot-special .steps span{font-size:16px;padding:10px}}
+
+ /* Dépôt immobilier : offre de lancement mise en valeur au-dessus des étapes. */
+ .depot-special-immo .immo-launch-offer{display:flex;flex-direction:column;align-items:center;gap:4px;background:#082b60;color:#ffdb00;border-radius:12px;padding:15px 20px;margin:12px 0;text-align:center;line-height:1.22}
+ .depot-special-immo .immo-launch-offer>span:first-child{font-size:clamp(20px,1.9vw,27px);font-weight:850}
+ .depot-special-immo .immo-launch-offer>strong{font-size:clamp(27px,3vw,42px);line-height:1.15;font-weight:900;color:#ffdb00}
+ .depot-special-immo .immo-launch-offer>span:last-child{font-size:clamp(19px,1.65vw,24px);font-weight:750;color:#fff}
+ @media(max-width:600px){.depot-special-immo .immo-launch-offer{padding:14px 12px}.depot-special-immo .immo-launch-offer>strong{font-size:clamp(25px,6.8vw,32px)}}
+
 `}</style>
  {standardBanner?<header className="depot-approved-hero"><a className="depot-back-category" href="/deposer">← Choisir une autre catégorie</a><img src={"/depot/rubriques/"+slug+".webp"} alt={bannerTitle+" — TOUT ICI ANNONCES"}/><h1>{bannerTitle}</h1></header>:<header className="head"><a href="/deposer">← Choisir une autre catégorie</a><h1>{category.icone} Déposer une annonce : {category.nom}</h1><p>{category.resume} · 100 % gratuit pour les particuliers</p></header>}
- <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
-<div className="steps">{["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"].map(x=><span key={x}>{x}</span>)}</div>
+ {slug==="immobilier"?<div className="immo-launch-offer"><span>OFFRE DE LANCEMENT</span><strong>1 MINUTE DE VIDÉO GRATUITE</strong><span>Pour un maximum d’efficacité</span></div>:<div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>}
+<div className="steps">{(slug==="immobilier"?["1. Sous-catégorie","2. Renseignez les informations","3. Photos & vidéo","4. Vérification","5. Publication"]:["1. Sous-catégorie","2. Photos & vidéo","3. Informations","4. Vérification","5. Publication"]).map(x=><span key={x}>{x}</span>)}</div>
  <section className="box"><h2>1. Choisissez une sous-catégorie</h2>
  <label>Type d'annonce<select required value={sousCategorie} onChange={e=>{const next=e.target.value;setSousCategorie(next);if(slug==="emploi-services")setFields(prev=>({...prev,metier:""}));if(slug==="autres"&&!["Accessoires pour animaux","Services animaliers"].includes(next))setFields(prev=>({...prev,espece:""}));if(slug==="immobilier"){const nextPro=professionalTypes.includes(next);const valid=new Set(declarativeImmoGroups(nextPro).flatMap(g=>g.choices));setImmoOptions(prev=>prev.filter(x=>valid.has(x)));setFields(prev=>{const out={...prev};const tx=nextPro?professionalTransactions.slice(1):transactions.slice(1);if(out.transaction&&!tx.includes(out.transaction))delete out.transaction;if(!nextPro)for(const f of immoPreciseFields)if(!["charges","taxe_fonciere","rentabilite","depot_garantie","loyer_mensuel","revenus_locatifs"].includes(f.key))delete out[f.key];return out});}setParcel(emptyParcel);setNatureConfirmed(false);if(next==="Voyages")setStay(x=>({...x,unit:"sejour"}));else if(stay.unit==="voyageur"||next==="Location saisonnière")setStay(x=>({...x,unit:"nuit"}))}}><option value="">Choisir une sous-catégorie</option>{category.sousCategories.filter(s=>slug!=="loisirs-culture"||s!==natureGroup&&!natureSubcategories.includes(s)).map(s=><option key={s} value={s}>{slug==="loisirs-voyages"&&s==="Location saisonnière"?"Location saisonnière et séjour":s}</option>)}{slug==="loisirs-culture"&&<optgroup label={natureGroup}>{natureSubcategories.map(s=><option key={s}>{s}</option>)}</optgroup>}</select></label>
  {slug==="loisirs-culture"&&natureSubcategories.includes(sousCategorie)&&<div style={{background:"#ffdb00",border:"1px solid #ffdb00",padding:15,borderRadius:10,lineHeight:1.55}}><strong>Règlement Pêche & Nature</strong><p>Les armes, munitions, pièces d’armes et articles réglementés sont interdits. Les captures de pêche de loisir et les spécimens d’espèces protégées ne sont pas acceptés.</p><a href="/reglement-nature" target="_blank" rel="noopener noreferrer">Lire les règles de publication par catégorie</a><label style={{flexDirection:"row",alignItems:"flex-start",fontWeight:600}}><input type="checkbox" checked={natureConfirmed} onChange={e=>setNatureConfirmed(e.target.checked)}/> Je confirme que mon annonce respecte le règlement et que le matériel proposé est autorisé.</label></div>}
  {category.slug==="maison-bricolage-jardin"&&<p className="caption">Bricolage, matériaux de construction, outillage et jardinage disposent de sous-catégories distinctes.</p>}
  </section>
- <section className="box"><h2>2. Ajoutez vos photos et/ou une vidéo</h2>
- <p className="caption">Jusqu'à 20 photos JPG, PNG ou WEBP (10 Mo maximum chacune). Vous pouvez réorganiser vos photos.</p>
- <OrderedPhotos files={photos} onChange={setPhotos}/>
- {standardBanner&&<div className="immo-video-highlight"><ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/></div>}
- <TourInputs value={tourInputs} onChange={setTourInputs}/>
- {propertyTour&&<label>Lien vers une visite virtuelle (facultatif)
-  <input type="url" maxLength={2000} value={tourLink} onChange={e=>setTourLink(e.target.value)} placeholder="https://…" aria-describedby="property-tour-link-help"/>
-  <small id="property-tour-link-help">Si votre visite est déjà hébergée, ajoutez son lien public. Les visiteurs pourront l’ouvrir depuis les photos de votre annonce.</small>
- </label>}
- {!standardBanner&&<ListingVideoInput file={video} onChange={setVideo} maxMb={100} maxDurationSeconds={FREE_VIDEO_SECONDS} showMinuteOption/>}
- </section>
- <section className="box"><h2>3. Renseignez les informations</h2>
- <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>
- <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":slug==="immobilier"?"Prix demandé ou loyer en euros *":"Prix en euros (laisser vide si non applicable)"}<input required={slug==="immobilier"||seasonal} type="number" min={slug==="immobilier"?"0.01":"0"} step="0.01" placeholder={slug==="immobilier"?"Ex. 250000":"Ex. 150"} value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
- {eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
- <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
- <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>
- <div className="row">{slug==="emploi-services"?<label>Métier<select value={fields.metier??""} onChange={e=>setFields(x=>({...x,metier:e.target.value}))}><option value="">Non renseigné</option>{metierOptions(sousCategorie).map(m=><option key={m}>{m}</option>)}<option>Autre métier</option></select></label>:<label>État<select value={etat} onChange={e=>setEtat(e.target.value)}>{marketplaceConditions.map(e=><option key={e}>{e}</option>)}</select></label>}
- {categoryDetailFields(category,sousCategorie).map(ch=><label key={ch.key}>{ch.label}{ch.key==="marque"?<BrandAutocomplete label="Marque" allLabel="Non renseignée" placeholder="Tapez une lettre ou choisissez une marque" brands={brands} value={fields.marque??""} onChange={value=>setFields(x=>({...x,marque:value}))} allowCustom/>:ch.type==="select"?<select value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}><option value="">Non renseigné</option>{(slug==="immobilier"&&ch.key==="transaction"?(professionalImmo?professionalTransactions.slice(1):transactions.slice(1)):ch.options)?.map(o=><option key={o}>{o}</option>)}</select>:<input type={ch.type==="number"?"number":"text"} min={ch.type==="number"?"0":undefined} value={fields[ch.key]??""} onChange={e=>setFields(x=>({...x,[ch.key]:e.target.value}))}/>}</label>)}
- </div>
- {slug==="immobilier"&&<div className="immo-depot-criteria">
-  <h2>Caractéristiques et équipements du bien</h2>
-  <p>Choisissez les options qui correspondent à votre bien. Elles seront utilisées dans les filtres de recherche immobilière.</p>
-  {immoGroups.map((group,i)=><details className="immo-depot-options" key={group.title} open={i===0?true:undefined}>
-   <summary>{group.title} <span>{group.choices.filter(x=>immoOptions.includes(x)).length} sélectionné(s)</span></summary>
-   <div className="immo-depot-options-grid">{group.choices.map(choice=><label key={choice}><input type="checkbox" checked={immoOptions.includes(choice)} onChange={()=>toggleImmoOption(choice)}/>{choice}</label>)}</div>
-  </details>)}
-  <details className="immo-depot-options"><summary>Informations financières et surfaces complémentaires</summary><div className="row">{immoExtraFields.map(f=><label key={f.key}>{f.label}<input type={f.type} min={f.type==="number"?"0":undefined} step={f.type==="number"?"any":undefined} value={fields[f.key]??""} onChange={e=>setFields(old=>({...old,[f.key]:e.target.value}))}/></label>)}</div></details>
-  <p className="caption">La classe DPE est renseignée dans les informations du bien. Le type de vendeur, les photos, la vidéo, la date de publication et les baisses de prix sont déterminés par les données de l'annonce ou du compte. La vérification ne se déclare pas soi-même.</p>
- </div>}
- {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
- {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
- {slug==="immobilier"&&(localisation?<ImmoPublicDossier key={localisation.code} deposit compact code={localisation.code} city={localisation.nom} postal={localisation.codePostal} price={Number(prix)>0?Number(prix):null} surface={Number(fields.surface)>0?Number(fields.surface):null} transaction={fields.transaction||""} propertyType={sousCategorie} dpe={fields.classe_energie||""} ges={fields.classe_ges||""} dpeNumber={fields.numero_dpe||""}/>:<p style={{background:"#fff4c4",borderRadius:8,padding:12}}>Après sélection de la commune, le dossier immobilier (marché, ventes, risques, urbanisme et diagnostic renseigné) se charge automatiquement. La publication ne dépend pas de la disponibilité des sources.</p>)}
- </section>
+ {slug==="immobilier"?<>{informationSection}{photoSection}</>:<>{photoSection}{informationSection}</>}
  <section className="box"><h2>4. Vérifiez et prévisualisez</h2>
  <div style={{background:"#f5f8ff",padding:17,borderRadius:12}}><strong style={{fontSize:20}}>{titre||"Titre de votre annonce"}</strong><p>{slug==="loisirs-voyages"&&sousCategorie==="Location saisonnière"?"Location saisonnière et séjour":sousCategorie||"Sous-catégorie"} · {prix?Number(prix).toLocaleString("fr-FR")+" €"+(seasonal?" "+units[stay.unit]:""):"Prix non indiqué"} · {localisation?.nom||"Localisation à compléter"}</p>
  <p style={{whiteSpace:"pre-wrap"}}>{description||"Votre description apparaîtra ici."}</p>
