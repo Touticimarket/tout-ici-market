@@ -1959,6 +1959,22 @@ html:root body main.tim-estimation small{font-size:16px!important}
  body .tim-content .tim-immo-demo-note {font-size:18px!important;color:#526781!important;margin:10px 0!important;}
 }
 
+
+/* Vidéo et visite : accès visible dès la galerie sur les fiches immobilières et véhicules. */
+@layer timUniformReadability {
+ body .tim-content :is(.tim-property-media,.tim-auto-additional-media) {margin:14px 0 !important;min-width:0!important;max-width:100%!important;}
+ body .tim-content .tim-media-grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:12px!important;}
+ body .tim-content :is(.tim-media-feature,.tim-auto-video-feature) {background:#fff0a3!important;color:#082b60!important;border:1px solid #e8ca45!important;border-radius:12px!important;padding:14px 16px!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere;}
+ body .tim-content .tim-auto-video-feature {margin:12px 0 0!important;}
+ body .tim-content :is(.tim-media-feature,.tim-auto-video-feature)>h2 {display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 8px!important;color:#082b60!important;font-size:clamp(22px,1.8vw,27px)!important;font-weight:850!important;line-height:1.3!important;}
+ body .tim-content :is(.tim-media-feature,.tim-auto-video-feature) .tim-media-promo {display:block!important;background:#082b60!important;color:#ffdb00!important;border-radius:7px!important;font-weight:850!important;font-size:clamp(19px,1.5vw,23px)!important;padding:9px 13px!important;margin:7px 0 10px!important;line-height:1.4!important;}
+ body .tim-content .tim-media-status {font-size:19px!important;line-height:1.45!important;color:#082b60!important;margin:7px 0!important;}
+ body .tim-content :is(.tim-media-feature,.tim-auto-video-feature)>video {display:block!important;width:100%!important;max-height:520px!important;object-fit:contain!important;background:#082b60!important;border-radius:9px!important;}
+ body .tim-content :is(.tim-media-feature,.tim-auto-video-feature) .tim-media-action {display:inline-flex!important;align-items:center!important;gap:8px!important;background:#082b60!important;color:white!important;border:0!important;border-radius:8px!important;font-size:19px!important;font-weight:850!important;min-height:44px!important;padding:10px 15px!important;cursor:pointer!important;white-space:normal!important;text-align:left!important;}
+ body .tim-content .tim-virtual-embedded {border:0!important;background:transparent!important;padding:0!important;margin:8px 0!important;}
+ @media(max-width:700px){body .tim-content .tim-media-grid {grid-template-columns:1fr!important;}}
+}
+
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
