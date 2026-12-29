@@ -1,8 +1,6 @@
 "use client";
 import {useEffect,useMemo,useRef,useState} from "react";
 import type {Map as LeafletMap,Marker} from "leaflet";
-import "leaflet/dist/leaflet.css";
-import "./property-nearby.css";
 import {nearbyCategories,nearbyFormat,nearbyRadius,type NearbyCategory,type NearbyPlace} from "../lib/nearby";
 type Point={lat:number;lon:number;label:string;kind:string};
 type Filter=NearbyCategory|"all";
@@ -53,7 +51,7 @@ export default function PropertyNearbyMap({point,expanded,fallbackSrc,locality}:
  useEffect(()=>{const frame=requestAnimationFrame(()=>map.current?.invalidateSize());return()=>cancelAnimationFrame(frame);},[expanded]);
  const selectPlace=(place:NearbyPlace)=>{map.current?.setView([place.lat,place.lon],16);markers.current.get(place.id)?.openPopup();host.current?.scrollIntoView({block:"nearest",behavior:"smooth"});};
  const sourceLink=(category:string)=>"https://www.openstreetmap.org/search?query="+encodeURIComponent(category+" "+locality.replace(/·/g," "));
- return <div className="tim-nearby">
+ return <div className="tim-nearby"><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"/><link rel="stylesheet" href="/vendor/property-nearby.css"/>
   <h3>Équipements et services à proximité</h3>
   <p>Dans un rayon de {nearbyRadius/1000} km {kind==="property"?"autour de l’adresse publique du bien":"autour du centre ou de la mairie de la commune"}. Les distances sont à vol d’oiseau, non des temps de trajet.</p>
   <div className="tim-nearby-filters" aria-label="Catégories de services">

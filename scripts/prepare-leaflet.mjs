@@ -1,0 +1,10 @@
+import {mkdirSync,cpSync,existsSync} from "node:fs";
+import {join} from "node:path";
+const source=join(process.cwd(),"node_modules","leaflet","dist");
+const target=join(process.cwd(),"public","vendor","leaflet");
+if(!existsSync(join(source,"leaflet.css")))throw Error("Feuille de style Leaflet absente");
+mkdirSync(target,{recursive:true});
+cpSync(join(source,"leaflet.css"),join(target,"leaflet.css"));
+cpSync(join(source,"images"),join(target,"images"),{recursive:true});
+const license=join(process.cwd(),"node_modules","leaflet","LICENSE");
+if(existsSync(license))cpSync(license,join(target,"LICENSE"));
