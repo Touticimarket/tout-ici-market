@@ -1678,6 +1678,43 @@ html:root body main.refdemo .grid{grid-template-columns:repeat(auto-fit,minmax(m
  html:root body :is(main.refdemo,main.market-ad) :is(.panel>p,.panel>ul,.panel>ol){font-size:19px!important}
  html:root body main.refdemo dd{font-size:20px!important}
 }
+
+/* Référentiel visuel commun : même lisibilité des rubriques et formulaires, sans toucher aux visuels. */
+html:root body #tim-category-shell#tim-category-shell main :is(.marketplace-category-title,.emploi-section-title),
+html:root body #tim-category-shell#tim-category-shell main.auto-home .main-panel>h1,
+html:root body #tim-category-shell#tim-category-shell main.immo-transaction .transaction-hero h1:not([style*="clip-path"]){
+ font-size:clamp(28px,3vw,40px)!important;line-height:1.2!important;font-weight:850!important;overflow-wrap:anywhere
+}
+html:root body #tim-category-shell#tim-category-shell main :is(.marketplace-category-intro,.auto-home .subtitle){font-size:18px!important;line-height:1.45!important}
+html:root body #tim-category-shell#tim-category-shell :is(.tim-market-results,.immo-v2,.emploi-reel){font-size:18px!important;line-height:1.45!important}
+html:root body #tim-category-shell#tim-category-shell :is(.tim-market-results .mc-toolbar h2,.immo-v2 .results-top h2,.emploi-reel .emploi-notice h2){font-size:clamp(23px,2.1vw,29px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+html:root body #tim-category-shell#tim-category-shell :is(.mc-card-copy,.property-body,.cars-ad-body,.vs-card-info) h3{font-size:22px!important;line-height:1.3!important;overflow-wrap:anywhere}
+html:root body #tim-category-shell#tim-category-shell :is(.mc-card-copy,.property-body,.cars-ad-body,.vs-card-info) :is(.location,.details span,p,.mc-unit){font-size:16px!important;line-height:1.4!important;overflow-wrap:anywhere}
+html:root body #tim-category-shell#tim-category-shell :is(.mc-card-copy .tim-price,.property-body .price,.cars-ad-body .tim-price,.vs-card-info .tim-price){font-size:clamp(24px,2vw,29px)!important;line-height:1.25!important;font-weight:900!important;overflow-wrap:anywhere}
+html:root body #tim-category-shell#tim-category-shell .immo-v2 .property-body .tags span{font-size:14px!important;line-height:1.35!important}
+html:root body #tim-category-shell#tim-category-shell .immo-v2 .immo-test-label{display:block;color:#664900;background:#fff3bf;border:1px solid #e6ce6b;border-radius:6px;padding:5px 8px;font-size:14px!important;line-height:1.3!important;font-weight:750}
+html:root body #tim-category-shell#tim-category-shell .immo-v2 .demo-pill{font-size:15px!important;line-height:1.4!important;white-space:normal!important}
+html:root body #tim-category-shell#tim-category-shell .tim-filter-surface :is(label,legend){font-size:16px!important;line-height:1.4!important;overflow-wrap:anywhere}
+html:root body #tim-category-shell#tim-category-shell .tim-filter-surface :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,button){font-size:16px!important;max-width:100%;min-width:0;box-sizing:border-box}
+html:root body #tim-category-shell#tim-category-shell .tim-filter-surface :is(.immo-accordion>summary,.tim-advanced-groups>details>summary, .travel-type details>summary){font-size:17px!important;line-height:1.4!important;color:white!important;background:#092855!important}
+html:root body #tim-category-shell#tim-category-shell .tim-filter-surface .immo-select-criteria{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;padding-top:8px!important;width:100%!important}
+html:root body #tim-category-shell#tim-category-shell .tim-filter-surface .immo-select-criteria select{width:100%!important;min-height:44px!important;color:#092451!important;background:white!important}
+html:root body main.depot-special-standard :is(.box h2,.immo-depot-options>summary){font-size:clamp(22px,2vw,28px)!important;line-height:1.3!important;overflow-wrap:anywhere}
+html:root body main.depot-special-standard :is(label,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:18px!important;line-height:1.4!important;max-width:100%;min-width:0;box-sizing:border-box}
+html:root body main.depot-special-standard .caption{font-size:16px!important;line-height:1.4!important}
+html:root body main.tim-estimation{font-size:18px!important;line-height:1.5!important}
+html:root body main.tim-estimation :is(h2,h3){font-size:26px!important;line-height:1.3!important;overflow-wrap:anywhere}
+html:root body main.tim-estimation :is(label,button,input:not([type=checkbox]):not([type=range]),select){font-size:18px!important;line-height:1.4!important}
+html:root body main.tim-estimation small{font-size:16px!important}
+@media(max-width:760px){
+ html:root body #tim-category-shell#tim-category-shell :is(.tim-market-results,.immo-v2,.emploi-reel){font-size:17px!important}
+ html:root body #tim-category-shell#tim-category-shell :is(.mc-card-copy,.property-body,.cars-ad-body,.vs-card-info) h3{font-size:21px!important}
+ html:root body main.depot-special-standard :is(label,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:17px!important}
+ html:root body #tim-category-shell#tim-category-shell .tim-filter-surface :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,button){min-height:44px}
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>div>:is(input,select),html:root body #tim-category-shell#tim-category-shell.tim-category-shell section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>.tim-premium-submit{font-size:16px!important;line-height:1.2!important}
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form{grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:6px!important;height:auto!important}
+ html:root body #tim-category-shell#tim-category-shell.tim-category-shell section.tim-premium-search.tim-premium-search[aria-label='Recherche des annonces'] form>*{grid-column:1/-1!important}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">

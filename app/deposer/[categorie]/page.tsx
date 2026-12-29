@@ -66,6 +66,7 @@ export default function DeposerCategorie(){
   setMessage("");if(!category||busy)return;
   if(eligible&&parcelError(parcel)){setMessage(parcelError(parcel));return}
   if(!sousCategorie||titre.trim().length<8||description.trim().length<20||!localisation){setMessage("Choisissez une sous-catégorie, renseignez un titre (8 caractères minimum), une description (20 caractères minimum) et la localisation.");return}
+  if(slug==="immobilier"&&(!prix.trim()||!Number.isFinite(Number(prix))||Number(prix)<=0)){setMessage("Indiquez le prix demandé ou le montant du loyer en euros.");return}
   if(prix!==""&&(!Number.isFinite(Number(prix))||Number(prix)<0)){setMessage("Le prix doit être un montant valide.");return}
   if(vat&&(prix===""||!rate.trim()||!Number.isFinite(Number(rate))||Number(rate)<0||Number(rate)>100)){setMessage("Indiquez le prix TTC et le taux de TVA applicable.");return}
   if(seasonal){if(prix.trim()===""||!Number.isFinite(Number(prix))||Number(prix)<0){setMessage("Renseignez le tarif de la location ou du voyage.");return}const stayError=validateStay(stay);if(stayError){setMessage(stayError);return}}
@@ -220,7 +221,7 @@ export default function DeposerCategorie(){
  </section>
  <section className="box"><h2>3. Renseignez les informations</h2>
  <div className="row"><label>Titre de l'annonce *<input maxLength={140} required placeholder={slug==="emploi-services"?"Intitulé du poste":"Décrivez précisément votre annonce"} value={titre} onChange={e=>setTitre(e.target.value)}/></label>
- <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":"Prix en euros (laisser vide si non applicable)"}<input type="number" min="0" step="0.01" placeholder="Ex. 150" value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
+ <label>{seasonal?"Tarif en euros ("+units[stay.unit]+") *":slug==="immobilier"?"Prix demandé ou loyer en euros *":"Prix en euros (laisser vide si non applicable)"}<input required={slug==="immobilier"||seasonal} type="number" min={slug==="immobilier"?"0.01":"0"} step="0.01" placeholder={slug==="immobilier"?"Ex. 250000":"Ex. 150"} value={prix} onChange={e=>setPrix(e.target.value)}/></label></div>
  {eligible&&<ParcelFields value={parcel} onChange={setParcel}/>}
  <label><input type="checkbox" checked={vat} onChange={e=>setVat(e.target.checked)}/> Le prix indiqué inclut de la TVA</label>{vat&&<div><label>Taux de TVA (%)<input type="number" min="0" max="100" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/></label><label>TVA récupérable<select value={recover} onChange={e=>setRecover(e.target.value)}><option value="">Non renseignée</option><option value="oui">Oui</option><option value="non">Non</option></select></label></div>}
  <label>Description *<textarea maxLength={4000} required placeholder="État, dimensions, informations utiles, conditions…" value={description} onChange={e=>setDescription(e.target.value)}/></label>

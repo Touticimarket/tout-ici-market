@@ -21,6 +21,8 @@ export default function ImmoEstimateResult({code,city,coordinates,form,options}:
  const aliases:Record<string,string>={"Cave à vin":"Cave à vin aménagée","Pool house":"Pool house aménagé","Cuisine extérieure":"Cuisine extérieure équipée","Cinéma privé":"Salle de cinéma privée","Salle de sport":"Salle de sport aménagée","Court de tennis":"Court de tennis privé","Atelier":"Atelier indépendant","Dressing":"Dressing aménagé","Accès PMR":"Accessibilité PMR","Cheminée / poêle":"Cheminée / poêle à bois","Borne de recharge":"Borne de recharge électrique","Travaux importants":"Rénovation complète nécessaire","Travaux de copropriété":"Travaux importants de copropriété","Aucun vis-à-vis":"Absence de vis-à-vis"};
  const canonical=(k:string)=>k==="Vue exceptionnelle"?(group==="maison"?"Vue panoramique exceptionnelle":"Vue panoramique"):k==="Terrasse"&&group==="maison"?"Terrasse aménagée":aliases[k]||k;
  const unique=new Set([...options,form.view,form.privacy,form.subtype].filter(Boolean).map(canonical));
+ if(Number(form.suites_parentales)>0||form.suites_parentales==="5 ou plus")unique.add("Suite parentale");
+ if(form.exposition==="Sud")unique.add("Exposition sud");
  if(Number(form.bathrooms)>1)unique.add("Salle de bains supplémentaire");
  if(unique.has("Piscine intérieure")){unique.delete("Piscine extérieure chauffée");unique.delete("Piscine extérieure")}
  else if(unique.has("Piscine extérieure chauffée"))unique.delete("Piscine extérieure");
