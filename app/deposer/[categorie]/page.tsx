@@ -44,6 +44,7 @@ export default function DeposerCategorie(){
  const shipping=eligible&&readParcel(parcel)?{livraison_colis:parcel}:{};
  const [etat,setEtat]=useState("Occasion");
  const [localisation,setLocalisation]=useState<Commune|null>(null);
+ const [publicPropertyAddress,setPublicPropertyAddress]=useState("");
  const [fields,setFields]=useState<Record<string,string>>({});
  const [immoOptions,setImmoOptions]=useState<string[]>([]);
  const professionalImmo=slug==="immobilier"&&professionalTypes.includes(sousCategorie);
@@ -85,7 +86,7 @@ export default function DeposerCategorie(){
    const allowed=new Set(immoGroups.flatMap(g=>g.choices));
    const selected=immoOptions.filter(x=>allowed.has(x));
    if(etat==="Neuf"&&!selected.includes("Neuf"))selected.push("Neuf");
-   immoData={equipements:selected};
+   immoData={equipements:selected,...(publicPropertyAddress.trim()?{adresse_bien_publique:publicPropertyAddress.trim()}: {})};
    const {data:profile}=await supabase.from("profiles").select("type_compte").eq("id",user.id).maybeSingle();
    const kind=String(profile?.type_compte||"").toLowerCase();
    if(kind==="professionnel"||kind==="particulier")immoData.type_vendeur=kind;
@@ -98,7 +99,7 @@ export default function DeposerCategorie(){
    user_id:user.id,categorie:slug==="mode-famille"?modeFamilleStorageCategory(sousCategorie):slug==="loisirs-culture"?"loisirs-voyages":category.slug,sous_categorie:sousCategorie,
    titre:titre.trim(),description:description.trim(),prix:prix===""?null:Number(prix),
    ville:localisation.nom,code_postal:localisation.codePostal,
-   caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement}},
+   caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),localisation:{code:localisation.code,departement:localisation.departement,...(slug==='immobilier'?{latitude:localisation.latitude,longitude:localisation.longitude}:{})}},
    photos:[],statut:"brouillon"
   }).select("id").single();
   if(insertError||!ad){setMessage("Création impossible : "+(insertError?.message||"Erreur inconnue"));setBusy(false);return}
@@ -119,7 +120,7 @@ export default function DeposerCategorie(){
    videoUrl=supabase.storage.from("annonces-marketplace-videos").getPublicUrl(key).data.publicUrl;
   }
    if(tourInputs.length){try{await addTour("market",ad.id,tourInputs)}catch(e){setMessage("Brouillon sauvegardé : visite 360° non terminée. "+(e instanceof Error?e.message:"Vérifiez les fichiers."));setBusy(false);return}}
-  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
+  const {error}=await supabase.from("annonces_marketplace").update({photos:links,video_url:videoUrl||null,caracteristiques:{etat:slug==="emploi-services"?"Non applicable":etat,...shipping,...fields,...taxFields,...immoData,...(virtualTourUrl?{visite_virtuelle_url:virtualTourUrl}:{}),...(seasonal?{sejour:stay}:{}),...(nature?{reglement_nature_version:natureRulesVersion}:{}),video_url:videoUrl,localisation:{code:localisation.code,departement:localisation.departement,...(slug==='immobilier'?{latitude:localisation.latitude,longitude:localisation.longitude}:{})}},statut:"publiee"}).eq("id",ad.id).eq("user_id",user.id);
   if(error){setMessage("Brouillon sauvegardé, publication non finalisée : "+error.message);setBusy(false);return}
   setPublishedId(ad.id);setMessage(propertyTour&&(virtualTourUrl||tourInputs.length)?"Annonce publiée avec la visite virtuelle. Retrouvez-la dans Mon compte → Mes annonces.":"Annonce publiée ! Retrouvez-la dans Mon compte → Mes annonces.");setBusy(false);
  }
@@ -160,6 +161,7 @@ export default function DeposerCategorie(){
  </div>}
  {seasonal&&<div style={{margin:"16px 0",border:"1px solid #d5e0ec",borderRadius:12,padding:15}}><h2>Disponibilités et conditions du séjour</h2><StayFields value={stay} onChange={setStay} travel={travel}/></div>}
  {slug==="loisirs-voyages"&&<p className="caption">Indiquez le pays et la destination du séjour ci-dessus. La commune française ci-dessous est celle de votre activité ou de votre contact annonceur.</p>}<FranceLocation selected={localisation} onChange={setLocalisation}/>
+ {slug==="immobilier"&&<label>Adresse exacte du bien (facultative, publique)<input type="text" maxLength={180} value={publicPropertyAddress} onChange={e=>setPublicPropertyAddress(e.target.value)} placeholder="Ex. 12 rue des Lilas" aria-describedby="immo-address-help"/><small id="immo-address-help">Renseignez uniquement l’adresse du bien que vous souhaitez rendre publique. Si vous laissez ce champ vide, la carte indiquera le centre ou la mairie de la commune.</small></label>}
  {slug==="immobilier"&&(localisation?<ImmoPublicDossier key={localisation.code} deposit compact code={localisation.code} city={localisation.nom} postal={localisation.codePostal} price={Number(prix)>0?Number(prix):null} surface={Number(fields.surface)>0?Number(fields.surface):null} transaction={fields.transaction||""} propertyType={sousCategorie} dpe={fields.classe_energie||""} ges={fields.classe_ges||""} dpeNumber={fields.numero_dpe||""}/>:<p style={{background:"#fff4c4",borderRadius:8,padding:12}}>Après sélection de la commune, le dossier immobilier (marché, ventes, risques, urbanisme et diagnostic renseigné) se charge automatiquement. La publication ne dépend pas de la disponibilité des sources.</p>)}
  </section>
  );
