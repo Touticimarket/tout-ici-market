@@ -1,3 +1,4 @@
+import "./uniform-readability.css";
 import ExactHomeHeader from "./components/ExactHomeHeader";
 import SiteBenefits from "./components/SiteBenefits";
 import GlobalSearch from "./components/GlobalSearch";
