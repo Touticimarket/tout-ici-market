@@ -558,6 +558,67 @@ html:root body .tim-account-dashboard.account-professional :is(.dash-hero,.worka
  html:root body .tim-shell.tim-account-shell:has(.tim-account-dashboard.account-professional){width:calc(100% - 16px)!important}
 }
 
+
+/* Compte professionnel : bandeau compact, carte de visite élargie et texte lisible. */
+@layer timUniformReadability {
+  body .tim-content .tim-account-dashboard.account-professional {
+    --tim-copy:22px; --tim-label:21px; --tim-small:20px;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .dash-hero {
+    grid-template-columns:minmax(0,39fr) minmax(0,61fr) !important;
+    min-height:0 !important; padding:16px clamp(16px,2.1vw,30px) !important;gap:20px !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .dash-hero h1 {
+    font-size:clamp(25px,2.3vw,34px) !important;line-height:1.16 !important;margin:0 0 9px !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .dash-hero p {
+    font-size:20px !important;line-height:1.45 !important;max-width:100% !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .identity {
+    box-sizing:border-box !important;width:100% !important;max-width:none !important;
+    display:grid !important;grid-template-columns:auto minmax(0,1fr) minmax(160px,auto) !important;
+    gap:clamp(12px,1.3vw,20px) !important;padding:18px !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .identity .avatar {
+    width:clamp(64px,6.3vw,96px) !important;height:clamp(64px,6.3vw,96px) !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .identity h2 {
+    font-size:clamp(23px,2vw,29px) !important;overflow-wrap:anywhere;line-height:1.2 !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .id-small {
+    font-size:20px !important;line-height:1.5 !important;overflow-wrap:anywhere;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .profile-controls {
+    min-width:0 !important;margin:0 !important;width:100% !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .profile-link {
+    font-size:18px !important;line-height:1.25 !important;white-space:normal !important;padding:10px 12px !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional :is(.ac-tabs button,.ac-content,.ac-row,.ac-line label,.ac-box summary,.pro-list-filters,.pro-unified-info,.overview,.adtext strong,.adtext b,.panel h2,.trust strong,.pro-quick-metrics,.pro-row-links,.dash-nav a,.dash-nav>button) {
+    font-size:var(--tim-label) !important;line-height:1.4 !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional :is(.stat small,.adtext small,.account-admetrics,.pro-live-status,.pro-other-status,.trust small) {
+    font-size:var(--tim-small) !important;line-height:1.35 !important;
+  }
+  body .tim-content .tim-account-dashboard.account-professional .stat {min-width:0 !important;overflow-wrap:anywhere;}
+  @media(max-width:1150px) and (min-width:901px){
+    body .tim-content .tim-account-dashboard.account-professional .identity {grid-template-columns:auto minmax(0,1fr) !important}
+    body .tim-content .tim-account-dashboard.account-professional .profile-controls {grid-column:1/-1;flex-direction:row !important}
+    body .tim-content .tim-account-dashboard.account-professional .profile-link {flex:1}
+  }
+  @media(max-width:900px){
+    body .tim-content .tim-account-dashboard.account-professional .dash-hero {grid-template-columns:1fr !important;gap:14px !important}
+    body .tim-content .tim-account-dashboard.account-professional {--tim-copy:21px;--tim-label:20px;--tim-small:19px}
+  }
+  @media(max-width:600px){
+    body .tim-content .tim-account-dashboard.account-professional .dash-hero {padding:14px !important}
+    body .tim-content .tim-account-dashboard.account-professional .identity {grid-template-columns:auto minmax(0,1fr) !important;padding:14px !important}
+    body .tim-content .tim-account-dashboard.account-professional .profile-controls {grid-column:1/-1;flex-direction:row !important;flex-wrap:wrap}
+    body .tim-content .tim-account-dashboard.account-professional .profile-link {flex:1 1 125px}
+    body .tim-content .tim-account-dashboard.account-professional .id-small {font-size:19px !important}
+  }
+}
+
 `}</style>
  {!proPage&&!isPro&&<header className="account-topbar">
 

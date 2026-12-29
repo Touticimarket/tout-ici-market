@@ -164,6 +164,21 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 .depot-entry .depot-home-photo{position:absolute;top:0;left:0;display:block;width:100%;height:calc(100% - 38px);background:white;overflow:hidden}
 .depot-entry .depot-home-label{position:absolute;bottom:0;left:0;right:0;height:38px;display:grid;place-items:center;background:#174e90;color:#ffdb00;text-align:center;font-size:clamp(11px,1.2vw,17px);font-weight:750;padding:2px;line-height:1.1}
 @media(max-width:760px){.depot-entry .cards.depot-home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Dépôt : renforcer l'invitation et le choix de catégorie sur tous les écrans. */
+@layer timUniformReadability {
+  body .tim-content .depot-entry .depot-reference-steps {padding:14px 10px 3px !important;}
+  body .tim-content .depot-entry .depot-reference-steps h2 {
+    font-size:clamp(25px,2.6vw,36px) !important;line-height:1.22 !important;margin:0 auto 8px !important;
+  }
+  body .tim-content .depot-entry .depot-reference-steps p {
+    font-size:clamp(20px,1.75vw,25px) !important;line-height:1.45 !important;margin:0 auto 12px !important;
+  }
+  body .tim-content .depot-entry .start-button {font-size:clamp(19px,1.65vw,23px) !important;line-height:1.3 !important;white-space:normal !important;}
+  body .tim-content .depot-entry .section-title h2 {font-size:clamp(25px,2.3vw,34px) !important;line-height:1.25 !important;}
+  body .tim-content .depot-entry .section-title p {font-size:clamp(20px,1.55vw,23px) !important;line-height:1.4 !important;}
+}
+
 `}</style>
 <div className="reference-top" aria-label="Présentation du dépôt d’annonce et ses cinq étapes"><svg className="depot-hero-branding" viewBox="0 0 1024 315" role="img" aria-label="Publiez votre annonce en quelques minutes sur TOUT ICI ANNONCES : voiture, maison, bateau, vélo et mobilier ; dépôt gratuit pour les particuliers"><defs><linearGradient id="depot-brand-bg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#052044"/><stop offset="1" stopColor="#092d49"/></linearGradient><linearGradient id="depot-brand-mask" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="white" stopOpacity="0"/><stop offset=".18" stopColor="white"/><stop offset=".82" stopColor="white"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient><mask id="depot-brand-fade"><rect x="201" y="191" width="94" height="22" fill="url(#depot-brand-mask)"/></mask></defs><image href="/depot/reference-haut.webp" width="1024" height="315"/><rect x="201" y="191" width="94" height="22" fill="url(#depot-brand-bg)" mask="url(#depot-brand-fade)"/><text x="202" y="207" fontFamily="Arial, Helvetica, sans-serif" fontSize="15.3" fontWeight="bold" fontStyle="italic" fill="#fff">ANNONCES</text></svg></div>
 <section className="depot-reference-steps" aria-label="Les cinq étapes pour déposer votre annonce">
@@ -171,7 +186,7 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
   <p>Consultez les rubriques ci-dessous, choisissez votre catégorie et publiez votre annonce en toute simplicité.</p>
   <div className="depot-reference-steps-image" role="img" aria-label="1 Choisissez votre catégorie ; 2 Ajoutez vos photos et/ou vidéo ; 3 Renseignez les informations ; 4 Vérifiez et prévisualisez ; 5 Publiez votre annonce" />
 </section>
-<div className="start-wrap"><a href="#categories-depot" className="start-button">📣 Commencer à déposer votre annonce <span aria-hidden="true">›</span></a></div>
+<div className="start-wrap"><a href="#categories-depot" className="start-button">Commencer à déposer votre annonce <span aria-hidden="true">›</span></a></div>
 <section className="categories-wrap" id="categories-depot">
 <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
 <div className="section-title"><h2>Choisissez votre catégorie</h2><p>Cliquez sur une rubrique pour ouvrir sa page de dépôt spécialisée.</p></div>
