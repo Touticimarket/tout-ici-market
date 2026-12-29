@@ -19,6 +19,72 @@ export const metadata:Metadata={
 export default function RootLayout({children}:{children:ReactNode}){
   return <html lang="fr"><body style={{margin:0,background:"#ffffff",fontFamily:"Arial,Helvetica,sans-serif"}}>
     <style>{`
+
+/* Typographie responsive : uniquement les petits écrans et tablettes tactiles.
+   Première couche pour neutraliser les anciennes tailles forcées, sans changer les gabarits. */
+@layer timResponsiveTypography {
+  @media (max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+    :root {
+      --tim-copy:16px!important;
+      --tim-label:15px!important;
+      --tim-small:13px!important;
+      --tim-type-h1:28px;
+      --tim-type-h2:21px;
+      --tim-type-h3:18px;
+      --tim-type-price:32px;
+      --tim-type-card-price:23px;
+    }
+    body {font-size:var(--tim-copy)!important;}
+    body :where(.tim-content,.tim-account-dashboard,.premium-auto-ad,.market-ad,.em-private,main.refdemo,main.tim-estimation) {font-size:var(--tim-copy)!important;}
+    body .tim-content :where(main,article,section).premium-auto-ad,
+    body .tim-content :where(main,article,section).market-ad,
+    body .tim-content :where(main,article,section).refdemo,
+    body .tim-content :where(main,article,section).em-private,
+    body .tim-content :where(main,article,section).tim-estimation {font-size:var(--tim-copy)!important;}
+
+    body .tim-content :where(p,li,blockquote,figcaption,dt,dd,td,th,label,legend,summary):not(:where([class*="price"],[class*="prix"],[data-price-display],[class*="icon"],[class*="watermark"],.tim-premium-search *)) {
+      font-size:var(--tim-copy)!important;
+    }
+    body .tim-content :where(a,button):not(:where([class*="icon"],[class*="arrow"],[class*="zoom"],[class*="mic"],[class*="close"],[class*="favorite"],[class*="fav-btn"],[class*="logo"],[class*="price"],[class*="prix"],[data-price-display],.tim-home-icon,.tim-premium-search *)) {
+      font-size:var(--tim-label)!important;
+    }
+    body .tim-content :where(label,legend,dt,th) {font-size:var(--tim-label)!important;}
+    /* 16 px évite le zoom automatique à la saisie sur les téléphones. */
+    body .tim-content :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea):not(:where(.tim-premium-search *)) {font-size:16px!important;}
+    body .tim-content :where(input,textarea)::placeholder {font-size:inherit!important;}
+    body .tim-content :where(small,caption,.breadcrumb,.ad-meta,.kicker,.location,.seller-location,.gallery-definition,.seller-hint,.tim-credit-note,.tim-credit-warning,.tim-demo-note,.tim-immo-demo-note,.tim-credito-note,.caption,.meta,.hint,.status,.tags span,.demo-pill,.immo-test-label,.account-admetrics,.seller-kicker,.ttc-label,.tim-rating-line) {font-size:var(--tim-small)!important;}
+
+    body .tim-content :where(h1,.tim-listing-title h1,.title-block h1):not(:where(.tim-panorama-label,.tim-premium-search *)) {font-size:var(--tim-type-h1)!important;}
+    body .tim-content :where(h2,.tim-filter-title,.tim-immo-accordion>summary,.immo-depot-options>summary,.tim-credito-novo):not(:where(.tim-premium-search *)) {font-size:var(--tim-type-h2)!important;}
+    body .tim-content :where(h3,h4,h5,h6,.tim-pro-name,.tim-seller-model,.dealer-stock-card strong,.adrow .adtext strong,.adrow .adtext b,.home-discovery-text b) {font-size:var(--tim-type-h3)!important;}
+    body .tim-content :where(.option,.detail strong,.tim-credit-duration,.tim-credit-totals div,.tim-credit-payment>div,.tim-pro-yellow-card span,.tim-pro-yellow-card div:not([class]),.tim-commune-price>div>div>div,.tim-media-status,.tim-media-promo,.tim-filter-surface summary,.tim-unified-tile-label,.tim-feature-copy strong,.tim-feature-copy span,.tim-account-dashboard .overview,.tim-account-dashboard .trust strong,.dealer-metrics strong,.tim-credit-intro,.tim-price-head .tax-note strong,.tim-price-head .tax-note) {font-size:var(--tim-copy)!important;}
+
+    /* Conserver les prix et les mensualités visuellement prioritaires. */
+    body .tim-content :where(.seller-price,.tim-reference-price,main.market-ad .price,.tim-credit-payment strong,.tim-demo-score>strong,.tim-immo-finance [aria-live] strong,.tim-finance-works [aria-live] strong) {font-size:var(--tim-type-price)!important;}
+    body .tim-content :where(.tim-price,.property-body .price,.home-discovery-text strong,.dealer-stock-card b,.refdemo .grid>article>p>strong) {font-size:var(--tim-type-card-price)!important;}
+    body .tim-content :where(.seller-price .ttc-label,.tim-credit-payment strong span) {font-size:var(--tim-small)!important;}
+
+    body footer.tim-publication-footer {font-size:var(--tim-label)!important;}
+    body footer.tim-publication-footer :where(a,button,p,summary,.tim-pf-country) {font-size:var(--tim-small)!important;}
+    body footer.tim-publication-footer :where(h2,.tim-pf-slogan) {font-size:var(--tim-type-h3)!important;}
+    body #tim-exact-header :where(.tim-exact-menu a) {font-size:var(--tim-label)!important;}
+    body .mia-chat :where(h2,h3) {font-size:var(--tim-type-h3)!important;}
+    body .mia-chat :where(p,label,button) {font-size:var(--tim-label)!important;}
+  }
+  @media (max-width:760px) {
+    :root {
+      --tim-copy:15px!important;
+      --tim-label:14px!important;
+      --tim-small:12px!important;
+      --tim-type-h1:23px;
+      --tim-type-h2:19px;
+      --tim-type-h3:16px;
+      --tim-type-price:28px;
+      --tim-type-card-price:21px;
+    }
+  }
+}
+
       .tim-header{background:#041837;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(15px,3vw,45px)}
       .tim-logo{display:block;width:clamp(250px,27vw,395px);flex-shrink:0}
       .tim-logo img{display:block;width:100%;height:auto;max-height:155px;object-fit:contain}
