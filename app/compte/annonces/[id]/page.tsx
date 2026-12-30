@@ -1,4 +1,5 @@
 "use client";
+import UniversalListingStyle from "../../../components/UniversalListingStyle";
 import {useParams} from "next/navigation";
 import {useEffect,useState,useRef} from "react";
 import {supabase} from "../../../lib/supabaseClient";
@@ -74,18 +75,18 @@ function Fiche({id}:{id:string}){
  .em-private dd{font-size:19px;overflow-wrap:anywhere}
  .em-private .em-photo button.em-expand{font-size:16px}
  @media(max-width:760px){.em-private{font-size:17px}.em-private dd{font-size:18px}}
- `}</style>
+ `}</style><UniversalListingStyle/>
  <div className="em-nav"><a href="/compte/annonces#brouillons">← Mes annonces</a><span>Aperçu privé · {car.statut}</span><a href="/compte/pro#stock">Stock professionnel →</a></div>
- <div className="em-columns"><div style={{minWidth:0}}>
- {photos.length>0&&<>{viewer(false)}<div className="em-strip">{photos.map((src,i)=><button key={src} aria-pressed={i===index} onClick={()=>go(i)}><img referrerPolicy="no-referrer" loading="lazy" src={src} alt={"Photo "+(i+1)}/></button>)}</div>
+ <small>{car.ville} · Réf. {d.reference_pro||car.id}</small><h1>{title}</h1>
+ {car.finition!==title&&<p>{car.finition}</p>}
+ <div className="em-columns tim-universal-columns"><div className="tim-universal-primary" style={{minWidth:0}}><div className="tim-universal-lead">
+ {photos.length>0&&<><div className={"em-stage"+(photos.length>1?" em-has-rail":"")}>{viewer(false)}{photos.length>1&&<div className="em-rail">{photos.map((src,i)=>({src,i})).filter(x=>x.i!==index).slice(0,2).map(({src,i})=><button key={src+i} aria-label={"Afficher la photo "+(i+1)} onClick={()=>go(i)}><img referrerPolicy="no-referrer" src={src} alt={title+" · vue "+(i+1)} loading="lazy"/></button>)}</div>}</div><div className="em-strip">{photos.map((src,i)=><button key={src} aria-pressed={i===index} onClick={()=>go(i)}><img referrerPolicy="no-referrer" loading="lazy" src={src} alt={"Photo "+(i+1)}/></button>)}</div>
  <dialog ref={dialog} onKeyDown={e=>{if(e.key==="ArrowLeft")go(index-1);if(e.key==="ArrowRight")go(index+1)}}>{viewer(true)}</dialog>
  {photos.length>20&&<p>Les photos après la 20ᵉ sont conservées dans le dossier privé.</p>}</>}
- </div><aside><small>{car.ville} · Réf. {d.reference_pro||car.id}</small><h1>{title}</h1>
- {car.finition!==title&&<p>{car.finition}</p>}
- <strong style={{fontSize:29}}>{car.prix==null?"Prix à préciser":car.prix.toLocaleString("fr-FR")+" €"} {d.prix_source_ht?"HT":""}</strong>
+ <section className="tim-universal-price"><strong style={{fontSize:29}}>{car.prix==null?"Prix à préciser":car.prix.toLocaleString("fr-FR")+" €"} {d.prix_source_ht?"HT":""}</strong>
  {d.controle_import&&<p style={{padding:12,background:"#fff1b8",borderRadius:8}}>{d.controle_import}</p>}
- {seller&&<><hr/>{seller.logo_url&&<img src={seller.logo_url} referrerPolicy="no-referrer" alt="" style={{maxWidth:"100%",height:76,objectFit:"contain"}}/>}<h2>{seller.nom_entreprise}</h2><p>{seller.adresse} · {seller.code_postal} {seller.ville}<br/>{seller.telephone_public}</p><small>{seller.horaires}</small></>}
- </aside></div>
+ </section></div></div><aside className="tim-universal-side"><div className="tim-universal-identity">{seller&&<>{seller.logo_url&&<img src={seller.logo_url} referrerPolicy="no-referrer" alt="" style={{maxWidth:"100%",height:76,objectFit:"contain"}}/>}<h2>{seller.nom_entreprise}</h2><p>{seller.adresse} · {seller.code_postal} {seller.ville}<br/>{seller.telephone_public}</p><small>{seller.horaires}</small></>}
+ </div></aside></div>
  <section><h2>Caractéristiques</h2><dl>{specs.filter(x=>x[1]).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
  {car.description&&<section><h2>Description</h2><div style={{whiteSpace:"pre-line"}}>{car.description}</div></section>}
  {!!car.options?.length&&<section><h2>Équipements et options ({car.options.length})</h2><ul>{car.options.map((o,i)=><li key={i}>{o}</li>)}</ul></section>}
