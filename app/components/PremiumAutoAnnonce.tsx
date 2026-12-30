@@ -554,6 +554,15 @@ export default function PremiumAutoAnnonce(p:Props){
    {notice&&<p className="notice" role="status">{notice}</p>}
  </div>
  <UniversalListingStyle/>
+ <style>{`
+ @media screen {
+  html:root body .tim-content .premium-auto-ad .tim-dealer-rail.tim-universal-side{background:#fff7ce;border-radius:12px}
+  html:root body .tim-content .premium-auto-ad .tim-dealer-rail.tim-universal-side>.panel{background:#fff0a3!important;border-color:#e8ca45!important;color:#082b60!important}
+  html:root body .tim-content .premium-auto-ad .tim-dealer-rail.tim-universal-side>:is(#ad-garantie,#ad-assurance){background:#fff7ce!important}
+  html:root body .tim-content .premium-auto-ad .tim-dealer-rail.tim-universal-side :is(.dealer-stock-card,.tim-seller-other a){background:#fff}
+  html:root body .tim-content .premium-auto-ad .tim-dealer-rail.tim-universal-side .tim-universal-identity .seller-pro.tim-pro-yellow-card{background:transparent!important;border:0!important;padding:0!important}
+ }
+ `}</style>
  <div className="layout tim-ad-v3 tim-universal-columns">
  <div className="content tim-universal-primary">
  <div className="tim-feature-grid tim-universal-lead" id="ad-apercu"><section className="gallery-card" aria-label="Photos et vidéo de l’annonce">
