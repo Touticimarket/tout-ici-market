@@ -19,7 +19,7 @@ export default function MesFavoris(){
  useEffect(()=>{void refresh();},[]);
  async function remove(id:string){const {error}=await supabase.from("favoris").delete().eq("id",id);if(error){setStatus("Impossible de supprimer ce favori.");return;}setItems(current=>current.filter(x=>x.favori.id!==id));window.dispatchEvent(new Event("tim-favorites-changed"));}
  return <main style={{maxWidth:1050,margin:"auto",padding:"34px 20px",fontFamily:"Arial,sans-serif",color:"#092451"}}>
- <a href="/compte" style={{color:"#0a4f9b"}}>← Mon compte</a><h1>Mes annonces favorites</h1>
+ <h1>Favoris et recherches</h1><p><a href="/compte/recherches">Mes recherches enregistrées →</a></p>
  <p>Retrouvez les annonces que vous avez enregistrées. Les annonces retirées ne sont plus consultables.</p>
  {status&&<p role="status">{status}</p>}
  {!status&&items.length===0&&<p>Vous n’avez pas encore ajouté d’annonce à vos favoris.</p>}

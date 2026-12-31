@@ -1,5 +1,6 @@
 "use client";
 import GlobalSearch from "./GlobalSearch";
+import SiteBackLink from "./SiteBackLink";
 import CategoryEntrySearch from "./CategoryEntrySearch";
 import type {ReactNode} from "react";
 import {usePathname} from "next/navigation";
@@ -11,7 +12,7 @@ import {usePathname} from "next/navigation";
 export default function CollapsibleSiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
- const back=cleanPath!=="/"&&!/^\/annonces?\/[^/]+$/.test(cleanPath)?<div style={{width:"100%",padding:"2px 0 5px",boxSizing:"border-box"}}><button type="button" onClick={()=>{if(document.referrer&&new URL(document.referrer).origin===window.location.origin&&window.history.length>1){window.history.back()}else{const parent=cleanPath.split("/").slice(0,-1).join("/")||"/";window.location.assign(parent)}}} style={{display:"inline-flex",alignItems:"center",gap:5,background:"transparent",border:0,color:"#174e90",fontSize:13,fontWeight:600,padding:"4px 8px",cursor:"pointer"}}>← Retour</button></div>:null;
+ const back=<div style={{maxWidth:1564,margin:"0 auto",width:"100%",boxSizing:"border-box",padding:cleanPath==="/compte"?"0 16px":0}}><SiteBackLink/></div>;
  const categories=new Set(["/","/automobile","/immobilier","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres","/mode","/famille","/bricolage","/jeux-consoles","/moto"]);
  const referencePages=new Set(["/","/immobilier","/automobile","/emploi","/materiel-pro","/maison-jardin","/telephones","/vacances-loisirs","/loisirs-culture","/mode-famille","/bon-plan","/autres"]);
  const isImmoTransaction=/^\/immobilier\/transactions\/[^/]+$/.test(cleanPath);

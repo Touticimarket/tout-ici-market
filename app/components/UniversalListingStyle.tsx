@@ -54,5 +54,6 @@ export default function UniversalListingStyle(){return <style>{`
   html:root body .premium-auto-ad .tim-universal-lead .seller-actions .seller-print{grid-column:1/-1}
  }
 }
+@media(max-width:999px){html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity :is(p,small,a,button){font-size:14px!important;line-height:1.45!important}html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity :is(h2,h3,.tim-pro-name){font-size:18px!important;line-height:1.3!important}html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity .tim-pro-eyebrow{font-size:12px!important}html:root body .premium-auto-ad .tim-credit :is(p,label,button,small){font-size:14px!important}html:root body .premium-auto-ad .tim-vehicle-highlights :is(small,strong){font-size:13px!important}}
 @media print{.tim-universal-columns{display:block!important}.mg-rail,.em-rail,.tim-universal-price-actions{display:none!important}}
 `}</style>}

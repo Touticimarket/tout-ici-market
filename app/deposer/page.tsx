@@ -188,7 +188,7 @@ html body .depot-entry .mobile-lower .mia-banner-frame > img{
 </section>
 <div className="start-wrap"><a href="#categories-depot" className="start-button">Commencer à déposer votre annonce <span aria-hidden="true">›</span></a></div>
 <section className="categories-wrap" id="categories-depot">
-<div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
+<div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>VOTRE VIDÉO OFFERTE* — 30 s gratuites · options à venir : 1 min / 1 € · 2 min / 2 €</div>
 <div className="section-title"><h2>Choisissez votre catégorie</h2><p>Cliquez sur une rubrique pour ouvrir sa page de dépôt spécialisée.</p></div>
 <div className="cards depot-home-tiles">{naturalHomeTiles.map(([label,href,x,y,w],i)=><Link className="card" href={depotOrder[i]==="automobile"?"/automobile/deposer":"/deposer/"+depotOrder[i]} key={href} aria-label={label}><svg className="depot-home-photo" viewBox={`${x} ${y} ${w} ${y===491?126:81}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={naturalHomeAsset} width="1592" height="780"/></svg><span className="depot-home-label">{label}</span></Link>)}</div>
 </section>

@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 
-export const FREE_VIDEO_SECONDS=60;
+export const FREE_VIDEO_SECONDS=30;
 
 /** Read local video metadata without uploading the file. */
 export function readVideoDurationSeconds(file:File):Promise<number>{
@@ -58,7 +58,7 @@ export default function ListingVideoInput({file,onChange,maxMb,disabled=false,ma
    }}/>
   </label>;
  return <div>
-  {showMinuteOption?<div className="listing-video-heading">{inputLabel}<div className="listing-video-option"><small style={{display:"block",fontWeight:800}}>OFFRE DE LANCEMENT</small><strong>1 MINUTE DE VIDÉO GRATUITE</strong><span style={{display:"block",fontWeight:800}}>Pour un maximum d’efficacité !</span></div></div>:inputLabel}
+  {showMinuteOption?<div className="listing-video-heading">{inputLabel}<div className="listing-video-option"><small style={{display:"block",fontWeight:800}}>OFFRE DE LANCEMENT</small><strong>VOTRE VIDÉO OFFERTE*</strong><span style={{display:"block",fontWeight:800}}>* Jusqu’à 30 s gratuites. Options à venir : 1 min à 1 € · 2 min à 2 €.</span></div></div>:inputLabel}
   <p>{maxDurationSeconds?"Offre de lancement : "+maxDurationSeconds+" secondes gratuites maximum.":"Ajoutez une vidéo de présentation."} MP4, WebM ou MOV, jusqu’à {maxMb} Mo.</p>
   {checking&&<p role="status">Vérification de la durée…</p>}
   {error&&<p role="alert">{error}</p>}

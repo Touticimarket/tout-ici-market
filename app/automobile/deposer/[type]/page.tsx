@@ -204,7 +204,7 @@ export default function DeposerVehiculeSpecialise(){
 `}</style>
  <a className="back" href="/automobile/deposer">← Choisir un autre type de véhicule</a>
  <header className={"top"+(config.image.startsWith("/equipements-hd/")?" top-equipment":"")}><img src={config.image} alt=""/><div><h1>Déposer une annonce — {config.title}</h1><p>{config.description} • Dépôt guidé en 7 étapes, sans publicité.</p></div></header>
- <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
+ <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>VOTRE VIDÉO OFFERTE* — 30 s gratuites · options à venir : 1 min / 1 € · 2 min / 2 €</div>
 <nav className="steps" aria-label="Étapes du dépôt">{stepLabels.map((name,i)=><button key={name} type="button" className={i===stage?"active":""} onClick={()=>{setStage(i);setNotice("");}}>{i+1}. {name}</button>)}</nav>
  <section className="panel">
  {stage===0&&<><h2>1. Quel véhicule ou équipement proposez-vous ?</h2>{!isEquipment&&<><VehicleIdentityFields plate={immatriculation} chassis={chassis} onPlate={setImmatriculation} onChassis={setChassis} serial={["velos","nautisme","remorques"].includes(slug)}/><VehicleExtraFields value={extraValues} onChange={extraField}/></>}<div className="fields">

@@ -446,9 +446,9 @@ export default function DeposerAutoPage() {
       <section className="banner" aria-label="Déposez votre annonce automobile en quelques minutes — BMW et encart MIA">
         <img src="/bandeau-depot-bmw-annonces.webp" alt="Déposez votre annonce automobile en quelques minutes, visuel BMW et informations MIA" />
       </section>
-      <button type="button" className="video-callout" onClick={()=>aller(3)} aria-label="Offre de lancement : une minute de vidéo gratuite. Ajouter votre vidéo">
-        <span className="video-promo-free"><span className="video-new">OFFRE DE LANCEMENT</span><strong>VOTRE VIDÉO GRATUITE</strong><small>Ajoutez gratuitement votre vidéo de présentation →</small></span>
-        <span className="video-promo-launch"><span><strong>1 MINUTE GRATUITE</strong><span className="video-slogan">Pour un maximum d’efficacité !</span></span></span>
+      <button type="button" className="video-callout" onClick={()=>aller(3)} aria-label="Offre de lancement : 30 secondes de vidéo gratuite. Ajouter votre vidéo">
+        <span className="video-promo-free"><span className="video-new">OFFRE DE LANCEMENT</span><strong>VOTRE VIDÉO OFFERTE*</strong><small>Ajoutez gratuitement votre vidéo de présentation →</small></span>
+        <span className="video-promo-launch"><span><strong>OPTIONS À VENIR : 1 MIN / 1 € · 2 MIN / 2 €</strong><span className="video-slogan">Pour un maximum d’efficacité !</span></span></span>
       </button>
       <div className="page-grid">
        <aside className="depot-progress" aria-label="Étapes du dépôt automobile">
@@ -589,7 +589,7 @@ export default function DeposerAutoPage() {
         <h2 className="section-title"><span className="section-number">3</span> Photos et vidéo du véhicule</h2>
         <div className="video-offers">
           <h3>Ajoutez une vidéo à votre annonce</h3>
-          <div className="video-prices"><div className="video-free"><div><span className="video-new">OFFRE DE LANCEMENT</span><strong>VOTRE VIDÉO GRATUITE</strong><span>Jusqu’à {FREE_VIDEO_SECONDS} secondes · 0 €</span></div></div><div className="video-minute"><div><strong>1 MINUTE GRATUITE</strong><span className="video-slogan">Pour un maximum d’efficacité !</span></div></div></div>
+          <div className="video-prices"><div className="video-free"><div><span className="video-new">OFFRE DE LANCEMENT</span><strong>VOTRE VIDÉO OFFERTE*</strong><span>Jusqu’à {FREE_VIDEO_SECONDS} secondes · 0 €</span></div></div><div className="video-minute"><div><strong>OPTIONS À VENIR : 1 MIN / 1 € · 2 MIN / 2 €</strong><span className="video-slogan">Pour un maximum d’efficacité !</span></div></div></div>
           <ListingVideoInput file={video} onChange={setVideo} maxMb={200} maxDurationSeconds={FREE_VIDEO_SECONDS}/>
         </div>
         <OrderedPhotos files={photos} onChange={setPhotos}/>
