@@ -42,6 +42,7 @@ export default function MiaChat(){
  function reset(){sequence.current++;pending.current=false;setCriteria(empty);setLines([]);setInput("");setBusy(false);setNotice("");if("speechSynthesis" in window)window.speechSynthesis.cancel()}
  const end=useRef<HTMLDivElement>(null),toggle=useRef<HTMLButtonElement>(null),field=useRef<HTMLInputElement>(null);
  useEffect(()=>{if(open)field.current?.focus()},[open]);
+ useEffect(()=>{const show=()=>setOpen(true);window.addEventListener("tim-mia-open",show);return()=>window.removeEventListener("tim-mia-open",show)},[]);
  useEffect(()=>{if(open&&end.current)end.current.scrollTop=end.current.scrollHeight},[open,lines]);
  function close(){recognition.current?.stop();if("speechSynthesis" in window)window.speechSynthesis.cancel();setOpen(false);toggle.current?.focus()}
  async function send(value:string){const text=value.trim();if(!text||pending.current)return;
