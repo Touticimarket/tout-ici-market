@@ -14,7 +14,7 @@ export default function MesRecherches(){
  useEffect(()=>{void refresh();},[]);
  async function remove(id:string){if(!window.confirm("Supprimer cette recherche enregistrée ?"))return;const {error}=await supabase.from("recherches_sauvegardees").delete().eq("id",id);if(error){setState("La suppression a échoué.");return;}setItems(current=>current.filter(x=>x.id!==id));}
  return <main style={{maxWidth:900,margin:"0 auto",padding:"30px 20px",color:"#092451",fontFamily:"Arial,sans-serif"}}>
- <a href="/compte" style={{color:"#0a4f9b"}}>← Mon compte</a><h1>Mes recherches enregistrées</h1>
+ <h1>Mes recherches enregistrées</h1>
  <p>Retrouvez vos critères de recherche et relancez-les à tout moment. Les résultats reflètent les annonces encore disponibles.</p>
  {state&&<p role="status">{state}</p>}
  {!state&&items.length===0&&<p>Vous n'avez pas encore sauvegardé de recherche. <a href="/automobile">Explorer les véhicules</a></p>}

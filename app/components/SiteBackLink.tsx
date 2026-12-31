@@ -8,9 +8,13 @@ export function Breadcrumbs({items}:{items:Crumb[]}){
 }
 export default function SiteBackLink(){
  const path=usePathname()||"/";
- if(path==="/"||/^\/(?:annonces?|demonstration\/est\/vehicules)\/[^/]+\/?$/.test(path))return null;
+ if(path==="/"||/^\/(?:annonces?|demonstration\/alsace\/groupes-auto|demonstration\/est\/vehicules)\/[^/]+\/?$/.test(path))return null;
  const parts=path.split("/").filter(Boolean);
  const items:Crumb[]=[{label:"Accueil",href:"/"}];
+ if(path.startsWith("/automobile/deposer"))return <Breadcrumbs items={[...items,{label:"Déposer une annonce",href:"/deposer"},{label:"Automobile et véhicules",href:parts.length>2?"/automobile/deposer":undefined},...(parts.length>2?[{label:names[parts[2]]||parts[2].replace(/-/g," ")}]:[])]}/>;
+ if(path.startsWith("/immobilier/specimens/agences/"))return <Breadcrumbs items={[...items,{label:"Immobilier",href:"/immobilier"},{label:"Références immobilières",href:"/immobilier/specimens/references"},{label:"Vitrine de l’agence"}]}/>;
+ if(path.startsWith("/immobilier/journal/"))return <Breadcrumbs items={[...items,{label:"Immobilier",href:"/immobilier"},{label:"Journal immobilier",href:"/immobilier/dossier#journal"},{label:parts[2].replace(/-/g," ")}]}/>;
+ if(path.startsWith("/demonstration/concessionnaires/"))return <Breadcrumbs items={[...items,{label:"Automobile",href:"/automobile"},{label:"Concessionnaires et garages",href:"/demonstration/concessionnaires"},{label:"Vitrine professionnelle"}]}/>;
  if(parts[0]==="favoris")return <Breadcrumbs items={[...items,{label:"Mon compte",href:"/compte"},{label:"Favoris"}]}/>;
  if(parts[0]==="professionnel")return <Breadcrumbs items={[...items,{label:"Annuaire des professionnels",href:"/annuaire-professionnels"},{label:parts[1]==="apercu"?"Vitrine de démonstration":"Vitrine professionnelle"}]}/>;
  for(let i=0;i<parts.length;i++){

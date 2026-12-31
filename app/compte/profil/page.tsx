@@ -41,7 +41,7 @@ export default function MonProfil(){
  @media(max-width:950px){.account-grid{grid-template-columns:1fr}}
  @media(max-width:500px){.account-fields,.account-quicklinks{grid-template-columns:1fr}.account-hero{background-position:center right}}
  `}</style>
- <div className="account-hero"><div><a href="/compte" style={{color:"#11409b",fontWeight:800}}>← Tableau de bord</a><h1>◉ Mon profil</h1><p>Gérez vos coordonnées et la sécurité de votre compte</p></div></div>
+ <div className="account-hero"><div><h1>◉ Mon profil</h1><p>Gérez vos coordonnées et la sécurité de votre compte</p></div></div>
  {!userId?<section className="account-box"><h2>Connexion à votre espace</h2><div className="inside"><p>Connectez-vous pour gérer vos coordonnées, vos annonces et vos favoris.</p><button className="account-action" onClick={connect}>Se connecter avec Google</button></div></section>:<>
  <div className="account-grid">
   <section className="account-box"><h2>♙ Mes coordonnées</h2><div className="inside"><div className="account-fields">

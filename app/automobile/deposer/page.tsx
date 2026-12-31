@@ -50,7 +50,7 @@ export default function DeposerVehiculeAccueil(){
   .vehicle-depot-chooser .card h3 span{display:inline-block;min-width:0;background:#174e90;color:#ffdb00;border-radius:5px;padding:4px 7px;line-height:1.26;overflow-wrap:break-word}
   .vehicle-depot-chooser .card h3 svg{flex-shrink:0;color:#09295e}
  `}</style>
- <header className="intro"><a href="/deposer">← Retour au choix des catégories</a><h1>Déposer une annonce — Automobile & véhicules</h1><p>Choisissez d'abord votre type de véhicule. Chaque rubrique ouvre son propre formulaire, avec des informations adaptées à votre annonce. Aucune publicité sur ces pages.</p></header>
+ <header className="intro"><h1>Déposer une annonce — Automobile & véhicules</h1><p>Choisissez d'abord votre type de véhicule. Chaque rubrique ouvre son propre formulaire, avec des informations adaptées à votre annonce. Aucune publicité sur ces pages.</p></header>
  <h2>Quel véhicule souhaitez-vous vendre ?</h2>
  <div style={{background:"#082b60",color:"#ffdb00",borderRadius:12,padding:"13px 18px",margin:"12px 0",textAlign:"center",fontSize:"clamp(17px,2vw,24px)",fontWeight:900}}>OFFRE DE LANCEMENT — 1 MINUTE DE VIDÉO GRATUITE</div>
 <div className="cards">{groups.map(g=><a key={g.slug} className="card" href={"/automobile/deposer/"+g.slug}><img className="card-picture" src={"/vehicules-vignettes-hd/"+g.slug+".webp"} alt="" decoding="async"/><div className="card-body"><h3><span>{g.name}</span><ChevronRight size={17} aria-hidden="true"/></h3><p>{g.details}</p></div></a>)}</div>

@@ -76,7 +76,7 @@ function Fiche({id}:{id:string}){
  .em-private .em-photo button.em-expand{font-size:16px}
  @media(max-width:760px){.em-private{font-size:17px}.em-private dd{font-size:18px}}
  `}</style><UniversalListingStyle/>
- <div className="em-nav"><a href="/compte/annonces#brouillons">← Mes annonces</a><span>Aperçu privé · {car.statut}</span><a href="/compte/pro#stock">Stock professionnel →</a></div>
+ <div className="em-nav"><span>Aperçu privé · {car.statut}</span><a href="/compte/pro#stock">Stock professionnel →</a></div>
  <small>{car.ville} · Réf. {d.reference_pro||car.id}</small><h1>{title}</h1>
  {car.finition!==title&&<p>{car.finition}</p>}
  <div className="em-columns tim-universal-columns"><div className="tim-universal-primary" style={{minWidth:0}}><div className="tim-universal-lead">

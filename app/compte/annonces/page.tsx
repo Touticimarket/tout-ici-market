@@ -55,7 +55,7 @@ export default function MesAnnonces(){
  .ads-account .charts strong{font-size:22px}
  @media(max-width:650px){.ads-account .tabs{grid-template-columns:repeat(2,1fr)}.ads-account .adrow{flex-wrap:wrap}}
  `}</style>
- <div className="top"><a href="/compte">← Mon compte</a><h1>◈ Mes annonces</h1><p>Gérez vos annonces, retrouvez leur historique et suivez leur audience.</p></div>
+ <div className="top"><h1>◈ Mes annonces</h1><p>Gérez vos annonces, retrouvez leur historique et suivez leur audience.</p></div>
  {!authenticated?<div className="panel" role="status">{msg} <a href="/compte">Mon compte</a></div>:<>
  <div className="tabs">{[{key:"en_ligne",label:"✓ En ligne"},{key:"terminees",label:"◉ Terminées"},{key:"archivees",label:"▣ Archivées"},{key:"brouillons",label:"▤ Brouillons"}].map(x=><button key={x.key} className={tab===x.key?"chosen":""} onClick={()=>{setTab(x.key);setSelected("")}}>{x.label} ({ads.filter(a=>statusTab(a.statut)===x.key).length})</button>)}</div>
  <div className="panel">{msg&&<p role="status">{msg}</p>}
