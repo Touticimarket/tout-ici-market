@@ -33,7 +33,7 @@ export async function getProListings(id:string,category:string,limit:number,sear
 
 export type ProVehicleOptions={brands:string[];fuels:string[];gearboxes:string[]};
 export function proVehicleOptions(rows:Pick<ProListing,"brand"|"fuel"|"gearbox">[]):ProVehicleOptions{
- const values=(key:"brand"|"fuel"|"gearbox")=>[...new Set(rows.map(r=>r[key]?.trim()).filter((v):v is string=>!!v))].sort((a,b)=>a.localeCompare(b,"fr",{sensitivity:"base"}));
+ const values=(key:"brand"|"fuel"|"gearbox")=>{const unique=new Map<string,string>();for(const row of rows){const v=row[key]?.trim();if(v&&!unique.has(v.toLocaleLowerCase("fr-FR")))unique.set(v.toLocaleLowerCase("fr-FR"),v)}return [...unique.values()].sort((a,b)=>a.localeCompare(b,"fr",{sensitivity:"base"}))};
  return {brands:values("brand"),fuels:values("fuel"),gearboxes:values("gearbox")};
 }
 export async function getProVehicleOptions(ownerId:string):Promise<ProVehicleOptions>{

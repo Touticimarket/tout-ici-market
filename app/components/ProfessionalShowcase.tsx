@@ -169,6 +169,13 @@ export default function ProfessionalShowcase({demo=false,reference}:{demo?:boole
  }
 
  .tim-dealer .dealer-services-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ @media(min-width:1121px){
+  .tim-dealer .dealer-ident{width:43%}
+  .tim-dealer .dealer-banner{inset:0 0 0 42%}
+  .tim-dealer .dealer-details-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tim-dealer .dealer-info:last-child{grid-column:1/-1}
+  .tim-dealer .dealer-logo{width:82px;height:82px;flex-basis:82px}
+ }
  .tim-dealer .dealer-service-link{align-items:flex-start;overflow-wrap:anywhere}
  .tim-dealer .dealer-service-link small{display:block}
  .tim-dealer .dealer-vehicle-filters{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
