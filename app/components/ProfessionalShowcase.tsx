@@ -47,13 +47,71 @@ export default function ProfessionalShowcase({demo=false,reference}:{demo?:boole
  @media(max-width:800px){html body:has(.tim-dealer) .tim-shell{padding:5px 8px 18px!important}.tim-dealer .dealer-preview{flex-wrap:wrap;gap:4px;font-size:11px}.tim-dealer .dealer-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;gap:0}.tim-dealer .dealer-banner{position:relative;inset:auto;min-height:0;height:clamp(135px,28vw,215px);width:100%}.tim-dealer .dealer-ident{width:100%;border-radius:0;padding:13px;box-shadow:none}.tim-dealer .dealer-logo{width:66px;height:66px;flex-basis:66px}.tim-dealer .dealer-ident h1{font-size:24px!important}.tim-dealer .dealer-content{display:flex;flex-direction:column}.tim-dealer .dealer-main,.tim-dealer .dealer-rail{width:100%}.tim-dealer .dealer-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tim-dealer .dealer-rail .dealer-card{margin:0}.tim-dealer .dealer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tim-dealer .dealer-services-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-dealer .dealer-ad-copy h3{font-size:13px!important}.tim-dealer .dealer-price{font-size:16px!important}.tim-dealer .dealer-tabs{gap:4px 12px}.tim-dealer .dealer-tabs a{font-size:12px!important}.tim-dealer .dealer-info{font-size:12px}.tim-dealer .dealer-btn{font-size:12px!important}.tim-dealer .dealer-filters input,.tim-dealer .dealer-filters select,.tim-dealer .dealer-search input{font-size:16px!important}.tim-dealer .dealer-service-detail{grid-template-columns:1fr}}
  @media(max-width:500px){.tim-dealer .dealer-grid,.tim-dealer .dealer-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-dealer .dealer-rail .dealer-presentation,.tim-dealer .dealer-rail .dealer-support{grid-column:1/-1}.tim-dealer .dealer-rail .dealer-mia,.tim-dealer .dealer-rail .dealer-trust{grid-column:1/-1}.tim-dealer .dealer-grid{gap:8px}.tim-dealer .dealer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tim-dealer .dealer-filters.generic{grid-template-columns:1fr}.tim-dealer .dealer-ident h1{font-size:21px!important}.tim-dealer .dealer-details-row{gap:8px}.tim-dealer .dealer-ad-copy{padding:8px}.tim-dealer .dealer-actions{gap:6px}.tim-dealer .dealer-btn{flex:1 1 auto;padding:7px}.tim-dealer .dealer-card{padding:12px}.tim-dealer .dealer-visual-caption{font-size:9px}}
 
- /* Compact reference layout, with explicit scoped type sizes overriding the global site scale. */
- html:root body .tim-content .tim-dealer {font-size:14px!important;line-height:1.45!important;--tim-copy:14px;--tim-label:13px;--tim-small:11px;--tim-type-h1:28px;--tim-type-h2:17px;--tim-type-h3:15px;--tim-type-card-price:17px}
- html:root body .tim-content .tim-dealer h1{font-size:clamp(21px,2.1vw,30px)!important;line-height:1.12!important}html:root body .tim-content .tim-dealer h2{font-size:17px!important;line-height:1.25!important}html:root body .tim-content .tim-dealer .dealer-ad-copy h3{font-size:15px!important;line-height:1.3!important}html:root body .tim-content .tim-dealer :is(.dealer-btn,.dealer-tabs a,.dealer-service-link,.dealer-sort,.dealer-type,.dealer-info,.dealer-mia p,.dealer-trust p,.dealer-trust li,.dealer-support p,.dealer-presentation p){font-size:13px!important;line-height:1.35!important}html:root body .tim-content .tim-dealer :is(.dealer-service-link small,.dealer-ad-copy small,.dealer-stat-grid small,.dealer-info b,.dealer-info span,.dealer-preview,.dealer-score){font-size:11px!important;line-height:1.35!important}html:root body .tim-content .tim-dealer .dealer-filters label{font-size:11px!important}html:root body .tim-content .tim-dealer :is(.dealer-filters input,.dealer-filters select,.dealer-search input,.dealer-sort select,.dealer-preview select){font-size:13px!important}html:root body .tim-content .tim-dealer .dealer-price{font-size:17px!important}html:root body .tim-content .tim-dealer .dealer-visual-caption{font-size:10px!important}
- .tim-dealer .dealer-hero{min-height:clamp(222px,19vw,288px);padding:12px}.tim-dealer .dealer-banner{inset:0 0 0 38%;}.tim-dealer .dealer-ident{width:39%;min-width:0;padding:13px 15px}.tim-dealer .dealer-logo{width:78px;height:78px;flex-basis:78px}.tim-dealer .dealer-details-row{margin:12px 0;gap:7px}.tim-dealer .dealer-info{flex:1 1 95px}.tim-dealer .dealer-btn{min-height:34px;padding:7px 8px;gap:4px}.tim-dealer .dealer-banner.dealer-reference{background-size:162% auto;background-position:right top;bottom:auto;aspect-ratio:821/248;max-height:100%}.tim-dealer .dealer-ad-photo>img{object-fit:contain;background:#f5f7fa}.tim-dealer .dealer-ad-copy{padding:9px}.tim-dealer .dealer-mia img{width:82px;height:88px}.tim-dealer .dealer-card{padding:12px}.tim-dealer .dealer-services-strip{padding:7px 9px}.tim-dealer .dealer-filter-panel{padding:9px}.tim-dealer .dealer-tabs a{padding:9px 3px}
- @media(min-width:1121px){html:root body .tim-content .tim-dealer .dealer-ident .dealer-actions{flex-wrap:nowrap;gap:6px}html:root body .tim-content .tim-dealer .dealer-ident .dealer-actions .dealer-btn{font-size:11px!important;padding:7px 7px;min-width:0;white-space:normal;flex:0 1 auto}html:root body .tim-content .tim-dealer .dealer-ident .dealer-actions .dealer-btn svg{width:13px;height:13px}.tim-dealer .dealer-hero:has(.dealer-reference){min-height:clamp(222px,18.55vw,279px)}}
- @media(min-width:981px) and (max-width:1120px){.tim-dealer .dealer-ident{width:43%}.tim-dealer .dealer-banner{inset:0 0 0 42%}.tim-dealer .dealer-banner.dealer-reference{background-size:162% auto}}
- @media(max-width:980px){.tim-dealer .dealer-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;gap:0}.tim-dealer .dealer-content{display:flex;flex-direction:column}.tim-dealer .dealer-main,.tim-dealer .dealer-rail{width:100%}.tim-dealer .dealer-banner{position:relative}.tim-dealer .dealer-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tim-dealer .dealer-rail .dealer-card{margin:0}.tim-dealer .dealer-ident{width:100%;padding:12px}.tim-dealer .dealer-banner{inset:auto;width:100%;height:auto;aspect-ratio:3.3/1}.tim-dealer .dealer-banner.dealer-reference{aspect-ratio:821/248;background-size:162% auto}.tim-dealer .dealer-logo{width:66px;height:66px;flex-basis:66px}html:root body .tim-content .tim-dealer h1{font-size:21px!important}html:root body .tim-content .tim-dealer .dealer-ad-copy h3{font-size:13px!important}html:root body .tim-content .tim-dealer .dealer-price{font-size:15px!important}html:root body .tim-content .tim-dealer :is(.dealer-btn,.dealer-tabs a,.dealer-type,.dealer-mia p,.dealer-trust p,.dealer-trust li){font-size:12px!important}html:root body .tim-content .tim-dealer :is(.dealer-filters input,.dealer-search input){font-size:16px!important}}
+ /* Vitrines professionnelles : lisibilité et grande photographie, sur tous les formats. */
+ html:root body .tim-content main.tim-dealer{font-size:16px!important;line-height:1.55!important;--tim-copy:16px;--tim-label:15px;--tim-small:13px;--tim-type-h1:34px;--tim-type-h2:21px;--tim-type-h3:18px;--tim-type-card-price:21px}
+ html:root body .tim-content main.tim-dealer h1{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.16!important}
+ html:root body .tim-content main.tim-dealer h2{font-size:20px!important;line-height:1.3!important}
+ html:root body .tim-content main.tim-dealer .dealer-ad-copy h3{font-size:18px!important;line-height:1.35!important}
+ html:root body .tim-content main.tim-dealer :is(.dealer-btn,.dealer-tabs a,.dealer-service-link,.dealer-sort,.dealer-type,.dealer-info,.dealer-mia p,.dealer-trust p,.dealer-trust li,.dealer-support p,.dealer-presentation p){font-size:15px!important;line-height:1.45!important}
+ html:root body .tim-content main.tim-dealer :is(.dealer-service-link small,.dealer-ad-copy small,.dealer-stat-grid small,.dealer-info b,.dealer-info span,.dealer-preview,.dealer-score,.dealer-cert){font-size:13px!important;line-height:1.4!important}
+ html:root body .tim-content main.tim-dealer .dealer-service-link strong{font-size:14px!important;line-height:1.35!important}
+ html:root body .tim-content main.tim-dealer .dealer-filters label{font-size:14px!important;line-height:1.35!important}
+ html:root body .tim-content main.tim-dealer :is(.dealer-filters input,.dealer-filters select,.dealer-search input,.dealer-sort select,.dealer-preview select){font-size:15px!important}
+ html:root body .tim-content main.tim-dealer .dealer-price{font-size:21px!important}
+ html:root body .tim-content main.tim-dealer .dealer-visual-caption{font-size:12px!important;z-index:2}
+ html:root body .tim-content main.tim-dealer .dealer-catalog-head h2{font-size:19px!important}
+ .tim-dealer .dealer-hero{min-height:clamp(320px,25vw,390px);padding:17px}
+ .tim-dealer .dealer-banner{inset:0 0 0 39%}
+ .tim-dealer .dealer-ident{width:42%;min-width:0;padding:19px 17px}
+ .tim-dealer .dealer-logo{width:91px;height:91px;flex-basis:91px}
+ .tim-dealer .dealer-details-row{margin:16px 0;gap:12px 9px}
+ .tim-dealer .dealer-info{flex:1 1 112px}
+ .tim-dealer .dealer-actions{gap:7px;flex-wrap:wrap}
+ .tim-dealer .dealer-btn{min-height:42px;padding:8px 11px;gap:6px;white-space:normal}
+ .tim-dealer .dealer-banner.dealer-reference{background:#c9d7e5;background-image:none;bottom:0;aspect-ratio:auto;max-height:none;isolation:isolate}
+ /* Crop the original panorama only, with the facade lettering and foreground vehicle as the focus. */
+ .tim-dealer .dealer-banner.dealer-reference::before{content:"";position:absolute;top:0;left:15%;transform:translateX(-15%);height:100%;min-width:100%;aspect-ratio:821/248;background-image:url('${refImage}');background-size:162.12% auto;background-position:right top;background-repeat:no-repeat;z-index:0}
+ .tim-dealer .dealer-ad-photo{aspect-ratio:16/11}
+ .tim-dealer .dealer-ad-photo>img{object-fit:contain;background:#f5f7fa}
+ .tim-dealer .dealer-ad-copy{padding:12px}
+ .tim-dealer .dealer-mia img{width:89px;height:108px}
+ .tim-dealer .dealer-card{padding:15px}
+ .tim-dealer .dealer-services-strip{padding:12px 10px}
+ .tim-dealer .dealer-filter-panel{padding:12px}
+ .tim-dealer .dealer-filters{gap:9px}
+ .tim-dealer .dealer-filters input,.tim-dealer .dealer-filters select,.tim-dealer .dealer-search input{min-height:40px}
+ .tim-dealer .dealer-tabs a{padding:12px 3px}
+ .tim-dealer .dealer-rail .dealer-card{overflow-wrap:anywhere}
+ @media(min-width:981px) and (max-width:1120px){.tim-dealer .dealer-ident{width:46%}.tim-dealer .dealer-banner{inset:0 0 0 42%}.tim-dealer .dealer-logo{width:76px;height:76px;flex-basis:76px}}
+ @media(max-width:980px){
+  html:root body .tim-content main.tim-dealer{font-size:15px!important;--tim-copy:15px;--tim-label:14px;--tim-small:13px;--tim-type-h1:29px;--tim-type-h2:19px;--tim-type-h3:16px;--tim-type-card-price:19px}
+  .tim-dealer .dealer-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;gap:0}
+  .tim-dealer .dealer-content{display:flex;flex-direction:column}
+  .tim-dealer .dealer-main,.tim-dealer .dealer-rail{width:100%}
+  .tim-dealer .dealer-banner{position:relative;inset:auto;width:100%;height:clamp(190px,33vw,320px);aspect-ratio:auto}
+  .tim-dealer .dealer-banner.dealer-reference{height:clamp(190px,33vw,320px)}
+  .tim-dealer .dealer-banner.dealer-reference::before{left:18%;transform:translateX(-18%)}
+  .tim-dealer .dealer-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tim-dealer .dealer-rail .dealer-card{margin:0}
+  .tim-dealer .dealer-ident{width:100%;padding:16px}
+  .tim-dealer .dealer-logo{width:76px;height:76px;flex-basis:76px}
+  html:root body .tim-content main.tim-dealer h1{font-size:clamp(25px,4vw,31px)!important}
+  html:root body .tim-content main.tim-dealer .dealer-ad-copy h3{font-size:16px!important}
+  html:root body .tim-content main.tim-dealer .dealer-price{font-size:19px!important}
+  html:root body .tim-content main.tim-dealer :is(.dealer-btn,.dealer-tabs a,.dealer-type,.dealer-mia p,.dealer-trust p,.dealer-trust li){font-size:14px!important}
+  html:root body .tim-content main.tim-dealer :is(.dealer-filters input,.dealer-search input){font-size:16px!important}
+ }
+ @media(max-width:500px){
+  .tim-dealer .dealer-logo{width:70px;height:70px;flex-basis:70px}
+  .tim-dealer .dealer-hero .dealer-banner{height:190px}
+  .tim-dealer .dealer-ident{padding:13px}
+  .tim-dealer .dealer-details-row{gap:8px}
+  .tim-dealer .dealer-ad-copy{padding:9px}
+  .tim-dealer .dealer-rail{grid-template-columns:minmax(0,1fr)}
+  .tim-dealer .dealer-card{padding:12px}
+  html:root body .tim-content main.tim-dealer .dealer-ad-copy h3{font-size:15px!important}
+  html:root body .tim-content main.tim-dealer .dealer-info{font-size:14px!important}
+ }
  `}</style>
  <Breadcrumbs items={[{label:"Accueil",href:"/"},...(rubric?[rubric]:[]),{label:profile?.nom_entreprise||"Vitrine professionnelle"}]}/>
  {demo&&<div className="dealer-preview"><span>{easyPreview?"Aperçu de la vitrine · stock publié · coordonnées et certification à compléter":"Aperçu de présentation · données illustratives"}</span><label>Activité : <select value={demoKind} onChange={e=>setDemoKind(e.target.value)}>{demoShowcases.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select></label></div>}
