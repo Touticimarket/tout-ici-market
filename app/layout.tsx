@@ -25,12 +25,12 @@ export default function RootLayout({children}:{children:ReactNode}){
 @layer timResponsiveTypography {
   @media (max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
     :root {
-      --tim-copy:16px!important;
-      --tim-label:15px!important;
-      --tim-small:13px!important;
-      --tim-type-h1:28px;
-      --tim-type-h2:21px;
-      --tim-type-h3:18px;
+      --tim-copy:17px!important;
+      --tim-label:17px!important;
+      --tim-small:15px!important;
+      --tim-type-h1:30px;
+      --tim-type-h2:23px;
+      --tim-type-h3:20px;
       --tim-type-price:32px;
       --tim-type-card-price:23px;
     }
@@ -73,12 +73,12 @@ export default function RootLayout({children}:{children:ReactNode}){
   }
   @media (max-width:760px) {
     :root {
-      --tim-copy:15px!important;
-      --tim-label:14px!important;
-      --tim-small:12px!important;
-      --tim-type-h1:23px;
-      --tim-type-h2:19px;
-      --tim-type-h3:16px;
+      --tim-copy:16px!important;
+      --tim-label:16px!important;
+      --tim-small:14px!important;
+      --tim-type-h1:26px;
+      --tim-type-h2:21px;
+      --tim-type-h3:18px;
       --tim-type-price:28px;
       --tim-type-card-price:21px;
     }
@@ -2054,6 +2054,13 @@ html:root body main.tim-estimation small{font-size:16px!important}
  @media(max-width:700px){body .tim-content .tim-property-media,body .tim-content .tim-property-media:has(> .tim-media-feature>video) {grid-template-columns:minmax(0,1fr)!important;}}
 }
 
+
+/* Alignement de la taille des textes secondaires et de navigation sur tout le site. */
+@layer timUniformReadability {
+ body .tim-content :is(.breadcrumb,.tim-breadcrumb,.ad-meta,.kicker,.seller-location,.seller-hint,.tim-rating-line,.dealer-overview .action,.tim-pro-eyebrow) {font-size:var(--tim-small)!important;line-height:1.45!important;overflow-wrap:anywhere}
+ body .tim-content :is(.tim-universal-identity,.tim-pro-yellow-card,.tim-agency-showcase) :is(p,a,button,label):not(:is([class*="price"],[class*="prix"],[data-price-display],[class*="icon"],[class*="close"],[class*="arrow"])){font-size:var(--tim-label)!important;line-height:1.45!important}
+ body .tim-content :is(.tim-universal-identity,.tim-pro-yellow-card) :is(h2,h3){line-height:1.35!important;overflow-wrap:anywhere}
+}
 `}</style>
     <ExactHomeHeader/>
     <header className="tim-header">
