@@ -56,4 +56,26 @@ export default function UniversalListingStyle(){return <style>{`
 }
 @media(max-width:999px){html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity :is(p,small,a,button){font-size:14px!important;line-height:1.45!important}html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity :is(h2,h3,.tim-pro-name){font-size:18px!important;line-height:1.3!important}html:root body :is(.premium-auto-ad,.market-ad,.refdemo) .tim-universal-identity .tim-pro-eyebrow{font-size:12px!important}html:root body .premium-auto-ad .tim-credit :is(p,label,button,small){font-size:14px!important}html:root body .premium-auto-ad .tim-vehicle-highlights :is(small,strong){font-size:13px!important}}
 @media print{.tim-universal-columns{display:block!important}.mg-rail,.em-rail,.tim-universal-price-actions{display:none!important}}
+
+/* Carte professionnelle automobile : mêmes dimensions de texte pour tous les vendeurs. */
+@media screen {
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity{font-size:17px!important;line-height:1.55!important;overflow-wrap:anywhere;--tim-copy:17px;--tim-label:17px;--tim-small:15px;--tim-type-h2:24px;--tim-type-h3:22px}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity h2{font-size:24px!important;line-height:1.3!important}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity :is(h3,.tim-pro-name){font-size:22px!important;line-height:1.35!important}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity :is(p,li,a,button,label,.seller-pro){font-size:17px!important;line-height:1.5!important}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity :is(small,.seller-hint,.tim-rating-line,.tim-pro-eyebrow,.seller-location){font-size:15px!important;line-height:1.5!important}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity :is(.action,.demo-contact,.demo-phone){min-height:44px;white-space:normal!important;text-align:center;overflow-wrap:anywhere;padding:10px 12px!important;font-weight:720}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity .dealer-metrics strong{font-size:25px!important;line-height:1.2!important}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity .dealer-overview-top>div{min-width:0}
+ html:root body .tim-content .premium-auto-ad .tim-universal-identity .dealer-overview-top img{flex-shrink:0}
+ @media(min-width:1000px){html:root body .tim-content .premium-auto-ad .tim-ad-v3.tim-universal-columns{grid-template-columns:minmax(0,1fr) minmax(290px,27%)!important}}
+}
+@layer timResponsiveTypography{
+ @media (max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse){
+  body .tim-content .premium-auto-ad .tim-universal-identity{--tim-copy:17px!important;--tim-label:17px!important;--tim-small:15px!important;--tim-type-h2:24px!important;--tim-type-h3:22px!important}
+  body .tim-content .premium-auto-ad .tim-universal-identity :is(.action,.demo-contact,.demo-phone){font-size:17px!important;line-height:1.5!important}
+  body .tim-content .premium-auto-ad .tim-universal-identity .dealer-metrics strong{font-size:25px!important}
+ }
+ @media(max-width:760px){body .tim-content .premium-auto-ad .tim-universal-identity{--tim-copy:16px!important;--tim-label:16px!important;--tim-small:15px!important;--tim-type-h2:23px!important;--tim-type-h3:21px!important}body .tim-content .premium-auto-ad .tim-universal-identity :is(.action,.demo-contact,.demo-phone){font-size:16px!important}}
+}
 `}</style>}
