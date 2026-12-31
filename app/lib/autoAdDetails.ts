@@ -22,6 +22,9 @@ const extraKeys=["Type de véhicule","Type de moto","Cylindrée (cm³)","Cylindr
 export function buildAutoAdDetails(a:AutoAd){
  const category=categoryOf(a.type_vehicule);
  const supplemental=additionalPairs(a.details_complementaires,technicalSpecs);
+ // La colonne premiere_main vaut false par défaut : une absence de déclaration ne doit pas signifier « Non ».
+ const ownerCount=a.details_complementaires?.nombre_proprietaires;
+ if(typeof ownerCount==="number"&&Number.isInteger(ownerCount)&&ownerCount>=0&&!supplemental.some(([k])=>k==="Nombre de propriétaires (titulaire actuel compris)"))supplemental.push(["Nombre de propriétaires (titulaire actuel compris)",String(ownerCount)]);
  const extraBattery=additionalPairs(a.details_complementaires,batterySpecs);
  const primary=pairs([["Kilométrage",num(a.kilometrage,"km")],["Première immatriculation",a.premiere_immatriculation?new Date(a.premiere_immatriculation+"T12:00:00").toLocaleDateString("fr-FR"):null],["Année",a.annee],["Énergie",a.carburant==="Sans objet"?null:a.carburant],["Boîte de vitesses",a.boite==="Sans objet"?null:a.boite],["Puissance",num(a.puissance_ch,"ch")],["Anciens propriétaires",typeof a.details_complementaires?.anciens_proprietaires==="string"?a.details_complementaires.anciens_proprietaires:null],["État",a.etat_vehicule]]);
  const details=pairs([["Marque",a.marque],["Modèle",a.modele],["Finition",a.finition],["Version",a.version_text&&a.version_text!==a.finition?a.version_text:null],...primary,["Couleur",a.couleur],["Carrosserie",a.carrosserie],["Nombre de portes",a.nombre_portes],["Nombre de places",a.nombre_places],["Crit’Air",a.critair],["Émissions de CO₂",num(a.co2,"g/km")],["Transmission",a.transmission],["Consommation",a.consommation],["Norme Euro",a.norme_euro]]);

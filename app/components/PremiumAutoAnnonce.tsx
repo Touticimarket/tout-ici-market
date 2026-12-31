@@ -81,11 +81,21 @@ type Props={
 };
 export default function PremiumAutoAnnonce(p:Props){
  const facts=[...p.primary,...p.history,...p.details];
- const fact=(pattern:RegExp)=>facts.find(([label,value])=>pattern.test(norm(label))&&value.trim()&&!/^(non renseigne|inconnu|—|-|n\/a)$/i.test(norm(value)))?.[1];
- const year=fact(/^(annee|annee du vehicule|annee modele|millesime|premiere mise en circulation|date de premiere immatriculation|premiere immatriculation|mise en circulation|1ere mise en circulation)$/);
+ const fact=(pattern:RegExp)=>facts.find(([label,value])=>pattern.test(norm(label))&&value.trim()&&!/^(non renseignee?|inconnue?|—|-|n\/a)$/i.test(norm(value)))?.[1];
+ const modelYear=fact(/^(annee modele|annee du modele|millesime)$/);
+ const vehicleYear=fact(/^(annee|annee du vehicule|annee de fabrication)$/);
+ const registration=fact(/^(premiere mise en circulation|date de premiere immatriculation|premiere immatriculation|mise en circulation|1ere mise en circulation|date de mise en circulation)$/);
+ const yearValue=(v:string|undefined)=>v?.match(/\b(?:18|19|20|21)\d{2}\b/)?.[0];
+ const year=yearValue(modelYear)||yearValue(vehicleYear)||yearValue(registration);
+ const yearLabel=yearValue(modelYear)?"Année modèle":!yearValue(vehicleYear)&&yearValue(registration)?"Année de mise en circulation":"Année du véhicule";
  const mileage=fact(/^(kilometrage|kilometrage km|km|kilometres)$/);
- const firstHand=fact(/^premiere main$/);
- const owners=fact(/^(nombre de proprietaires|nb proprietaires)$/);
+ const firstHand=fact(/^(premiere main|1ere main|1re main)$/);
+ const owners=fact(/^(nombre de proprietaires(?: \(titulaire actuel compris\))?|nb proprietaires|proprietaires)$/);
+ const ownerMatch=norm(owners).match(/^(\d+)(?:\s*(?:proprietaires?|ou plus|\+))?$/);
+ const ownerCount=ownerMatch?Number(ownerMatch[1]):null;
+ const explicitFirstHand=/^(?:oui|true|1)(?:$|\s|—|-)/.test(norm(firstHand))?true:/^(?:non|false|0)(?:$|\s|—|-)/.test(norm(firstHand))?false:null;
+ const countFirstHand=ownerCount===1?true:ownerCount!==null&&ownerCount>1?false:null;
+ const firstHandStatus=explicitFirstHand!==null&&countFirstHand!==null&&explicitFirstHand!==countFirstHand?"À confirmer":(explicitFirstHand??countFirstHand)===true?"Oui":(explicitFirstHand??countFirstHand)===false?"Non":"Non renseignée";
  const warranty=fact(/^(garantie|garantie commerciale|garantie constructeur|duree de garantie)$/);
  const certified=fact(/^kilometrage certifie$/);
  const yes=(v:string|undefined)=>!!v&&/^(oui|true|1|certifie)$/i.test(norm(v));
@@ -545,7 +555,7 @@ export default function PremiumAutoAnnonce(p:Props){
  <a className="breadcrumb" href={categoryLink}><ArrowLeft size={17} strokeWidth={1.7}/> Retour aux annonces : {p.category.title}</a>
  <div className="top-card"><div className="title-block">
    {usesDemo&&<p className="kicker">Aperçu de démonstration · Non disponible à la vente</p>}
-   <h1 className="tim-listing-title">{p.title}</h1>{(histovecApplicable||year||mileage||yes(firstHand)||owners==="1"||warrantyShown||yes(certified))&&<div className="tim-vehicle-highlights" aria-label="Informations essentielles du véhicule">{(year||histovecApplicable)&&<span><CalendarDays size={20}/><span><small>Année / mise en circulation</small><strong>{year||"Non renseignée"}</strong></span></span>}{(mileage||(histovecApplicable&&p.category.slug!=="remorques"))&&<span><Gauge size={20}/><span><small>Kilométrage</small><strong>{mileage||"Non renseigné"}</strong></span></span>}{(yes(firstHand)||owners==="1")&&<span><UsersRound size={20}/><strong>Première main</strong></span>}{warrantyShown&&<span><ShieldCheck size={20}/><strong>{yes(warranty)?"Garantie déclarée":"Garantie "+warranty}</strong></span>}{yes(certified)&&<span><ShieldCheck size={20}/><strong>Kilométrage certifié (déclaré)</strong></span>}</div>}
+   <h1 className="tim-listing-title">{p.title}</h1>{(histovecApplicable||year||mileage||firstHandStatus!=="Non renseignée"||warrantyShown||yes(certified))&&<div className="tim-vehicle-highlights" aria-label="Informations essentielles du véhicule">{(year||histovecApplicable)&&<span><CalendarDays size={20}/><span><small>{yearLabel}</small><strong>{year||"Non renseignée"}</strong></span></span>}{(mileage||(histovecApplicable&&p.category.slug!=="remorques"))&&<span><Gauge size={20}/><span><small>Kilométrage</small><strong>{mileage||"Non renseigné"}</strong></span></span>}{((histovecApplicable&&p.category.slug!=="remorques")||firstHandStatus!=="Non renseignée")&&<span><UsersRound size={20}/><span><small>Première main</small><strong>{firstHandStatus}</strong></span></span>}{warrantyShown&&<span><ShieldCheck size={20}/><strong>{yes(warranty)?"Garantie déclarée":"Garantie "+warranty}</strong></span>}{yes(certified)&&<span><ShieldCheck size={20}/><strong>Kilométrage certifié (déclaré)</strong></span>}</div>}
    <div className="heading-row"><span className="location"><MapPin size={17} strokeWidth={1.7}/> {p.location||"Localisation non renseignée"}</span></div>
    <div className="ad-meta">{p.reference&&<span>Réf. {p.reference}</span>}{p.sellerType&&<span>{p.sellerType}</span>}{p.createdAt&&<span>Publié le {new Date(p.createdAt).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"})}</span>}</div>
    </div><div className="actions">
