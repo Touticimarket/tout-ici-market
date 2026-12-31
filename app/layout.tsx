@@ -23,6 +23,9 @@ export default function RootLayout({children}:{children:ReactNode}){
 /* Typographie responsive : uniquement les petits écrans et tablettes tactiles.
    Première couche pour neutraliser les anciennes tailles forcées, sans changer les gabarits. */
 @layer timResponsiveTypography {
+  @media(max-width:599px), (max-width:950px) and (max-height:500px) and (hover:none) and (pointer:coarse){
+    html body .tim-global-benefits.tim-home-benefits,html body .tim-mobile-home-benefits{display:none!important}
+  }
   @media (max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
     :root {
       --tim-copy:17px!important;

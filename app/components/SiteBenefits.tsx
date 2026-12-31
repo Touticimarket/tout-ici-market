@@ -14,5 +14,11 @@ export default function SiteBenefits(){
   html body .tim-global-benefits.tim-home-benefits>div{padding:0 6px;min-height:55%;font-size:clamp(13px,1.25vw,19px);white-space:nowrap;line-height:1.2}
   html body:has(.tim-home) .tim-global-benefits{width:calc(min(100%,1600px) - 2 * clamp(8px,1.5vw,24px));max-width:none}
  }
+
+ @layer timResponsiveTypography {
+  @media(max-width:599px), (max-width:950px) and (max-height:500px) and (hover:none) and (pointer:coarse){
+   html body .tim-global-benefits.tim-home-benefits,html body .tim-mobile-home-benefits{display:none!important}
+  }
+ }
  `}</style>{advantages.map(label=><div key={label}><strong>{label}</strong></div>)}</div>
 }
