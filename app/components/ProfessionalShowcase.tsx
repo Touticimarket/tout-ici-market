@@ -60,9 +60,9 @@ export default function ProfessionalShowcase({demo=false,reference}:{demo?:boole
  html:root body .tim-content main.tim-dealer .dealer-price{font-size:21px!important}
  html:root body .tim-content main.tim-dealer .dealer-visual-caption{font-size:12px!important;z-index:2}
  html:root body .tim-content main.tim-dealer .dealer-catalog-head h2{font-size:19px!important}
- .tim-dealer .dealer-hero{min-height:clamp(320px,25vw,390px);padding:17px}
+ .tim-dealer .dealer-hero{min-height:clamp(315px,24vw,375px);padding:17px}
  .tim-dealer .dealer-banner{inset:0 0 0 39%}
- .tim-dealer .dealer-ident{width:42%;min-width:0;padding:19px 17px}
+ .tim-dealer .dealer-ident{width:40%;min-width:0;padding:19px 17px}
  .tim-dealer .dealer-logo{width:91px;height:91px;flex-basis:91px}
  .tim-dealer .dealer-details-row{margin:16px 0;gap:12px 9px}
  .tim-dealer .dealer-info{flex:1 1 112px}
@@ -70,7 +70,7 @@ export default function ProfessionalShowcase({demo=false,reference}:{demo?:boole
  .tim-dealer .dealer-btn{min-height:42px;padding:8px 11px;gap:6px;white-space:normal}
  .tim-dealer .dealer-banner.dealer-reference{background:#c9d7e5;background-image:none;bottom:0;aspect-ratio:auto;max-height:none;isolation:isolate}
  /* Crop the original panorama only, with the facade lettering and foreground vehicle as the focus. */
- .tim-dealer .dealer-banner.dealer-reference::before{content:"";position:absolute;top:0;left:15%;transform:translateX(-15%);height:100%;min-width:100%;aspect-ratio:821/248;background-image:url('${refImage}');background-size:162.12% auto;background-position:right top;background-repeat:no-repeat;z-index:0}
+ .tim-dealer .dealer-banner.dealer-reference::before{content:"";position:absolute;top:0;left:8%;transform:translateX(-8%);height:100%;min-width:100%;aspect-ratio:821/248;background-image:url('${refImage}');background-size:162.12% auto;background-position:right top;background-repeat:no-repeat;z-index:0}
  .tim-dealer .dealer-ad-photo{aspect-ratio:16/11}
  .tim-dealer .dealer-ad-photo>img{object-fit:contain;background:#f5f7fa}
  .tim-dealer .dealer-ad-copy{padding:12px}
